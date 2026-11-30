@@ -16,7 +16,7 @@ de companhias abertas brasileiras em RJ, RE ou pré-reestruturação.
 | [`docs/05_entregaveis.md`](docs/05_entregaveis.md) | Estrutura do deck de comitê, memo, ficha de triagem e monitoramento |
 | [`docs/06_licoes_dos_casos.md`](docs/06_licoes_dos_casos.md) | Oncoclínicas, Alliança, Raízen (Polo): o que cada caso ensina |
 | [`cases/raizen/00_plano_do_caso.md`](cases/raizen/00_plano_do_caso.md) | **Caso-base (Raízen, RE homologada):** roteiro E0–E10 aplicado, recovery e retorno |
-| [`cases/raizen/modelos/`](cases/raizen/modelos/) | `Vision_Brazil_-_Raizen_financial_model_v1.xlsx` no padrão Oncoclínicas/Alliança (Fin model, DCF, Capacidade de pagamento, Recovery e abas de suporte) e o script gerador |
+| [`cases/raizen/modelos/`](cases/raizen/modelos/) | `Vision_Brazil_-_Raizen_financial_model_v1.xlsx` no padrão Oncoclínicas/Alliança (Fin model, DCF, Capacidade de pagamento, Recovery e abas de suporte); `Aquisicao_Raizen_Opcao_A_v1.xlsx` no padrão CRI Itaú (precificação da Opção A); scripts geradores |
 | [`ferramentas/cvm_demonstracoes.py`](ferramentas/cvm_demonstracoes.py) | Extrai DFP/ITR de qualquer companhia aberta dos dados abertos da CVM |
 | [`cases/americanas/00_plano_do_caso.md`](cases/americanas/00_plano_do_caso.md) | Próximo caso: backtest de uma RJ com desfecho conhecido |
 
@@ -25,7 +25,7 @@ Decks, modelos, cartas e PDFs dos autos **não** são versionados. Use `referenc
 
 ## Roadmap
 1. ✅ Roteiro, arcabouço teórico, especificação de modelos e entregáveis (este commit).
-2. 🔄 Caso Raízen: E0–E10 + financial model v1 no padrão Vision (pendente: Anexo D, cenário 'plano cai', betas do WACC, modelo de precificação no padrão CRI Itaú e deck).
+2. 🔄 Caso Raízen: E0–E10 + financial model v1 no padrão Vision (pendente: Anexo D, cenário 'plano cai', betas do WACC, opções B e C na precificação e deck).
 3. ⏳ Caso Americanas: backtest D1–D6.
 4. ⏳ Calibrar o roteiro com o backtest e com novos casos.
 5. ⏳ Desenhar o agente: um módulo por etapa, com contratos de entrada e saída, gates com aprovação humana e geração automática de modelos e deck.

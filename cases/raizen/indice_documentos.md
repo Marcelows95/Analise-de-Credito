@@ -16,8 +16,10 @@ Os PDFs não são versionados (guardar em `referencias/privado/raizen/`). Origem
 | jun/2026 | Anexos do plano (55 p.): term sheets RSA/RESA (USD e BRL), Anexo I (cash sweep), reembolso Cosan/Shell, Exhibit 5.4 (segregação) | T | E6, E7, E9 | Garantias, sweep, covenants, resgate ao par, divisão 68/32 da dívida |
 | 2026 | Séries BCB: IPCA (SGS 433) e DI (SGS 12) | BCB | E9 | Acúmulo de indexadores desde o pedido |
 
+| 05/06/2026 | Plano de RE completo (275 p.), com Anexo D (lista de créditos sujeitos por credor e emissão) | T | E5, E9 | Crédito total por emissão de debêntures e CRAs (PTAX 03/06/26) |
+
 ## Pendentes
-- Anexo D do plano (créditos por título)
+- Quantidade em circulação de cada debênture e CRA (para crédito por título a partir do Anexo D)
 - Fatos relevantes de 30/09, 30/10, 02/11, 06/11 e 23/11/2026: o download pela CVM veio truncado
 - PU PAR dos CRAs e termos de securitização
 - Lista de credores aderentes (Anexo A) e materiais de eleição

@@ -3,6 +3,7 @@
 > Base: 30/11/2026. Roteiro aplicado etapa a etapa (`docs/02_roteiro_analise.md`).
 > Modelo: `modelos/Vision_Brazil_-_Raizen_financial_model_v1.xlsx`, no padrão dos modelos Oncoclínicas v4 e Alliança v7 (Fin model, DCF, Capacidade de pagamento, Recovery, Support-->, Macro, WACC, DRE/BP/DFC).
 > Gerado por `modelos/build_raizen_financial_model.py` a partir do template Alliança (fora do git) e dos dados CVM em `dados/`.
+> Precificação: `modelos/Aquisicao_Raizen_Opcao_A_v1.xlsx`, no padrão do modelo CRI Itaú (Oncoclínicas), só a Opção A, gerado por `modelos/build_raizen_pricing_model.py`.
 > Documentos usados: `indice_documentos.md`.
 
 ## Resumo
@@ -105,10 +106,31 @@ Balanço e caixa fecham em todos os anos e cenários.
   O DCF não sustenta equity para os credores (EV < DL). O recovery do equity depende do múltiplo de mercado aplicado a um EBITDA que vira pouco caixa.
 - **Sensibilidade (aba Recovery):** R$ 150/m³ a 5,0x = 51%; R$ 210/m³ a 6,0x = 71%; R$ 240/m³ a 6,5x = 82%; R$ 300/m³ a 6,0x = 91%.
 
-## E9 — Precificação
-- O pacote é igual para todos os papéis: compra-se o mais barato por R$ de crédito (aba Recovery, bloco Mercado, após o Anexo D).
-- A 58% do crédito: TIR de 21,9% no base e 17,6% ponderada (saída 24m após o closing); perda de ~40% se o plano cair.
-- **Preço máximo para TIR de 25%: ~55% do crédito** (base); ~50% com a cauda ponderada.
+## E9 — Precificação (modelo `Aquisicao_Raizen_Opcao_A_v1.xlsx`, padrão CRI Itaú)
+Aba `Model A`: inputs do ativo (papel escolhido na aba `Papéis`), inputs da RE (Opção A) e de aquisição. A grade mensal (nov/26 a jun/35) traz a correção por CDI e IPCA
+(curvas das abas CDI/IPCA), saldos e juros de 4 séries (RSA 2032/2034 a CDI + 2,75%; RESA 2033/2035 a IPCA + 9% para incentivadas ou CDI + 1,25%, com PIK e
+pré-pagamento de 47% da série 2033 no closing), units (1,8 ação por R$ 1 de crédito, vendidas no fim do lock-up), fluxo do fundo com saída e sem saída,
+valor de saída pelo retorno do comprador (RSA com teto no par) e quatro tabelas de dados do Excel.
+
+**RAIZ13** (incentivada), compra a 57,3% do crédito (PU indicativo ÷ PU PAR), crédito por título = PU PAR atual (aproximação até termos a quantidade em circulação):
+
+| | Resultado |
+|---|---|
+| TIR com saída em mar/29 (comprador da RESA a 39%) | 31,6% a.a. (CDI + 15,7%; IPCA + 23,7%); MOIC de 1,62x; duration de 1,8 ano |
+| TIR levando até o vencimento (fluxo contratual) | 28,3% a.a. (26,0% se a RESA pagar só 40% do principal) |
+| Recovery no closing às taxas exigidas | 75,0% do crédito (RSA no par + RESA a 39% + ações a R$ 0,117) |
+| Saída implícita em mar/29 | 47% do crédito (RSA no par; RESA a 45% do saldo) |
+
+| TIR (saída mar/29) | Comprador RESA a 30% | 39% | 50% |
+|---|---|---|---|
+| Compra a 50% | 45,0% | 42,6% | 40,7% |
+| Compra a 57,3% | 33,8% | 31,6% | 29,7% |
+| Compra a 65% | 24,5% | 22,3% | 20,5% |
+
+- **Maior sensibilidade:** o preço por ação. A R$ 0,25 (preço de emissão), a TIR até o vencimento vai a 42,9%; a R$ 0,117 (equity pelo Fin model), fica em 28,3%.
+- **Diferença em relação ao Fin model:** aqui a TIR é calculada fluxo a fluxo (cupons, cash sweep e venda das ações em mar/28). No Fin model ela era uma aproximação por carry; o valor de referência passa a ser este.
+- **Ressalva:** o Anexo D traz o crédito total por emissão (aba `Papéis`), mas não a quantidade em circulação. Se o crédito por título no pedido for menor que o PU PAR atual,
+  o preço por R$ de crédito é maior que 57%, e a TIR, menor. Preencher a coluna "Quantidade em circulação".
 - **Eleição:** Opção A, exceto lotes pequenos elegíveis à C. O prazo de eleição está em curso desde 02/11/26, com risco operacional de cair na B.
 
 ## E10 — Riscos e catalisadores
