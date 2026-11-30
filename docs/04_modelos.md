@@ -73,7 +73,20 @@ Campos: papel, emissor, setor, situação do processo, % PU, volume 90d, garanti
 
 ---
 
-## Implementação de referência: Raízen (`cases/raizen/modelos/build_raizen_financial_model.py`)
+## Estrutura integrada (v2, padrão a partir da Raízen)
+Uma única aba de cálculo, linear e vertical, da companhia ao papel — cada bloco só usa o que está acima ou na própria seção da dívida:
+1. **Premissas gerais:** curvas (IPCA, CDI), seletor de cenário e parâmetros por cenário (uma linha por cenário, ativo por `CHOOSE`).
+2. **Segmentos:** dados operacionais e DRE gerencial de cada segmento com as quebras do RI (receita, CPV e despesas sem D&A, outras, IFRS 15/16, ativo biológico, pontuais
+   → EBITDA ajustado → D&A → EBIT), com check contra o RI; investimentos por segmento; plano da companhia e itens fora do EBITDA.
+3. **DRE consolidada e por entidade** · 4. **FCFF por segmento** · 5. **Dívida reestruturada:** termos do plano, balanço de abertura e cascata por entidade
+   (juros, PIK, vencimentos, venda de ativos, refinanciamento limitado por alavancagem, cash sweep, inadimplência de principal e de juros) e capacidade de pagamento.
+6. **DFC consolidado** e 7. **Balanço** consolidado (capital empregado) e por entidade, com checks · 8. **Indicadores de crédito** (inclui Z'').
+9. **Valuation e recovery:** VP dos títulos às taxas exigidas (teto no par), equity por múltiplo, DCF de conferência, cenários rodados pelo script e sensibilidades.
+10. **Precificação do papel:** tabela ANBIMA × Anexo D, fluxo do papel por R$ 100 de crédito derivado da cascata, Cenário II (venda na saída) e Cenário I (até o vencimento),
+    TIR (XIRR), MOIC, preço máximo para a TIR-alvo (XNPV) e TIR × preço.
+Colunas: histórico anual (CVM), semestres com quebra por segmento (RI), ano do evento e projeção. Abas de suporte só com dados brutos (RI, CVM).
+
+## Implementação v1: Raízen (`cases/raizen/modelos/build_raizen_financial_model.py`, substituída pela estrutura integrada)
 O modelo é **gerado a partir do template Alliança v7** (abas de mercado e formatação preservadas) e segue o padrão Vision:
 - **Fin model:** linhas 4-9 com balance check, IPCA, CDI, taxa do refinanciamento, cenário e flag do closing (links para Macro); seções Premissas (por negócio),
   Resultado financeiro, Dívida sem RE / com RE (cascata dos títulos), Imobilizado e capital empregado, PL, DRE, Balanço, Fluxo de Caixa e Indicadores (com análise de balanço e Z'').

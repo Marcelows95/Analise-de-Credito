@@ -1,7 +1,10 @@
 # Raízen (RE): caso-base do projeto
 
 > Base: 30/11/2026. Roteiro aplicado etapa a etapa (`docs/02_roteiro_analise.md`).
-> Modelo: `modelos/Vision_Brazil_-_Raizen_financial_model_v1.xlsx`, no padrão dos modelos Oncoclínicas v4 e Alliança v7 (Fin model, DCF, Capacidade de pagamento, Recovery, Support-->, Macro, WACC, DRE/BP/DFC).
+> **Modelo principal (v2): `modelos/Vision_Brazil_-_Raizen_modelo_integrado_v2.xlsx`**, gerado por `modelos/build_raizen_modelo_integrado.py`: uma aba vertical (`Modelo`) da
+> companhia ao título — operacional e DRE por segmento (planilha do RI), DRE/balanço/DFC consolidados e por entidade, FCFF por segmento, cascata da dívida reestruturada
+> (RSA na Raízen S.A., RESA na Raízen Energia), recovery e precificação do papel no secundário. Abas `Dados RI` e `Dados CVM` só com dados brutos. Ver "Modelo integrado v2" abaixo.
+> Modelos v1 (substituídos, mantidos porque o deck v1 lê deles): `modelos/Vision_Brazil_-_Raizen_financial_model_v1.xlsx`, no padrão dos modelos Oncoclínicas v4 e Alliança v7 (Fin model, DCF, Capacidade de pagamento, Recovery, Support-->, Macro, WACC, DRE/BP/DFC).
 > Gerado por `modelos/build_raizen_financial_model.py` a partir do template Alliança (fora do git) e dos dados CVM em `dados/`.
 > Precificação: `modelos/Aquisicao_Raizen_Opcao_A_v1.xlsx`, no padrão do modelo CRI Itaú (Oncoclínicas), só a Opção A, gerado por `modelos/build_raizen_pricing_model.py`.
 > Documentos usados: `indice_documentos.md`.
@@ -17,6 +20,24 @@
 | **Retorno a 58% do crédito** | MOIC de 1,22x (base) e 1,12x (ponderado); TIR de 21,9% (base) e 17,6% (ponderada) com saída 24 meses após o closing |
 | **Preço máximo (TIR de 25%)** | **~55% do crédito** no caso-base; ~50% com a ponderação dos cenários |
 | **Leitura** | A RSA recebe tudo, mas por refinanciamento: com o CDI da curva (~14%), o FCFF da Distribuição não cobre nem os juros, e os vencimentos de 2032-34 exigem ~R$ 23 bi novos. A RESA depende de refinanciamento ou venda da Energia. O equity depende do múltiplo: o DCF dá EV de R$ 16,6 bi contra R$ 38,1 bi a 6x. **Compra só abaixo de ~55% do crédito.** |
+
+## Modelo integrado v2 (resultados, cenário base, RAIZ13 a 57,3% do crédito)
+| | Pessimista | Base | Otimista | Plano Cia. | Plano cai |
+|---|---|---|---|---|---|
+| Peso | 20% | 50% | 15% | 10% | 5% |
+| Recovery da Opção A | 37,5% | **70,5%** | 84,5% | 72,3% | 35% |
+| TIR Cenário II (saída mar/29) | −3,8% | **29,0%** | 44,3% | 36,7% | −21,9% |
+| TIR Cenário I (até o vencimento) | 10,7% | **25,9%** | 36,5% | 31,5% | −21,9% |
+
+- **Ponderado:** recovery de 64,4%, MOIC de 1,46x e TIR média de 22,9% (Cenário II).
+- **Preço máximo para TIR de 25%:** 60,5% do crédito (Cenário II) e 58,6% (Cenário I), no caso-base.
+- **TIR × preço (base, II / I):** 45%: 48,7% / 37,1% · 50%: 39,7% / 31,9% · 55%: 32,1% / 27,6% · 60%: 25,6% / 24,1% · 65%: 20,0% / 21,1%.
+- **O que mudou contra o v1:** (i) a DRE de cada segmento sai da planilha do RI (receita, CPV, despesas, IFRS 15/16, efeitos do ativo biológico e pontuais,
+  reconciliados ao EBITDA ajustado e ao EBIT do RI); (ii) balanço e DFC por entidade a partir do closing, com check zero; (iii) **inadimplência de juros**: sem caixa,
+  os juros deixam de ser pagos e capitalizam no saldo. No base, a Raízen Energia deixa de pagar R$ 3,0 bi de juros (2031-34) e R$ 21,9 bi de principal; no pessimista
+  (R$ 150/m³ e 5,0x) a própria RSA entra em default a partir de 2031, o que leva o recovery de 40% (v1) para 37,5%; (iv) o fluxo do papel é derivado da cascata da entidade
+  (juros e principal pro rata), não de premissas próprias.
+- **Limitação:** fluxos anuais em 31/03 (juros semestrais somados no fim do ano), o que reduz a TIR em relação ao modelo mensal v1 (31,6% no base).
 
 ---
 

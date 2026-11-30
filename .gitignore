@@ -2,3 +2,4 @@
 referencias/privado/
 *.tmp
 ~$*
+__pycache__/
