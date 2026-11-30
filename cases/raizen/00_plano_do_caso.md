@@ -141,8 +141,8 @@ diluição se os minoritários subscreverem o aumento de capital privado; mudan�
 segregação; processo competitivo para investidor na Raízen Combustíveis (blowout p. 55).
 
 ## Próximos passos
-1. Receber o **Anexo D** e calcular o preço por R$ de crédito de cada debênture e CRA (aba Mercado), o que define o papel a comprar.
+1. ✅ Anexo D recebido (crédito total por emissão). Falta a **quantidade em circulação** de cada papel para chegar ao crédito por título (aba Papéis do modelo de precificação).
 2. Ler os anexos 3.2.1 e 3.2.2 (garantias, cash sweep, covenants) e os fatos de set–nov/26 (eleição, aumento de capital, pré-pagamento).
 3. Construir a cascata do cenário "plano cai" (E8) para substituir o recovery provisório de 35%.
 4. Refinar a projeção da Energia: separar a Argentina do EBITDA do blowout, modelar a venda de usinas (pré-paga 75% da RESA ao par) e a inadimplência de juros.
-5. Montar o deck de comitê no formato `docs/05_entregaveis.md`.
+5. ✅ Deck de comitê v1: `deck/VisionBrazil_Raizen_v1.pptx` (25 slides, padrão Vision), gerado por `deck/build_raizen_deck.py` a partir dos modelos recalculados e de `deck/precificacao_cenarios.json`. Regerar após cada revisão dos modelos.
