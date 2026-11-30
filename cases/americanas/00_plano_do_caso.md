@@ -1,4 +1,4 @@
-# Americanas S.A. (AMER3): caso-base do projeto
+# Americanas S.A. (AMER3): próximo caso (backtest)
 
 ## Por que Americanas
 1. **Desfecho conhecido** (plano aprovado em dez/23, homologado em fev/24, RJ encerrada em 2026): permite **backtest**. Rodamos o roteiro com

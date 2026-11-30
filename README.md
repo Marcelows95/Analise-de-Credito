@@ -15,13 +15,16 @@ de companhias abertas brasileiras em RJ, RE ou pré-reestruturação.
 | [`docs/04_modelos.md`](docs/04_modelos.md) | Especificação do modelo financeiro (M1), do modelo de precificação (M2) e da triagem (M3) |
 | [`docs/05_entregaveis.md`](docs/05_entregaveis.md) | Estrutura do deck de comitê, memo, ficha de triagem e monitoramento |
 | [`docs/06_licoes_dos_casos.md`](docs/06_licoes_dos_casos.md) | Oncoclínicas, Alliança, Raízen (Polo): o que cada caso ensina |
-| [`cases/americanas/00_plano_do_caso.md`](cases/americanas/00_plano_do_caso.md) | Caso-base: fatos, backtest por data de decisão, pedido de documentos |
+| [`cases/raizen/00_plano_do_caso.md`](cases/raizen/00_plano_do_caso.md) | **Caso-base (Raízen, RE homologada):** roteiro E0–E10 aplicado, recovery e retorno |
+| [`cases/raizen/modelos/`](cases/raizen/modelos/) | Modelo de recovery SOTP (`Raizen_recovery_SOTP_v1.xlsx`) e o script que o gera |
+| [`cases/americanas/00_plano_do_caso.md`](cases/americanas/00_plano_do_caso.md) | Próximo caso: backtest de uma RJ com desfecho conhecido |
 
 ## Material confidencial
 Decks, modelos, cartas e PDFs dos autos **não** são versionados. Use `referencias/privado/` (ignorado pelo git).
 
 ## Roadmap
 1. ✅ Roteiro, arcabouço teórico, especificação de modelos e entregáveis (este commit).
-2. ⏳ Caso Americanas: coleta de dados → E2–E10 → modelos M1/M2 → backtest D1–D6.
-3. ⏳ Calibrar o roteiro com o backtest e com novos casos.
-4. ⏳ Desenhar o agente: um módulo por etapa, com contratos de entrada e saída, gates com aprovação humana e geração automática de modelos e deck.
+2. 🔄 Caso Raízen: E0–E10 preliminar + modelo de recovery SOTP v1 (pendente: Anexo D, term sheets, cenário de estresse, M1 completo e deck).
+3. ⏳ Caso Americanas: backtest D1–D6.
+4. ⏳ Calibrar o roteiro com o backtest e com novos casos.
+5. ⏳ Desenhar o agente: um módulo por etapa, com contratos de entrada e saída, gates com aprovação humana e geração automática de modelos e deck.

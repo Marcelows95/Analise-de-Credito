@@ -18,7 +18,8 @@
   É o caso típico de "RJ 2" e o recovery deve ser ancorado no estresse; (2) dívida **fora do plano** (debêntures Cura, dívida residual) consome o caixa antes do credor do plano;
   (3) caixa livre ≠ caixa total (R$ 17,1 mi livres de R$ 116,7 mi); (4) VT/EV > 100% é sinal de alerta.
 
-## Raízen (RE, Polo Capital, nov/26): **modelo-base de SOTP do recovery**
+## Raízen (RE, nov/26): **caso-base do projeto** e modelo-base de SOTP do recovery
+Análise completa em `cases/raizen/00_plano_do_caso.md`. A seguir, a leitura da carta da Polo Capital.
 - **Situação:** RE homologada em 30/07/26, adesão de 81,6% sobre R$ 65,7 bi; closing previsto até 31/03/27; cisão em Raízen S.A. (Distribuição) e Raízen Energia (açúcar e etanol), sem garantia cruzada.
 - **Troca:** por R$ 1,00 de face → R$ 0,374 dívida nova da Distribuição + R$ 0,176 dívida nova da Energia + R$ 0,45 em ações (units Raízen S.A. + ações Energia).
   Credores ficam com 81,8% da Raízen S.A.; Shell/Aguassanta aportam até R$ 4,0 bi.
@@ -32,5 +33,13 @@
 - **Lições:** (1) quando o plano entrega **vários instrumentos**, precifique cada um com taxa e método próprios e some; (2) **normalizar margem de pico**;
   (3) sensibilidade margem × múltiplo; (4) explicitar as **opcionalidades** (upside risks) sem colocá-las no caso-base; (5) eventos (transação tributária, pré-pagamento) reprecificam a tese.
 
-## Americanas (RJ, 2023–26): **caso-base do projeto**
+## Americanas (RJ, 2023–26): **próximo caso (backtest)**
 Ver `cases/americanas/00_plano_do_caso.md`. Por ter desfecho conhecido, permite **backtest** do roteiro em cada data de decisão.
+
+### Lições adicionais tiradas da Raízen (análise Vision)
+1. **Ler o plano, não só a carta:** a face dos títulos novos acumula juros desde o pedido; isso explica a dívida da Distribuição valer 43% com alocação de 37,4%.
+2. **PIK destrói valor quando o mercado exige yield alto:** com PIK, a RESA vale ~37% da face a 39% a.a. (sem PIK, ~46%).
+3. **O denominador é o crédito na data do pedido** (Anexo D), não o PU PAR atual da ANBIMA. Quando o pacote é igual para todos, compra-se o papel mais barato por R$ de crédito.
+4. **Opção padrão punitiva** (B: 20% em 2047) torna a eleição dentro do prazo um risco operacional crítico.
+5. **Opção de caixa com teto** (C: 75%, até R$ 9.750) pode ser arbitragem para lotes pequenos.
+6. **Caixa na segregação:** quem financia pagamentos pré-cisão (ex.: pré-pagamento da RESA) move valor entre os instrumentos do mesmo credor.
