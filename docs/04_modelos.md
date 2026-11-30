@@ -73,11 +73,12 @@ Campos: papel, emissor, setor, situação do processo, % PU, volume 90d, garanti
 
 ---
 
-## Implementação de referência: Raízen (`cases/raizen/modelos/build_raizen_modelo_integrado.py`)
-Primeira implementação que integra M1 e M2 num só arquivo, gerado por script (reprodutível e auditável):
-1. **Histórico** a partir dos dados abertos da CVM (`ferramentas/cvm_demonstracoes.py`): abas `Hist_BP`, `Hist_DRE` e `Hist_DFC`.
-2. **Análise de balanço** (`Analise_Balanco`): EBITDA recorrente pré e pós-IFRS 16, dívida líquida, passivos que funcionam como dívida (convênios, adiantamentos, derivativos), liquidez, ciclo de caixa, qualidade dos ativos, Altman Z'' e leitura.
-3. **Ponte pro forma** (`Ponte_PF`): da dívida contábil ao balanço pós-plano por entidade.
-4. **Três demonstrações por entidade** (`Proj_*`): DRE, fluxo de caixa e balanço com checagem; cascata dos títulos (juros, PIK, vencimentos, cash sweep, pré-pagamento por venda de ativos, refinanciamento limitado por alavancagem, inadimplência).
-5. **Recovery integrado**: títulos = VP dos fluxos projetados à taxa exigida (teto no par se resgatáveis); equity = múltiplo − DL pro forma, com DCF de conferência.
-6. **Cenários do modelo completo**: o script recalcula o arquivo no LibreOffice para cada cenário e grava os resultados (aba `Cenarios`).
+## Implementação de referência: Raízen (`cases/raizen/modelos/build_raizen_financial_model.py`)
+O modelo é **gerado a partir do template Alliança v7** (abas de mercado e formatação preservadas) e segue o padrão Vision:
+- **Fin model:** linhas 4-9 com balance check, IPCA, CDI, taxa do refinanciamento, cenário e flag do closing (links para Macro); seções Premissas (por negócio),
+  Resultado financeiro, Dívida sem RE / com RE (cascata dos títulos), Imobilizado e capital empregado, PL, DRE, Balanço, Fluxo de Caixa e Indicadores (com análise de balanço e Z'').
+  Histórico (A) ligado às abas DRE/BP/DFC (dados CVM), projeções (E) em preto, links em verde, premissas em azul sobre amarelo.
+- **DCF:** premissas do Plano de RE (créditos, opções A/B/C, acúmulo da face, units, balanço de abertura, liquidez e refinanciamento) e FCFF por entidade com WACC da aba WACC.
+- **Capacidade de pagamento:** FCFF × serviço dos títulos e da dívida fora do plano, coberturas, refinanciamento, vencimentos não pagos e resumo.
+- **Recovery:** cenários (seletor), fluxos aos credores e VP, SOTP do recovery, retorno, cenários do modelo completo (rodados pelo script), sensibilidades, mercado e réplica da Polo.
+- **Support-->, WACC, Macro e abas de mercado:** dados do blowout, RI, sentença e anexos; WACC no layout do template (comparáveis a preencher).
