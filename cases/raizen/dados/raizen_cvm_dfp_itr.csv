@@ -1,0 +1,1848 @@
+fonte,demonstracao,dt_ini,dt_fim,cd_conta,ds_conta,valor_rs_mil
+DFP,BPA_con,,2023-03-31,1,Ativo Total,111551463.0
+DFP,BPA_con,,2023-03-31,1.01,Ativo Circulante,47482431.0
+DFP,BPA_con,,2023-03-31,1.01.01,Caixa e Equivalentes de Caixa,8733396.0
+DFP,BPA_con,,2023-03-31,1.01.01.01,Recursos em banco e em caixa,5159881.0
+DFP,BPA_con,,2023-03-31,1.01.01.02,Aplicações financeiras,3573515.0
+DFP,BPA_con,,2023-03-31,1.01.02,Aplicações Financeiras,0.0
+DFP,BPA_con,,2023-03-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2023-03-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP,BPA_con,,2023-03-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2023-03-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2023-03-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2023-03-31,1.01.03,Contas a Receber,8423769.0
+DFP,BPA_con,,2023-03-31,1.01.03.01,Clientes,0.0
+DFP,BPA_con,,2023-03-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2023-03-31,1.01.04,Estoques,10230124.0
+DFP,BPA_con,,2023-03-31,1.01.05,Ativos Biológicos,4140465.0
+DFP,BPA_con,,2023-03-31,1.01.06,Tributos a Recuperar,5081181.0
+DFP,BPA_con,,2023-03-31,1.01.06.01,Tributos Correntes a Recuperar,5081181.0
+DFP,BPA_con,,2023-03-31,1.01.06.01.01,Tributos a Recuperar,4336386.0
+DFP,BPA_con,,2023-03-31,1.01.06.01.02,Imposto sobre a renda e contribuição social a recuperar,744795.0
+DFP,BPA_con,,2023-03-31,1.01.07,Despesas Antecipadas,0.0
+DFP,BPA_con,,2023-03-31,1.01.08,Outros Ativos Circulantes,10873496.0
+DFP,BPA_con,,2023-03-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP,BPA_con,,2023-03-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2023-03-31,1.01.08.03,Outros,10873496.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.01,Caixa Restrito,1274610.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.02,Instrumentos financeiros derivativos,6452593.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.03,Ativos de contratos com clientes,577133.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.04,Partes relacionadas,1020519.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.05,Dividendos a receber,5182.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.06,Outros créditos,1142061.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.07,Títulos e valores mobiliários,8751.0
+DFP,BPA_con,,2023-03-31,1.01.08.03.08,Adiantamento a fornecedores,392647.0
+DFP,BPA_con,,2023-03-31,1.02,Ativo Não Circulante,64069032.0
+DFP,BPA_con,,2023-03-31,1.02.01,Ativo Realizável a Longo Prazo,19143287.0
+DFP,BPA_con,,2023-03-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.04,Contas a Receber,496579.0
+DFP,BPA_con,,2023-03-31,1.02.01.04.01,Clientes,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.05,Estoques,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.06,Ativos Biológicos,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.07,Tributos Diferidos,3636927.0
+DFP,BPA_con,,2023-03-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,3636927.0
+DFP,BPA_con,,2023-03-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.09,Créditos com Partes Relacionadas,1159965.0
+DFP,BPA_con,,2023-03-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.10,Outros Ativos Não Circulantes,13849816.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.03,Tributos a recuperar,6258711.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.04,Instrumentos financeiros derivativos,2826733.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.05,Depósitos judiciais,744880.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.06,Ativos de contratos com clientes,2654134.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.07,Imposto sobre a renda e contribuição  social a recuperar,532188.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.08,Outros créditos,445050.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.09,Adiantamento a fornecedores,220342.0
+DFP,BPA_con,,2023-03-31,1.02.01.10.10,Títulos e valores mobiliários,167778.0
+DFP,BPA_con,,2023-03-31,1.02.02,Investimentos,1378851.0
+DFP,BPA_con,,2023-03-31,1.02.02.01,Participações Societárias,1378851.0
+DFP,BPA_con,,2023-03-31,1.02.02.01.01,Participações em Coligadas,707686.0
+DFP,BPA_con,,2023-03-31,1.02.02.01.04,Participações em Controladas em Conjunto,671165.0
+DFP,BPA_con,,2023-03-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP,BPA_con,,2023-03-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP,BPA_con,,2023-03-31,1.02.03,Imobilizado,37395457.0
+DFP,BPA_con,,2023-03-31,1.02.03.01,Imobilizado em Operação,20750778.0
+DFP,BPA_con,,2023-03-31,1.02.03.02,Direito de Uso em Arrendamento,10276073.0
+DFP,BPA_con,,2023-03-31,1.02.03.03,Imobilizado em Andamento,6368606.0
+DFP,BPA_con,,2023-03-31,1.02.04,Intangível,6151437.0
+DFP,BPA_con,,2023-03-31,1.02.04.01,Intangíveis,6151437.0
+DFP,BPA_con,,2023-03-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP,BPA_con,,2023-03-31,1.02.04.01.02,Intangível,2721478.0
+DFP,BPA_con,,2023-03-31,1.02.04.01.03,Ágio,3429959.0
+DFP,BPA_con,,2023-03-31,1.02.04.02,Goodwill,0.0
+DFP,BPA_con,,2024-03-31,1,Ativo Total,128183310.0
+DFP,BPA_con,,2024-03-31,1.01,Ativo Circulante,56481123.0
+DFP,BPA_con,,2024-03-31,1.01.01,Caixa e Equivalentes de Caixa,14819906.0
+DFP,BPA_con,,2024-03-31,1.01.01.01,Recursos em banco e em caixa,7876530.0
+DFP,BPA_con,,2024-03-31,1.01.01.02,Aplicações financeiras,6943376.0
+DFP,BPA_con,,2024-03-31,1.01.02,Aplicações Financeiras,0.0
+DFP,BPA_con,,2024-03-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2024-03-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP,BPA_con,,2024-03-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2024-03-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2024-03-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2024-03-31,1.01.03,Contas a Receber,9825557.0
+DFP,BPA_con,,2024-03-31,1.01.03.01,Clientes,0.0
+DFP,BPA_con,,2024-03-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2024-03-31,1.01.04,Estoques,11680227.0
+DFP,BPA_con,,2024-03-31,1.01.05,Ativos Biológicos,4185031.0
+DFP,BPA_con,,2024-03-31,1.01.06,Tributos a Recuperar,5150892.0
+DFP,BPA_con,,2024-03-31,1.01.06.01,Tributos Correntes a Recuperar,5150892.0
+DFP,BPA_con,,2024-03-31,1.01.06.01.01,Tributos a Recuperar,4750646.0
+DFP,BPA_con,,2024-03-31,1.01.06.01.02,Imposto sobre a renda e contribuição social a recuperar,400246.0
+DFP,BPA_con,,2024-03-31,1.01.07,Despesas Antecipadas,0.0
+DFP,BPA_con,,2024-03-31,1.01.08,Outros Ativos Circulantes,10819510.0
+DFP,BPA_con,,2024-03-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP,BPA_con,,2024-03-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2024-03-31,1.01.08.03,Outros,10819510.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.01,Caixa Restrito,584212.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.02,Instrumentos financeiros derivativos,6785291.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.03,Ativos de contratos com clientes,633437.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.04,Partes relacionadas,1119783.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.05,Dividendos a receber,5307.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.06,Títulos e valores mobiliários,188052.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.07,Adiantamentos a fornecedores,574685.0
+DFP,BPA_con,,2024-03-31,1.01.08.03.08,Outros créditos,928743.0
+DFP,BPA_con,,2024-03-31,1.02,Ativo Não Circulante,71702187.0
+DFP,BPA_con,,2024-03-31,1.02.01,Ativo Realizável a Longo Prazo,20732125.0
+DFP,BPA_con,,2024-03-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.04,Contas a Receber,491359.0
+DFP,BPA_con,,2024-03-31,1.02.01.04.01,Clientes,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.05,Estoques,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.06,Ativos Biológicos,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.07,Tributos Diferidos,3998156.0
+DFP,BPA_con,,2024-03-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,3998156.0
+DFP,BPA_con,,2024-03-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.09,Créditos com Partes Relacionadas,1240979.0
+DFP,BPA_con,,2024-03-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.10,Outros Ativos Não Circulantes,15001631.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.03,Tributos a recuperar,6658708.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.04,Instrumentos financeiros derivativos,2611028.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.05,Depósitos judiciais,844858.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.06,Ativos de contratos com clientes,2524556.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.07,Imposto sobre a renda e contribuição  social a recuperar,688014.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.08,Títulos e valores mobiliários,911029.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.09,Adiantamentos a fornecedores,192634.0
+DFP,BPA_con,,2024-03-31,1.02.01.10.10,Outros créditos,570804.0
+DFP,BPA_con,,2024-03-31,1.02.02,Investimentos,1317517.0
+DFP,BPA_con,,2024-03-31,1.02.02.01,Participações Societárias,1317517.0
+DFP,BPA_con,,2024-03-31,1.02.02.01.01,Participações em Coligadas,772312.0
+DFP,BPA_con,,2024-03-31,1.02.02.01.04,Participações em Controladas em Conjunto,545205.0
+DFP,BPA_con,,2024-03-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP,BPA_con,,2024-03-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP,BPA_con,,2024-03-31,1.02.03,Imobilizado,43127494.0
+DFP,BPA_con,,2024-03-31,1.02.03.01,Imobilizado em Operação,22385454.0
+DFP,BPA_con,,2024-03-31,1.02.03.02,Direito de Uso em Arrendamento,10266842.0
+DFP,BPA_con,,2024-03-31,1.02.03.03,Imobilizado em Andamento,10475198.0
+DFP,BPA_con,,2024-03-31,1.02.04,Intangível,6525051.0
+DFP,BPA_con,,2024-03-31,1.02.04.01,Intangíveis,6525051.0
+DFP,BPA_con,,2024-03-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP,BPA_con,,2024-03-31,1.02.04.01.02,Intangível,3095986.0
+DFP,BPA_con,,2024-03-31,1.02.04.01.03,Ágio,3429065.0
+DFP,BPA_con,,2024-03-31,1.02.04.02,Goodwill,0.0
+DFP,BPA_con,,2025-03-31,1,Ativo Total,140999678.0
+DFP,BPA_con,,2025-03-31,1.01,Ativo Circulante,61120378.0
+DFP,BPA_con,,2025-03-31,1.01.01,Caixa e Equivalentes de Caixa,21721393.0
+DFP,BPA_con,,2025-03-31,1.01.01.01,"Recursos em instituições financeiras, em caixa e outros",8238960.0
+DFP,BPA_con,,2025-03-31,1.01.01.02,Aplicações financeiras,13476683.0
+DFP,BPA_con,,2025-03-31,1.01.01.03,Time deposit,5750.0
+DFP,BPA_con,,2025-03-31,1.01.02,Aplicações Financeiras,0.0
+DFP,BPA_con,,2025-03-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2025-03-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP,BPA_con,,2025-03-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2025-03-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2025-03-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2025-03-31,1.01.03,Contas a Receber,8015818.0
+DFP,BPA_con,,2025-03-31,1.01.03.01,Clientes,0.0
+DFP,BPA_con,,2025-03-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2025-03-31,1.01.04,Estoques,10971436.0
+DFP,BPA_con,,2025-03-31,1.01.05,Ativos Biológicos,3514712.0
+DFP,BPA_con,,2025-03-31,1.01.06,Tributos a Recuperar,6138624.0
+DFP,BPA_con,,2025-03-31,1.01.06.01,Tributos Correntes a Recuperar,6138624.0
+DFP,BPA_con,,2025-03-31,1.01.06.01.01,Tributos a Recuperar,5589190.0
+DFP,BPA_con,,2025-03-31,1.01.06.01.02,Imposto sobre a renda e contribuição social a recuperar,549434.0
+DFP,BPA_con,,2025-03-31,1.01.07,Despesas Antecipadas,0.0
+DFP,BPA_con,,2025-03-31,1.01.08,Outros Ativos Circulantes,10758395.0
+DFP,BPA_con,,2025-03-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP,BPA_con,,2025-03-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2025-03-31,1.01.08.03,Outros,10758395.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.01,Caixa Restrito,612372.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.02,Instrumentos financeiros derivativos,6228810.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.03,Ativos de contratos com clientes,636314.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.04,Partes relacionadas,1609184.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.05,Dividendos a receber,5307.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.06,Títulos e valores mobiliários,409441.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.07,Adiantamentos a fornecedores,633941.0
+DFP,BPA_con,,2025-03-31,1.01.08.03.08,Outros créditos,623026.0
+DFP,BPA_con,,2025-03-31,1.02,Ativo Não Circulante,79879300.0
+DFP,BPA_con,,2025-03-31,1.02.01,Ativo Realizável a Longo Prazo,22881939.0
+DFP,BPA_con,,2025-03-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.04,Contas a Receber,335538.0
+DFP,BPA_con,,2025-03-31,1.02.01.04.01,Clientes,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.05,Estoques,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.06,Ativos Biológicos,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.07,Tributos Diferidos,3975910.0
+DFP,BPA_con,,2025-03-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,3975910.0
+DFP,BPA_con,,2025-03-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.09,Créditos com Partes Relacionadas,801054.0
+DFP,BPA_con,,2025-03-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.10,Outros Ativos Não Circulantes,17769437.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.03,Tributos a recuperar,8735284.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.04,Instrumentos financeiros derivativos,3854313.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.05,Depósitos judiciais,899102.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.06,Ativos de contratos com clientes,2239881.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.07,Imposto sobre a renda e contribuição social a recuperar,506520.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.08,Títulos e valores mobiliários,738633.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.09,Adiantamentos a fornecedores,247833.0
+DFP,BPA_con,,2025-03-31,1.02.01.10.10,Outros créditos,547871.0
+DFP,BPA_con,,2025-03-31,1.02.02,Investimentos,2033654.0
+DFP,BPA_con,,2025-03-31,1.02.02.01,Participações Societárias,2033654.0
+DFP,BPA_con,,2025-03-31,1.02.02.01.01,Participações em Coligadas,775203.0
+DFP,BPA_con,,2025-03-31,1.02.02.01.04,Participações em Controladas em Conjunto,1258451.0
+DFP,BPA_con,,2025-03-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP,BPA_con,,2025-03-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP,BPA_con,,2025-03-31,1.02.03,Imobilizado,48773129.0
+DFP,BPA_con,,2025-03-31,1.02.03.01,Imobilizado em Operação,27654861.0
+DFP,BPA_con,,2025-03-31,1.02.03.02,Direito de Uso em Arrendamento,9641510.0
+DFP,BPA_con,,2025-03-31,1.02.03.03,Imobilizado em Andamento,11476758.0
+DFP,BPA_con,,2025-03-31,1.02.04,Intangível,6190578.0
+DFP,BPA_con,,2025-03-31,1.02.04.01,Intangíveis,6190578.0
+DFP,BPA_con,,2025-03-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP,BPA_con,,2025-03-31,1.02.04.01.02,Intangível,3097658.0
+DFP,BPA_con,,2025-03-31,1.02.04.01.03,Ágio,3092920.0
+DFP,BPA_con,,2025-03-31,1.02.04.02,Goodwill,0.0
+DFP,BPA_con,,2026-03-31,1,Ativo Total,105409478.0
+DFP,BPA_con,,2026-03-31,1.01,Ativo Circulante,42328419.0
+DFP,BPA_con,,2026-03-31,1.01.01,Caixa e Equivalentes de Caixa,13416988.0
+DFP,BPA_con,,2026-03-31,1.01.01.01,"Recursos em instituições financeiras, em caixa e outros",5474351.0
+DFP,BPA_con,,2026-03-31,1.01.01.02,Aplicações financeiras,7942637.0
+DFP,BPA_con,,2026-03-31,1.01.01.03,Time deposit,0.0
+DFP,BPA_con,,2026-03-31,1.01.02,Aplicações Financeiras,0.0
+DFP,BPA_con,,2026-03-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2026-03-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP,BPA_con,,2026-03-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2026-03-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2026-03-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2026-03-31,1.01.03,Contas a Receber,6233209.0
+DFP,BPA_con,,2026-03-31,1.01.03.01,Clientes,0.0
+DFP,BPA_con,,2026-03-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2026-03-31,1.01.04,Estoques,8938308.0
+DFP,BPA_con,,2026-03-31,1.01.05,Ativos Biológicos,1276768.0
+DFP,BPA_con,,2026-03-31,1.01.06,Tributos a Recuperar,3460431.0
+DFP,BPA_con,,2026-03-31,1.01.06.01,Tributos Correntes a Recuperar,3460431.0
+DFP,BPA_con,,2026-03-31,1.01.06.01.01,Tributos a Recuperar,2672800.0
+DFP,BPA_con,,2026-03-31,1.01.06.01.02,Imposto sobre a renda e contribuição social a recuperar,787631.0
+DFP,BPA_con,,2026-03-31,1.01.07,Despesas Antecipadas,0.0
+DFP,BPA_con,,2026-03-31,1.01.08,Outros Ativos Circulantes,9002715.0
+DFP,BPA_con,,2026-03-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP,BPA_con,,2026-03-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2026-03-31,1.01.08.03,Outros,9002715.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.01,Caixa Restrito,2132692.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.02,Instrumentos financeiros derivativos,4070761.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.03,Ativos de contratos com clientes,725535.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.04,Partes relacionadas,1075158.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.05,Dividendos a receber,1496.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.06,Títulos e valores mobiliários,198629.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.07,Adiantamentos a fornecedores,366370.0
+DFP,BPA_con,,2026-03-31,1.01.08.03.08,Outros créditos,432074.0
+DFP,BPA_con,,2026-03-31,1.02,Ativo Não Circulante,63081059.0
+DFP,BPA_con,,2026-03-31,1.02.01,Ativo Realizável a Longo Prazo,21341964.0
+DFP,BPA_con,,2026-03-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.04,Contas a Receber,372491.0
+DFP,BPA_con,,2026-03-31,1.02.01.04.01,Clientes,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.05,Estoques,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.06,Ativos Biológicos,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.07,Tributos Diferidos,195940.0
+DFP,BPA_con,,2026-03-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,195940.0
+DFP,BPA_con,,2026-03-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.09,Créditos com Partes Relacionadas,711848.0
+DFP,BPA_con,,2026-03-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.10,Outros Ativos Não Circulantes,20061685.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.01,Ativos Não-Correntes a Venda,4885616.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.03,Tributos a recuperar,10142999.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.04,Instrumentos financeiros derivativos,648602.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.05,Depósitos judiciais,977760.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.06,Ativos de contratos com clientes,2088616.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.07,Imposto sobre a renda e contribuição social a recuperar,633708.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.08,Títulos e valores mobiliários,10299.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.09,Adiantamentos a fornecedores,212501.0
+DFP,BPA_con,,2026-03-31,1.02.01.10.10,Outros créditos,461584.0
+DFP,BPA_con,,2026-03-31,1.02.02,Investimentos,1550399.0
+DFP,BPA_con,,2026-03-31,1.02.02.01,Participações Societárias,1550399.0
+DFP,BPA_con,,2026-03-31,1.02.02.01.01,Participações em Coligadas,896263.0
+DFP,BPA_con,,2026-03-31,1.02.02.01.04,Participações em Controladas em Conjunto,654136.0
+DFP,BPA_con,,2026-03-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP,BPA_con,,2026-03-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP,BPA_con,,2026-03-31,1.02.03,Imobilizado,35819310.0
+DFP,BPA_con,,2026-03-31,1.02.03.01,Imobilizado em Operação,23529817.0
+DFP,BPA_con,,2026-03-31,1.02.03.02,Direito de Uso em Arrendamento,6327168.0
+DFP,BPA_con,,2026-03-31,1.02.03.03,Imobilizado em Andamento,5962325.0
+DFP,BPA_con,,2026-03-31,1.02.04,Intangível,4369386.0
+DFP,BPA_con,,2026-03-31,1.02.04.01,Intangíveis,4369386.0
+DFP,BPA_con,,2026-03-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP,BPA_con,,2026-03-31,1.02.04.01.02,Intangível,2641751.0
+DFP,BPA_con,,2026-03-31,1.02.04.01.03,Ágio,1727635.0
+DFP,BPA_con,,2026-03-31,1.02.04.02,Goodwill,0.0
+ITR,BPA_con,,2026-06-30,1,Ativo Total,95654603.0
+ITR,BPA_con,,2026-06-30,1.01,Ativo Circulante,33248487.0
+ITR,BPA_con,,2026-06-30,1.01.01,Caixa e Equivalentes de Caixa,13921231.0
+ITR,BPA_con,,2026-06-30,1.01.01.01,"Recursos em instituições financeiras, em caixa e outros",5372744.0
+ITR,BPA_con,,2026-06-30,1.01.01.02,Aplicações financeiras,8548487.0
+ITR,BPA_con,,2026-06-30,1.01.01.03,Time deposit,0.0
+ITR,BPA_con,,2026-06-30,1.01.02,Aplicações Financeiras,0.0
+ITR,BPA_con,,2026-06-30,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+ITR,BPA_con,,2026-06-30,1.01.02.01.01,Títulos para Negociação,0.0
+ITR,BPA_con,,2026-06-30,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+ITR,BPA_con,,2026-06-30,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+ITR,BPA_con,,2026-06-30,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+ITR,BPA_con,,2026-06-30,1.01.03,Contas a Receber,4319255.0
+ITR,BPA_con,,2026-06-30,1.01.03.01,Clientes,0.0
+ITR,BPA_con,,2026-06-30,1.01.03.02,Outras Contas a Receber,0.0
+ITR,BPA_con,,2026-06-30,1.01.04,Estoques,6552391.0
+ITR,BPA_con,,2026-06-30,1.01.05,Ativos Biológicos,1091364.0
+ITR,BPA_con,,2026-06-30,1.01.06,Tributos a Recuperar,2945513.0
+ITR,BPA_con,,2026-06-30,1.01.06.01,Tributos Correntes a Recuperar,2945513.0
+ITR,BPA_con,,2026-06-30,1.01.06.01.01,Tributos a Recuperar,2333299.0
+ITR,BPA_con,,2026-06-30,1.01.06.01.02,Imposto sobre a renda e contribuição social a recuperar,612214.0
+ITR,BPA_con,,2026-06-30,1.01.07,Despesas Antecipadas,0.0
+ITR,BPA_con,,2026-06-30,1.01.08,Outros Ativos Circulantes,4418733.0
+ITR,BPA_con,,2026-06-30,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+ITR,BPA_con,,2026-06-30,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+ITR,BPA_con,,2026-06-30,1.01.08.03,Outros,4418733.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.01,Caixa Restrito,629669.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.02,Instrumentos financeiros derivativos,1672313.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.03,Ativos de contratos com clientes,732671.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.04,Partes relacionadas,574423.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.05,Dividendos a receber,10916.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.06,Títulos e valores mobiliários,60619.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.07,Adiantamentos a fornecedores,320314.0
+ITR,BPA_con,,2026-06-30,1.01.08.03.08,Outros créditos,417808.0
+ITR,BPA_con,,2026-06-30,1.02,Ativo Não Circulante,62406116.0
+ITR,BPA_con,,2026-06-30,1.02.01,Ativo Realizável a Longo Prazo,30562203.0
+ITR,BPA_con,,2026-06-30,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.04,Contas a Receber,277912.0
+ITR,BPA_con,,2026-06-30,1.02.01.04.01,Clientes,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.04.02,Outras Contas a Receber,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.05,Estoques,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.06,Ativos Biológicos,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.07,Tributos Diferidos,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.08,Despesas Antecipadas,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.09,Créditos com Partes Relacionadas,833214.0
+ITR,BPA_con,,2026-06-30,1.02.01.09.01,Créditos com Coligadas,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.09.03,Créditos com Controladores,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.10,Outros Ativos Não Circulantes,29451077.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.01,Ativos Não-Correntes a Venda,15104801.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.03,Tributos a recuperar,9435125.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.04,Instrumentos financeiros derivativos,572180.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.05,Depósitos judiciais,1049570.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.06,Ativos de contratos com clientes,1889622.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.07,Imposto sobre a renda e contribuição social a recuperar,633708.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.08,Títulos e valores mobiliários,10824.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.09,Adiantamentos a fornecedores,279630.0
+ITR,BPA_con,,2026-06-30,1.02.01.10.10,Outros créditos,475617.0
+ITR,BPA_con,,2026-06-30,1.02.02,Investimentos,1593112.0
+ITR,BPA_con,,2026-06-30,1.02.02.01,Participações Societárias,1593112.0
+ITR,BPA_con,,2026-06-30,1.02.02.01.01,Participações em Coligadas,912028.0
+ITR,BPA_con,,2026-06-30,1.02.02.01.04,Participações em Controladas em Conjunto,681084.0
+ITR,BPA_con,,2026-06-30,1.02.02.01.05,Outros Investimentos,0.0
+ITR,BPA_con,,2026-06-30,1.02.02.02,Propriedades para Investimento,0.0
+ITR,BPA_con,,2026-06-30,1.02.03,Imobilizado,26475439.0
+ITR,BPA_con,,2026-06-30,1.02.03.01,Imobilizado em Operação,17336292.0
+ITR,BPA_con,,2026-06-30,1.02.03.02,Direito de Uso em Arrendamento,4365703.0
+ITR,BPA_con,,2026-06-30,1.02.03.03,Imobilizado em Andamento,4773444.0
+ITR,BPA_con,,2026-06-30,1.02.04,Intangível,3775362.0
+ITR,BPA_con,,2026-06-30,1.02.04.01,Intangíveis,3775362.0
+ITR,BPA_con,,2026-06-30,1.02.04.01.01,Contrato de Concessão,0.0
+ITR,BPA_con,,2026-06-30,1.02.04.01.02,Intangível,2359528.0
+ITR,BPA_con,,2026-06-30,1.02.04.01.03,Ágio,1415834.0
+ITR,BPA_con,,2026-06-30,1.02.04.02,Goodwill,0.0
+ITR,BPA_con,,2026-09-30,1,Ativo Total,86772729.0
+ITR,BPA_con,,2026-09-30,1.01,Ativo Circulante,40286067.0
+ITR,BPA_con,,2026-09-30,1.01.01,Caixa e Equivalentes de Caixa,15278219.0
+ITR,BPA_con,,2026-09-30,1.01.01.01,"Recursos em instituições financeiras, em caixa e outros",6307383.0
+ITR,BPA_con,,2026-09-30,1.01.01.02,Aplicações financeiras,8711305.0
+ITR,BPA_con,,2026-09-30,1.01.01.03,Time deposit,259531.0
+ITR,BPA_con,,2026-09-30,1.01.02,Aplicações Financeiras,0.0
+ITR,BPA_con,,2026-09-30,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+ITR,BPA_con,,2026-09-30,1.01.02.01.01,Títulos para Negociação,0.0
+ITR,BPA_con,,2026-09-30,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+ITR,BPA_con,,2026-09-30,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+ITR,BPA_con,,2026-09-30,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+ITR,BPA_con,,2026-09-30,1.01.03,Contas a Receber,5034065.0
+ITR,BPA_con,,2026-09-30,1.01.03.01,Clientes,0.0
+ITR,BPA_con,,2026-09-30,1.01.03.02,Outras Contas a Receber,0.0
+ITR,BPA_con,,2026-09-30,1.01.04,Estoques,9722894.0
+ITR,BPA_con,,2026-09-30,1.01.05,Ativos Biológicos,788272.0
+ITR,BPA_con,,2026-09-30,1.01.06,Tributos a Recuperar,3935150.0
+ITR,BPA_con,,2026-09-30,1.01.06.01,Tributos Correntes a Recuperar,3935150.0
+ITR,BPA_con,,2026-09-30,1.01.06.01.01,Tributos a Recuperar,3342830.0
+ITR,BPA_con,,2026-09-30,1.01.06.01.02,Imposto sobre a renda e contribuição social a recuperar,592320.0
+ITR,BPA_con,,2026-09-30,1.01.07,Despesas Antecipadas,0.0
+ITR,BPA_con,,2026-09-30,1.01.08,Outros Ativos Circulantes,5527467.0
+ITR,BPA_con,,2026-09-30,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+ITR,BPA_con,,2026-09-30,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+ITR,BPA_con,,2026-09-30,1.01.08.03,Outros,5527467.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.01,Caixa Restrito,1849714.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.02,Instrumentos financeiros derivativos,776429.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.03,Ativos de contratos com clientes,680517.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.04,Partes relacionadas,700617.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.05,Dividendos a receber,1496.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.06,Títulos e valores mobiliários,62329.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.07,Adiantamentos a fornecedores,605644.0
+ITR,BPA_con,,2026-09-30,1.01.08.03.08,Outros créditos,850721.0
+ITR,BPA_con,,2026-09-30,1.02,Ativo Não Circulante,46486662.0
+ITR,BPA_con,,2026-09-30,1.02.01,Ativo Realizável a Longo Prazo,15564120.0
+ITR,BPA_con,,2026-09-30,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.04,Contas a Receber,461705.0
+ITR,BPA_con,,2026-09-30,1.02.01.04.01,Clientes,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.04.02,Outras Contas a Receber,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.05,Estoques,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.06,Ativos Biológicos,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.07,Tributos Diferidos,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.08,Despesas Antecipadas,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.09,Créditos com Partes Relacionadas,728784.0
+ITR,BPA_con,,2026-09-30,1.02.01.09.01,Créditos com Coligadas,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.09.03,Créditos com Controladores,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.10,Outros Ativos Não Circulantes,14373631.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.01,Ativos Não-Correntes a Venda,1942437.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.03,Tributos a recuperar,7674567.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.04,Instrumentos financeiros derivativos,393968.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.05,Depósitos judiciais,1122013.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.06,Ativos de contratos com clientes,1773509.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.07,Imposto sobre a renda e contribuição social a recuperar,633708.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.08,Títulos e valores mobiliários,65829.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.09,Adiantamentos a fornecedores,327788.0
+ITR,BPA_con,,2026-09-30,1.02.01.10.10,Outros créditos,439812.0
+ITR,BPA_con,,2026-09-30,1.02.02,Investimentos,1616471.0
+ITR,BPA_con,,2026-09-30,1.02.02.01,Participações Societárias,1616471.0
+ITR,BPA_con,,2026-09-30,1.02.02.01.01,Participações em Coligadas,938031.0
+ITR,BPA_con,,2026-09-30,1.02.02.01.04,Participações em Controladas em Conjunto,678440.0
+ITR,BPA_con,,2026-09-30,1.02.02.01.05,Outros Investimentos,0.0
+ITR,BPA_con,,2026-09-30,1.02.02.02,Propriedades para Investimento,0.0
+ITR,BPA_con,,2026-09-30,1.02.03,Imobilizado,25531499.0
+ITR,BPA_con,,2026-09-30,1.02.03.01,Imobilizado em Operação,16973659.0
+ITR,BPA_con,,2026-09-30,1.02.03.02,Direito de Uso em Arrendamento,4172316.0
+ITR,BPA_con,,2026-09-30,1.02.03.03,Imobilizado em Andamento,4385524.0
+ITR,BPA_con,,2026-09-30,1.02.04,Intangível,3774572.0
+ITR,BPA_con,,2026-09-30,1.02.04.01,Intangíveis,3774572.0
+ITR,BPA_con,,2026-09-30,1.02.04.01.01,Contrato de Concessão,0.0
+ITR,BPA_con,,2026-09-30,1.02.04.01.02,Intangível,2358741.0
+ITR,BPA_con,,2026-09-30,1.02.04.01.03,Ágio,1415831.0
+ITR,BPA_con,,2026-09-30,1.02.04.02,Goodwill,0.0
+DFP,BPP_con,,2023-03-31,2,Passivo Total,111551463.0
+DFP,BPP_con,,2023-03-31,2.01,Passivo Circulante,44830685.0
+DFP,BPP_con,,2023-03-31,2.01.01,Obrigações Sociais e Trabalhistas,1278828.0
+DFP,BPP_con,,2023-03-31,2.01.01.01,Obrigações Sociais,0.0
+DFP,BPP_con,,2023-03-31,2.01.01.02,Obrigações Trabalhistas,0.0
+DFP,BPP_con,,2023-03-31,2.01.02,Fornecedores,21452338.0
+DFP,BPP_con,,2023-03-31,2.01.02.01,Fornecedores Nacionais,13911342.0
+DFP,BPP_con,,2023-03-31,2.01.02.02,Fornecedores Estrangeiros,7540996.0
+DFP,BPP_con,,2023-03-31,2.01.03,Obrigações Fiscais,41179.0
+DFP,BPP_con,,2023-03-31,2.01.03.01,Obrigações Fiscais Federais,41179.0
+DFP,BPP_con,,2023-03-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,41179.0
+DFP,BPP_con,,2023-03-31,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+DFP,BPP_con,,2023-03-31,2.01.03.03,Obrigações Fiscais Municipais,0.0
+DFP,BPP_con,,2023-03-31,2.01.04,Empréstimos e Financiamentos,7513914.0
+DFP,BPP_con,,2023-03-31,2.01.04.01,Empréstimos e Financiamentos,4855395.0
+DFP,BPP_con,,2023-03-31,2.01.04.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2023-03-31,2.01.04.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2023-03-31,2.01.04.02,Debêntures,0.0
+DFP,BPP_con,,2023-03-31,2.01.04.03,Financiamento por Arrendamento,2658519.0
+DFP,BPP_con,,2023-03-31,2.01.05,Outras Obrigações,14544426.0
+DFP,BPP_con,,2023-03-31,2.01.05.01,Passivos com Partes Relacionadas,2363289.0
+DFP,BPP_con,,2023-03-31,2.01.05.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2023-03-31,2.01.05.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2023-03-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2023-03-31,2.01.05.02,Outros,12181137.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.01,Dividendos e JCP a Pagar,154177.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.04,Instrumentos financeiros derivativos,6269699.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.05,Receitas antecipadas,66006.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.06,Bonificações a pagar,87115.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.07,Adiantamentos de clientes,2153912.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.08,Tributos a pagar,678743.0
+DFP,BPP_con,,2023-03-31,2.01.05.02.09,Outras obrigações,2771485.0
+DFP,BPP_con,,2023-03-31,2.01.06,Provisões,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.01.04,Provisões Cíveis,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.02,Outras Provisões,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2023-03-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2023-03-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP,BPP_con,,2023-03-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP,BPP_con,,2023-03-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2023-03-31,2.02,Passivo Não Circulante,43816617.0
+DFP,BPP_con,,2023-03-31,2.02.01,Empréstimos e Financiamentos,32755533.0
+DFP,BPP_con,,2023-03-31,2.02.01.01,Empréstimos e Financiamentos,24599543.0
+DFP,BPP_con,,2023-03-31,2.02.01.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2023-03-31,2.02.01.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2023-03-31,2.02.01.02,Debêntures,0.0
+DFP,BPP_con,,2023-03-31,2.02.01.03,Financiamento por Arrendamento,8155990.0
+DFP,BPP_con,,2023-03-31,2.02.02,Outras Obrigações,7973244.0
+DFP,BPP_con,,2023-03-31,2.02.02.01,Passivos com Partes Relacionadas,3174168.0
+DFP,BPP_con,,2023-03-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2023-03-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2023-03-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2023-03-31,2.02.02.02,Outros,4799076.0
+DFP,BPP_con,,2023-03-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2023-03-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2023-03-31,2.02.02.02.03,Instrumentos financeiros derivativos,1968102.0
+DFP,BPP_con,,2023-03-31,2.02.02.02.04,Tributos a pagar,202283.0
+DFP,BPP_con,,2023-03-31,2.02.02.02.05,Bonificações a pagar,346349.0
+DFP,BPP_con,,2023-03-31,2.02.02.02.06,Adiantamento de clientes,1393073.0
+DFP,BPP_con,,2023-03-31,2.02.02.02.07,Outras obrigações,889269.0
+DFP,BPP_con,,2023-03-31,2.02.03,Tributos Diferidos,1163830.0
+DFP,BPP_con,,2023-03-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,1163830.0
+DFP,BPP_con,,2023-03-31,2.02.04,Provisões,1924010.0
+DFP,BPP_con,,2023-03-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,1924010.0
+DFP,BPP_con,,2023-03-31,2.02.04.01.01,Provisões Fiscais,607457.0
+DFP,BPP_con,,2023-03-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,787251.0
+DFP,BPP_con,,2023-03-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2023-03-31,2.02.04.01.04,Provisões Cíveis,443855.0
+DFP,BPP_con,,2023-03-31,2.02.04.01.05,Provisões Ambientais,85447.0
+DFP,BPP_con,,2023-03-31,2.02.04.02,Outras Provisões,0.0
+DFP,BPP_con,,2023-03-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2023-03-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2023-03-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2023-03-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP,BPP_con,,2023-03-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP,BPP_con,,2023-03-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2023-03-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP,BPP_con,,2023-03-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP,BPP_con,,2023-03-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP,BPP_con,,2023-03-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP,BPP_con,,2023-03-31,2.03,Patrimônio Líquido Consolidado,22904161.0
+DFP,BPP_con,,2023-03-31,2.03.01,Capital Social Realizado,6859670.0
+DFP,BPP_con,,2023-03-31,2.03.02,Reservas de Capital,10103115.0
+DFP,BPP_con,,2023-03-31,2.03.02.01,Ágio na Emissão de Ações,0.0
+DFP,BPP_con,,2023-03-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP,BPP_con,,2023-03-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP,BPP_con,,2023-03-31,2.03.02.04,Opções Outorgadas,0.0
+DFP,BPP_con,,2023-03-31,2.03.02.05,Ações em Tesouraria,-194236.0
+DFP,BPP_con,,2023-03-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2023-03-31,2.03.02.07,Reservas de Capital,10297351.0
+DFP,BPP_con,,2023-03-31,2.03.03,Reservas de Reavaliação,0.0
+DFP,BPP_con,,2023-03-31,2.03.04,Reservas de Lucros,2751597.0
+DFP,BPP_con,,2023-03-31,2.03.04.01,Reserva Legal,197097.0
+DFP,BPP_con,,2023-03-31,2.03.04.02,Reserva Estatutária,0.0
+DFP,BPP_con,,2023-03-31,2.03.04.03,Reserva para Contingências,0.0
+DFP,BPP_con,,2023-03-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP,BPP_con,,2023-03-31,2.03.04.05,Reserva de Retenção de Lucros,1820634.0
+DFP,BPP_con,,2023-03-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP,BPP_con,,2023-03-31,2.03.04.07,Reserva de Incentivos Fiscais,733866.0
+DFP,BPP_con,,2023-03-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP,BPP_con,,2023-03-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP,BPP_con,,2023-03-31,2.03.05,Lucros/Prejuízos Acumulados,0.0
+DFP,BPP_con,,2023-03-31,2.03.06,Ajustes de Avaliação Patrimonial,2537367.0
+DFP,BPP_con,,2023-03-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP,BPP_con,,2023-03-31,2.03.08,Outros Resultados Abrangentes,0.0
+DFP,BPP_con,,2023-03-31,2.03.09,Participação dos Acionistas Não Controladores,652412.0
+DFP,BPP_con,,2024-03-31,2,Passivo Total,128183310.0
+DFP,BPP_con,,2024-03-31,2.01,Passivo Circulante,51460167.0
+DFP,BPP_con,,2024-03-31,2.01.01,Obrigações Sociais e Trabalhistas,1364170.0
+DFP,BPP_con,,2024-03-31,2.01.01.01,Obrigações Sociais,0.0
+DFP,BPP_con,,2024-03-31,2.01.01.02,Obrigações Trabalhistas,0.0
+DFP,BPP_con,,2024-03-31,2.01.02,Fornecedores,24026267.0
+DFP,BPP_con,,2024-03-31,2.01.02.01,Fornecedores Nacionais,18187606.0
+DFP,BPP_con,,2024-03-31,2.01.02.02,Fornecedores Estrangeiros,5838661.0
+DFP,BPP_con,,2024-03-31,2.01.03,Obrigações Fiscais,70235.0
+DFP,BPP_con,,2024-03-31,2.01.03.01,Obrigações Fiscais Federais,70235.0
+DFP,BPP_con,,2024-03-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,70235.0
+DFP,BPP_con,,2024-03-31,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+DFP,BPP_con,,2024-03-31,2.01.03.03,Obrigações Fiscais Municipais,0.0
+DFP,BPP_con,,2024-03-31,2.01.04,Empréstimos e Financiamentos,9538597.0
+DFP,BPP_con,,2024-03-31,2.01.04.01,Empréstimos e Financiamentos,6204463.0
+DFP,BPP_con,,2024-03-31,2.01.04.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2024-03-31,2.01.04.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2024-03-31,2.01.04.02,Debêntures,0.0
+DFP,BPP_con,,2024-03-31,2.01.04.03,Financiamento por Arrendamento,3334134.0
+DFP,BPP_con,,2024-03-31,2.01.05,Outras Obrigações,16460898.0
+DFP,BPP_con,,2024-03-31,2.01.05.01,Passivos com Partes Relacionadas,2372978.0
+DFP,BPP_con,,2024-03-31,2.01.05.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2024-03-31,2.01.05.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2024-03-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2024-03-31,2.01.05.02,Outros,14087920.0
+DFP,BPP_con,,2024-03-31,2.01.05.02.01,Dividendos e JCP a Pagar,129904.0
+DFP,BPP_con,,2024-03-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP,BPP_con,,2024-03-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2024-03-31,2.01.05.02.04,Instrumentos financeiros derivativos,5006683.0
+DFP,BPP_con,,2024-03-31,2.01.05.02.05,Adiantamentos de clientes,5576461.0
+DFP,BPP_con,,2024-03-31,2.01.05.02.06,Tributos a pagar,769601.0
+DFP,BPP_con,,2024-03-31,2.01.05.02.07,Outras obrigações,2605271.0
+DFP,BPP_con,,2024-03-31,2.01.06,Provisões,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.01.04,Provisões Cíveis,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.02,Outras Provisões,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2024-03-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2024-03-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP,BPP_con,,2024-03-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP,BPP_con,,2024-03-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2024-03-31,2.02,Passivo Não Circulante,54597579.0
+DFP,BPP_con,,2024-03-31,2.02.01,Empréstimos e Financiamentos,37626160.0
+DFP,BPP_con,,2024-03-31,2.02.01.01,Empréstimos e Financiamentos,29395358.0
+DFP,BPP_con,,2024-03-31,2.02.01.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2024-03-31,2.02.01.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2024-03-31,2.02.01.02,Debêntures,0.0
+DFP,BPP_con,,2024-03-31,2.02.01.03,Financiamento por Arrendamento,8230802.0
+DFP,BPP_con,,2024-03-31,2.02.02,Outras Obrigações,13256426.0
+DFP,BPP_con,,2024-03-31,2.02.02.01,Passivos com Partes Relacionadas,3663617.0
+DFP,BPP_con,,2024-03-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2024-03-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2024-03-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2024-03-31,2.02.02.02,Outros,9592809.0
+DFP,BPP_con,,2024-03-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2024-03-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2024-03-31,2.02.02.02.03,Instrumentos financeiros derivativos,1916542.0
+DFP,BPP_con,,2024-03-31,2.02.02.02.04,Tributos a pagar,212293.0
+DFP,BPP_con,,2024-03-31,2.02.02.02.05,Adiantamento de clientes,6195549.0
+DFP,BPP_con,,2024-03-31,2.02.02.02.06,Outras obrigações,1268425.0
+DFP,BPP_con,,2024-03-31,2.02.03,Tributos Diferidos,1796158.0
+DFP,BPP_con,,2024-03-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,1796158.0
+DFP,BPP_con,,2024-03-31,2.02.04,Provisões,1918835.0
+DFP,BPP_con,,2024-03-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,1918835.0
+DFP,BPP_con,,2024-03-31,2.02.04.01.01,Provisões Fiscais,633314.0
+DFP,BPP_con,,2024-03-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,655405.0
+DFP,BPP_con,,2024-03-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2024-03-31,2.02.04.01.04,Provisões Cíveis,557061.0
+DFP,BPP_con,,2024-03-31,2.02.04.01.05,Provisões Ambientais,73055.0
+DFP,BPP_con,,2024-03-31,2.02.04.02,Outras Provisões,0.0
+DFP,BPP_con,,2024-03-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2024-03-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2024-03-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2024-03-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP,BPP_con,,2024-03-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP,BPP_con,,2024-03-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2024-03-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP,BPP_con,,2024-03-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP,BPP_con,,2024-03-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP,BPP_con,,2024-03-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP,BPP_con,,2024-03-31,2.03,Patrimônio Líquido Consolidado,22125564.0
+DFP,BPP_con,,2024-03-31,2.03.01,Capital Social Realizado,6859670.0
+DFP,BPP_con,,2024-03-31,2.03.02,Reservas de Capital,10214352.0
+DFP,BPP_con,,2024-03-31,2.03.02.01,Ágio na Emissão de Ações,0.0
+DFP,BPP_con,,2024-03-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP,BPP_con,,2024-03-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP,BPP_con,,2024-03-31,2.03.02.04,Opções Outorgadas,0.0
+DFP,BPP_con,,2024-03-31,2.03.02.05,Ações em Tesouraria,-148575.0
+DFP,BPP_con,,2024-03-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2024-03-31,2.03.02.07,Reservas de Capital,10362927.0
+DFP,BPP_con,,2024-03-31,2.03.03,Reservas de Reavaliação,0.0
+DFP,BPP_con,,2024-03-31,2.03.04,Reservas de Lucros,1298986.0
+DFP,BPP_con,,2024-03-31,2.03.04.01,Reserva Legal,197097.0
+DFP,BPP_con,,2024-03-31,2.03.04.02,Reserva Estatutária,0.0
+DFP,BPP_con,,2024-03-31,2.03.04.03,Reserva para Contingências,0.0
+DFP,BPP_con,,2024-03-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP,BPP_con,,2024-03-31,2.03.04.05,Reserva de Retenção de Lucros,499635.0
+DFP,BPP_con,,2024-03-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP,BPP_con,,2024-03-31,2.03.04.07,Reserva de Incentivos Fiscais,602254.0
+DFP,BPP_con,,2024-03-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP,BPP_con,,2024-03-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP,BPP_con,,2024-03-31,2.03.05,Lucros/Prejuízos Acumulados,0.0
+DFP,BPP_con,,2024-03-31,2.03.06,Ajustes de Avaliação Patrimonial,3006397.0
+DFP,BPP_con,,2024-03-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP,BPP_con,,2024-03-31,2.03.08,Outros Resultados Abrangentes,0.0
+DFP,BPP_con,,2024-03-31,2.03.09,Participação dos Acionistas Não Controladores,746159.0
+DFP,BPP_con,,2025-03-31,2,Passivo Total,140999678.0
+DFP,BPP_con,,2025-03-31,2.01,Passivo Circulante,45937522.0
+DFP,BPP_con,,2025-03-31,2.01.01,Obrigações Sociais e Trabalhistas,1075607.0
+DFP,BPP_con,,2025-03-31,2.01.01.01,Obrigações Sociais,0.0
+DFP,BPP_con,,2025-03-31,2.01.01.02,Obrigações Trabalhistas,0.0
+DFP,BPP_con,,2025-03-31,2.01.02,Fornecedores,21841949.0
+DFP,BPP_con,,2025-03-31,2.01.02.01,Fornecedores Nacionais,13232964.0
+DFP,BPP_con,,2025-03-31,2.01.02.01.01,Fornecedores,4900676.0
+DFP,BPP_con,,2025-03-31,2.01.02.01.02,Fornecedores - Convênios,8332288.0
+DFP,BPP_con,,2025-03-31,2.01.02.02,Fornecedores Estrangeiros,8608985.0
+DFP,BPP_con,,2025-03-31,2.01.02.02.01,Fornecedores,7343873.0
+DFP,BPP_con,,2025-03-31,2.01.02.02.02,Fornecedores - Convênios,1265112.0
+DFP,BPP_con,,2025-03-31,2.01.03,Obrigações Fiscais,140570.0
+DFP,BPP_con,,2025-03-31,2.01.03.01,Obrigações Fiscais Federais,140570.0
+DFP,BPP_con,,2025-03-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,140570.0
+DFP,BPP_con,,2025-03-31,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+DFP,BPP_con,,2025-03-31,2.01.03.03,Obrigações Fiscais Municipais,0.0
+DFP,BPP_con,,2025-03-31,2.01.04,Empréstimos e Financiamentos,7184030.0
+DFP,BPP_con,,2025-03-31,2.01.04.01,Empréstimos e Financiamentos,4772603.0
+DFP,BPP_con,,2025-03-31,2.01.04.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2025-03-31,2.01.04.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2025-03-31,2.01.04.02,Debêntures,0.0
+DFP,BPP_con,,2025-03-31,2.01.04.03,Financiamento por Arrendamento,2411427.0
+DFP,BPP_con,,2025-03-31,2.01.05,Outras Obrigações,15695366.0
+DFP,BPP_con,,2025-03-31,2.01.05.01,Passivos com Partes Relacionadas,1815563.0
+DFP,BPP_con,,2025-03-31,2.01.05.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2025-03-31,2.01.05.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2025-03-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2025-03-31,2.01.05.02,Outros,13879803.0
+DFP,BPP_con,,2025-03-31,2.01.05.02.01,Dividendos e JCP a Pagar,16343.0
+DFP,BPP_con,,2025-03-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP,BPP_con,,2025-03-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2025-03-31,2.01.05.02.04,Instrumentos financeiros derivativos,6003474.0
+DFP,BPP_con,,2025-03-31,2.01.05.02.05,Adiantamentos de clientes,3684267.0
+DFP,BPP_con,,2025-03-31,2.01.05.02.06,Tributos a pagar,722186.0
+DFP,BPP_con,,2025-03-31,2.01.05.02.07,Outras obrigações,3453533.0
+DFP,BPP_con,,2025-03-31,2.01.06,Provisões,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.01.04,Provisões Cíveis,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.02,Outras Provisões,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2025-03-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2025-03-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP,BPP_con,,2025-03-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP,BPP_con,,2025-03-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2025-03-31,2.02,Passivo Não Circulante,76886218.0
+DFP,BPP_con,,2025-03-31,2.02.01,Empréstimos e Financiamentos,61232239.0
+DFP,BPP_con,,2025-03-31,2.02.01.01,Empréstimos e Financiamentos,53197768.0
+DFP,BPP_con,,2025-03-31,2.02.01.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2025-03-31,2.02.01.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2025-03-31,2.02.01.02,Debêntures,0.0
+DFP,BPP_con,,2025-03-31,2.02.01.03,Financiamento por Arrendamento,8034471.0
+DFP,BPP_con,,2025-03-31,2.02.02,Outras Obrigações,13018086.0
+DFP,BPP_con,,2025-03-31,2.02.02.01,Passivos com Partes Relacionadas,4032800.0
+DFP,BPP_con,,2025-03-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2025-03-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2025-03-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2025-03-31,2.02.02.02,Outros,8985286.0
+DFP,BPP_con,,2025-03-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2025-03-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2025-03-31,2.02.02.02.03,Instrumentos financeiros derivativos,2535159.0
+DFP,BPP_con,,2025-03-31,2.02.02.02.04,Tributos a pagar,221012.0
+DFP,BPP_con,,2025-03-31,2.02.02.02.05,Adiantamento de clientes,3977165.0
+DFP,BPP_con,,2025-03-31,2.02.02.02.06,Outras obrigações,2251950.0
+DFP,BPP_con,,2025-03-31,2.02.03,Tributos Diferidos,1102462.0
+DFP,BPP_con,,2025-03-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,1102462.0
+DFP,BPP_con,,2025-03-31,2.02.04,Provisões,1533431.0
+DFP,BPP_con,,2025-03-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,1533431.0
+DFP,BPP_con,,2025-03-31,2.02.04.01.01,Provisões Fiscais,420730.0
+DFP,BPP_con,,2025-03-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,666087.0
+DFP,BPP_con,,2025-03-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2025-03-31,2.02.04.01.04,Provisões Cíveis,362753.0
+DFP,BPP_con,,2025-03-31,2.02.04.01.05,Provisões Ambientais,83861.0
+DFP,BPP_con,,2025-03-31,2.02.04.02,Outras Provisões,0.0
+DFP,BPP_con,,2025-03-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2025-03-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2025-03-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2025-03-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP,BPP_con,,2025-03-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP,BPP_con,,2025-03-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2025-03-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP,BPP_con,,2025-03-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP,BPP_con,,2025-03-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP,BPP_con,,2025-03-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP,BPP_con,,2025-03-31,2.03,Patrimônio Líquido Consolidado,18175938.0
+DFP,BPP_con,,2025-03-31,2.03.01,Capital Social Realizado,6859670.0
+DFP,BPP_con,,2025-03-31,2.03.02,Reservas de Capital,7327607.0
+DFP,BPP_con,,2025-03-31,2.03.02.01,Ágio na Emissão de Ações,0.0
+DFP,BPP_con,,2025-03-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP,BPP_con,,2025-03-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP,BPP_con,,2025-03-31,2.03.02.04,Opções Outorgadas,0.0
+DFP,BPP_con,,2025-03-31,2.03.02.05,Ações em Tesouraria,-102806.0
+DFP,BPP_con,,2025-03-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2025-03-31,2.03.02.07,Reservas de Capital,7430413.0
+DFP,BPP_con,,2025-03-31,2.03.03,Reservas de Reavaliação,0.0
+DFP,BPP_con,,2025-03-31,2.03.04,Reservas de Lucros,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.01,Reserva Legal,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.02,Reserva Estatutária,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.03,Reserva para Contingências,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.05,Reserva de Retenção de Lucros,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP,BPP_con,,2025-03-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP,BPP_con,,2025-03-31,2.03.05,Lucros/Prejuízos Acumulados,0.0
+DFP,BPP_con,,2025-03-31,2.03.06,Ajustes de Avaliação Patrimonial,3401253.0
+DFP,BPP_con,,2025-03-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP,BPP_con,,2025-03-31,2.03.08,Outros Resultados Abrangentes,0.0
+DFP,BPP_con,,2025-03-31,2.03.09,Participação dos Acionistas Não Controladores,587408.0
+DFP,BPP_con,,2026-03-31,2,Passivo Total,105409478.0
+DFP,BPP_con,,2026-03-31,2.01,Passivo Circulante,97419312.0
+DFP,BPP_con,,2026-03-31,2.01.01,Obrigações Sociais e Trabalhistas,1014930.0
+DFP,BPP_con,,2026-03-31,2.01.01.01,Obrigações Sociais,0.0
+DFP,BPP_con,,2026-03-31,2.01.01.02,Obrigações Trabalhistas,0.0
+DFP,BPP_con,,2026-03-31,2.01.02,Fornecedores,7689804.0
+DFP,BPP_con,,2026-03-31,2.01.02.01,Fornecedores Nacionais,3611009.0
+DFP,BPP_con,,2026-03-31,2.01.02.01.01,Fornecedores,3536530.0
+DFP,BPP_con,,2026-03-31,2.01.02.01.02,Convênios,74479.0
+DFP,BPP_con,,2026-03-31,2.01.02.02,Fornecedores Estrangeiros,4078795.0
+DFP,BPP_con,,2026-03-31,2.01.02.02.01,Fornecedores,4078795.0
+DFP,BPP_con,,2026-03-31,2.01.02.02.02,Convênios,0.0
+DFP,BPP_con,,2026-03-31,2.01.03,Obrigações Fiscais,77559.0
+DFP,BPP_con,,2026-03-31,2.01.03.01,Obrigações Fiscais Federais,77559.0
+DFP,BPP_con,,2026-03-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,77559.0
+DFP,BPP_con,,2026-03-31,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+DFP,BPP_con,,2026-03-31,2.01.03.03,Obrigações Fiscais Municipais,0.0
+DFP,BPP_con,,2026-03-31,2.01.04,Empréstimos e Financiamentos,70314509.0
+DFP,BPP_con,,2026-03-31,2.01.04.01,Empréstimos e Financiamentos,68612415.0
+DFP,BPP_con,,2026-03-31,2.01.04.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2026-03-31,2.01.04.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2026-03-31,2.01.04.02,Debêntures,0.0
+DFP,BPP_con,,2026-03-31,2.01.04.03,Financiamento por Arrendamento,1702094.0
+DFP,BPP_con,,2026-03-31,2.01.05,Outras Obrigações,14476936.0
+DFP,BPP_con,,2026-03-31,2.01.05.01,Passivos com Partes Relacionadas,1437217.0
+DFP,BPP_con,,2026-03-31,2.01.05.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2026-03-31,2.01.05.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2026-03-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2026-03-31,2.01.05.02,Outros,13039719.0
+DFP,BPP_con,,2026-03-31,2.01.05.02.01,Dividendos e JCP a Pagar,9171.0
+DFP,BPP_con,,2026-03-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP,BPP_con,,2026-03-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2026-03-31,2.01.05.02.04,Instrumentos financeiros derivativos,5529776.0
+DFP,BPP_con,,2026-03-31,2.01.05.02.05,Adiantamentos de clientes,617990.0
+DFP,BPP_con,,2026-03-31,2.01.05.02.06,Tributos a pagar,669136.0
+DFP,BPP_con,,2026-03-31,2.01.05.02.07,Outras obrigações,6213646.0
+DFP,BPP_con,,2026-03-31,2.01.06,Provisões,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.01.04,Provisões Cíveis,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.02,Outras Provisões,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2026-03-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2026-03-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,3845574.0
+DFP,BPP_con,,2026-03-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,3845574.0
+DFP,BPP_con,,2026-03-31,2.01.07.01.01,Passivos relacionados a ativos não circulantes  mantidos para venda,3845574.0
+DFP,BPP_con,,2026-03-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2026-03-31,2.02,Passivo Não Circulante,16265152.0
+DFP,BPP_con,,2026-03-31,2.02.01,Empréstimos e Financiamentos,5492420.0
+DFP,BPP_con,,2026-03-31,2.02.01.01,Empréstimos e Financiamentos,318794.0
+DFP,BPP_con,,2026-03-31,2.02.01.01.01,Em Moeda Nacional,0.0
+DFP,BPP_con,,2026-03-31,2.02.01.01.02,Em Moeda Estrangeira,0.0
+DFP,BPP_con,,2026-03-31,2.02.01.02,Debêntures,0.0
+DFP,BPP_con,,2026-03-31,2.02.01.03,Financiamento por Arrendamento,5173626.0
+DFP,BPP_con,,2026-03-31,2.02.02,Outras Obrigações,6519535.0
+DFP,BPP_con,,2026-03-31,2.02.02.01,Passivos com Partes Relacionadas,3421931.0
+DFP,BPP_con,,2026-03-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP,BPP_con,,2026-03-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP,BPP_con,,2026-03-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP,BPP_con,,2026-03-31,2.02.02.02,Outros,3097604.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.03,Instrumentos financeiros derivativos,1317020.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.04,Tributos a pagar,233605.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.05,Adiantamento de clientes,0.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.06,Outras obrigações,1536571.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.07,Dividendos e juros sobre capital próprio a pagar,10408.0
+DFP,BPP_con,,2026-03-31,2.02.02.02.08,Provisão para patrimônio líquido negativo de   controladas,0.0
+DFP,BPP_con,,2026-03-31,2.02.03,Tributos Diferidos,2564565.0
+DFP,BPP_con,,2026-03-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,2564565.0
+DFP,BPP_con,,2026-03-31,2.02.04,Provisões,1688632.0
+DFP,BPP_con,,2026-03-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,1688632.0
+DFP,BPP_con,,2026-03-31,2.02.04.01.01,Provisões Fiscais,490211.0
+DFP,BPP_con,,2026-03-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,731305.0
+DFP,BPP_con,,2026-03-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP,BPP_con,,2026-03-31,2.02.04.01.04,Provisões Cíveis,385972.0
+DFP,BPP_con,,2026-03-31,2.02.04.01.05,Provisões Ambientais,81144.0
+DFP,BPP_con,,2026-03-31,2.02.04.02,Outras Provisões,0.0
+DFP,BPP_con,,2026-03-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP,BPP_con,,2026-03-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP,BPP_con,,2026-03-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP,BPP_con,,2026-03-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP,BPP_con,,2026-03-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP,BPP_con,,2026-03-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP,BPP_con,,2026-03-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP,BPP_con,,2026-03-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP,BPP_con,,2026-03-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP,BPP_con,,2026-03-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP,BPP_con,,2026-03-31,2.03,Patrimônio Líquido Consolidado,-8274986.0
+DFP,BPP_con,,2026-03-31,2.03.01,Capital Social Realizado,6859670.0
+DFP,BPP_con,,2026-03-31,2.03.02,Reservas de Capital,115663.0
+DFP,BPP_con,,2026-03-31,2.03.02.01,Ágio na Emissão de Ações,0.0
+DFP,BPP_con,,2026-03-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP,BPP_con,,2026-03-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP,BPP_con,,2026-03-31,2.03.02.04,Opções Outorgadas,0.0
+DFP,BPP_con,,2026-03-31,2.03.02.05,Ações em Tesouraria,-52876.0
+DFP,BPP_con,,2026-03-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP,BPP_con,,2026-03-31,2.03.02.07,Reservas de Capital,168539.0
+DFP,BPP_con,,2026-03-31,2.03.03,Reservas de Reavaliação,0.0
+DFP,BPP_con,,2026-03-31,2.03.04,Reservas de Lucros,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.01,Reserva Legal,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.02,Reserva Estatutária,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.03,Reserva para Contingências,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.05,Reserva de Retenção de Lucros,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP,BPP_con,,2026-03-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP,BPP_con,,2026-03-31,2.03.05,Lucros/Prejuízos Acumulados,-19850111.0
+DFP,BPP_con,,2026-03-31,2.03.06,Ajustes de Avaliação Patrimonial,4142542.0
+DFP,BPP_con,,2026-03-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP,BPP_con,,2026-03-31,2.03.08,Outros Resultados Abrangentes,0.0
+DFP,BPP_con,,2026-03-31,2.03.09,Participação dos Acionistas Não Controladores,457250.0
+ITR,BPP_con,,2026-06-30,2,Passivo Total,95654603.0
+ITR,BPP_con,,2026-06-30,2.01,Passivo Circulante,93169664.0
+ITR,BPP_con,,2026-06-30,2.01.01,Obrigações Sociais e Trabalhistas,840976.0
+ITR,BPP_con,,2026-06-30,2.01.01.01,Obrigações Sociais,0.0
+ITR,BPP_con,,2026-06-30,2.01.01.02,Obrigações Trabalhistas,0.0
+ITR,BPP_con,,2026-06-30,2.01.02,Fornecedores,3759490.0
+ITR,BPP_con,,2026-06-30,2.01.02.01,Fornecedores Nacionais,2975769.0
+ITR,BPP_con,,2026-06-30,2.01.02.01.01,Fornecedores,2975769.0
+ITR,BPP_con,,2026-06-30,2.01.02.01.02,Convênios,0.0
+ITR,BPP_con,,2026-06-30,2.01.02.02,Fornecedores Estrangeiros,783721.0
+ITR,BPP_con,,2026-06-30,2.01.02.02.01,Fornecedores,783721.0
+ITR,BPP_con,,2026-06-30,2.01.02.02.02,Convênios,0.0
+ITR,BPP_con,,2026-06-30,2.01.03,Obrigações Fiscais,34200.0
+ITR,BPP_con,,2026-06-30,2.01.03.01,Obrigações Fiscais Federais,34200.0
+ITR,BPP_con,,2026-06-30,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,34200.0
+ITR,BPP_con,,2026-06-30,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+ITR,BPP_con,,2026-06-30,2.01.03.03,Obrigações Fiscais Municipais,0.0
+ITR,BPP_con,,2026-06-30,2.01.04,Empréstimos e Financiamentos,69566077.0
+ITR,BPP_con,,2026-06-30,2.01.04.01,Empréstimos e Financiamentos,68292347.0
+ITR,BPP_con,,2026-06-30,2.01.04.01.01,Em Moeda Nacional,0.0
+ITR,BPP_con,,2026-06-30,2.01.04.01.02,Em Moeda Estrangeira,0.0
+ITR,BPP_con,,2026-06-30,2.01.04.02,Debêntures,0.0
+ITR,BPP_con,,2026-06-30,2.01.04.03,Financiamento por Arrendamento,1273730.0
+ITR,BPP_con,,2026-06-30,2.01.05,Outras Obrigações,9433859.0
+ITR,BPP_con,,2026-06-30,2.01.05.01,Passivos com Partes Relacionadas,1085597.0
+ITR,BPP_con,,2026-06-30,2.01.05.01.01,Débitos com Coligadas,0.0
+ITR,BPP_con,,2026-06-30,2.01.05.01.03,Débitos com Controladores,0.0
+ITR,BPP_con,,2026-06-30,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+ITR,BPP_con,,2026-06-30,2.01.05.02,Outros,8348262.0
+ITR,BPP_con,,2026-06-30,2.01.05.02.01,Dividendos e JCP a Pagar,9171.0
+ITR,BPP_con,,2026-06-30,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+ITR,BPP_con,,2026-06-30,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+ITR,BPP_con,,2026-06-30,2.01.05.02.04,Instrumentos financeiros derivativos,1444607.0
+ITR,BPP_con,,2026-06-30,2.01.05.02.05,Adiantamentos de clientes,497470.0
+ITR,BPP_con,,2026-06-30,2.01.05.02.06,Tributos a pagar,333189.0
+ITR,BPP_con,,2026-06-30,2.01.05.02.07,Outras obrigações,6063825.0
+ITR,BPP_con,,2026-06-30,2.01.06,Provisões,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.01.01,Provisões Fiscais,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.01.04,Provisões Cíveis,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.02,Outras Provisões,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.02.01,Provisões para Garantias,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.02.02,Provisões para Reestruturação,0.0
+ITR,BPP_con,,2026-06-30,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+ITR,BPP_con,,2026-06-30,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,9535062.0
+ITR,BPP_con,,2026-06-30,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,9535062.0
+ITR,BPP_con,,2026-06-30,2.01.07.01.01,Passivos relacionados a ativos não circulantes  mantidos para venda,9535062.0
+ITR,BPP_con,,2026-06-30,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+ITR,BPP_con,,2026-06-30,2.02,Passivo Não Circulante,13088170.0
+ITR,BPP_con,,2026-06-30,2.02.01,Empréstimos e Financiamentos,4491444.0
+ITR,BPP_con,,2026-06-30,2.02.01.01,Empréstimos e Financiamentos,679308.0
+ITR,BPP_con,,2026-06-30,2.02.01.01.01,Em Moeda Nacional,0.0
+ITR,BPP_con,,2026-06-30,2.02.01.01.02,Em Moeda Estrangeira,0.0
+ITR,BPP_con,,2026-06-30,2.02.01.02,Debêntures,0.0
+ITR,BPP_con,,2026-06-30,2.02.01.03,Financiamento por Arrendamento,3812136.0
+ITR,BPP_con,,2026-06-30,2.02.02,Outras Obrigações,4724335.0
+ITR,BPP_con,,2026-06-30,2.02.02.01,Passivos com Partes Relacionadas,3144525.0
+ITR,BPP_con,,2026-06-30,2.02.02.01.01,Débitos com Coligadas,0.0
+ITR,BPP_con,,2026-06-30,2.02.02.01.03,Débitos com Controladores,0.0
+ITR,BPP_con,,2026-06-30,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+ITR,BPP_con,,2026-06-30,2.02.02.02,Outros,1579810.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.03,Instrumentos financeiros derivativos,177003.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.04,Tributos a pagar,283055.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.05,Adiantamento de clientes,0.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.06,Outras obrigações,1109344.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.07,Dividendos e juros sobre capital próprio a pagar,10408.0
+ITR,BPP_con,,2026-06-30,2.02.02.02.08,Provisão para patrimônio líquido negativo de   controladas,0.0
+ITR,BPP_con,,2026-06-30,2.02.03,Tributos Diferidos,2152394.0
+ITR,BPP_con,,2026-06-30,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,2152394.0
+ITR,BPP_con,,2026-06-30,2.02.04,Provisões,1719997.0
+ITR,BPP_con,,2026-06-30,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,1719997.0
+ITR,BPP_con,,2026-06-30,2.02.04.01.01,Provisões Fiscais,545582.0
+ITR,BPP_con,,2026-06-30,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,729521.0
+ITR,BPP_con,,2026-06-30,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+ITR,BPP_con,,2026-06-30,2.02.04.01.04,Provisões Cíveis,390575.0
+ITR,BPP_con,,2026-06-30,2.02.04.01.05,Provisões Ambientais,54319.0
+ITR,BPP_con,,2026-06-30,2.02.04.02,Outras Provisões,0.0
+ITR,BPP_con,,2026-06-30,2.02.04.02.01,Provisões para Garantias,0.0
+ITR,BPP_con,,2026-06-30,2.02.04.02.02,Provisões para Reestruturação,0.0
+ITR,BPP_con,,2026-06-30,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+ITR,BPP_con,,2026-06-30,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+ITR,BPP_con,,2026-06-30,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+ITR,BPP_con,,2026-06-30,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+ITR,BPP_con,,2026-06-30,2.02.06,Lucros e Receitas a Apropriar,0.0
+ITR,BPP_con,,2026-06-30,2.02.06.01,Lucros a Apropriar,0.0
+ITR,BPP_con,,2026-06-30,2.02.06.02,Receitas a Apropriar,0.0
+ITR,BPP_con,,2026-06-30,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+ITR,BPP_con,,2026-06-30,2.03,Patrimônio Líquido Consolidado,-10603231.0
+ITR,BPP_con,,2026-06-30,2.03.01,Capital Social Realizado,6859670.0
+ITR,BPP_con,,2026-06-30,2.03.02,Reservas de Capital,135595.0
+ITR,BPP_con,,2026-06-30,2.03.02.01,Ágio na Emissão de Ações,0.0
+ITR,BPP_con,,2026-06-30,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+ITR,BPP_con,,2026-06-30,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+ITR,BPP_con,,2026-06-30,2.03.02.04,Opções Outorgadas,0.0
+ITR,BPP_con,,2026-06-30,2.03.02.05,Ações em Tesouraria,-52876.0
+ITR,BPP_con,,2026-06-30,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+ITR,BPP_con,,2026-06-30,2.03.02.07,Reservas de Capital,188471.0
+ITR,BPP_con,,2026-06-30,2.03.03,Reservas de Reavaliação,0.0
+ITR,BPP_con,,2026-06-30,2.03.04,Reservas de Lucros,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.01,Reserva Legal,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.02,Reserva Estatutária,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.03,Reserva para Contingências,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.04,Reserva de Lucros a Realizar,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.05,Reserva de Retenção de Lucros,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.08,Dividendo Adicional Proposto,0.0
+ITR,BPP_con,,2026-06-30,2.03.04.09,Ações em Tesouraria,0.0
+ITR,BPP_con,,2026-06-30,2.03.05,Lucros/Prejuízos Acumulados,-21649974.0
+ITR,BPP_con,,2026-06-30,2.03.06,Ajustes de Avaliação Patrimonial,3492426.0
+ITR,BPP_con,,2026-06-30,2.03.07,Ajustes Acumulados de Conversão,0.0
+ITR,BPP_con,,2026-06-30,2.03.08,Outros Resultados Abrangentes,0.0
+ITR,BPP_con,,2026-06-30,2.03.09,Participação dos Acionistas Não Controladores,559052.0
+ITR,BPP_con,,2026-09-30,2,Passivo Total,86772729.0
+ITR,BPP_con,,2026-09-30,2.01,Passivo Circulante,85926695.0
+ITR,BPP_con,,2026-09-30,2.01.01,Obrigações Sociais e Trabalhistas,883415.0
+ITR,BPP_con,,2026-09-30,2.01.01.01,Obrigações Sociais,0.0
+ITR,BPP_con,,2026-09-30,2.01.01.02,Obrigações Trabalhistas,0.0
+ITR,BPP_con,,2026-09-30,2.01.02,Fornecedores,4954022.0
+ITR,BPP_con,,2026-09-30,2.01.02.01,Fornecedores Nacionais,3563997.0
+ITR,BPP_con,,2026-09-30,2.01.02.01.01,Fornecedores,3563997.0
+ITR,BPP_con,,2026-09-30,2.01.02.01.02,Convênios,0.0
+ITR,BPP_con,,2026-09-30,2.01.02.02,Fornecedores Estrangeiros,1390025.0
+ITR,BPP_con,,2026-09-30,2.01.02.02.01,Fornecedores,1390025.0
+ITR,BPP_con,,2026-09-30,2.01.02.02.02,Convênios,0.0
+ITR,BPP_con,,2026-09-30,2.01.03,Obrigações Fiscais,65392.0
+ITR,BPP_con,,2026-09-30,2.01.03.01,Obrigações Fiscais Federais,65392.0
+ITR,BPP_con,,2026-09-30,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,65392.0
+ITR,BPP_con,,2026-09-30,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+ITR,BPP_con,,2026-09-30,2.01.03.03,Obrigações Fiscais Municipais,0.0
+ITR,BPP_con,,2026-09-30,2.01.04,Empréstimos e Financiamentos,69430398.0
+ITR,BPP_con,,2026-09-30,2.01.04.01,Empréstimos e Financiamentos,68238740.0
+ITR,BPP_con,,2026-09-30,2.01.04.01.01,Em Moeda Nacional,0.0
+ITR,BPP_con,,2026-09-30,2.01.04.01.02,Em Moeda Estrangeira,0.0
+ITR,BPP_con,,2026-09-30,2.01.04.02,Debêntures,0.0
+ITR,BPP_con,,2026-09-30,2.01.04.03,Financiamento por Arrendamento,1191658.0
+ITR,BPP_con,,2026-09-30,2.01.05,Outras Obrigações,8465989.0
+ITR,BPP_con,,2026-09-30,2.01.05.01,Passivos com Partes Relacionadas,938877.0
+ITR,BPP_con,,2026-09-30,2.01.05.01.01,Débitos com Coligadas,0.0
+ITR,BPP_con,,2026-09-30,2.01.05.01.03,Débitos com Controladores,0.0
+ITR,BPP_con,,2026-09-30,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+ITR,BPP_con,,2026-09-30,2.01.05.02,Outros,7527112.0
+ITR,BPP_con,,2026-09-30,2.01.05.02.01,Dividendos e JCP a Pagar,9171.0
+ITR,BPP_con,,2026-09-30,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+ITR,BPP_con,,2026-09-30,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+ITR,BPP_con,,2026-09-30,2.01.05.02.04,Instrumentos financeiros derivativos,1046243.0
+ITR,BPP_con,,2026-09-30,2.01.05.02.05,Adiantamentos de clientes,225250.0
+ITR,BPP_con,,2026-09-30,2.01.05.02.06,Tributos a pagar,245581.0
+ITR,BPP_con,,2026-09-30,2.01.05.02.07,Outras obrigações,6000867.0
+ITR,BPP_con,,2026-09-30,2.01.06,Provisões,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.01.01,Provisões Fiscais,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.01.04,Provisões Cíveis,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.02,Outras Provisões,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.02.01,Provisões para Garantias,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.02.02,Provisões para Reestruturação,0.0
+ITR,BPP_con,,2026-09-30,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+ITR,BPP_con,,2026-09-30,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,2127479.0
+ITR,BPP_con,,2026-09-30,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,2127479.0
+ITR,BPP_con,,2026-09-30,2.01.07.01.01,Passivos relacionados a ativos não circulantes  mantidos para venda,2127479.0
+ITR,BPP_con,,2026-09-30,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+ITR,BPP_con,,2026-09-30,2.02,Passivo Não Circulante,12383512.0
+ITR,BPP_con,,2026-09-30,2.02.01,Empréstimos e Financiamentos,4500638.0
+ITR,BPP_con,,2026-09-30,2.02.01.01,Empréstimos e Financiamentos,631852.0
+ITR,BPP_con,,2026-09-30,2.02.01.01.01,Em Moeda Nacional,0.0
+ITR,BPP_con,,2026-09-30,2.02.01.01.02,Em Moeda Estrangeira,0.0
+ITR,BPP_con,,2026-09-30,2.02.01.02,Debêntures,0.0
+ITR,BPP_con,,2026-09-30,2.02.01.03,Financiamento por Arrendamento,3868786.0
+ITR,BPP_con,,2026-09-30,2.02.02,Outras Obrigações,4356704.0
+ITR,BPP_con,,2026-09-30,2.02.02.01,Passivos com Partes Relacionadas,3089461.0
+ITR,BPP_con,,2026-09-30,2.02.02.01.01,Débitos com Coligadas,0.0
+ITR,BPP_con,,2026-09-30,2.02.02.01.03,Débitos com Controladores,0.0
+ITR,BPP_con,,2026-09-30,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+ITR,BPP_con,,2026-09-30,2.02.02.02,Outros,1267243.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.03,Instrumentos financeiros derivativos,9843.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.04,Tributos a pagar,284375.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.05,Adiantamento de clientes,0.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.06,Outras obrigações,962617.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.07,Dividendos e juros sobre capital próprio a pagar,10408.0
+ITR,BPP_con,,2026-09-30,2.02.02.02.08,Provisão para patrimônio líquido negativo de   controladas,0.0
+ITR,BPP_con,,2026-09-30,2.02.03,Tributos Diferidos,1865512.0
+ITR,BPP_con,,2026-09-30,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,1865512.0
+ITR,BPP_con,,2026-09-30,2.02.04,Provisões,1660658.0
+ITR,BPP_con,,2026-09-30,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,1660658.0
+ITR,BPP_con,,2026-09-30,2.02.04.01.01,Provisões Fiscais,501242.0
+ITR,BPP_con,,2026-09-30,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,783449.0
+ITR,BPP_con,,2026-09-30,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+ITR,BPP_con,,2026-09-30,2.02.04.01.04,Provisões Cíveis,321429.0
+ITR,BPP_con,,2026-09-30,2.02.04.01.05,Provisões Ambientais,54538.0
+ITR,BPP_con,,2026-09-30,2.02.04.02,Outras Provisões,0.0
+ITR,BPP_con,,2026-09-30,2.02.04.02.01,Provisões para Garantias,0.0
+ITR,BPP_con,,2026-09-30,2.02.04.02.02,Provisões para Reestruturação,0.0
+ITR,BPP_con,,2026-09-30,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+ITR,BPP_con,,2026-09-30,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+ITR,BPP_con,,2026-09-30,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+ITR,BPP_con,,2026-09-30,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+ITR,BPP_con,,2026-09-30,2.02.06,Lucros e Receitas a Apropriar,0.0
+ITR,BPP_con,,2026-09-30,2.02.06.01,Lucros a Apropriar,0.0
+ITR,BPP_con,,2026-09-30,2.02.06.02,Receitas a Apropriar,0.0
+ITR,BPP_con,,2026-09-30,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+ITR,BPP_con,,2026-09-30,2.03,Patrimônio Líquido Consolidado,-11537478.0
+ITR,BPP_con,,2026-09-30,2.03.01,Capital Social Realizado,6859670.0
+ITR,BPP_con,,2026-09-30,2.03.02,Reservas de Capital,106679.0
+ITR,BPP_con,,2026-09-30,2.03.02.01,Ágio na Emissão de Ações,0.0
+ITR,BPP_con,,2026-09-30,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+ITR,BPP_con,,2026-09-30,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+ITR,BPP_con,,2026-09-30,2.03.02.04,Opções Outorgadas,0.0
+ITR,BPP_con,,2026-09-30,2.03.02.05,Ações em Tesouraria,-14972.0
+ITR,BPP_con,,2026-09-30,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+ITR,BPP_con,,2026-09-30,2.03.02.07,Reservas de Capital,121651.0
+ITR,BPP_con,,2026-09-30,2.03.03,Reservas de Reavaliação,0.0
+ITR,BPP_con,,2026-09-30,2.03.04,Reservas de Lucros,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.01,Reserva Legal,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.02,Reserva Estatutária,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.03,Reserva para Contingências,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.04,Reserva de Lucros a Realizar,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.05,Reserva de Retenção de Lucros,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.08,Dividendo Adicional Proposto,0.0
+ITR,BPP_con,,2026-09-30,2.03.04.09,Ações em Tesouraria,0.0
+ITR,BPP_con,,2026-09-30,2.03.05,Lucros/Prejuízos Acumulados,-22627371.0
+ITR,BPP_con,,2026-09-30,2.03.06,Ajustes de Avaliação Patrimonial,3424074.0
+ITR,BPP_con,,2026-09-30,2.03.07,Ajustes Acumulados de Conversão,0.0
+ITR,BPP_con,,2026-09-30,2.03.08,Outros Resultados Abrangentes,0.0
+ITR,BPP_con,,2026-09-30,2.03.09,Participação dos Acionistas Não Controladores,699470.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01,Caixa Líquido Atividades Operacionais,13056274.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01,Caixa Gerado nas Operações,14090936.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.01,Lucro antes do imposto sobre a renda e contribuição social,3263580.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.02,Depreciação e amortização,8653478.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.03,Amortização de ativos de contratos com clientes,615494.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.04,Equivalência patrimonial,130092.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.05,Resultado apurado nas baixas do ativo imobilizado,-26560.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.08,"Juros, variações monetárias e cambiais, líquidos",4228936.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.09,Mudança no valor justo de instrumentos financeiros,-625041.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.10,Resultado com instrumentos financeiros derivativos,1687589.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.12,Mudança no valor justo dos estoques - Hedge de valor justo,-5145.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.13,Outros,120330.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.14,Ganho por compra vantajosa,-266593.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.15,"Resultado decorrente de mudança no valor justo dos ativos biológicos, líquida de realização",188809.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.16,"Créditos de PIS e COFINS sobre combustíveis, líquidos",-3765456.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.17,"Reconhecimento de créditos fiscais extemporâneos e outros resultados, líquido",407567.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.01.18,Subvenções governamentais,-516144.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02,Variações nos Ativos e Passivos,-1034662.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.01,Contas a receber de clientes e adiantamentos de clientes,-2272054.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.02,Estoques,224630.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.04,Caixa restrito,1096490.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.05,Pagamentos de ativos de contratos com clientes,-769194.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.06,Instrumentos financeiros derivativos,-1855460.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.07,Partes relacionadas,651959.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.08,Fornecedores e adiantamento a fornecedores,5752546.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.09,Tributos a recuperar e a pagar,-1794205.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.10,Ordenados e salários a pagar,169749.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.11,"Outros ativos e passivos, líquidos",-1108099.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.02.12,Pagamento de imposto sobre a renda e contribuição social sobre o lucro líquido,-1131024.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.01.03,Outros,0.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02,Caixa Líquido Atividades de Investimento,-11419039.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.01,"Aplicações em títulos e valores mobiliários, líquidos",-76140.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.02,Adições ao investimento,-120094.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.03,Caixa recebido na alienação de participação societária,123299.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.04,Adiantamento para futuro aumento de capital em controlada em conjunto,-45000.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.05,Aquisição de ativos imobilizado e intangível,-8714579.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.06,Caixa recebido na alienação de ativo imobilizado,157292.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.07,Dividendos recebidos de controladas,7197.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.08,"Pagamento para aquisição de negócios, líquido de caixa adquirido",-803196.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.09,Adições aos ativos biológicos,-1942697.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.10,Caixa contribuído através de reorganização societária,0.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.02.11,Aquisição de participação adicional em controlada,-5121.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03,Caixa Líquido Atividades de Financiamento,-1332632.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.01,Captações de empréstimos e financiamentos de terceiros,19756495.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.02,Pagamentos de principal de empréstimos e financiamentos de terceiros,-13822024.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.03,Juros pagos sobre empréstimos e financiamentos de terceiros,-1620252.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.04,Pagamentos de passivo de arrendamento de terceiros,-2737691.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.05,Pagamentos de passivo de arrendamento intragrupo,-281622.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.06,Juros pagos sobre de PPEs intragrupo,0.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.07,Resgate de (aplicações em) operações financeiras vinculadas a financiamentos (caixa restrito),-1487.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.08,Pagamento de dividendos e JCP,-2437316.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.09,"Gestão de recursos financeiros intragrupo, líquidos e outros",-3658.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.11,Aumento de capital,0.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.12,Gastos com emissão de ações,0.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.03.13,Ações em tesouraria,-185077.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.04,Variação Cambial s/ Caixa e Equivalentes,194225.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.05,Aumento (Redução) de Caixa e Equivalentes,498828.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,8234568.0
+DFP,DFC_MI_con,2022-04-01,2023-03-31,6.05.02,Saldo Final de Caixa e Equivalentes,8733396.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01,Caixa Líquido Atividades Operacionais,21421351.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01,Caixa Gerado nas Operações,17076793.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.01,Lucro antes do imposto sobre a renda e contribuição social,1612088.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.02,Depreciação e amortização,9205235.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.03,Amortização de ativos de contratos com clientes,667470.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.04,Equivalência patrimonial,252430.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.05,Resultado apurado nas baixas do ativo imobilizado,-57859.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.08,"Juros, variações monetárias e cambiais, líquidos",4089284.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.09,Mudança no valor justo de instrumentos financeiros passivos,79492.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.10,Resultado com instrumentos financeiros derivativos,2024513.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.12,Mudança no valor justo dos estoques - Hedge de valor justo,-9903.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.13,Subvenções governamentais,-235756.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.14,Ganho por compra vantajosa,-162593.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.15,"Resultado decorrente de mudança no valor justo dos ativos biológicos, líquido de realização",-29671.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.16,"Créditos de PIS e COFINS sobre combustíveis, líquidos",-1465726.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.17,"Reconhecimento de créditos fiscais extemporâneos e outros resultados, líquido",858253.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.01.18,Outros,249536.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02,Variações nos Ativos e Passivos,4344558.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.01,Contas a receber de clientes,-1467570.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.02,Adiantamentos de clientes,7875898.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.03,Estoques,-1308040.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.04,Caixa restrito,1170863.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.05,Pagamentos de ativos de contratos com clientes,-580452.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.06,Instrumentos financeiros derivativos,-3049953.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.07,Partes relacionadas,-5383.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.08,Fornecedores,2597613.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.09,Adiantamentos a fornecedores,-154117.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.10,Tributos a recuperar e a pagar,120456.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.11,Ordenados e salários a pagar,92000.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.12,"Outros ativos e passivos, líquidos",-635444.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.02.13,Pagamento de imposto sobre a renda e contribuição social sobre o lucro líquido,-311313.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.01.03,Outros,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02,Caixa Líquido Atividades de Investimento,-12870776.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.01,"Aplicações em títulos e valores mobiliários, líquidas",-886775.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.02,Adições ao investimento,-111458.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.03,Caixa recebido na alienação de participação societária,36924.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.04,Adiantamento para futuro aumento de capital em controlada em conjunto,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.05,Aquisição de ativos imobilizado e intangível,-10121296.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.06,Caixa recebido na alienação de ativo imobilizado,305435.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.07,Dividendos recebidos de controladas,5218.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.08,"Pagamento para aquisição de negócios, líquido de caixa adquirido",-110656.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.09,Adições aos ativos biológicos,-1954864.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.10,Caixa contribuído através de reorganização societária,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.11,Aquisição de participação adicional em controlada,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.12,Mútuos concedidos à coligadas,-38494.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.02.13,Caixa recebido na formação da Centroeste Distribuição,5190.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03,Caixa Líquido Atividades de Financiamento,-2475611.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.01,Captações de empréstimos e financiamentos de terceiros,20069513.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.02,Captação líquida de Green Notes,7363395.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.03,Juros pagos sobre empréstimos e financiamentos de terceiros,-3289215.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.04,Pagamentos de passivo de arrendamento de terceiros,-3138814.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.05,Pagamentos de passivo de arrendamento de partes relacionadas,-320829.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.06,Juros pagos sobre de PPEs intragrupo,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.07,Resgate de (aplicações em) operações financeiras vinculadas a financiamentos (caixa restrito),0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.08,Pagamento de dividendos e JCP,-1827555.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.09,"Gestão de recursos financeiros intragrupo, líquidos e outros",6016.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.10,Pagamentos de principal de empréstimos e financiamentos de terceiros,-19411018.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.11,Aumento de capital,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.12,Gastos com emissão de ações,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.13,Ações em tesouraria,0.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.03.14,Recompra parcial de Senior Notes Due 2027,-1927104.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.04,Variação Cambial s/ Caixa e Equivalentes,11546.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.05,Aumento (Redução) de Caixa e Equivalentes,6086510.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,8733396.0
+DFP,DFC_MI_con,2023-04-01,2024-03-31,6.05.02,Saldo Final de Caixa e Equivalentes,14819906.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01,Caixa Líquido Atividades Operacionais,6215847.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01,Caixa Gerado nas Operações,13794444.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.01,Lucro (prejuízo) antes do imposto sobre a renda e contribuição social,-3146250.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.02,Depreciação e amortização,9352208.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.03,Amortização de ativos de contratos com clientes,612227.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.04,Resultado da equivalência patrimonial,204827.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.05,Resultado apurado nas baixas do ativo imobilizado,-335608.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.06,Resultado de operações com créditos de descarbonização (CBIO),625929.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.07,"Mudança no valor justo de instrumentos financeiros passivos, juros, variações monetárias e cambiais,",5585567.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.08,Resultado com instrumentos financeiros derivativos,2213359.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.09,Mudança no valor justo dos estoques - Hedge de valor justo,-30763.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.10,Ganho por compra vantajosa,-268440.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.11,"Resultado decorrente de mudança no valor justo dos ativos biológicos, líquido de realização",801696.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.12,"Créditos de PIS e COFINS sobre combustíveis, líquidos",-1819019.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.13,"Reconhecimento de (créditos) débitos fiscais extemporâneos, líquido",-307726.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.14,Constituição de provisão de perda por desvalorização de ativo financeiro,19587.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.15,Constituição de provisão de perda por desvalorização de investimentos,54274.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.16,"Constituição de provisão de perda por desvalorização de ativo imobilizado, líquida",327201.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.17,Constituição de provisão de perda por desvalorização de ativo intangível,143212.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.18,Ganho por alteração em participação acionária,-47302.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.19,Subvenções governamentais,-185818.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.01.20,Outros,-4717.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02,Variações nos Ativos e Passivos,-7578597.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.01,Contas a receber de clientes,2101757.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.02,Adiantamentos de clientes,-4861274.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.03,Estoques,1275413.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.04,Caixa restrito,128638.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.05,Pagamentos de ativos de contratos com clientes,-558863.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.06,Instrumentos financeiros derivativos,-629938.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.07,Partes relacionadas,1361365.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.08,Fornecedores,-1471973.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.09,Fornecedores - Convênios,-1754952.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.10,Adiantamentos a fornecedores,-181319.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.11,Tributos a recuperar e a pagar,-1545630.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.12,Ordenados e salários a pagar,-312584.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.13,"Outros, líquidos",-71207.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.14,Pagamento de imposto sobre a renda e contribuição social sobre o lucro líquido,-470223.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.02.15,Compra de CBIO,-587807.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.01.03,Outros,0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02,Caixa Líquido Atividades de Investimento,-11440239.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.01,"Aplicações em títulos e valores mobiliários, líquidas",-172685.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.02,Adições ao investimento,-298948.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.03,Redução de caixa por perda de controle acionário,-95363.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.04,Adiantamento para futuro aumento de capital em controlada em conjunto,0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.05,Aquisição de ativos imobilizado e intangível,-9392054.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.06,Caixa recebido na alienação de ativo imobilizado,348377.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.07,Dividendos recebidos de controladas e coligadas,7602.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.08,"Pagamento para aquisição de negócios, líquidos de caixa adquirido",-255689.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.09,Adições aos ativos biológicos,-2065121.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.10,Caixa contribuído através de reorganização societária,0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.11,Aquisição de participação adicional em controlada,0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.12,"Mútuos concedidos à coligadas, líquidos de recebimentos",-7661.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.13,Caixa recebido na alienação de participação societária,465696.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.02.14,Caixa obtido em aquisição de controle em investida,25607.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03,Caixa Líquido Atividades de Financiamento,11791320.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.01,Captação líquida de Green Notes,9565934.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.02,Captação líquida de Senior Notes Due 2037,5709674.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.03,Recompra parcial de Senior Notes Due 2027,-901550.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.04,"Captações de empréstimos e financiamentos de terceiros, líquidas de gastos",19460591.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.05,Pagamentos de principal de empréstimos e financiamentos de terceiros,-14517903.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.06,Pagamentos de juros sobre empréstimos e financiamentos de terceiros,-3181586.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.07,Pagamentos de principal de passivo de arrendamento de terceiros,-3327504.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.08,Pagamentos de juros sobre passivo de arrendamento de terceiros,-449320.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.09,Pagamentos de principal de passivo de arrendamento de partes relacionadas,-347183.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.10,Pagamentos de juros sobre passivo de arrendamento de partes relacionadas,-48171.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.11,Juros pagos sobre de PPEs de partes relacionadas,0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.12,Resgate de (aplicações em) operações financeiras vinculadas a financiamentos (caixa restrito),0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.13,Pagamento de dividendos e JCP,-173973.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.14,"Gestão de recursos financeiros de partes relacionadas, líquidas e outros",-94.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.15,"Recebimentos (pagamentos) de juros sobre GRF de partes relacionadas, líquidos",0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.16,Integralização de capital por acionistas não controladores,2405.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.17,Gastos com emissão de ações,0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.03.18,Ações em tesouraria,0.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.04,Variação Cambial s/ Caixa e Equivalentes,334559.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.05,Aumento (Redução) de Caixa e Equivalentes,6901487.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,14819906.0
+DFP,DFC_MI_con,2024-04-01,2025-03-31,6.05.02,Saldo Final de Caixa e Equivalentes,21721393.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01,Caixa Líquido Atividades Operacionais,-3794829.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01,Caixa Gerado nas Operações,15618886.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.01,Prejuízo antes do imposto sobre a renda e contribuição social,-20496247.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.02,Depreciação e amortização,9669021.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.03,Amortização de ativos de contratos com clientes,665495.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.04,Resultado da equivalência patrimonial,181626.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.05,Resultado apurado nas baixas do ativo imobilizado,3796475.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.06,Resultado de operações com créditos de descarbonização (CBIO),247026.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.07,"Mudança no valor justo de instrumentos financeiros passivos, juros, variações monetárias e cambiais,",3737466.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.08,Resultado com instrumentos financeiros derivativos,9492531.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.09,Mudança no valor justo dos estoques - Hedge de valor justo,-382050.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.10,Ganho por compra vantajosa,-58391.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.11,"Resultado decorrente de mudança no valor justo dos ativos biológicos, líquido de realização",1537620.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.12,"Créditos de PIS e COFINS sobre combustíveis, líquidos",0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.13,"Reconhecimento de créditos fiscais extemporâneos, líquido de débitos",-215282.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.14,Constituição de provisão de perda por desvalorização de ativo financeiro,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.15,(Reversão) constituição de provisão por desvalorização de investimentos,-22155.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.16,Constituição de perda estimada em imobilizado e intangíve,7675598.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.17,Constituição de provisão de perda por desvalorização de ativo intangível,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.18,Ganho na redução e no encerramento de participações acionárias,-883063.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.19,Subvenções governamentais,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.01.20,Outros,673216.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02,Variações nos Ativos e Passivos,-19413715.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.01,Contas a receber de clientes,1419257.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.02,Adiantamentos de clientes,-3652593.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.03,Estoques,1748014.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.04,Caixa restrito,-1151718.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.05,Pagamentos de ativos de contratos com clientes,-718596.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.06,Instrumentos financeiros derivativos,-818877.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.07,Partes relacionadas,-251137.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.08,Fornecedores,-2970756.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.09,Convênios,-9496068.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.10,Adiantamentos a fornecedores,-593390.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.11,"Tributos a recuperar e a pagar, líquidos",-1284558.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.12,Ordenados e salários a pagar,13414.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.13,"Outros, líquidos",-1028105.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.14,Pagamento de imposto sobre a renda e contribuição social sobre o lucro líquido,-371079.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.02.15,Compra de CBIO,-257523.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.01.03,Outros,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02,Caixa Líquido Atividades de Investimento,-4049069.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.01,"Resgates de (aplicações em) títulos e valores mobiliários, líquidos",309846.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.02,Adições ao investimento,-22909.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.03,Redução de caixa por perda de controle acionário,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.04,Adiantamento para futuro aumento de capital em controlada em conjunto,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.05,Aquisição de ativos imobilizado e intangível,-6379310.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.06,Caixa recebido na alienação de ativo imobilizado,153443.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.07,Dividendos recebidos de controladas e coligadas,54826.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.08,"Pagamentos na aquisição de negócios, líquidos de caixa adquirido",26486.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.09,Adições aos ativos biológicos,-1830663.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.10,Caixa contribuído através de reorganização societária,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.11,Aquisição de participação adicional em controlada,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.12,"Mútuos concedidos à coligadas, líquidos de recebimentos",-8866.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.13,"Caixa recebido na alienação de participações societárias, líquido",3648078.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.02.14,Caixa obtido em aquisição de controle em investida,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03,Caixa Líquido Atividades de Financiamento,191001.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.01,Captação líquida de Green Notes,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.02,Captação líquida de Senior Notes Due 2037,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.03,Recompra parcial de Senior Notes Due 2027,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.04,"Captações de empréstimos e financiamentos de terceiros, líquidas de gastos",30939413.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.05,Pagamentos de principal de empréstimos e financiamentos de terceiros,-19006342.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.06,Pagamentos de juros sobre empréstimos e financiamentos de terceiros,-4119307.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.07,Pagamentos de principal de passivo de arrendamento de terceiros,-3106280.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.08,Pagamentos de juros sobre passivo de arrendamento de terceiros,-438696.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.09,Pagamentos de principal de passivo de arrendamento de partes relacionadas,-257595.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.10,Pagamentos de juros sobre passivo de arrendamento de partes relacionadas,-36670.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.11,Juros pagos sobre de PPEs de partes relacionadas,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.12,Resgate de (aplicações em) operações financeiras vinculadas a financiamentos (caixa restrito),0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.13,Pagamento de dividendos e JCP,-17093.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.14,"Gestão de recursos financeiros (GRF) de partes relacionadas, líquidos",95027.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.15,"Pagamentos de juros sobre GRF de partes relacionadas, líquidos",3210.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.16,Integralização de capital por acionistas não controladores,956.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.17,Gastos com emissão de ações,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.18,Ações em tesouraria,0.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.03.19,Instrumentos financeiros derivativos,-3865622.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.04,Variação Cambial s/ Caixa e Equivalentes,-651508.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.05,Aumento (Redução) de Caixa e Equivalentes,-8304405.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,21721393.0
+DFP,DFC_MI_con,2025-04-01,2026-03-31,6.05.02,Saldo Final de Caixa e Equivalentes,13416988.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01,Caixa Líquido Atividades Operacionais,4393393.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01,Caixa Gerado nas Operações,4857475.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.01,Prejuízo antes do imposto sobre a renda e contribuição social,-834918.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.02,Depreciação e amortização,1847213.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.03,Amortização de ativos de contratos com clientes,158197.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.04,"Perda decorrente de mudança no valor justo dos ativos biológicos, líquida de realização",64143.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.05,Resultado da equivalência patrimonial,-15884.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.06,Perda apurada nas baixas do ativo imobilizado,-18217.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.07,"Juros, variações monetárias e cambiais, líquidos",1455881.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.08,Mudança no valor justo de instrumentos financeiros passivos,799084.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.09,"Perda com instrumentos financeiros derivativos, líquida",724540.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.10,Mudança no valor justo dos estoques - Hedge de valor justo,292527.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.11,Resultado de operações com créditos de descarbonização (CBIO),16323.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.12,"Créditos de PIS e COFINS sobre combustíveis, líquidos",0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.13,"Reconhecimento de (créditos) débitos fiscais extemporâneos, líquido",3828.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.14,Subvenções governamentais,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.15,Ganho por compra vantajosa,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.16,Outros,138086.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.17,Constituição de perda estimada em imobilizado e intangível,-59424.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.18,Resultado na alienação de ativos,-35781.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.19,Caixa líquido gerado (utilizado) nas atividades operacionais descontinuadas,143749.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.01.20,Reversão de perdas na mensuração de ativos mantida para venda,178128.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02,Variações nos Ativos e Passivos,-464082.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.01,Contas a receber de clientes,989622.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.02,Adiantamentos de clientes,-80520.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.03,Estoques,111540.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.04,Caixa restrito,1442265.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.05,Pagamentos de ativos de contratos com clientes,-131728.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.06,Instrumentos financeiros derivativos,-1042007.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.07,Partes relacionadas,664221.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.08,Fornecedores,-1969381.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.09,Convênios,-74479.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.10,Adiantamentos a fornecedores,38233.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.11,Tributos a recuperar e a pagar,292035.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.12,Ordenados e salários a pagar,-30431.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.13,Compra de CBIO,-41200.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.14,"Outros, líquidos",-568745.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.02.15,Pagamento de imposto sobre a renda e contribuição social sobre o lucro líquido,-63507.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.01.03,Outros,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02,Caixa Líquido Atividades de Investimento,-786634.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.01,"Resgates de (aplicações em) títulos e valores mobiliários, líquidos",-11001.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.02,Adições ao investimento,-14578.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.03,"Pagamentos na aquisição de negócios, líquidos de caixa adquirido",0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.04,Aquisição de ativos imobilizado e intangível,-599089.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.05,Caixa recebido na alienação de participação societária,95224.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.06,Caixa recebido na alienação de ativo imobilizado,22776.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.07,Caixa contribuído através de reorganização societária da RESA,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.08,Adições aos ativos biológicos,-346698.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.09,Dividendos recebidos de coligadas,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.10,Aquisição de participação adicional em controlada indireta,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.11,Mútuos concedidos à coligadas,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.12,Caixa recebido na venda de investimento líquido,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.02.13,Caixa líquido gerado (utilizado) nas atividades de investimentos das operações descontinuadas,66732.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03,Caixa Líquido Atividades de Financiamento,-2631587.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.01,"Captações de empréstimos e financiamentos de terceiros, líquidas dos gastos",0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.02,Pagamentos de principal de empréstimos e financiamentos de terceiros,-659129.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.03,Juros pagos sobre empréstimos e financiamentos de terceiros,-236225.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.04,Pagamentos de principal de passivo de arrendamento de terceiros,-541859.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.05,Pagamentos de juros sobre passivo de arrendamento de terceiros,-88283.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.06,Pagamentos de principal de passivo de arrendamento de partes relacionadas,-49115.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.07,Pagamentos de juros sobre passivo de arrendamento de partes relacionadas,-8002.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.08,Pagamentos de dividendos e JCP,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.09,Integralização de capital por acionistas não controladores,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.10,"Gestão de recursos financeiros de partes relacionadas, líquidos e outros",-10048.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.11,Instrumentos financeiros derivativos,-628638.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.12,Recebimentos de juros PPEs de partes relacionadas,0.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.13,"Pagamentos de juros sobre GRF de partes relacionadas, líquidos",-1895.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.03.14,Caixa líquido gerado (utilizado) nas atividades de financiamentos das operações descontinuadas,-408393.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.04,Variação Cambial s/ Caixa e Equivalentes,-470929.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.05,Aumento (Redução) de Caixa e Equivalentes,504243.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.05.01,Saldo Inicial de Caixa e Equivalentes,13416988.0
+ITR,DFC_MI_con,2026-04-01,2026-06-30,6.05.02,Saldo Final de Caixa e Equivalentes,13921231.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01,Caixa Líquido Atividades Operacionais,4369678.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01,Caixa Gerado nas Operações,9863037.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.01,(Prejuízo) Lucro antes do imposto sobre a renda e contribuição social,-1200433.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.02,Depreciação e amortização,3838094.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.03,Amortização de ativos de contratos com clientes,427234.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.04,Equivalência patrimonial,-39534.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.05,Resultado de operações com créditos de descarbonização (CBIO),71231.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.06,"Juros, variações monetárias e cambiais, líquidos",3051079.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.07,Mudança no valor justo de instrumentos financeiros passivos,1331804.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.08,Resultado com instrumentos financeiros derivativos,1719797.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.09,Mudança no valor justo dos estoques - Hedge de valor justo,267635.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.10,Mudança do valor justo do produto agrícola,192106.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.11,"Resultado decorrente de mudança no valor justo dos ativos biológicos, líquido de realização",154602.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.12,"Ganho por compra vantajosa, líquido",0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.13,"Reconhecimento de créditos fiscais extemporâneos e outros resultados, líquido",21839.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.14,"Resultado na desvalorização de ativos imobilizados, ágio e mais valia",0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.15,Resultado na alienação de ativos,239434.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.16,Perda (ganho) apurada nas baixas do ativo imobilizado,148107.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.17,Reversão de perdas na mensuração de ativos mantida para venda,-220801.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.18,(Reversão) constituição de perda estimada em imobilizado e intangível,-524017.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.19,Outros,-38769.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.01.20,Caixa líquido gerado (utilizado) nas atividades operacionais descontinuadas,423629.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02,Variações nos Ativos e Passivos,-5493359.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.01,Contas a receber de clientes,274013.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.02,Estoques,-2449458.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.03,Adiantamentos a fornecedores,-169954.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.04,Caixa restrito,230804.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.05,Pagamentos de ativos de contratos com clientes,-261334.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.06,Instrumentos financeiros derivativos,-1113873.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.07,Partes relacionadas,469608.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.08,Fornecedores,-749697.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.09,Fornecedores - Convênios,-74479.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.10,Adiantamentos de clientes,-407594.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.11,Tributos a recuperar e a pagar,126053.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.12,Ordenados e salários a pagar,13607.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.13,Compra de CBIO,-125379.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.14,"Outros, líquidos",-1166570.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.02.15,Pagamento de imposto sobre a renda e contribuição social sobre o lucro líquido,-89106.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.01.03,Outros,0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02,Caixa Líquido Atividades de Investimento,3410161.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.01,"Aplicações em títulos e valores mobiliários, líquidas",-4422.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.02,Adições ao investimento,-14578.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.03,Aquisição de participação em controlada,0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.04,"Pagamentos na aquisição de negócios, líquidos de caixa adquirido",0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.05,Adições aos ativos biológicos,-758080.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.06,Aquisição de ativos imobilizado e intangível,-1271211.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.07,Caixa recebido na venda de investimento líquido,775507.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.08,Caixa recebido na alienação de ativo imobilizado,40274.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.09,Dividendos recebidos de controladas e coligadas,13176.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.10,Mútuos concedidos à coligadas,17734.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.02.11,Caixa líquido utilizado nas atividades de investimentos das operações descontinuadas,4611761.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03,Caixa Líquido Atividades de Financiamento,-5815101.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.01,"Captações de empréstimos e financiamentos de terceiros, líquidas de gastos",0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.02,Pagamentos de principal de empréstimos e financiamentos de terceiros,-2766177.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.03,Pagamentos de juros sobre empréstimos e financiamentos de terceiros,-315156.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.04,Pagamentos de principal de passivo de arrendamento de terceiros,-1049257.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.05,Pagamentos de juros sobre passivo de arrendamento de terceiros,-172258.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.06,Pagamentos de principal de passivo de arrendamento de partes relacionadas,-94458.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.07,Pagamentos de juros sobre passivo de arrendamento de partes relacionadas,-15506.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.08,Instrumentos financeiros derivativos,-628638.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.09,Pagamentos de dividendos e JCP,0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.10,"Gestão de recursos financeiros de partes relacionadas, líquidos",2072.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.11,"Pagamentos de juros sobre GRF de partes relacionadas, líquidos",380.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.12,Aquisição de participação adicional em controlada,-70395.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.13,Integralização de capital por acionistas não controladores,0.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.03.14,Caixa líquido gerado (utilizado) nas atividades de financiamentos das operações descontinuadas,-705708.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.04,Variação Cambial s/ Caixa e Equivalentes,-103507.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.05,Aumento (Redução) de Caixa e Equivalentes,1861231.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.05.01,Saldo Inicial de Caixa e Equivalentes,13416988.0
+ITR,DFC_MI_con,2026-04-01,2026-09-30,6.05.02,Saldo Final de Caixa e Equivalentes,15278219.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.01,Receita de Venda de Bens e/ou Serviços,245831790.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-230564083.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.03,Resultado Bruto,15267707.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.04,Despesas/Receitas Operacionais,-7181366.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.04.01,Despesas com Vendas,-5234882.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.04.02,Despesas Gerais e Administrativas,-2553864.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.04.04,Outras Receitas Operacionais,737472.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.04.05,Outras Despesas Operacionais,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.04.06,Resultado de Equivalência Patrimonial,-130092.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,8086341.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06,Resultado Financeiro,-4822761.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.01,Receitas Financeiras,819660.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.01.01,Receitas financeiras,819660.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.01.02,"Variações cambiais, líquidas",0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.01.03,Efeito líquido dos derivativos,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.02,Despesas Financeiras,-5642421.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.02.01,Despesas Financeiras,-3938084.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.02.02,"Variações cambiais, líquidas",-672473.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.06.02.03,Efeito líquido dos derivativos,-1031864.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.07,Resultado Antes dos Tributos sobre o Lucro,3263580.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-760254.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.08.01,Corrente,-1676607.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.08.02,Diferido,916353.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.09,Resultado Líquido das Operações Continuadas,2503326.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.11,Lucro/Prejuízo Consolidado do Período,2503326.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.11.01,Atribuído a Sócios da Empresa Controladora,2441126.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.11.02,Atribuído a Sócios Não Controladores,62200.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.99.01,Lucro Básico por Ação,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.99.01.01,ON,0.2
+DFP,DRE_con,2022-04-01,2023-03-31,3.99.01.02,PN,0.2
+DFP,DRE_con,2022-04-01,2023-03-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP,DRE_con,2022-04-01,2023-03-31,3.99.02.01,ON,0.2
+DFP,DRE_con,2022-04-01,2023-03-31,3.99.02.02,PN,0.2
+DFP,DRE_con,2023-04-01,2024-03-31,3.01,Receita de Venda de Bens e/ou Serviços,220454239.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-204730642.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.03,Resultado Bruto,15723597.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.04,Despesas/Receitas Operacionais,-7796970.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.04.01,Despesas com Vendas,-6109524.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.04.02,Despesas Gerais e Administrativas,-2882872.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.04.04,Outras Receitas Operacionais,1735401.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.04.05,Outras Despesas Operacionais,-287545.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.04.06,Resultado de Equivalência Patrimonial,-252430.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,7926627.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06,Resultado Financeiro,-6314539.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.01,Receitas Financeiras,2139261.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.01.01,Receitas financeiras,851619.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.01.02,"Variações cambiais, líquidas",1287642.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.01.03,Efeito líquido dos derivativos,0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.02,Despesas Financeiras,-8453800.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.02.01,Despesas Financeiras,-6128884.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.02.02,"Variações cambiais, líquidas",-947376.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.06.02.03,Efeito líquido dos derivativos,-1377540.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.07,Resultado Antes dos Tributos sobre o Lucro,1612088.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-997955.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.08.01,Corrente,-1165552.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.08.02,Diferido,167597.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.09,Resultado Líquido das Operações Continuadas,614133.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.11,Lucro/Prejuízo Consolidado do Período,614133.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.11.01,Atribuído a Sócios da Empresa Controladora,520715.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.11.02,Atribuído a Sócios Não Controladores,93418.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.99.01,Lucro Básico por Ação,0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.99.01.01,ON,0.1
+DFP,DRE_con,2023-04-01,2024-03-31,3.99.01.02,PN,0.1
+DFP,DRE_con,2023-04-01,2024-03-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP,DRE_con,2023-04-01,2024-03-31,3.99.02.01,ON,0.1
+DFP,DRE_con,2023-04-01,2024-03-31,3.99.02.02,PN,0.1
+DFP,DRE_con,2024-04-01,2025-03-31,3.01,Receita de Venda de Bens e/ou Serviços,255268454.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-243431661.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.03,Resultado Bruto,11836793.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.04,Despesas/Receitas Operacionais,-7520452.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.04.01,Despesas com Vendas,-6819705.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.04.02,Despesas Gerais e Administrativas,-2572721.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.04.04,Outras Receitas Operacionais,4695581.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.04.05,Outras Despesas Operacionais,-2618780.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.04.06,Resultado de Equivalência Patrimonial,-204827.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,4316341.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06,Resultado Financeiro,-7462591.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.01,Receitas Financeiras,5773580.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.01.01,Receitas Financeiras,1217168.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.01.02,"Variações cambiais, líquidas",2384406.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.01.03,Efeito líquido dos derivativos,2172006.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.02,Despesas Financeiras,-13236171.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.02.01,Despesas Financeiras,-5606440.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.02.02,"Variações cambiais, líquidas",-4895498.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.06.02.03,Efeito líquido dos derivativos,-2734233.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-3146250.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-1030701.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.08.01,Corrente,-1864783.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.08.02,Diferido,834082.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.09,Resultado Líquido das Operações Continuadas,-4176951.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.11,Lucro/Prejuízo Consolidado do Período,-4176951.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.11.01,Atribuído a Sócios da Empresa Controladora,-4256524.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.11.02,Atribuído a Sócios Não Controladores,79577.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.99.01,Lucro Básico por Ação,0.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.99.01.01,ON,-0.4
+DFP,DRE_con,2024-04-01,2025-03-31,3.99.01.02,PN,-0.4
+DFP,DRE_con,2024-04-01,2025-03-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP,DRE_con,2024-04-01,2025-03-31,3.99.02.01,ON,-0.4
+DFP,DRE_con,2024-04-01,2025-03-31,3.99.02.02,PN,-0.4
+DFP,DRE_con,2025-04-01,2026-03-31,3.01,Receita de Venda de Bens e/ou Serviços,225849347.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-215034452.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.03,Resultado Bruto,10814895.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.04,Despesas/Receitas Operacionais,-19396455.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.04.01,Despesas com Vendas,-6073372.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.04.02,Despesas Gerais e Administrativas,-3006070.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.04.04,Outras Receitas Operacionais,2335219.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.04.05,Outras Despesas Operacionais,-12470606.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.04.06,Resultado de Equivalência Patrimonial,-181626.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-8581560.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06,Resultado Financeiro,-11914687.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.01,Receitas Financeiras,7577309.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.01.01,Receitas Financeiras,3147601.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.01.02,"Variações cambiais, líquidas",4429708.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.01.03,Efeito líquido dos derivativos,0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.02,Despesas Financeiras,-19491996.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.02.01,Despesas Financeiras,-9153349.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.02.02,"Variações cambiais, líquidas",-1271386.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.06.02.03,Efeito líquido dos derivativos,-9067261.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-20496247.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-6638857.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.08.01,Corrente,-1333660.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.08.02,Diferido,-5305197.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.09,Resultado Líquido das Operações Continuadas,-27135104.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.11,Lucro/Prejuízo Consolidado do Período,-27135104.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.11.01,Atribuído a Sócios da Empresa Controladora,-27048083.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.11.02,Atribuído a Sócios Não Controladores,-87021.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.99.01,Lucro Básico por Ação,0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.99.01.01,ON,-2.6
+DFP,DRE_con,2025-04-01,2026-03-31,3.99.01.02,PN,-2.6
+DFP,DRE_con,2025-04-01,2026-03-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP,DRE_con,2025-04-01,2026-03-31,3.99.02.01,ON,-2.6
+DFP,DRE_con,2025-04-01,2026-03-31,3.99.02.02,PN,-2.6
+ITR,DRE_con,2026-04-01,2026-06-30,3.01,Receita de Venda de Bens e/ou Serviços,51459710.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-47749872.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.03,Resultado Bruto,3709838.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.04,Despesas/Receitas Operacionais,-1571762.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.04.01,Despesas com Vendas,-948509.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.04.02,Despesas Gerais e Administrativas,-639239.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.04.04,Outras Receitas Operacionais,102.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.04.05,Outras Despesas Operacionais,0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.04.06,Resultado de Equivalência Patrimonial,15884.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,2138076.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06,Resultado Financeiro,-2972994.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.01,Receitas Financeiras,895653.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.01.01,Receitas Financeiras,598023.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.01.02,"Variações cambiais, líquidas",297630.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.01.03,Efeito líquido dos derivativos,0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.02,Despesas Financeiras,-3868647.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.02.01,Despesas Financeiras,-2975385.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.02.02,"Variações cambiais, líquidas",0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.06.02.03,Efeito líquido dos derivativos,-893262.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-834918.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,37026.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.08.01,Corrente,-440348.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.08.02,Diferido,477374.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.09,Resultado Líquido das Operações Continuadas,-797892.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.10,Resultado Líquido de Operações Descontinuadas,-843712.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,-843712.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.11,Lucro/Prejuízo Consolidado do Período,-1641604.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.11.01,Atribuído a Sócios da Empresa Controladora,-1723461.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.11.02,Atribuído a Sócios Não Controladores,81857.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.99,Lucro por Ação - (Reais / Ação),0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.99.01,Lucro Básico por Ação,0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.99.01.01,ON,0.1
+ITR,DRE_con,2026-04-01,2026-06-30,3.99.01.02,PN,0.1
+ITR,DRE_con,2026-04-01,2026-06-30,3.99.02,Lucro Diluído por Ação,0.0
+ITR,DRE_con,2026-04-01,2026-06-30,3.99.02.01,ON,0.1
+ITR,DRE_con,2026-04-01,2026-06-30,3.99.02.02,PN,0.1
+ITR,DRE_con,2026-04-01,2026-09-30,3.01,Receita de Venda de Bens e/ou Serviços,104974718.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.01,Receita de Venda de Bens e/ou Serviços,53515008.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-97799182.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.02,Custo dos Bens e/ou Serviços Vendidos,-50049310.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.03,Resultado Bruto,7175536.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.03,Resultado Bruto,3465698.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.04,Despesas/Receitas Operacionais,-3116157.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.04,Despesas/Receitas Operacionais,-1544390.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.04.01,Despesas com Vendas,-2065638.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.04.01,Despesas com Vendas,-1117129.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.04.02,Despesas Gerais e Administrativas,-1176342.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.04.02,Despesas Gerais e Administrativas,-537103.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.04.04,Outras Receitas Operacionais,86289.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.04.04,Outras Receitas Operacionais,86192.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.04.05,Outras Despesas Operacionais,0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.04.05,Outras Despesas Operacionais,0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.04.06,Resultado de Equivalência Patrimonial,39534.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.04.06,Resultado de Equivalência Patrimonial,23650.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,4059379.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,1921308.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06,Resultado Financeiro,-5259812.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06,Resultado Financeiro,-2286818.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.01,Receitas Financeiras,1549337.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.01,Receitas Financeiras,653684.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.01.01,Receitas Financeiras,1248480.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.01.01,Receitas Financeiras,650457.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.01.02,"Variações cambiais, líquidas",300857.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.01.02,"Variações cambiais, líquidas",3227.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.01.03,Efeito líquido dos derivativos,0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.01.03,Efeito líquido dos derivativos,0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.02,Despesas Financeiras,-6809149.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.02,Despesas Financeiras,-2940502.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.02.01,Despesas Financeiras,-5616955.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.02.01,Despesas Financeiras,-2641570.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.02.02,"Variações cambiais, líquidas",0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.02.02,"Variações cambiais, líquidas",0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.06.02.03,Efeito líquido dos derivativos,-1192194.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.06.02.03,Efeito líquido dos derivativos,-298932.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-1200433.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.07,Resultado Antes dos Tributos sobre o Lucro,-365510.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-718072.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-755098.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.08.01,Corrente,-1556117.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.08.01,Corrente,-1115769.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.08.02,Diferido,838045.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.08.02,Diferido,360671.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.09,Resultado Líquido das Operações Continuadas,-1918505.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.09,Resultado Líquido das Operações Continuadas,-1120608.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.10,Resultado Líquido de Operações Descontinuadas,-566783.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.10,Resultado Líquido de Operações Descontinuadas,276924.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,-566783.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,276924.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.11,Lucro/Prejuízo Consolidado do Período,-2485288.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.11,Lucro/Prejuízo Consolidado do Período,-843684.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.11.01,Atribuído a Sócios da Empresa Controladora,-2635649.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.11.01,Atribuído a Sócios da Empresa Controladora,-912188.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.11.02,Atribuído a Sócios Não Controladores,150361.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.11.02,Atribuído a Sócios Não Controladores,68504.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.99,Lucro por Ação - (Reais / Ação),0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.99,Lucro por Ação - (Reais / Ação),0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.99.01,Lucro Básico por Ação,0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.99.01,Lucro Básico por Ação,0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.99.01.01,ON,-0.3
+ITR,DRE_con,2026-07-01,2026-09-30,3.99.01.01,ON,-0.1
+ITR,DRE_con,2026-04-01,2026-09-30,3.99.01.02,PN,-0.3
+ITR,DRE_con,2026-07-01,2026-09-30,3.99.01.02,PN,-0.1
+ITR,DRE_con,2026-04-01,2026-09-30,3.99.02,Lucro Diluído por Ação,0.0
+ITR,DRE_con,2026-07-01,2026-09-30,3.99.02,Lucro Diluído por Ação,0.0
+ITR,DRE_con,2026-04-01,2026-09-30,3.99.02.01,ON,-0.3
+ITR,DRE_con,2026-07-01,2026-09-30,3.99.02.01,ON,-0.1
+ITR,DRE_con,2026-04-01,2026-09-30,3.99.02.02,PN,-0.3
+ITR,DRE_con,2026-07-01,2026-09-30,3.99.02.02,PN,-0.1

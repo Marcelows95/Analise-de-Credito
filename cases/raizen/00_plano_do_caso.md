@@ -1,21 +1,21 @@
 # Raízen (RE): caso-base do projeto
 
 > Base: 30/11/2026. Roteiro aplicado etapa a etapa (`docs/02_roteiro_analise.md`).
-> Modelo: `modelos/Raizen_recovery_SOTP_v1.xlsx` (gerado por `modelos/build_raizen_recovery.py`).
+> Modelo: `modelos/Raizen_modelo_integrado_v2.xlsx` (gerado por `modelos/build_raizen_modelo_integrado.py`; dados CVM em `dados/`).
 > Documentos usados: `indice_documentos.md`.
 
 ## Resumo
 | | |
 |---|---|
-| **Situação** | RE homologada em 30/07/2026 (3ª Vara de Falências e RJ de SP, proc. 4037759-13.2026.8.26.0100), adesão de 81,6%, sem impugnações. Em implementação: transação tributária celebrada (28/10), AGE (30/10), período de eleição de opções aberto (02/11), pré-pagamento de R$ 3 bi da RESA anunciado (23/11). Prazo-limite para o fechamento: 31/03/2027. |
+| **Situação** | RE homologada em 30/07/2026 (3ª Vara de Falências e RJ de SP, proc. 4037759-13.2026.8.26.0100), adesão de 81,6%, sem impugnações. Em implementação: transação tributária (28/10), AGE (30/10), eleição de opções (desde 02/11), pré-pagamento de R$ 3 bi da RESA (23/11). Prazo-limite para o closing: 31/03/2027. |
 | **Pacote (Opção A)** | Por R$ 1,00 de crédito: R$ 0,374 em títulos RSA (Distribuição) + R$ 0,176 em títulos RESA (Energia) + R$ 0,45 em units Raízen S.A. a R$ 0,25/ação |
-| **Recovery Vision (base)** | **71,7%** do crédito: RSA 42,9% + equity Raízen S.A. 18,7% + RESA 10,1% + equity Energia 0% |
-| **Recovery ponderado** | **69,7%** (pessimista 47,6% · base 71,7% · otimista 95,0% · plano cai 35%, provisório) |
-| **Polo Capital** | 75,0% (réplica no modelo: 75,1%) |
-| **Mercado (ANBIMA, nov/26)** | 53–62% do PU PAR atual; o preço por R$ de crédito depende do Anexo D (pendente) |
-| **Retorno a 58% do crédito** | MOIC 1,20x (ponderado); TIR ~25% a.a. com saída 24 meses após o closing |
-| **Preço máximo (TIR 25%, saída em 24m)** | ~59% do crédito no caso-base |
-| **Leitura preliminar** | Assimetria positiva, mas **menor que a da carta da Polo** e muito sensível a margem, dívida líquida no closing e PIK da Energia. Compra faz sentido abaixo de ~55% do crédito; acima de ~60%, o retorno fica próximo do custo de oportunidade de distressed. |
+| **Modelo** | `modelos/Raizen_modelo_integrado_v2.xlsx`: análise de balanço (CVM) + três demonstrações por entidade (FY28-35) + recovery integrado |
+| **Recovery Vision (base)** | **70,9%**: RSA 42,0% + equity Raízen S.A. 21,3% + RESA 7,6% (inclui o pré-pagamento ao par) |
+| **Recovery por cenário** | Pessimista 39,4% · Base 70,9% · Otimista 84,3% · Plano da companhia 71,6% · Plano cai 35% (provisório) → **ponderado 64,9%** |
+| **Polo Capital** | 75,0%. A diferença está na RESA: Vision 20% da face (base) e 34% (plano da companhia) contra 47% na Polo |
+| **Retorno a 58% do crédito** | MOIC de 1,22x (base) e 1,12x (ponderado); TIR de 21,6% (base) e ~17% (ponderada) com saída 24 meses após o closing |
+| **Preço máximo (TIR de 25%)** | **~54% do crédito** no caso-base |
+| **Leitura** | A RSA é money-good, desde que a Combustíveis refinancie ~R$ 20 bi em 2032-34 (alavancagem projetada de ~2,8x, plausível). A RESA depende de a Energia ser refinanciada ou vendida: a geração própria não paga os vencimentos. O equity depende de o mercado pagar 6x um EBITDA que só ~35-40% vira caixa. **Compra só abaixo de ~54% do crédito**; a 58%, o retorno base de ~22% não remunera o risco de cauda. |
 
 ---
 
@@ -43,17 +43,23 @@ O servidor da CVM corta as transferências; os PDFs vieram truncados.
 - **Governança pós-plano:** conselho com 7 membros (4 indicados pelos credores, incluindo o presidente, e 3 pela Shell); comitê de transição de credores; CRO (Lorival Luz).
   Credores com ~81,6% da Raízen S.A.; Shell e Aguassanta com ~11,1%; acionistas atuais com ~7,2%.
 
-## E4 — Financeiro histórico (RI, 2T26/27)
-| R$ mi | 1T26 | 2T26 | 1T27 | 2T27 |
-|---|---|---|---|---|
-| EBITDA aj. Distribuição | 959 | 1.357 | 3.541 | 3.618 |
-| Margem Distribuição (R$/m³) | 142 | 182 | 493 | 473 |
-| EBITDA aj. Energia (EAB) | 814 | 1.808 | 301 | 754 |
-| Dívida bruta consolidada | 63.061 | 68.612 | 68.972 | 68.871 |
-| Dívida líquida consolidada | 49.220 | 53.438 | 56.870 | 55.681 |
-| Patrimônio líquido | 16.830 | 14.419 | −10.603 | −11.537 |
+## E4 — Análise de balanço (CVM DFP/ITR, aba `Analise_Balanco`)
+| R$ bi | FY23 | FY24 | FY25 | FY26 | set/26 |
+|---|---|---|---|---|---|
+| EBITDA recorrente pré-IFRS 16 (aprox.) | 13,0 | 12,2 | 7,4 | 7,4 | 13,0 (1S anualizado) |
+| Dívida líquida | 30,3 | 31,8 | 46,1 | 60,3 | 56,8 |
+| DL/EBITDA | 2,3x | 2,6x | 6,2x | 8,2x | 4,4x |
+| Fornecedores (inclui convênios) | 21,5 | 24,0 | 21,8 | 7,7 | 5,0 |
+| Patrimônio líquido | 22,9 | 22,1 | 18,2 | −8,3 | −11,5 |
+| FCF após capex, arrendamentos e juros | −2,2 | 2,6 | −12,6 | −20,0 | 1,4 (1S anualizado) |
+| Altman Z'' | 4,6 | 4,5 | 4,6 | −1,3 | −0,4 |
 
-Composição da dívida (2T27): bonds USD/EUR (~R$ 32 bi), PPE (R$ 12 bi), CRA (R$ 7,8 bi), debêntures (R$ 7,1 bi), CPR-F (R$ 4,3 bi), term loan, ACC, BNDES.
+1. **Crise de liquidez antes de solvência:** convênios com fornecedores (risco sacado; −R$ 9,5 bi em FY26) e adiantamentos de clientes (−R$ 8,5 bi em FY25-26)
+   se desfizeram após os rebaixamentos, um aperto de ~R$ 20 bi fora da dívida bruta. Para crédito, esses passivos são dívida (mesma lição de Americanas).
+2. **Alavancagem:** a dívida líquida quase dobrou (R$ 30 bi → R$ 57 bi) enquanto o EBITDA pré-IFRS 16 caiu de ~R$ 13 bi para ~R$ 7,4 bi.
+3. **Erosão patrimonial:** impairments de R$ 12,5 bi e baixa de R$ 3,8 bi de IR diferido em FY26. Os créditos tributários (~R$ 11,6 bi) são o principal ativo não operacional.
+4. **O Z'' atrasou:** ficou em zona segura até FY25 porque o capital de giro financiado por fornecedores inflava a liquidez; só acusou distress em FY26.
+5. **Arrendamentos (IFRS 16) de ~R$ 3,5-4,2 bi/ano** ficam fora da dívida líquida: a alavancagem "pós-IFRS 16" subestima o risco.
 
 ## E5 — Estrutura de capital e credores
 - Créditos sujeitos de **R$ 65,14 bi** + intercompany de R$ 33,49 bi (tratados à parte). Mix de moedas ~60% USD / 36% BRL / 5% EUR (Polo; validar no Anexo D).
@@ -73,29 +79,36 @@ Composição da dívida (2T27): bonds USD/EUR (~R$ 32 bi), PPE (R$ 12 bi), CRA (
 - **Lock-up** de até 12 meses para credores e acionistas (blowout p. 55): o equity não é realizável no closing.
 - **Segregação** em Raízen S.A. (Distribuição) e Raízen Energia até 31/12/2027, sem garantia cruzada.
 
-## E7 — Capacidade de pagamento (blowout + ajustes)
-- **Combustíveis:** fluxo de caixa sustentável (após juros) de −R$ 0,16 bi em 26'27 e de R$ 0,7–2,5 bi/ano depois; DL/EBITDA cai de 4,8x para 2,8x em 30'31.
-  **Os vencimentos de 2032 e 2034 (R$ 14,4 e 14,7 bi) dependem de refinanciamento**, que o blowout assume como revolver a CDI + 3%. É o risco de refinanciamento da RSA.
-  O pico de margem de 26'27 reduz a DL no closing: no modelo, R$ 23,5 bi contra R$ 25,3 bi no blowout.
-- **Energia:** EBITDA de R$ 4,3–4,4 bi em 27'28–28'29 contra capex de manutenção de ~R$ 5 bi. Fluxo negativo até 28'29, coberto por caixa e desinvestimentos
-  (Argentina R$ 4,6 bi, Caarapó, Logum). Vencimentos de 2033 e 2035 também dependem de refinanciamento. **O PIK é provável.**
+## E7 — Três demonstrações projetadas e capacidade de pagamento (abas `Proj_Combustiveis` e `Proj_Energia`)
+Projeção anual FY28-35 por entidade a partir do balanço pro forma no closing (aba `Ponte_PF`), com as premissas do blowout e o cenário Vision:
+cupons dos títulos, PIK da RESA (3 anos), cash sweep (RSA acima de R$ 3,5 bi × IPCA; RESA pela tabela do Anexo I), pré-pagamento com venda de ativos,
+vencimentos de 2032-35 e refinanciamento limitado a dívida bruta/EBITDA de 3,5x (Combustíveis) e 2,5x (Energia). Os balanços fecham nos 4 cenários.
 
-## E8 — Valuation e recovery (modelo)
-| Componente | Vision | Polo | Por que difere |
+- **Balanço pro forma no closing:** dívida bruta de R$ 30,1 bi na Combustíveis (blowout: ~R$ 30,8 bi) e de R$ 13,7 bi na Energia após o pré-pagamento.
+  Caixa de R$ 8,7 bi e R$ 6,4 bi. **Dívida líquida da Raízen S.A.: R$ 21,4 bi** (Polo: ~R$ 22 bi).
+- **Combustíveis (margem de R$ 210/m³):** FCFF de R$ 2,0-2,7 bi/ano. O cash sweep de FY28 pré-paga R$ 4 bi. Os juros consomem quase todo o resto,
+  e **os vencimentos de 2032 e 2034 são refinanciados (~R$ 20 bi)**, com DL/EBITDA de ~2,8x. RSA paga integralmente; preço no teto do par.
+- **Energia (EBITDA do blowout −20%):** FCFF negativo até FY34 (capex de manutenção de R$ 4,8-6,2 bi/ano). O PIK leva a RESA de R$ 9,7 bi para R$ 13,2 bi.
+  O caixa fica negativo em FY31-32 e **R$ 18,9 bi de vencimentos não são pagos** sem refinanciamento acima de 2,5x. Sem haircut (plano da companhia),
+  paga tudo, mas depende de revolver de ~R$ 11 bi. **A RESA é um crédito de refinanciamento ou de venda da Energia, não de geração de caixa.**
+
+## E8 — Valuation e recovery (aba `Recovery`)
+| Componente | Vision (base) | Polo | Comentário |
 |---|---|---|---|
-| Títulos RSA | 42,9% | 43,0% | face com juros desde o pedido (~R$ 27,3 bi) × preço de 102% (cupom acima da taxa exigida de CDI + 2%) |
-| Equity Raízen S.A. | 18,7% | 23,7% | DL de R$ 23,5 bi no closing (Vision) contra R$ 19,3 bi no fim de 2027 (implícita na Polo); 6,0x × R$ 6,4 bi em ambos |
-| Títulos RESA | 10,1% | 8,3% | Vision inclui o pré-pagamento de R$ 3 bi ao par e a face de ~R$ 12,7 bi; PIK a 39% a.a. leva o preço a ~37% (Polo: 47%, sem PIK) |
-| Equity Energia | 0% | 0% | conservador |
-| **Total** | **71,7%** | **75,0%** | |
+| Títulos RSA | 42,0% | 43,0% | VP dos fluxos projetados, teto no par (resgatável ao par sem prêmio) |
+| Equity Raízen S.A. | 21,3% | 23,7% | R$ 6,4 bi × 6,0x − DL de R$ 21,4 bi; credores com 81,7% |
+| Títulos RESA (+ pré-pagamento) | 7,6% | 8,3% | R$ 3 bi recebidos ao par + saldo a 20% da face (PIK, yield de 39%, inadimplência no vencimento) |
+| **Total** | **70,9%** | **75,0%** | |
 
-Sensibilidade (Vision, recovery total): R$ 150/m³ e 5,0x = 53%; R$ 210/m³ e 6,0x = 72%; R$ 240/m³ e 6,5x = 83%; R$ 300/m³ e 6,0x = 92%.
+- **Qualidade do EBITDA:** o DCF da Combustíveis (FCFF FY28-35 + terminal a 6x, WACC de 14%) dá EV de R$ 26,3 bi contra R$ 38,4 bi pelo múltiplo.
+  Excluir os créditos fiscais não caixa do EBITDA de valuation (toggle em Inputs) reduz o recovery em ~12 p.p.
+- **Sensibilidade (recovery total):** R$ 150/m³ a 5,0x = 51%; R$ 210/m³ a 6,0x = 71%; R$ 240/m³ a 6,5x = 82%; R$ 300/m³ a 6,0x = 92%.
 
 ## E9 — Precificação
-- O pacote é **igual para todos os papéis**: a escolha é pelo menor preço por R$ de crédito (aba Mercado, após o Anexo D).
-- Ao preço de 58% do crédito: MOIC de 1,24x no caso-base e 1,20x ponderado; TIR ~26% (base) e ~25% (ponderada) com saída 24 meses após o closing, com carry de ~18% a.a. do pacote.
-- **Preço máximo** para TIR de 25% com saída em 24m: ~59% (base). No cenário pessimista (47,6%) a perda é de ~18% a 58%; se o plano cair (35%, provisório), a perda é de ~40%.
-- **Eleição:** Opção A (exceto lotes pequenos elegíveis à C). Prazo de eleição em curso desde 02/11/26: **risco operacional de cair na B**.
+- O pacote é igual para todos os papéis: compra-se o mais barato por R$ de crédito (aba `Mercado`, após o Anexo D).
+- A 58% do crédito: TIR de 21,6% no base e ~17% ponderada (saída 24m após o closing); perda de ~40% se o plano cair.
+- **Preço máximo para TIR de 25%: ~54% do crédito** (base). Com a cauda ponderada, o preço-teto cai para ~50%.
+- **Eleição:** Opção A, exceto lotes pequenos elegíveis à C. O prazo de eleição está em curso desde 02/11/26, com risco operacional de cair na B.
 
 ## E10 — Riscos e catalisadores
 **Riscos:** normalização mais rápida da margem (crack spread, fim da subvenção, volta da informalidade); divisão do caixa na segregação, incluindo
@@ -108,5 +121,5 @@ segregação; processo competitivo para investidor na Raízen Combustíveis (blo
 1. Receber o **Anexo D** e calcular o preço por R$ de crédito de cada debênture e CRA (aba Mercado), o que define o papel a comprar.
 2. Ler os anexos 3.2.1 e 3.2.2 (garantias, cash sweep, covenants) e os fatos de set–nov/26 (eleição, aumento de capital, pré-pagamento).
 3. Construir a cascata do cenário "plano cai" (E8) para substituir o recovery provisório de 35%.
-4. Modelo financeiro completo (M1) da Raízen Combustíveis com o business plan do blowout × caso Vision e a capacidade de refinanciar 2032/2034.
+4. Refinar a projeção da Energia: separar a Argentina do EBITDA do blowout, modelar a venda de usinas (pré-paga 75% da RESA ao par) e a inadimplência de juros.
 5. Montar o deck de comitê no formato `docs/05_entregaveis.md`.

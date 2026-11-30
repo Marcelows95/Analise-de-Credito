@@ -12,10 +12,12 @@ Os PDFs não são versionados (guardar em `referencias/privado/raizen/`). Origem
 | nov/2026 | Carta Polo Capital "Raízen: o valor do outro lado da RE" | T | E8 (referência) | SOTP 75%; sensibilidade margem × múltiplo |
 | nov/2026 | PUs ANBIMA: 7 debêntures e 9 CRAs (prints) | T/M | E0, E9 | PU PAR e PU indicativo |
 | 2026 | Índice IPE CVM (fatos relevantes e comunicados) | CVM | E1, E3 | Cronologia completa de fev a nov/26 |
+| FY23-1S27 | DFP e ITR (dados abertos CVM) → `dados/raizen_cvm_dfp_itr.csv` | CVM | E4, E7 | BP, DRE e DFC consolidados |
+| jun/2026 | Anexos do plano (55 p.): term sheets RSA/RESA (USD e BRL), Anexo I (cash sweep), reembolso Cosan/Shell, Exhibit 5.4 (segregação) | T | E6, E7, E9 | Garantias, sweep, covenants, resgate ao par, divisão 68/32 da dívida |
 | 2026 | Séries BCB: IPCA (SGS 433) e DI (SGS 12) | BCB | E9 | Acúmulo de indexadores desde o pedido |
 
 ## Pendentes
-- Anexo D do plano (créditos por título) e anexos 3.2.1 e 3.2.2 (term sheets RSA/RESA)
+- Anexo D do plano (créditos por título)
 - Fatos relevantes de 30/09, 30/10, 02/11, 06/11 e 23/11/2026: o download pela CVM veio truncado
 - PU PAR dos CRAs e termos de securitização
 - Lista de credores aderentes (Anexo A) e materiais de eleição

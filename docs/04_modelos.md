@@ -70,3 +70,14 @@ Campos: papel, emissor, setor, situação do processo, % PU, volume 90d, garanti
 - `Balance check` = 0 e check de reconciliação do fluxo do plano entre M1 e M2 (como o "Memo: diferença (deve ser zero)" da Alliança).
 - Datas em dias úteis (calendário ANBIMA); convenção 252 para CDI e pro rata para IPCA (dia útil ou mês cheio, documentar).
 - Versionamento `vN` no nome do arquivo e log de alterações na capa.
+
+---
+
+## Implementação de referência: Raízen (`cases/raizen/modelos/build_raizen_modelo_integrado.py`)
+Primeira implementação que integra M1 e M2 num só arquivo, gerado por script (reprodutível e auditável):
+1. **Histórico** a partir dos dados abertos da CVM (`ferramentas/cvm_demonstracoes.py`): abas `Hist_BP`, `Hist_DRE` e `Hist_DFC`.
+2. **Análise de balanço** (`Analise_Balanco`): EBITDA recorrente pré e pós-IFRS 16, dívida líquida, passivos que funcionam como dívida (convênios, adiantamentos, derivativos), liquidez, ciclo de caixa, qualidade dos ativos, Altman Z'' e leitura.
+3. **Ponte pro forma** (`Ponte_PF`): da dívida contábil ao balanço pós-plano por entidade.
+4. **Três demonstrações por entidade** (`Proj_*`): DRE, fluxo de caixa e balanço com checagem; cascata dos títulos (juros, PIK, vencimentos, cash sweep, pré-pagamento por venda de ativos, refinanciamento limitado por alavancagem, inadimplência).
+5. **Recovery integrado**: títulos = VP dos fluxos projetados à taxa exigida (teto no par se resgatáveis); equity = múltiplo − DL pro forma, com DCF de conferência.
+6. **Cenários do modelo completo**: o script recalcula o arquivo no LibreOffice para cada cenário e grava os resultados (aba `Cenarios`).
