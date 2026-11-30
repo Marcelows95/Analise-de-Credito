@@ -485,7 +485,7 @@ def build(template, scenario=2, snapshots=None):
                fmt=fmt, vin=(2028, 2029, 2030, 2031))
     RV.row("s_names", "Cenário", "", vals={2028: "Pessimista", 2029: "Base", 2030: "Otimista", 2031: "Plano Cia."}, fmt="@", style="grey")
     RV.blank()
-    RV.sub("Taxas exigidas para os títulos novos")
+    RV.sub("Taxas exigidas para os títulos novos | premissas Vision")
     for key, lab, v, note in [("y_rsa_usd", "RSA USD: yield exigido", 0.08, ""), ("ys_rsa_brl", "RSA BRL: spread exigido sobre CDI", 0.02, ""),
                               ("y_rsa_eur", "RSA EUR: yield exigido", 0.072, ""), ("y_resa_usd", "RESA USD: yield exigido", 0.25, ""),
                               ("y_resa_brl", "RESA BRL: yield exigido", 0.39, ""), ("y_resa_eur", "RESA EUR: yield exigido", 0.24, ""),
@@ -518,9 +518,9 @@ def build(template, scenario=2, snapshots=None):
     for key, lab, unit, v, fmt in [("a_rsa", "Títulos RSA por R$ 1,00 de crédito", "R$", 0.374, "0.000"),
                                    ("a_resa", "Títulos RESA por R$ 1,00 de crédito", "R$", 0.176, "0.000"),
                                    ("a_units", "Units Raízen S.A. por R$ 1,00 de crédito", "R$", 0.45, "0.000"),
-                                   ("w_usd", "Mix de moedas dos créditos: USD | validar no Anexo D", "%", 0.595, PCT),
-                                   ("w_brl", "Mix de moedas dos créditos: BRL", "%", 0.360, PCT),
-                                   ("w_eur", "Mix de moedas dos créditos: EUR", "%", 0.046, PCT),
+                                   ("w_usd", "Mix de moedas dos créditos: USD | Anexo D (créditos de terceiros, PTAX 03/06/26)", "%", 0.595, PCT),
+                                   ("w_brl", "Mix de moedas dos créditos: BRL | Anexo D", "%", 0.360, PCT),
+                                   ("w_eur", "Mix de moedas dos créditos: EUR | Anexo D", "%", 0.046, PCT),
                                    ("c_rsa_usd", "Cupom RSA USD (Anexo II)", "% a.a.", 0.085, PCT2),
                                    ("s_rsa_brl", "Cupom RSA BRL: spread sobre CDI (Anexo III)", "% a.a.", 0.0275, PCT2),
                                    ("c_rsa_eur", "Cupom RSA EUR (cl. 3.2.1.5)", "% a.a.", 0.0765, PCT2),
@@ -1054,7 +1054,7 @@ def build(template, scenario=2, snapshots=None):
                           ("r_en", "Equity Raízen Energia", "en_cred")]:
         RV.row(key, lab, "%", d=lambda ref=ref: f"=D{RV(ref)}/{D_('claims')}", dfmt=PCT)
     RV.row("rec", "Recovery total", "%", d=lambda: f"=SUM(D{RV('r_rsa')}:D{RV('r_en')})", dfmt=PCT, style="bold")
-    RV.row("polo", "Memo: Polo Capital (carta nov/26)", "%", d=0.75, dfmt=PCT)
+    RV.row("polo", "Memo: referência de mercado | carta Polo Capital (nov/26), não é fonte", "%", d=0.75, dfmt=PCT)
     RV.blank()
     RV.sub("Retorno ao preço de compra")
     RV.row("moic", "MOIC no closing", "x", d=lambda: f"=D{RV('rec')}/$D${RV('price')}", dfmt=MULT)
@@ -1114,7 +1114,7 @@ def build(template, scenario=2, snapshots=None):
                fmt=NUM2, vin=(2028,))
     RV.note("Preencher a coluna G com o crédito por título na data do pedido (Anexo D). O PU PAR atual da ANBIMA não serve de denominador (cl. 2.2).")
     RV.blank()
-    RV.sec("Réplica da carta da Polo Capital (nov/26)")
+    RV.sec("Referência de mercado: réplica da carta da Polo Capital (nov/26), só para comparação")
     RV.row("p1", "Títulos Distribuição (R$ 28,3 bi) + Energia (47% × R$ 11,5 bi) + 81,8% × equity de R$ 19,1 bi, sobre R$ 65,7 bi", "%",
            d="=(28300+0.47*11500+0.818*19100)/65700", dfmt=PCT)
     RV.row("p2", "Dívida líquida implícita na Polo (6,0x × R$ 6,4 bi − R$ 19,1 bi)", "R$ mm", d="=6*6400-19100")

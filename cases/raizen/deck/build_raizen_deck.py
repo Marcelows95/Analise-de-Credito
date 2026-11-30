@@ -590,14 +590,14 @@ def build(template, fin, px, scen_json, out):
     # ------------------------------------------------------------------ 10. setor
     s = dk.prep(next(it), "Setor",
                 "A margem da Distribuição triplicou com crack spread e combate à informalidade; o caso Vision normaliza para R$ 210/m³",
-                "Fontes | RI Raízen (margem EBITDA ajustada por m³); carta Polo Capital (média 2019-25); blowout mai/26 (participação de mercado e informalidade).")
-    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["Média 2019-25", "1T26", "2T26", "1T27", "2T27", "Vision (normalizada)"],
-             [("Margem EBITDA ajustada (R$/m³)", (143, 142, 182, 493, 473, 210))], 0.53, 1.5, 6.6, 3.6,
+                "Fontes | RI Raízen (margem EBITDA ajustada por m³); blowout mai/26 (margem do mercado 20/21-24/25, informalidade e plano da companhia).")
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["Mercado 20/21-24/25 (média)", "1T26", "2T26", "1T27", "2T27", "Vision (normalizada)"],
+             [("Margem EBITDA ajustada (R$/m³)", (140, 142, 182, 493, 473, 210))], 0.53, 1.5, 6.6, 3.6,
              title="Distribuição | margem EBITDA ajustada (R$/m³)", legend=False)
     dk.card(s, 7.35, 1.55, 5.45, 2.45, "Distribuição de combustíveis", [
-        "Três maiores com ~59% do mercado; ~20% do volume ainda com players irregulares (blowout).",
+        "Margem EBITDA do mercado de R$ 96/m³ (20/21) a R$ 178/m³ (24/25); ~20% do volume ainda com agentes irregulares (blowout).",
         "Crack spread alto e subvenção do diesel nacional elevaram as margens; o ciclo deve normalizar.",
-        "Pares (Vibra, Ultrapar) captam a CDI + 0,7%.",
+        "Normalização Vision em R$ 210/m³, em linha com o plano da companhia para 2028E (R$ 206/m³).",
     ], size=10)
     dk.card(s, 7.35, 4.15, 5.45, 2.45, "Etanol, açúcar e bioenergia", [
         "Preço médio do açúcar próprio caiu 23% a/a no 1S26/27 (R$ 1.921/t).",
@@ -620,7 +620,7 @@ def build(template, fin, px, scen_json, out):
              6.75, 1.5, 6.1, 3.4, title="EBITDA Raízen Energia | R$ bi", fmt='#,##0.0', colors=[NAVY, RGBColor(0xA9, 0xC4, 0xE0)])
     rows = [["Premissa", "Vision (base)", "Fonte"],
             ["Volume Distribuição", "+2% a.a. sobre 29,6 mi m³ (2027E)", "RI 1S26/27 × 2"],
-            ["Margem Distribuição", "R$ 210/m³ (2028E+); R$ 230/m³ no 2S26/27", "Polo; blowout out/26"],
+            ["Margem Distribuição", "R$ 210/m³ (2028E+); R$ 230/m³ no 2S26/27", "Premissa Vision; blowout mai/26 e out/26"],
             ["Créditos fiscais não caixa / G&A / capex", "Plano da companhia", "Blowout mai/26"],
             ["EBITDA Energia", "Plano da companhia −20%", "Premissa Vision"],
             ["CDI / IPCA", "Curvas de mercado (DI futuro, ETTJ ANBIMA)", "Aba Macro"]]
@@ -685,10 +685,10 @@ def build(template, fin, px, scen_json, out):
 
     # ------------------------------------------------------------------ 15. recovery
     s = dk.prep(next(it), "Recovery | soma das partes da Opção A",
-                "Caso-base de 70,8% do crédito (Polo: 75,0%); a diferença está na RESA, que a Vision marca com inadimplência no vencimento",
-                "Fontes | Financial model v1, aba Recovery; carta Polo Capital (nov/26).")
+                "Caso-base de 70,8% do crédito; a referência de mercado (Polo, 75,0%) fica acima pela RESA, que a Vision marca com inadimplência no vencimento",
+                "Fonte | Financial model v1, aba Recovery. Referência de mercado (só comparação): carta Polo Capital (nov/26).")
     comps = [("Títulos RSA", rec(60), 0.430), ("Equity Raízen S.A.", rec(61), 0.237), ("Títulos RESA", rec(62), 0.083)]
-    ch = dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, ["Vision (base)", "Polo Capital"],
+    ch = dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, ["Vision (base)", "Ref. de mercado (Polo)"],
                   [(n, (v * 100, p * 100)) for n, v, p in comps], 0.53, 1.5, 5.2, 4.6, title="Recovery por componente | % do crédito",
                   fmt='0.0', label_pos=XL_LABEL_POSITION.CENTER, colors=[NAVY, MID, RGBColor(0xA9, 0xC4, 0xE0)], gap=80, overlap=100)
     ch.chart.plots[0].data_labels.font.color.rgb = WHITE
@@ -734,7 +734,7 @@ def build(template, fin, px, scen_json, out):
     # ------------------------------------------------------------------ 17. riscos
     s = dk.prep(next(it), "Riscos e mitigantes",
                 "Os riscos dominantes são de refinanciamento e de valor do equity, não de cumprimento do plano",
-                "Fontes | Financial model v1; Plano de RE e anexos; carta Polo Capital.")
+                "Fontes | Financial model v1; Plano de RE e anexos.")
     rows = [["Risco", "Impacto", "Mitigante / monitoramento"],
             ["Normalização mais rápida da margem da Distribuição", "R$ 150/m³ a 5,0x: recovery de 51%", "Preço-teto com cauda ponderada; margem trimestral por m³"],
             ["Refinanciamento de 2032-34 (RSA) e 2033-35 (RESA)", "RSA: ~R$ 23 bi; RESA: R$ 20 bi não pagos no base", "Cash sweep e dividendos travados; saída antes dos vencimentos"],
@@ -822,9 +822,9 @@ def build(template, fin, px, scen_json, out):
             st.append("t" if lab in ("Total do ativo", "Patrimônio líquido consolidado") else "n")
     dk.table(s, rows, 0.53, 1.5, [4.6, 1.3, 1.3, 1.3, 1.3, 1.3], rowh=0.33, size=10, styles=st)
 
-    s = dk.prep(next(it), "Réplica e reconciliação com a Polo Capital",
-                "Mesma estrutura de soma das partes; diferenças explicadas por premissas", "Fontes | Carta Polo Capital (nov/26); financial model v1.")
-    rows = [["Componente", "Polo", "Vision", "Por que difere"],
+    s = dk.prep(next(it), "Referência de mercado | Polo Capital",
+                "Comparação com o que o mercado pratica; nenhum número do modelo vem da carta", "Fontes | Financial model v1. Referência de mercado: carta Polo Capital (nov/26).")
+    rows = [["Componente", "Ref. Polo", "Vision", "Por que difere"],
             ["Títulos RSA", "43,0%", br(rec(60), 1, pct=True), "Face com juros desde o pedido; teto no par (resgatável sem prêmio)"],
             ["Equity Raízen S.A.", "23,7%", br(rec(61), 1, pct=True), "Dívida líquida de R$ 21,4 bi no closing × R$ 19,3 bi no fim de 2027"],
             ["Títulos RESA", "8,3%", br(rec(62), 1, pct=True), "Pré-pagamento ao par + PIK; inadimplência no vencimento no caso-base"],
@@ -839,7 +839,7 @@ def build(template, fin, px, scen_json, out):
         "Financial model v1 (padrão Oncoclínicas/Alliança): histórico CVM 2023A-2026A, safra 26/27 e closing pro forma, projeção 2028E-2035E por entidade com cascata dos títulos, cash sweep, PIK e refinanciamento.",
         "Recovery: títulos pelo valor presente dos fluxos projetados às taxas exigidas (RSA: CDI + 2%; RESA: 39% a.a.), teto no par; equity pelo múltiplo de 6,0x com DCF de conferência.",
         "Precificação Opção A v1 (padrão CRI Itaú): fluxo mensal por série, saída pelo retorno do comprador e retorno até o vencimento.",
-        "Documentos: Plano de RE e anexos (05/06/2026), sentença (30/07/2026), blowout (mai/26 e out/26), RI 2T26/27, fatos relevantes (CVM), ANBIMA, BCB, carta Polo Capital.",
+        "Documentos: Plano de RE e anexos (05/06/2026), sentença (30/07/2026), blowout (mai/26 e out/26), RI 2T26/27, fatos relevantes (CVM), ANBIMA, BCB. Cartas de gestoras (ex.: Polo Capital) só como referência de mercado, nunca como fonte.",
     ], 0.53, 1.6, 12.2, 4.5, 12)
     prs.save(out)
     return out

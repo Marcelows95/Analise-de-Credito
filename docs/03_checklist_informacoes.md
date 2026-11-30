@@ -4,6 +4,10 @@ Legenda de origem: **[P]** pública, coletada pelo agente (RI, CVM, B3, ANBIMA);
 **[M]** mercado ou terceiros (corretoras, plataformas de preço, agente fiduciário); **[I]** interno (premissas e mandato do fundo).
 Prioridade: ★★★ indispensável · ★★ importante · ★ desejável.
 
+> **Regra de fonte:** dados e premissas vêm sempre de fonte primária (plano e anexos, autos, CVM/RI, ANBIMA, BCB, ANP) ou de premissa
+> própria da Vision, identificada como tal. Cartas e relatórios de outras gestoras e de research servem **só como referência do que o
+> mercado pratica** (comparação de recovery, taxas e múltiplos), nunca como fonte de um número do modelo ou do deck.
+
 ## 1. Companhia (RI / CVM)
 | Item | Origem | Prior. | Uso |
 |---|---|---|---|

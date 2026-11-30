@@ -13,7 +13,7 @@
 | **Pacote (Opção A)** | Por R$ 1,00 de crédito: R$ 0,374 em títulos RSA (Distribuição) + R$ 0,176 em títulos RESA (Energia) + R$ 0,45 em units Raízen S.A. a R$ 0,25/ação |
 | **Recovery Vision (base)** | **70,8%**: RSA 41,8% + equity Raízen S.A. 21,0% + RESA 8,0% (inclui o pré-pagamento ao par) |
 | **Recovery por cenário** | Pessimista 40,2% · Base 70,8% · Otimista 84,3% · Plano da companhia 72,0% · Plano cai 35% (provisório) → **ponderado 65,0%** |
-| **Polo Capital** | 75,0% (réplica: 75,1%). A diferença está na RESA: 23% da face no base e 37% no plano da companhia, contra 47% na Polo |
+| **Referência de mercado (Polo Capital)** | 75,0% (réplica: 75,1%). Só comparação, nunca fonte de premissa ou dado. A diferença está na RESA: 23% da face no base e 37% no plano da companhia, contra 47% na Polo |
 | **Retorno a 58% do crédito** | MOIC de 1,22x (base) e 1,12x (ponderado); TIR de 21,9% (base) e 17,6% (ponderada) com saída 24 meses após o closing |
 | **Preço máximo (TIR de 25%)** | **~55% do crédito** no caso-base; ~50% com a ponderação dos cenários |
 | **Leitura** | A RSA recebe tudo, mas por refinanciamento: com o CDI da curva (~14%), o FCFF da Distribuição não cobre nem os juros, e os vencimentos de 2032-34 exigem ~R$ 23 bi novos. A RESA depende de refinanciamento ou venda da Energia. O equity depende do múltiplo: o DCF dá EV de R$ 16,6 bi contra R$ 38,1 bi a 6x. **Compra só abaixo de ~55% do crédito.** |
@@ -27,13 +27,14 @@
 
 ## E1 — Coleta ✅ (com pendências)
 Plano (corpo, 133 p.), sentença, blowout de mai/26 e out/26, planilha de fundamentos do RI (2T26/27), índice IPE da CVM,
-PUs ANBIMA, carta da Polo. **Faltam:** Anexo D (créditos por título), anexos 3.2.1/3.2.2 (term sheets) e os fatos relevantes de set–nov/26.
+PUs ANBIMA, anexos do plano (term sheets) e plano completo com o Anexo D. Carta da Polo apenas como referência de mercado. **Faltam:** quantidade em circulação por papel e os fatos relevantes de set–nov/26.
 O servidor da CVM corta as transferências; os PDFs vieram truncados.
 
 ## E2 — Setor
-- **Distribuição:** oligopólio (as 3 maiores com ~59% do mercado), margem cíclica. Hoje no pico: R$ 483/m³ no 1S26/27 contra
-  R$ 163/m³ um ano antes e média de R$ 143/m³ em 2019–25. Os motores são o crack spread, com diesel importado e subvenção, e o combate à informalidade
-  (blowout: ~20% do mercado irregular; as 3 maiores podem absorver ~3 p.p. cada). Pares Vibra e Ultrapar captam a CDI + 0,7%.
+- **Distribuição:** oligopólio, margem cíclica. Hoje no pico: R$ 483/m³ no 1S26/27 contra R$ 163/m³ um ano antes (RI). A margem EBITDA do mercado foi
+  de R$ 96/m³ (20/21) a R$ 178/m³ (24/25), média de ~R$ 140/m³ (blowout mai/26). Os motores são o crack spread, com diesel importado e subvenção, e o combate
+  à informalidade (blowout: ~20% do mercado irregular). **Normalização Vision: R$ 210/m³**, em linha com o plano da companhia para 2028E (R$ 206/m³, blowout p. 56).
+  *A levantar de fonte primária:* participação de mercado (ANP) e spreads de Vibra e Ultrapar no secundário (ANBIMA).
 - **Açúcar e etanol:** ciclo desfavorável. Preço médio do açúcar próprio caiu 23% a/a (R$ 1.921/t no 1S); há excedente de etanol de milho.
   Capex de manutenção alto e rígido (plantio e tratos).
 
@@ -63,7 +64,7 @@ O servidor da CVM corta as transferências; os PDFs vieram truncados.
 5. **Arrendamentos (IFRS 16) de ~R$ 3,5-4,2 bi/ano** ficam fora da dívida líquida: a alavancagem "pós-IFRS 16" subestima o risco.
 
 ## E5 — Estrutura de capital e credores
-- Créditos sujeitos de **R$ 65,14 bi** + intercompany de R$ 33,49 bi (tratados à parte). Mix de moedas ~60% USD / 36% BRL / 5% EUR (Polo; validar no Anexo D).
+- Créditos sujeitos de **R$ 65,14 bi** + intercompany de R$ 33,49 bi (tratados à parte). Mix de moedas 59,5% USD / 36,0% BRL / 4,6% EUR (Anexo D, créditos de terceiros de R$ 64,7 bi à PTAX de 03/06/26).
 - **Fora do plano:** ACCs, FINEM/BNDES, derivativos e a transação tributária (R$ 2,5 bi em caixa). No blowout, dívida não sujeita de ~R$ 2,8 bi (Combustíveis) e ~R$ 4,0 bi (Energia).
 - **Pós-closing (blowout, mar/27E):** Combustíveis com dívida bruta de ~R$ 30,8 bi e DL/EBITDA de 4,8x; Energia com ~R$ 17,0 bi e 2,2x (antes da venda da Argentina).
 - **CRAs:** o crédito sujeito é o lastro contra a Raízen Energia. Verificar despesas e fundo de reserva do patrimônio separado e o repasse integral do pacote pela securitizadora.
@@ -87,7 +88,7 @@ pro forma no closing; projeção 2028E-2035E. Inclui cupons, PIK da RESA, cash s
 ativos, vencimentos de 2032-35 e refinanciamento limitado a dívida bruta/EBITDA de 3,5x (Raízen S.A.) e 2,5x (Raízen Energia). CDI e IPCA da aba Macro.
 Balanço e caixa fecham em todos os anos e cenários.
 
-- **Closing:** dívida líquida da Raízen S.A. de **R$ 21,4 bi** (Polo: ~R$ 22 bi). Caixa de R$ 8,7 bi (RSA) e R$ 6,4 bi (Energia).
+- **Closing:** dívida líquida da Raízen S.A. de **R$ 21,4 bi** (referência de mercado, Polo: ~R$ 22 bi). Caixa de R$ 8,7 bi (RSA) e R$ 6,4 bi (Energia).
 - **Raízen S.A. (margem de R$ 210/m³):** FCFF de R$ 1,9-2,6 bi/ano (conversão de 27-41% do EBITDA). O cash sweep de 2028E pré-paga ~R$ 3,9 bi.
   Com o CDI da curva (~14%), **o FCFF não cobre os juros dos títulos** (cobertura de 0,7-1,0x antes dos vencimentos). Os vencimentos de 2032 e 2034 exigem
   **~R$ 23 bi de refinanciamento**, com DL/EBITDA de ~3,0-3,2x. A RSA é paga, mas é crédito de refinanciamento.
@@ -95,7 +96,7 @@ Balanço e caixa fecham em todos os anos e cenários.
   **R$ 20,3 bi de vencimentos não são pagos** sem refinanciamento acima de 2,5x. No plano da companhia (sem haircut) paga tudo, com refinanciamento de ~R$ 11 bi.
 
 ## E8 — Valuation e recovery (abas `DCF` e `Recovery`)
-| Componente | Vision (base) | Polo | Comentário |
+| Componente | Vision (base) | Ref. de mercado (Polo) | Comentário |
 |---|---|---|---|
 | Títulos RSA | 41,8% | 43,0% | VP dos fluxos projetados, teto no par (resgatáveis ao par sem prêmio) |
 | Equity Raízen S.A. | 21,0% | 23,7% | R$ 6,35 bi × 6,0x − DL de R$ 21,4 bi; credores com 81,6% |
