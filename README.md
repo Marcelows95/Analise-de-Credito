@@ -1,0 +1,27 @@
+# Análise de Crédito Distressed: CRIs, CRAs e Debêntures
+
+Base metodológica e, em seguida, sistema (agente) de análise de crédito para **aquisição de créditos estressados no mercado secundário**
+de companhias abertas brasileiras em RJ, RE ou pré-reestruturação.
+
+**Abordagem:** top-down (setor → companhia → capacidade de pagamento → estrutura e processo → instrumento) e precificação do papel por
+(1) **recovery esperado em cenário de estresse** e (2) **novas condições do plano de recuperação**, com o modelo de precificação da Oncoclínicas como base.
+
+## Documentos
+| Arquivo | Conteúdo |
+|---|---|
+| [`docs/01_arcabouco_teorico.md`](docs/01_arcabouco_teorico.md) | Teoria: distressed, top-down, previsão de default (Z'', Merton), Lei 11.101/14.112, CRI/CRA/debêntures, valuation em distress, waterfall, fulcrum, recovery, precificação, bibliografia |
+| [`docs/02_roteiro_analise.md`](docs/02_roteiro_analise.md) | Passo a passo E0–E12 com objetivo, entradas, análises, saídas e gates |
+| [`docs/03_checklist_informacoes.md`](docs/03_checklist_informacoes.md) | O que coletar (público × autos via OAB × mercado × interno) e como enviar PDFs |
+| [`docs/04_modelos.md`](docs/04_modelos.md) | Especificação do modelo financeiro (M1), do modelo de precificação (M2) e da triagem (M3) |
+| [`docs/05_entregaveis.md`](docs/05_entregaveis.md) | Estrutura do deck de comitê, memo, ficha de triagem e monitoramento |
+| [`docs/06_licoes_dos_casos.md`](docs/06_licoes_dos_casos.md) | Oncoclínicas, Alliança, Raízen (Polo): o que cada caso ensina |
+| [`cases/americanas/00_plano_do_caso.md`](cases/americanas/00_plano_do_caso.md) | Caso-base: fatos, backtest por data de decisão, pedido de documentos |
+
+## Material confidencial
+Decks, modelos, cartas e PDFs dos autos **não** são versionados. Use `referencias/privado/` (ignorado pelo git).
+
+## Roadmap
+1. ✅ Roteiro, arcabouço teórico, especificação de modelos e entregáveis (este commit).
+2. ⏳ Caso Americanas: coleta de dados → E2–E10 → modelos M1/M2 → backtest D1–D6.
+3. ⏳ Calibrar o roteiro com o backtest e com novos casos.
+4. ⏳ Desenhar o agente: um módulo por etapa, com contratos de entrada e saída, gates com aprovação humana e geração automática de modelos e deck.
