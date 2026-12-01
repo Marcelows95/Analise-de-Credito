@@ -54,6 +54,23 @@
   `dados/americanas_releases.csv` (536 valores com página) e `dados/americanas_releases_conflitos.csv` (53 conflitos entre versões; vale o mais recente).
   Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
 
+## Modelo v2: premissas e projeções da DRE (01/12/2026)
+- **Arquivo:** `modelos/Vision_Brazil_-_Americanas_modelo_v2.xlsx`, gerado por `modelos/build_premissas_dre.py`.
+  - Parte da base ajustada pelo usuário (`modelos/base/Americanas_3_demonstracoes_ajustado.xlsx`) e cria por cima dela a seção de premissas.
+  - A dinâmica segue o modelo da Oncoclínicas: linha de valor seguida da linha de premissa; histórico calculado; projeção em azul com fundo amarelo.
+- **Breakdown da Americanas:**
+  - receita bruta por canal (físico, O2O, 3P, outros) × (1 + IPCA) × (1 + crescimento real);
+  - tributos sobre vendas em % da receita bruta, chegando à receita líquida;
+  - CMV pela margem bruta;
+  - SG&A por natureza: pessoal e outras com IPCA mais crescimento real; despesas comerciais e D&A em % da receita; repartição em vendas e G&A;
+  - financeiro por natureza sobre saldos de referência;
+  - IR com compensação de prejuízo fiscal (alíquota efetiva de 23,8%).
+- **Dados das notas explicativas:** `dados/americanas_notas_dre.csv`. Os checks históricos contra a DRE dão zero.
+- **Pendências:**
+  - notas de 2024 e 2025 no perímetro reapresentado (falta o PDF da DFP 2025);
+  - premissas de crescimento por canal a calibrar;
+  - projeção do balanço (capital de giro, capex e D&A, dívida) para substituir os saldos de referência provisórios.
+
 ## Base histórica em três demonstrações (refeita do zero em 01/12/2026)
 - **Arquivo:** `modelos/Americanas_historico_3_demonstracoes.xlsx`. É gerado por `modelos/build_historico_3s.py` a partir de `dados/americanas_3s_bruto.csv`,
   que por sua vez sai de `dados/extrair_3s.py`.

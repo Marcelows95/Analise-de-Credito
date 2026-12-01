@@ -1,0 +1,109 @@
+item,periodo,valor_rs_mm,fonte,data_doc
+rb_bruta,2021,27797.6,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+rb_bruta,2022,33521,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+rb_bruta,2023,18894,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+rb_bruta,1T26,4122,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+rb_bruta,2T26,4500,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+rb_bruta,3T26,4016,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+devol,2021,-1303.7,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+devol,2022,-2672,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+devol,2023,-1821,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+devol,1T26,-441,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+devol,2T26,-550,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+devol,3T26,-487,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+trib,2021,-3972.8,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+trib,2022,-5028,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+trib,2023,-2314,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+trib,1T26,-593,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+trib,2T26,-648,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+trib,3T26,-563,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+pessoal,2021,-1550.7,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+pessoal,2022,-3150,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+pessoal,2023,-2433,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+pessoal,1T26,-452,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+pessoal,2T26,-424,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+pessoal,3T26,-420,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+comerciais,2021,-3112.0,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+comerciais,2022,-3308,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+comerciais,2023,-2114,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+comerciais,1T26,-282,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+comerciais,2T26,-246,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+comerciais,3T26,-242,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+outras_desp,2021,-696.4,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+outras_desp,2022,-1000,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+outras_desp,2023,-1096,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+outras_desp,1T26,-117,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+outras_desp,2T26,-102,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+outras_desp,3T26,-92,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+da_nat,2021,-1087.1,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+da_nat,2022,-1648,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+da_nat,2023,-1347,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+da_nat,1T26,-190,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+da_nat,2T26,-185,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+da_nat,3T26,-183,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+rf_tvm,2021,445.2,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+rf_tvm,2022,587,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+rf_tvm,2023,1178,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+rf_tvm,1T26,17,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+rf_tvm,2T26,13,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+rf_tvm,3T26,23,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+rf_desc,2021,668.3,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+rf_desc,2022,60,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+rf_desc,2023,23,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+rf_desc,1T26,90,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+rf_desc,2T26,92,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+rf_desc,3T26,44,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+rf_outras,2021,89.3,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+rf_outras,2022,147,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+rf_outras,2023,97,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+rf_outras,1T26,16,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+rf_outras,2T26,10,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+rf_outras,3T26,6,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+df_juros,2021,-1997.9,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+df_juros,2022,-4812,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+df_juros,2023,-3341,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+df_juros,1T26,-93,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+df_juros,2T26,-103,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+df_juros,3T26,-105,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+df_arr,2021,-572.9,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+df_arr,2022,-703,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+df_arr,2023,-634,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+df_arr,1T26,-111,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+df_arr,2T26,-109,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+df_arr,3T26,-107,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+df_outras,2021,-214.2,"DFP 2022 (PDF), notas 28, 30 e 31",2023-11-16
+df_outras,2022,-520,"DFP 2023 (PDF), notas 27, 29 e 30",2024-08-05
+df_outras,2023,-239,"DFP 2024 (PDF), notas 25, 27 e 28",2025-03-27
+df_outras,1T26,-50,"ITR 1T26 (PDF), notas 22, 24 e 25",2026-05-14
+df_outras,2T26,-104,"ITR 2T26 (PDF), notas 22, 24 e 25 (3 meses)",2026-08-13
+df_outras,3T26,-51,"ITR 3T26 (PDF), notas 24, 26 e 27 (3 meses)",2026-11-12
+rb_fis,1T25,2866,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_fis,2T25,3847,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_fis,3T25,3052,"Release 3T26 (nov/26), Resumo Financeiro",
+rb_fis,1T26,3339,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_fis,2T26,3587,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_fis,3T26,3153,"Release 3T26 (nov/26), Resumo Financeiro",
+rb_o2o,1T25,94,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_o2o,2T25,99,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_o2o,3T25,81,"Release 3T26 (nov/26), Resumo Financeiro",
+rb_o2o,1T26,146,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_o2o,2T26,191,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_o2o,3T26,157,"Release 3T26 (nov/26), Resumo Financeiro",
+rb_3p,1T25,35,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_3p,2T25,16,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_3p,3T25,16,"Release 3T26 (nov/26), Resumo Financeiro",
+rb_3p,1T26,10,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_3p,2T26,13,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_3p,3T26,13,"Release 3T26 (nov/26), Resumo Financeiro",
+rb_out,1T25,78,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_out,2T25,49,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_out,3T25,71,"Release 3T26 (nov/26), Resumo Financeiro",
+rb_out,1T26,187,"Release 1T26 (mai/26), Resumo Financeiro",
+rb_out,2T26,159,"Release 2T26 (ago/26), Resumo Financeiro",
+rb_out,3T26,207,"Release 3T26 (nov/26), Resumo Financeiro",
+rl_comp,1T25,2568,"ITR 1T26 (PDF), DRE comparativa",
+rl_comp,2T25,3358,"ITR 2T26 (PDF), DRE comparativa",
+rl_comp,3T25,2690,"ITR 3T26 (PDF), DRE comparativa",
+rl_comp,4T25,3689,DFP 2025 (CVM) 12.305 − 9M25 do ITR 3T26 (PDF) 8.616,
+lb_comp,9M25,2430,"ITR 3T26 (PDF), DRE comparativa 9M25",
+lb_comp,4T25,894,DFP 2025 (CVM) 3.324 − 9M25 2.430,
