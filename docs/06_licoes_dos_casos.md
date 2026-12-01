@@ -18,8 +18,8 @@
   É o caso típico de "RJ 2" e o recovery deve ser ancorado no estresse; (2) dívida **fora do plano** (debêntures Cura, dívida residual) consome o caixa antes do credor do plano;
   (3) caixa livre ≠ caixa total (R$ 17,1 mi livres de R$ 116,7 mi); (4) VT/EV > 100% é sinal de alerta.
 
-## Raízen (RE, nov/26): **caso-base do projeto** e modelo-base de SOTP do recovery
-Análise completa em `cases/raizen/00_plano_do_caso.md`. A seguir, a leitura da carta da Polo Capital.
+## Raízen (RE, nov/26): **primeiro caso do projeto** (em pausa) e modelo-base do modelo integrado
+Análise completa em `cases/raizen/00_plano_do_caso.md`. A seguir, a leitura da carta da Polo Capital (só referência de mercado, nunca fonte).
 - **Situação:** RE homologada em 30/07/26, adesão de 81,6% sobre R$ 65,7 bi; closing previsto até 31/03/27; cisão em Raízen S.A. (Distribuição) e Raízen Energia (açúcar e etanol), sem garantia cruzada.
 - **Troca:** por R$ 1,00 de face → R$ 0,374 dívida nova da Distribuição + R$ 0,176 dívida nova da Energia + R$ 0,45 em ações (units Raízen S.A. + ações Energia).
   Credores ficam com 81,8% da Raízen S.A.; Shell/Aguassanta aportam até R$ 4,0 bi.
@@ -33,7 +33,7 @@ Análise completa em `cases/raizen/00_plano_do_caso.md`. A seguir, a leitura da 
 - **Lições:** (1) quando o plano entrega **vários instrumentos**, precifique cada um com taxa e método próprios e some; (2) **normalizar margem de pico**;
   (3) sensibilidade margem × múltiplo; (4) explicitar as **opcionalidades** (upside risks) sem colocá-las no caso-base; (5) eventos (transação tributária, pré-pagamento) reprecificam a tese.
 
-## Americanas (RJ, 2023–26): **próximo caso (backtest)**
+## Americanas (RJ, 2023–26): **caso em andamento (backtest)**
 Ver `cases/americanas/00_plano_do_caso.md`. Por ter desfecho conhecido, permite **backtest** do roteiro em cada data de decisão.
 
 ### Lições adicionais tiradas da Raízen (análise Vision)
@@ -43,3 +43,16 @@ Ver `cases/americanas/00_plano_do_caso.md`. Por ter desfecho conhecido, permite 
 4. **Opção padrão punitiva** (B: 20% em 2047) torna a eleição dentro do prazo um risco operacional crítico.
 5. **Opção de caixa com teto** (C: 75%, até R$ 9.750) pode ser arbitragem para lotes pequenos.
 6. **Caixa na segregação:** quem financia pagamentos pré-cisão (ex.: pré-pagamento da RESA) move valor entre os instrumentos do mesmo credor.
+
+### Lições de processo e dados (Raízen, dez/26)
+7. **Negociabilidade antes de tudo:** o plano autorizou a B3 a bloquear debêntures e CRAs por 120 dias a partir de 2 dias úteis antes do fim da eleição
+   (cl. 4.2.2 e 4.2.5). A compra modelada para 30/11/26 deixou de ser executável pela B3; sobram a cessão privada (cl. 11.7.2, sem anuência após a
+   homologação, mas sem registro na B3 durante o bloqueio) e os instrumentos novos após o closing (livremente negociáveis; units com lock-up de 12 meses).
+   Por isso o caso foi pausado. Virou gate da E0.
+8. **Série histórica do RI como base:** três versões de planilha (FY24/25, FY25/26, 2T27) deram 317 divergências; a mais recente reapresentou 1T26-2T26
+   sem a Argentina (descontinuada) e realocou despesas corporativas aos segmentos. Regra: vale a planilha do trimestre mais recente; base ex-descontinuadas.
+9. **Plano da companhia só como sanity check:** com premissas do histórico, o EBITDA 26/27 bateu com o blowout (R$ 13,04 × 13,1 bi), mas o caixa no closing
+   ficou R$ 2,9 bi abaixo e a EAB ~40% abaixo do plano no longo prazo. Itens como créditos fiscais não caixa caíram à metade (R$ 0,8 × 1,6 bi/ano).
+10. **Autofinanciamento por segmento:** a EAB não cobriu o próprio capex em FY24-FY26; com segregação sem garantia cruzada, o credor dessa entidade
+    (RESA) recebe pouco além do pré-pagamento em todos os cenários.
+11. **Modelar inadimplência de juros**, não só de principal: sem isso o caixa fica negativo sem consequência e o título parece pagar o que não paga.

@@ -84,7 +84,10 @@ Uma única aba de cálculo, linear e vertical, da companhia ao papel — cada bl
 9. **Valuation e recovery:** VP dos títulos às taxas exigidas (teto no par), equity por múltiplo, DCF de conferência, cenários rodados pelo script e sensibilidades.
 10. **Precificação do papel:** tabela ANBIMA × Anexo D, fluxo do papel por R$ 100 de crédito derivado da cascata, Cenário II (venda na saída) e Cenário I (até o vencimento),
     TIR (XIRR), MOIC, preço máximo para a TIR-alvo (XNPV) e TIR × preço.
-Colunas: histórico anual (CVM), semestres com quebra por segmento (RI), ano do evento e projeção. Abas de suporte só com dados brutos (RI, CVM).
+Colunas: histórico anual e semestral por segmento (série trimestral do RI), ano do evento e projeção.
+**Camada de dados:** aba `Dados RI` com a série trimestral resolvida (extrator `extrair_series_ri.py` + resolvedor `ri_series.py`: mapeamento de linhas
+equivalentes entre versões das planilhas, regra "trimestre mais recente vence", base ex-descontinuadas), aba `Conflitos RI` com todas as divergências e
+aba `Dados CVM` para conciliação e Z''. Projeção calibrada no histórico; plano da companhia só em sanity check e cenário.
 
 ## Implementação v1: Raízen (`cases/raizen/modelos/build_raizen_financial_model.py`, substituída pela estrutura integrada)
 O modelo é **gerado a partir do template Alliança v7** (abas de mercado e formatação preservadas) e segue o padrão Vision:

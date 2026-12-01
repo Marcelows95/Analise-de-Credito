@@ -10,7 +10,7 @@ de companhias abertas brasileiras em RJ, RE ou pré-reestruturação.
 | Arquivo | Conteúdo |
 |---|---|
 | [`docs/01_arcabouco_teorico.md`](docs/01_arcabouco_teorico.md) | Teoria: distressed, top-down, previsão de default (Z'', Merton), Lei 11.101/14.112, CRI/CRA/debêntures, valuation em distress, waterfall, fulcrum, recovery, precificação, bibliografia |
-| [`docs/02_roteiro_analise.md`](docs/02_roteiro_analise.md) | Passo a passo E0–E12 com objetivo, entradas, análises, saídas e gates |
+| [`docs/02_roteiro_analise.md`](docs/02_roteiro_analise.md) | Passo a passo E0–E12 com regras transversais de dados, objetivo, entradas, análises, saídas e gates (rev. 2, com as lições da Raízen) |
 | [`docs/03_checklist_informacoes.md`](docs/03_checklist_informacoes.md) | O que coletar (público × autos via OAB × mercado × interno) e como enviar PDFs |
 | [`docs/04_modelos.md`](docs/04_modelos.md) | Especificação do modelo financeiro (M1), do modelo de precificação (M2) e da triagem (M3) |
 | [`docs/05_entregaveis.md`](docs/05_entregaveis.md) | Estrutura do deck de comitê, memo, ficha de triagem e monitoramento |
@@ -26,7 +26,7 @@ Decks, modelos, cartas e PDFs dos autos **não** são versionados. Use `referenc
 
 ## Roadmap
 1. ✅ Roteiro, arcabouço teórico, especificação de modelos e entregáveis (este commit).
-2. 🔄 Caso Raízen: E0–E10 + financial model v1 no padrão Vision + precificação Opção A + deck de comitê v1 (pendente: quantidade em circulação por papel, cenário 'plano cai', betas do WACC, opções B e C).
-3. ⏳ Caso Americanas: backtest D1–D6.
+2. ⏸️ Caso Raízen (em pausa: papéis bloqueados na B3 durante a eleição e a implementação): modelo integrado v2 com histórico do RI, deck v1.
+3. 🔄 Caso Americanas: backtest D1–D6 com o roteiro revisado (rev. 2).
 4. ⏳ Calibrar o roteiro com o backtest e com novos casos.
 5. ⏳ Desenhar o agente: um módulo por etapa, com contratos de entrada e saída, gates com aprovação humana e geração automática de modelos e deck.

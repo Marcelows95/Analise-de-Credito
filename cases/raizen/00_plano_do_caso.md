@@ -1,5 +1,9 @@
 # Raízen (RE): caso-base do projeto
 
+> **Status (01/12/2026): caso em pausa.** Pelo plano (cl. 4.2.2 e 4.2.5), a B3 bloqueia debêntures e CRAs por 120 dias a partir de 2 dias úteis antes do fim da
+> eleição (provavelmente ~27/11/26 a ~27/03/27; datas exatas nos Materiais de Eleição). A cessão privada é permitida após a homologação sem anuência (cl. 11.7.2),
+> mas sem registro na B3 durante o bloqueio; os títulos novos serão livremente negociáveis na B3 após o closing e as units têm lock-up de 12 meses (cl. 5.3).
+> Retomar com a rota "instrumentos novos no secundário" após o closing ou com parecer sobre cessão privada.
 > Base: 30/11/2026. Roteiro aplicado etapa a etapa (`docs/02_roteiro_analise.md`).
 > **Modelo principal (v2): `modelos/Vision_Brazil_-_Raizen_modelo_integrado_v2.xlsx`**, gerado por `modelos/build_raizen_modelo_integrado.py`: uma aba vertical (`Modelo`) da
 > companhia ao título — operacional e DRE por segmento (planilha do RI), DRE/balanço/DFC consolidados e por entidade, FCFF por segmento, cascata da dívida reestruturada

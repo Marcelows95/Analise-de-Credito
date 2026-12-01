@@ -12,7 +12,8 @@ Prioridade: ★★★ indispensável · ★★ importante · ★ desejável.
 | Item | Origem | Prior. | Uso |
 |---|---|---|---|
 | DFP dos últimos 5–6 anos + ITRs do ano corrente (com notas explicativas) | P | ★★★ | E4, E7 |
-| Release de resultados e planilhas de fundamentos do RI | P | ★★★ | E4 (EBITDA ajustado, KPIs) |
+| **Planilhas de dados históricos do RI** (séries trimestrais por segmento, todas as versões disponíveis) e planilha de fundamentos do último trimestre | P | ★★★ | E1, E4 (base do histórico; em conflito vale a mais recente) |
+| Release de resultados | P | ★★★ | E4 (EBITDA ajustado, KPIs) |
 | Formulário de Referência (FRE): estrutura societária, dívida, partes relacionadas, remuneração | P | ★★ | E3, E5 |
 | Fatos relevantes e comunicados (desde ~2 anos antes do distress) | P | ★★★ | E3, E6 |
 | Apresentações a investidores, *blowout* para credores (cleansing) | P | ★★ | E7 |
@@ -30,6 +31,8 @@ Prioridade: ★★★ indispensável · ★★ importante · ★ desejável.
 | Características, PU par, PU indicativo, taxa indicativa (ANBIMA); negócios no secundário (B3/CETIP, Mais Retorno) | P/M | ★★★ | E0, E9 |
 | Saldo devedor atualizado por papel na data do pedido (valor do crédito na lista) | A | ★★★ | E9 |
 | Ficha de cotações e indicações de dealers (*bid/ask*, tamanho) | M | ★★ | E0, E9 |
+| Quantidade em circulação por série (escriturador/ANBIMA) | P/M | ★★★ | E5, E9 (crédito por título) |
+| **Status de negociação do papel:** comunicados da B3 e do agente fiduciário sobre bloqueio, datas de início e fim | P/M | ★★★ | E0, E9 |
 
 ## 3. Processo de reestruturação (PDF, acesso via OAB)
 | Item | Origem | Prior. | Uso |
@@ -45,6 +48,8 @@ Prioridade: ★★★ indispensável · ★★ importante · ★ desejável.
 | Impugnações, objeções, recursos (agravos) e manifestações de credores relevantes | A | ★★ | E6, E10 |
 | Contratos de DIP / novo dinheiro / backstop | A/P | ★★ | E5, E8 |
 | Edital e prazos (art. 164 na RE; arts. 52/55/56 na RJ) | A | ★★ | E6 |
+| **Materiais de eleição** (formulário, prazos, procedimento para mercado de capitais local, indicação de cessionário) | A/P | ★★★ | E0, E6, E12 |
+| Acordo de lock-up das ações e plano de segregação, se houver | A/P | ★★ | E6, E9 |
 
 ## 4. Setor e mercado
 | Item | Origem | Prior. | Uso |
