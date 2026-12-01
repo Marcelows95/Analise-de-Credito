@@ -39,6 +39,19 @@
 **Instrumentos (preliminar, 🔶):** debêntures 17ª emissão (~R$ 2 bi, quirografária, Oliveira Trust; ~98% de desconto sobre a curva logo após o pedido);
 18ª emissão (~R$ 1 bi, com garantia, Vortx); emissão com agente Pentágono; bonds em USD; CCBs e linhas bancárias. Sem CRI/CRA identificado até aqui.
 
+## Estrutura do modelo e base de dados (definido em 01/12/2026)
+- **Modelo anual com abertura trimestral só de 2025 e 2026.** Colunas: 2021A, 2022A, 2023A, 2024A · 1T25, 2T25, 3T25, 4T25 → 2025A ·
+  1T26, 2T26, 3T26 (realizados), 4T26E → 2026E · 2027E em diante (anual). Mesma estrutura vertical do modelo integrado da Raízen
+  (premissas → operação/DRE → três demonstrações → FCFF → dívida reestruturada → recovery → precificação do papel).
+- **Fontes:** não há planilha de dados do RI da Americanas. A base gerencial (KPIs, GMV, lojas, EBITDA ajustado, quebras do release) vem dos **PDFs de
+  release de resultados**; a base contábil (DRE, BP, DFC) vem dos **dados abertos da CVM** (`dados/americanas_cvm_dfp_itr.csv`, já extraído).
+  Em conflito vale o documento mais recente (release ou DFP/ITR que reapresenta o período).
+- **Reapresentações (CVM, já mapeadas):** 543 divergências entre entregas em `dados/americanas_cvm_dfp_itr_conflitos.csv`. 2021 original → reapresentado:
+  PL de +R$ 15,9 bi → −R$ 12,6 bi; EBIT de +R$ 0,76 bi → −R$ 4,49 bi; lucro de +R$ 0,54 bi → −R$ 6,24 bi; fornecedores +R$ 2,3 bi.
+  É a medida contábil da fraude; o modelo usa o reapresentado e mostra o original na conciliação.
+- **Cobertura CVM:** DFP 2020-2025 (2025 entregue em 25/03/2026) e ITR 1T25-3T26. O 4T de cada ano = ano − 9M.
+- **Releases a enviar (PDF):** 4T21, 4T22 e 4T23 (versões publicadas com os números reapresentados), 4T24, 1T25, 2T25, 3T25, 4T25, 1T26, 2T26 e 3T26.
+
 ## Datas de decisão do backtest
 | # | Data | Informação disponível (safra de dados) | Perguntas do roteiro | Rota de compra a testar |
 |---|---|---|---|---|
