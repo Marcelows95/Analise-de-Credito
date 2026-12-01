@@ -284,8 +284,8 @@ def build(scenario=2, snapshots=None):
     M.row("r_x16", "EBITDA ajustado ex-IFRS 16 | 2026E · 2028E", "R$ mm", d=lambda: f'=TEXT({x("eaj16", 2026)},"#,##0")&" · "&TEXT({x("eaj16", 2028)},"#,##0")', dfmt="@")
     M.row("r_dl", "Dívida financeira líquida / EBITDA ajustado ex-IFRS 16 (2026E)", "x", d=lambda: f"={x('i_lev', 2026)}", dfmt=MULT)
     M.row("r_unp", "Principal das debêntures não pago no horizonte", "R$ mm", d=lambda: f"={d('dv_unp')}", style="bold")
-    M.row("r_gap", "Capital necessário para pagar juros e principal em dia até o vencimento da AMERE2 (2027E-28E) com caixa mínimo", "R$ mm",
-          d=lambda: f"=MAX(0,{d('minc')}-({x('cash', 2026)}+" + "+".join(f"SUM({rng(k, 2027, 2028)})" for k in
+    M.row("r_gap", "Capital necessário para pagar juros e principal em dia até o vencimento da AMERE2 (2027E-28E) com liquidez mínima", "R$ mm",
+          d=lambda: f"=MAX(0,{d('minc')}-{d('rcc')}-({x('cash', 2026)}+" + "+".join(f"SUM({rng(k, 2027, 2028)})" for k in
                     ("fcff", "ofin", "e_sw", "f_sw", "g_sw", "e_due", "f_due", "g_due", "nc_due", "draw", "p_eq")) + f"-SUM({rng('intd', 2027, 2028)})))", style="bold")
     M.row("r_rec", "Recovery da AMERE2 em caso de inadimplência", "%", d=lambda: f"={d('rc_e')}", dfmt=PCT)
     M.row("r_irr", "TIR da AMERE2 ao preço de compra", "% a.a.", d=lambda: f"={d('t_irr')}", dfmt=PCT, style="bold")
@@ -407,31 +407,41 @@ def build(scenario=2, snapshots=None):
           vals=on(["4T26"] + P, lambda c: {"4T26": 40, 2027: 162, 2028: 162, 2029: 40}.get(c, 0)), vin=["4T26"] + P)
     M.row("p_trib", "Tributos parcelados | premissa (fluxo de 12 meses do release: R$ 125-148 mi)", "R$ mm",
           vals=on(["4T26"] + P, lambda c: 30 if c == "4T26" else 125), vin=["4T26"] + P)
-    M.row("p_sale", "Venda de ativos: imóveis (R$ 130 mi), parcelas de Uni.Co e HNT (R$ 169 mi) | premissa de recebimento", "R$ mm",
-          vals=on(["4T26"] + P, lambda c: {"4T26": 0, 2027: 299}.get(c, 0)), vin=["4T26"] + P)
+    M.row("p_upi", "Venda de UPIs: parcelas a receber de Uni.Co e lojas da HNT (R$ 169 mi em set/26; HNT em 24 parcelas) | vão 100% para o cash sweep", "R$ mm",
+          vals=on(["4T26"] + P, lambda c: {"4T26": 0, 2027: 140, 2028: 29}.get(c, 0)), vin=["4T26"] + P)
+    M.row("p_imo", "Venda de imóveis e outros ativos (R$ 130 mi) | fora do cash sweep: só UPIs e pontos da HNT entram (escritura, cláusula 6.2)", "R$ mm",
+          vals=on(["4T26"] + P, lambda c: {"4T26": 0, 2027: 130}.get(c, 0)), vin=["4T26"] + P)
+    M.row("p_sale", "Venda de ativos: total", "R$ mm", vals=on(["4T26"] + P, lambda c: f"={x('p_upi', c)}+{x('p_imo', c)}"))
     M.row("p_eq", "Aporte de capital dos acionistas | premissa (zero no caso base: não há compromisso divulgado)", "R$ mm",
           vals=on(P, lambda c: 0), vin=P)
-    M.row("p_sw", "% da venda de ativos para amortização extraordinária das debêntures (cash sweep)", "%", d=1.0, dfmt=PCT, din=True)
+    M.row("p_sw", "% da venda de UPIs para amortização extraordinária obrigatória (escritura 6.2: até R$ 1 bi acumulado, prioritárias primeiro)", "%", d=1.0, dfmt=PCT, din=True)
     M.row("p_dj9", "Juros das debêntures e da nota comercial apropriados no 9M26 (estimativa: saldo × 128% do CDI × 9/12)", "R$ mm",
           d=lambda: f"={D('emp', '3T26')}*{x('cdi', 2026)}*1.28*0.75", dfmt=NUM)
     M.row("p_cx9", "Receita financeira do caixa no 9M26 (estimativa: caixa médio × 90% do CDI × 9/12)", "R$ mm",
           d=lambda: f"=AVERAGE({x('cash', 2025)},{x('cash', '3T26')})*{x('cdi', 2026)}*0.9*0.75", dfmt=NUM)
-    M.row("p_ofin", "Outros resultados financeiros (antecipação de recebíveis, AVP, encargos) / receita | 9M26 sem juros da dívida e sem receita do caixa", "%",
-          d=lambda: f"=(SUM({rng('rf', '1T26', '3T26')})+{d('p_dj9')}-{d('p_cx9')})/SUM({rng('rl', '1T26', '3T26')})", dfmt=PCT2, din=True)
+    M.row("p_ofc", "Referência contábil: resultado financeiro do 9M26 sem juros da dívida e sem receita do caixa / receita (inclui AVP e correções sem caixa)", "%",
+          d=lambda: f"=(SUM({rng('rf', '1T26', '3T26')})+{d('p_dj9')}-{d('p_cx9')})/SUM({rng('rl', '1T26', '3T26')})", dfmt=PCT2, style="grey")
+    M.row("p_ofin", "Outros resultados financeiros com caixa (custo de antecipação de recebíveis) / receita | premissa", "%", d=-0.005, dfmt=PCT2, din=True)
+    M.note("O fluxo de caixa de 12 meses do release do 3T26 (resultado operacional −441, capital de giro +408, capex −162, outros +8 = −187) não tem linha "
+           "financeira: a maior parte do resultado financeiro contábil é AVP e correção de passivos do PRJ e de tributos, pagos nas linhas próprias.")
     M.blank()
 
     # =========================================================================================== 4. DÍVIDA (22ª EMISSÃO)
     M.sec("4. Dívida: 22ª emissão de debêntures e nota comercial (cascata anual)")
-    M.note("22ª emissão (release 2T26, p. 16): AMERE2 prioritária 128% do CDI, bullet em 4 anos; AMERF2 128% do CDI, 5 anos; AMERG2 USD + 8,35%, 5 anos;")
-    M.note("carência de juros de 24 meses até 26/07/2026, juros trimestrais depois. Vencimentos assumidos em jul/2028 (E) e jul/2029 (F e G) | validar na escritura.")
+    M.note("22ª emissão (PRJ consolidado de 16/07/2024, cl. 6.2.6.3, e minuta da escritura no anexo 6.2.6.3(ii)): AMERE2 = série prioritária em real, 128% do CDI, "
+           "bullet no 48º mês (jul/28); AMERF2 = simples em real, 128% do CDI, 60º mês (jul/29); AMERG2 = simples em dólar, USD + 8,35%, 60º mês.")
+    M.note("Carência de 24 meses com juros incorporados ao principal; juros trimestrais a partir do 27º mês. Sem covenants financeiros. Falta de pagamento = "
+           "vencimento antecipado automático, sem prazo de cura (escritura 7.1(i)); cross-default e cross-acceleration acima de R$ 50 mi.")
     M.row("dv_tot3", "Debêntures em set/26 (CVM: circulante + não circulante, sem a nota comercial)", "R$ mm", d=lambda: f"={D('emp', '3T26')}-100", dfont=FGREEN)
     for k, lab, v in (("e", "AMERE2 (prioritária)", 1322), ("f", "AMERF2", 660), ("g", "AMERG2 (USD + 8,35%)", 170)):
         M.row(f"sh_{k}", f"Participação da {lab} (valores do 2T26: 1.322 / 660 / 170)", "%", d=v / 2152, dfmt=PCT, din=True)
     M.row("nc0", "Nota comercial (3T26)", "R$ mm", d=100, din=True)
     M.row("nc_m", "Ano de vencimento da nota comercial | premissa", "ano", d=2027, dfmt="0", din=True)
-    M.row("minc", "Caixa mínimo (caixa + TVM, dezembro)", "R$ mm", d=600, din=True)
+    M.row("rcc", "Recebíveis de cartão disponíveis para antecipação (set/26, release 3T26) | liquidez fora do caixa", "R$ mm", d=700, din=True)
+    M.row("minc", "Liquidez mínima para pagar principal (caixa + TVM + recebíveis de cartão)", "R$ mm", d=600, din=True)
+    M.row("minj", "Liquidez abaixo da qual os juros deixam de ser pagos (caixa + TVM + recebíveis de cartão)", "R$ mm", d=0, din=True)
     M.row("lev", "Refinanciamento: dívida financeira máxima / EBITDA ajustado ex-IFRS 16", "x", d=2.5, dfmt=MULT, din=True)
-    M.row("minj", "Caixa abaixo do qual os juros deixam de ser pagos", "R$ mm", d=0, din=True)
+    M.row("bask", "Cesta de dívida nova permitida pela escritura (R$ 750 mi corrigidos pelo IPCA; sem garantia real) | 7.2(vi)(c)", "R$ mm", d=820, din=True)
     cdi128 = lambda c: f"={x('cdi', c)}*1.28"
     ser = [("e", 2028, cdi128), ("f", 2029, cdi128), ("g", 2029, lambda c: f"=(1+{x('fx', c)})*1.0835-1")]
     for k, mat, rate in ser:
@@ -441,8 +451,8 @@ def build(scenario=2, snapshots=None):
         M.row(f"{k}_int", "Juros devidos", "R$ mm", vals=on(P, lambda c, k=k: f"={x(k + '_bop', c)}*{x(k + '_r', c)}"))
         M.row(f"{k}_fx", "Variação cambial do principal", "R$ mm", vals=on(P, lambda c, k=k: f"={x(k + '_bop', c)}*{x('fx', c)}" if k == "g" else "=0"))
         M.row(f"{k}_sw", "(-) Amortização extraordinária (cash sweep da venda de ativos)", "R$ mm",
-              vals=on(P, lambda c, k=k: (f"=-MIN({x('e_bop', c)},{x('p_sale', c)}*{d('p_sw')})" if k == "e" else
-                                         f"=-MIN({x(k + '_bop', c)},MAX(0,{x('p_sale', c)}*{d('p_sw')}-{x('e_bop', c)})*{x(k + '_bop', c)}/MAX(1,{x('f_bop', c)}+{x('g_bop', c)}))")))
+              vals=on(P, lambda c, k=k: (f"=-MIN({x('e_bop', c)},{x('p_upi', c)}*{d('p_sw')})" if k == "e" else
+                                         f"=-MIN({x(k + '_bop', c)},MAX(0,{x('p_upi', c)}*{d('p_sw')}-{x('e_bop', c)})*{x(k + '_bop', c)}/MAX(1,{x('f_bop', c)}+{x('g_bop', c)}))")))
         M.row(f"{k}_due", "(-) Vencimento", "R$ mm", vals=on(P, lambda c, k=k, mat=mat: (f"=-({x(k + '_bop', c)}+{x(k + '_fx', c)}+{x(k + '_sw', c)})" if c == mat else "=0")))
         M.row(f"{k}_eop", "Saldo final", "R$ mm",
               vals=lambda c, k=k: (f"={d('dv_tot3')}*{d('sh_' + k)}" if c == 2026 else
@@ -461,14 +471,15 @@ def build(scenario=2, snapshots=None):
     M.row("cb", "Caixa antes de refinanciamento", "R$ mm",
           vals=on(P, lambda c: f"={xp('cash', c)}+{x('fcff', c)}+{x('ofin', c)}-{x('intd', c)}+{x('p_eq', c)}+{x('e_sw', c)}+{x('f_sw', c)}+{x('g_sw', c)}"
                                f"+{x('e_due', c)}+{x('f_due', c)}+{x('g_due', c)}+{x('nc_due', c)}"))
-    M.row("draw", "(+) Refinanciamento sacado (dívida ≤ teto × EBITDA ajustado ex-IFRS 16)", "R$ mm",
+    M.row("draw", "(+) Refinanciamento sacado (dívida ≤ teto × EBITDA ajustado ex-IFRS 16 e ≤ cesta da escritura)", "R$ mm",
           vals=on(P, lambda c: f"=MIN(MAX(0,{d('lev')}*MAX(0,{x('eaj16', c)})-({x('e_bop', c)}+{x('f_bop', c)}+{x('g_bop', c)}+{x('e_due', c)}+{x('f_due', c)}+{x('g_due', c)}"
-                               f"+{x('e_sw', c)}+{x('f_sw', c)}+{x('g_sw', c)})-({x('nc_bop', c)}+{x('nc_due', c)})-{x('rv_bop', c)}),MAX(0,{d('minc')}-{x('cb', c)}))"))
+                               f"+{x('e_sw', c)}+{x('f_sw', c)}+{x('g_sw', c)})-({x('nc_bop', c)}+{x('nc_due', c)})-{x('rv_bop', c)}),"
+                               f"MAX(0,{d('bask')}-({x('nc_bop', c)}+{x('nc_due', c)})-{x('rv_bop', c)}),MAX(0,{d('minc')}-{d('rcc')}-{x('cb', c)}))"))
     for k in "efg":
         M.row(f"{k}_unp", f"Vencimento não pago | {k.upper()}", "R$ mm",
-              vals=on(P, lambda c, k=k: f"=MIN(-{x(k + '_due', c)},MAX(0,{d('minc')}-{x('cb', c)}-{x('draw', c)})*(-{x(k + '_due', c)})/MAX(1,-{x('e_due', c)}-{x('f_due', c)}-{x('g_due', c)}))"))
+              vals=on(P, lambda c, k=k: f"=MIN(-{x(k + '_due', c)},MAX(0,{d('minc')}-{d('rcc')}-{x('cb', c)}-{x('draw', c)})*(-{x(k + '_due', c)})/MAX(1,-{x('e_due', c)}-{x('f_due', c)}-{x('g_due', c)}))"))
     M.row("iunp", "Juros das debêntures não pagos por falta de liquidez (capitalizados; nota comercial e refinanciamento sempre pagos)", "R$ mm",
-          vals=on(P, lambda c: f"=MIN({x('e_int', c)}+{x('f_int', c)}+{x('g_int', c)},MAX(0,{d('minj')}-{x('cb', c)}-{x('draw', c)}-{x('e_unp', c)}-{x('f_unp', c)}-{x('g_unp', c)}))"))
+          vals=on(P, lambda c: f"=MIN({x('e_int', c)}+{x('f_int', c)}+{x('g_int', c)},MAX(0,{d('minj')}-{d('rcc')}-{x('cb', c)}-{x('draw', c)}-{x('e_unp', c)}-{x('f_unp', c)}-{x('g_unp', c)}))"))
     for k in "efg":
         M.row(f"{k}_iunp", f"Juros não pagos alocados | {k.upper()}", "R$ mm",
               vals=on(P, lambda c, k=k: f"=IFERROR({x('iunp', c)}*{x(k + '_int', c)}/({x('e_int', c)}+{x('f_int', c)}+{x('g_int', c)}),0)"))
@@ -532,11 +543,19 @@ def build(scenario=2, snapshots=None):
     M.row("rc_eb", "   dos quais AMERE2", "R$ mm", d=lambda: f"=IF({d('rc_dy')}=1,{at('e_eop')},{at('e_bop')})")
     M.row("rc_pool", "Valor atribuído às debêntures (pro rata dos quirografários)", "R$ mm",
           d=lambda: f"={d('rc_res')}*{d('rc_deb')}/({d('rc_deb')}+{d('rc_fo')})")
-    M.row("rc_e", "Recovery da AMERE2 (prioritária entre as séries: recebe antes de F e G) | validar a prioridade na escritura", "%",
-          d=lambda: f"=MIN(1,{d('rc_pool')}/{d('rc_eb')})", dfmt=PCT, style="key")
-    M.row("rc_f", "Recovery de AMERF2 e AMERG2", "%", d=lambda: f"=IFERROR(MIN(1,MAX(0,{d('rc_pool')}-{d('rc_eb')})/({d('rc_deb')}-{d('rc_eb')})),0)", dfmt=PCT, style="bold")
-    M.row("rc_pp", "Recovery da AMERE2 se fornecedores não concorrem (sensibilidade: debêntures com garantia ou credores parceiros)", "%",
-          d=lambda: f"=MIN(1,{d('rc_res')}/{d('rc_eb')})", dfmt=PCT, style="grey")
+    M.row("rc_col", "Garantia remanescente (ações da SPE HNT com lojas não vendidas; Uni.Co já vendida) | vai primeiro às séries prioritárias", "R$ mm", d=0, din=True)
+    M.row("rc_prio", "Prioridade da AMERE2 fora das garantias (0 = pari passu, como na escritura 4.15.2; 1 = absoluta, sensibilidade)", "#", d=0, dfmt="0", din=True)
+    M.row("rc_ec", "AMERE2: recebido da garantia", "R$ mm", d=lambda: f"=MIN({d('rc_col')},{d('rc_eb')})")
+    M.row("rc_es", "AMERE2: parcela do valor quirografário das debêntures", "R$ mm",
+          d=lambda: f"=IF({d('rc_prio')}=1,MIN({d('rc_eb')}-{d('rc_ec')},{d('rc_pool')}),{d('rc_pool')}*({d('rc_eb')}-{d('rc_ec')})/({d('rc_deb')}-{d('rc_ec')}))")
+    M.row("rc_e", "Recovery da AMERE2", "%", d=lambda: f"=MIN(1,({d('rc_ec')}+{d('rc_es')})/{d('rc_eb')})", dfmt=PCT, style="key")
+    M.row("rc_f", "Recovery de AMERF2 e AMERG2", "%", d=lambda: f"=IFERROR(MIN(1,MAX(0,{d('rc_pool')}-{d('rc_es')})/({d('rc_deb')}-{d('rc_eb')})),0)", dfmt=PCT, style="bold")
+    M.row("rc_ab", "Sensibilidade: recovery da AMERE2 com prioridade absoluta sobre F e G", "%",
+          d=lambda: f"=MIN(1,({d('rc_ec')}+MIN({d('rc_eb')}-{d('rc_ec')},{d('rc_pool')}))/{d('rc_eb')})", dfmt=PCT, style="grey")
+    M.row("rc_pp", "Sensibilidade: recovery da AMERE2 se fornecedores não concorrem (pari passu entre as séries)", "%",
+          d=lambda: f"=MIN(1,({d('rc_ec')}+{d('rc_res')}*({d('rc_eb')}-{d('rc_ec')})/({d('rc_deb')}-{d('rc_ec')}))/{d('rc_eb')})", dfmt=PCT, style="grey")
+    M.note("Escritura 4.15.2: a prioridade das séries prioritárias vale sobre o produto da excussão das ações das SPEs (Uni.Co e HNT) e no cash sweep e no resgate "
+           "facultativo (6.2.1). Fora disso, num default, a AMERE2 concorre pro rata com as séries simples e com os demais quirografários.")
     M.blank()
 
     # =========================================================================================== 7. PRECIFICAÇÃO

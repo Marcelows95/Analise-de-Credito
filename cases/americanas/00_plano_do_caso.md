@@ -63,23 +63,36 @@
 - **Histórico (bate com os releases):** receita 2025 R$ 12.305 mi; EBITDA ajustado R$ 1.106 mi; ex-IFRS 16 R$ 278 mi, mas resultado operacional sem
   extemporâneos de −R$ 572 mi. 9M26: ex-IFRS 16 −R$ 389 mi, resultado operacional −R$ 449 mi. Caixa e TVM de R$ 1.054 mi (dez/25) para R$ 454 mi (set/26);
   recebíveis de cartão de R$ 1.429 mi para ~R$ 700 mi.
-- **Resultado (base: +3% real, SG&A −1 p.p./ano até 2029, margem bruta estável, sem aporte):** EBITDA ajustado ex-IFRS 16 continua negativo no
-  horizonte (2026E −R$ 485 mi; 2028E −R$ 321 mi). O caixa não cobre os juros de 2027 → **default em 2027**. Capital necessário para pagar tudo em dia
-  até o vencimento da AMERE2 (2028): ~R$ 5,1 bi.
-- **AMERE2 (prioritária):** recebe o sweep da venda de ativos (R$ 299 mi em 2027) e o recovery. Com EV de 0,25x a receita e fornecedores concorrendo
-  como quirografários, as debêntures ficam com ~R$ 1,4 bi contra R$ 1,3 bi da AMERE2 → recovery de 100% (AMERF2 e AMERG2: ~14%).
+- **PRJ consolidado (16/07/2024) recebido**, com a minuta da escritura da 22ª emissão (anexo 6.2.6.3(ii)). O que ele muda no modelo:
+  - **Séries confirmadas:** AMERE2 = prioritária em real (128% do CDI, bullet no 48º mês = jul/28); AMERF2 = simples em real (128% do CDI, 60º mês);
+    AMERG2 = simples em dólar (8,35%, 60º mês). Carência de 24 meses com juros incorporados; juros trimestrais a partir do 27º mês. Sem covenants.
+  - **Prioridade só nas garantias:** a prioridade da AMERE2 vale sobre o produto da excussão das ações das SPEs Uni.Co e HNT (escritura 4.15.2),
+    no cash sweep e no resgate facultativo (6.2.1). Uni.Co já foi vendida e a HNT está sendo vendida em lojas ao Oba. **Num default, fora disso,
+    a AMERE2 concorre pro rata com AMERF2, AMERG2 e os demais quirografários.** A premissa de prioridade absoluta do v1 estava errada.
+  - **Cash sweep só de UPIs** (HNT, Uni.Co, AME, Digital) e de pontos da HNT: os R$ 169 mi a receber de Uni.Co e HNT vão para as debêntures, com a AMERE2
+    primeiro; a venda de imóveis (R$ 130 mi) fica com a companhia. Faixas: até R$ 1 bi acumulado vai para o sweep; de R$ 1 bi a R$ 2 bi fica com a companhia.
+  - **Vencimento antecipado automático** por qualquer falta de pagamento, sem prazo de cura (7.1(i)); cross-default acima de R$ 50 mi; pedido de RJ ou RE.
+  - **Restrições:** dívida nova limitada a R$ 750 mi (corrigidos pelo IPCA), sem garantia real, fora a antecipação de recebíveis; ônus limitados a
+    R$ 200 mi (marcas fora do limite); sem dividendos. O refinanciamento do modelo passou a respeitar essa cesta.
+- **Outros ajustes do v1:** o fluxo de caixa de 12 meses do release do 3T26 (resultado operacional −441, capital de giro +408, capex −162, outros +8 = −187)
+  não tem linha financeira. O resultado financeiro contábil além dos juros (−2,8% da receita) é quase todo AVP e correção de passivos, sem caixa, e saiu.
+  Ficou um custo de antecipação de recebíveis de −0,5% da receita (premissa). A liquidez passou a contar os recebíveis de cartão (R$ 0,7 bi em set/26).
+- **Resultado (base: +3% real, SG&A −1 p.p./ano até 2029, margem bruta estável, sem aporte):** o EBITDA ajustado ex-IFRS 16 continua negativo
+  (2026E −R$ 485 mi; 2028E −R$ 321 mi). Mesmo com os recebíveis de cartão, a liquidez não cobre os juros de 2027 → **default em 2027**. O capital necessário
+  para pagar tudo em dia até o vencimento da AMERE2 é de ~R$ 3,7 bi.
+- **AMERE2:** recebe ~R$ 10 por R$ 100 do sweep em 2027 e o recovery em 2028. Com EV de 0,25x a receita, fornecedores concorrendo e a AMERE2 pari passu,
+  as debêntures ficam com ~R$ 1,5 bi contra ~R$ 2,5 bi devidos → recovery de 61% para todas as séries.
 
 | Cenário | Recovery AMERE2 | TIR a 90% do par | Preço máximo (TIR 20%) |
 |---|---|---|---|
-| Pessimista (0% real, sem ganho de margem, EV 0,15x) | 58% | −10% | 59% |
-| Base (EV 0,25x) | 100% | 19% | 89% |
-| Otimista (EV 0,35x) | 100% | 19% | 89% |
+| Pessimista (0% real, sem ganho de margem, EV 0,15x) | 32% | −37% | 34% |
+| Base (EV 0,25x) | 61% | −11% | 57% |
+| Otimista (+5% real, margem +0,5 p.p./ano, EV 0,35x) | 91% | 12% | 81% |
 
-- **A tese da AMERE2 depende de três coisas a validar:** (1) a prioridade sobre AMERF2/AMERG2 na escritura (cascata de pagamento e garantias);
-  (2) se fornecedores concorrem pro rata numa nova reestruturação (sem eles, recovery de 100% até no pessimista); (3) o EV em reestruturação.
-  O risco não é de valor, é de prazo: o fluxo vem de recovery em 2028, não de juros.
-- **Premissas a preencher:** PU indicativo da AMERE2 (ANBIMA) na data da compra; vencimentos, prioridade e eventos de vencimento antecipado da
-  escritura da 22ª emissão; curvas de DI e IPCA; eventual compromisso de aporte dos acionistas (linha `p_eq`).
+- **Leitura:** pelo PRJ, a AMERE2 não é um crédito protegido. É um crédito quirografário com recebimento antecipado do sweep, e o valor depende do EV
+  numa nova reestruturação e de quantos credores concorrem. Sensibilidades no modelo: prioridade absoluta (`rc_prio` = 1) e fornecedores fora do concurso.
+- **Premissas a preencher:** PU indicativo da AMERE2 (ANBIMA); a escritura **assinada** da 22ª emissão (o PRJ traz só a minuta) e os contratos de garantia;
+  o cronograma de recebimento de Uni.Co e HNT; curvas de DI e IPCA; eventual aporte dos acionistas (linha `p_eq`).
 
 ## Datas de decisão do backtest
 | # | Data | Informação disponível (safra de dados) | Perguntas do roteiro | Rota de compra a testar |
@@ -127,7 +140,7 @@
 - [ ] Decisão de encerramento e objeções
 
 ## Próximos passos
-0. Modelo v1 do caso atual (AMERE2) pronto; validar a escritura da 22ª emissão e preencher o PU antes de recomendar compra.
+0. Modelo v1 do caso atual (AMERE2) revisado com o PRJ consolidado; conferir a escritura assinada e preencher o PU antes de recomendar compra.
 1. Receber ou coletar os documentos acima e montar `indice_documentos.md` e a pasta `dados/` (CSV da série do RI, com o mesmo extrator da Raízen).
 2. Montar a linha do tempo de negociabilidade dos papéis (E0) — define em quais datas do backtest a compra era executável.
 3. Rodar E1–E6 com informação até **D3** (dez/2023), o ponto de maior assimetria com plano conhecido.
