@@ -1,0 +1,54 @@
+periodo,item,fonte_usada (mais recente),valor_usado,fonte_anterior,valor_anterior
+2022,sga,Release 2023 e 6M24 (ago/24),-7491.0,Release 2022 (nov/23),-7391
+2022,oth,Release 2023 e 6M24 (ago/24),-4045.0,Release 2022 (nov/23),-3795
+2022,ebitda,Release 2023 e 6M24 (ago/24),-6500.0,Release 2022 (nov/23),-6162
+2022,da,Release 2023 e 6M24 (ago/24),-1608.0,Release 2022 (nov/23),-1648
+2022,ir,Release 2023 e 6M24 (ago/24),129.0,Release 2022 (nov/23),131
+2022,ll,Release 2023 e 6M24 (ago/24),-13220.0,Release 2022 (nov/23),-12912
+2022,eaj,Release 2023 e 6M24 (ago/24),-3265.0,Release 2022 (nov/23),-2927
+2022,eaj_x16,Release 2023 e 6M24 (ago/24),-4448.0,Release 2022 (nov/23),-4111
+2023,gmv,Release 2024 (mar/25),22517,Release 2023 e 6M24 (ago/24),22794.0
+2023,gmv_out,Release 2024 (mar/25),2423,Release 2023 e 6M24 (ago/24),2699.0
+2023,rl,Release 2024 (mar/25),14759,Release 2023 e 6M24 (ago/24),14942.0
+2023,lb,Release 2024 (mar/25),4197,Release 2023 e 6M24 (ago/24),4356.0
+2023,sga,Release 2024 (mar/25),-5645,Release 2023 e 6M24 (ago/24),-5942.0
+2023,oth,Release 2024 (mar/25),-1287,Release 2023 e 6M24 (ago/24),-1218.0
+2023,ebitda,Release 2024 (mar/25),-2735,Release 2023 e 6M24 (ago/24),-2804.0
+2023,da,Release 2024 (mar/25),-1355,Release 2023 e 6M24 (ago/24),-1374.0
+2023,rf,Release 2024 (mar/25),-2916,Release 2023 e 6M24 (ago/24),-2856.0
+2023,eaj,Release 2024 (mar/25),-2342,Release 2023 e 6M24 (ago/24),-2411.0
+2023,eaj_x16,Release 2024 (mar/25),-3420,Release 2023 e 6M24 (ago/24),-3489.0
+4T24,gmv,Release 2025 (mar/26),5456,Release 2024 (mar/25),6521
+2024,gmv,Release 2025 (mar/26),18708,Release 2024 (mar/25),21380
+4T24,gmv_fis,Release 2025 (mar/26),4553,Release 2024 (mar/25),5128
+2024,gmv_fis,Release 2025 (mar/26),15166,Release 2024 (mar/25),15742
+4T24,gmv_dig,Release 2025 (mar/26),838,Release 2024 (mar/25),652
+2024,gmv_dig,Release 2025 (mar/26),3099,Release 2024 (mar/25),3078
+4T24,gmv_out,Release 2025 (mar/26),65,Release 2024 (mar/25),741
+2024,gmv_out,Release 2025 (mar/26),443,Release 2024 (mar/25),2559
+4T24,rl,Release 2025 (mar/26),3834,Release 2024 (mar/25),4369
+2024,rl,Release 2025 (mar/26),12452,Release 2024 (mar/25),14349
+4T24,lb,Release 2025 (mar/26),1098,Release 2024 (mar/25),1299
+2024,lb,Release 2025 (mar/26),3995,Release 2024 (mar/25),4635
+4T24,sga,Release 2025 (mar/26),-1302,Release 2024 (mar/25),-1479
+2024,sga,Release 2025 (mar/26),-4122,Release 2024 (mar/25),-4710
+4T24,oth,Release 2025 (mar/26),63,Release 2024 (mar/25),-52
+2024,oth,Release 2025 (mar/26),1831,Release 2024 (mar/25),1735
+4T24,ebitda,Release 2025 (mar/26),-141,Release 2024 (mar/25),-232
+2024,ebitda,Release 2025 (mar/26),1704,Release 2024 (mar/25),1660
+4T24,da,Release 2025 (mar/26),-209,Release 2024 (mar/25),-237
+2024,da,Release 2025 (mar/26),-888,Release 2024 (mar/25),-1010
+4T24,rf,Release 2025 (mar/26),-164,Release 2024 (mar/25),-200
+2024,rf,Release 2025 (mar/26),12461,Release 2024 (mar/25),12319
+4T24,ir,Release 2025 (mar/26),129,Release 2024 (mar/25),110
+2024,ir,Release 2025 (mar/26),-4666,Release 2024 (mar/25),-4717
+4T24,disc,Release 2025 (mar/26),-201,Release 2024 (mar/25),-27
+2024,disc,Release 2025 (mar/26),-330,Release 2024 (mar/25),29
+4T24,eaj,Release 2025 (mar/26),271,Release 2024 (mar/25),180
+2024,eaj,Release 2025 (mar/26),991,Release 2024 (mar/25),947
+4T24,arr,Release 2025 (mar/26),-215,Release 2024 (mar/25),-238
+2024,arr,Release 2025 (mar/26),-883,Release 2024 (mar/25),-988
+4T24,eaj_x16,Release 2025 (mar/26),56,Release 2024 (mar/25),-58
+2024,eaj_x16,Release 2025 (mar/26),108,Release 2024 (mar/25),-41
+2024,disp_tot,Release 2025 (mar/26),2782,Release 2024 (mar/25),2744
+2024,caixa_liq,Release 2025 (mar/26),1000,Release 2024 (mar/25),962

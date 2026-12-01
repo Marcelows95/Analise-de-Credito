@@ -50,7 +50,36 @@
   PL de +R$ 15,9 bi → −R$ 12,6 bi; EBIT de +R$ 0,76 bi → −R$ 4,49 bi; lucro de +R$ 0,54 bi → −R$ 6,24 bi; fornecedores +R$ 2,3 bi.
   É a medida contábil da fraude; o modelo usa o reapresentado e mostra o original na conciliação.
 - **Cobertura CVM:** DFP 2020-2025 (2025 entregue em 25/03/2026) e ITR 1T25-3T26. O 4T de cada ano = ano − 9M.
-- **Releases a enviar (PDF):** 4T21, 4T22 e 4T23 (versões publicadas com os números reapresentados), 4T24, 1T25, 2T25, 3T25, 4T25, 1T26, 2T26 e 3T26.
+- **Releases recebidos (PDF, não commitados):** 4T21, 2022, 2023 e 6M24, 2024, 2025, 1T26, 2T26 e 3T26. Extraídos para
+  `dados/americanas_releases.csv` (536 valores com página) e `dados/americanas_releases_conflitos.csv` (53 conflitos entre versões; vale o mais recente).
+  Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
+
+## Modelo v1 (`modelos/Vision_Brazil_-_Americanas_modelo_v1.xlsx`, gerado por `modelos/build_americanas_modelo.py`)
+- **Abas:** Modelo (seções 1-8), Dados (CVM e releases por período, com a origem) e Conflitos (CVM entre entregas e releases entre versões).
+- **Hierarquia:** contábil pela CVM (entrega mais recente; fluxo de caixa trimestral pela diferença dos acumulados, só com a entrega mais recente de cada
+  data, porque os códigos das contas mudam); gerencial pelos releases (canais, GMV, despesas da RJ, ajustes, arrendamentos, extemporâneos).
+- **Checks em zero nos três cenários:** balanço (capital empregado = dívida + PL), caixa, e conciliação de EBIT/lucro com a CVM e de EBITDA ajustado e
+  ex-IFRS 16 com os releases (2022 em diante; 2021 tem diferença de R$ 40 mi de D&A entre CVM e release 2022, registrada).
+- **Histórico (bate com os releases):** receita 2025 R$ 12.305 mi; EBITDA ajustado R$ 1.106 mi; ex-IFRS 16 R$ 278 mi, mas resultado operacional sem
+  extemporâneos de −R$ 572 mi. 9M26: ex-IFRS 16 −R$ 389 mi, resultado operacional −R$ 449 mi. Caixa e TVM de R$ 1.054 mi (dez/25) para R$ 454 mi (set/26);
+  recebíveis de cartão de R$ 1.429 mi para ~R$ 700 mi.
+- **Resultado (base: +3% real, SG&A −1 p.p./ano até 2029, margem bruta estável, sem aporte):** EBITDA ajustado ex-IFRS 16 continua negativo no
+  horizonte (2026E −R$ 485 mi; 2028E −R$ 321 mi). O caixa não cobre os juros de 2027 → **default em 2027**. Capital necessário para pagar tudo em dia
+  até o vencimento da AMERE2 (2028): ~R$ 5,1 bi.
+- **AMERE2 (prioritária):** recebe o sweep da venda de ativos (R$ 299 mi em 2027) e o recovery. Com EV de 0,25x a receita e fornecedores concorrendo
+  como quirografários, as debêntures ficam com ~R$ 1,4 bi contra R$ 1,3 bi da AMERE2 → recovery de 100% (AMERF2 e AMERG2: ~14%).
+
+| Cenário | Recovery AMERE2 | TIR a 90% do par | Preço máximo (TIR 20%) |
+|---|---|---|---|
+| Pessimista (0% real, sem ganho de margem, EV 0,15x) | 58% | −10% | 59% |
+| Base (EV 0,25x) | 100% | 19% | 89% |
+| Otimista (EV 0,35x) | 100% | 19% | 89% |
+
+- **A tese da AMERE2 depende de três coisas a validar:** (1) a prioridade sobre AMERF2/AMERG2 na escritura (cascata de pagamento e garantias);
+  (2) se fornecedores concorrem pro rata numa nova reestruturação (sem eles, recovery de 100% até no pessimista); (3) o EV em reestruturação.
+  O risco não é de valor, é de prazo: o fluxo vem de recovery em 2028, não de juros.
+- **Premissas a preencher:** PU indicativo da AMERE2 (ANBIMA) na data da compra; vencimentos, prioridade e eventos de vencimento antecipado da
+  escritura da 22ª emissão; curvas de DI e IPCA; eventual compromisso de aporte dos acionistas (linha `p_eq`).
 
 ## Datas de decisão do backtest
 | # | Data | Informação disponível (safra de dados) | Perguntas do roteiro | Rota de compra a testar |
@@ -98,6 +127,7 @@
 - [ ] Decisão de encerramento e objeções
 
 ## Próximos passos
+0. Modelo v1 do caso atual (AMERE2) pronto; validar a escritura da 22ª emissão e preencher o PU antes de recomendar compra.
 1. Receber ou coletar os documentos acima e montar `indice_documentos.md` e a pasta `dados/` (CSV da série do RI, com o mesmo extrator da Raízen).
 2. Montar a linha do tempo de negociabilidade dos papéis (E0) — define em quais datas do backtest a compra era executável.
 3. Rodar E1–E6 com informação até **D3** (dez/2023), o ponto de maior assimetria com plano conhecido.
