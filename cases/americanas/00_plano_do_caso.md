@@ -54,6 +54,17 @@
   `dados/americanas_releases.csv` (536 valores com página) e `dados/americanas_releases_conflitos.csv` (53 conflitos entre versões; vale o mais recente).
   Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
 
+## Base histórica em três demonstrações (refeita do zero em 01/12/2026)
+- **Arquivo:** `modelos/Americanas_historico_3_demonstracoes.xlsx`. É gerado por `modelos/build_historico_3s.py` a partir de `dados/americanas_3s_bruto.csv`,
+  que por sua vez sai de `dados/extrair_3s.py`.
+- **Formato:** DRE, balanço e fluxo de caixa consolidados, anuais de 2021 a 2025, mais 1T26, 2T26, 3T26 e 9M26.
+- **Fontes:** PDFs das DFPs 2022, 2023 e 2024 e dos ITRs 1T26, 2T26 e 3T26. A DRE e o fluxo de 2025 vêm da DFP 2025 pelos dados abertos da CVM
+  (o PDF não foi enviado). A DFP 2021 enviada é a original, de antes da reapresentação, e aparece só na aba de conflitos.
+- **Regra de conflito:** vale o documento mais recente.
+- **Conferência:** os checks dão zero. EBIT e lucro batem com os publicados; o ativo bate com o passivo + PL e com o publicado; as atividades operacional,
+  de investimento e de financiamento batem com as publicadas.
+- O modelo v1 abaixo fica como referência anterior; o novo modelo será montado sobre esta base.
+
 ## Modelo v1 (`modelos/Vision_Brazil_-_Americanas_modelo_v1.xlsx`, gerado por `modelos/build_americanas_modelo.py`)
 - **Três demonstrações integradas**, com histórico completo em todas as colunas (2021-24 anual; 1T25-3T26 trimestral):
   - **DRE e breakdown de receitas e custos pelos releases:** GMV (físico, digital, outros), receita bruta por canal (2025-26), receita líquida
