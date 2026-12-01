@@ -18,6 +18,11 @@ Os PDFs não são versionados (guardar em `referencias/privado/raizen/`). Origem
 
 | 05/06/2026 | Plano de RE completo (275 p.), com Anexo D (lista de créditos sujeitos por credor e emissão) | T | E5, E9 | Crédito total por emissão de debêntures e CRAs; mix de moedas 59,5% USD / 36,0% BRL / 4,6% EUR (PTAX 03/06/26) |
 
+| 1T19-4T25 | Série histórica do RI, versão FY24/25 (resultados segmentados, BP Raízen S.A. e Raízen Energia, DFC, dívida, investimentos) | T | E4, E7 | Ver `dados/raizen_ri_series_trimestrais.csv` (fonte HIST25) |
+| 1T19-4T26 | Série histórica do RI, versão FY25/26 (DRE por segmento inclusive Argentina e outros segmentos, volumes, preços, agroindustrial, BP, DFC, dívida, ROACE) | T | E4, E7 | Fonte HIST26; base do histórico do modelo v2 |
+
+> Regra de conflito entre planilhas do RI: vale a do trimestre mais recente (2T27 > série FY25/26 > série FY24/25). Divergências na aba `Conflitos RI` do modelo.
+
 ## Pendentes
 - Quantidade em circulação de cada debênture e CRA (para crédito por título a partir do Anexo D)
 - Fatos relevantes de 30/09, 30/10, 02/11, 06/11 e 23/11/2026: o download pela CVM veio truncado

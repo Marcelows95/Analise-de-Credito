@@ -12,7 +12,9 @@ Uma única aba de cálculo ("Modelo"), linear e vertical, de cima para baixo:
   9. Indicadores de crédito
  10. Valuation e recovery por R$ 1,00 de crédito
  11. Precificação do título no secundário (fluxos do papel, TIR, MOIC, preço máximo)
-Abas de suporte só com dados brutos: "Dados RI" (planilha de fundamentos 2T26/27) e "Dados CVM" (DFP/ITR).
+Abas de suporte: "Dados RI" (série trimestral 1T23-2T27 resolvida a partir das planilhas do RI, regra: em conflito vale a planilha
+do trimestre mais recente), "Conflitos RI" (divergências entre as planilhas) e "Dados CVM" (conciliação e Z'').
+Premissas de projeção calibradas no histórico; o plano da companhia (blowout) só entra no sanity check e no cenário Plano Cia.
 
 Colunas: 2023A-2026A (anual, CVM) · 1S26A e 1S27A (abr-set, RI, com quebra por segmento) · 2027E (safra 26/27, closing em 31/03/2027) ·
 2028E-2035E (projeção). Ano-safra abr-mar. R$ milhões, exceto quando indicado.
@@ -32,11 +34,14 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as CL
 from openpyxl.worksheet.datavalidation import DataValidation
+import collections
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DADOS = os.path.join(HERE, "..", "dados")
-RI_CSV = os.path.join(DADOS, "raizen_ri_fundamentos_2T27.csv")
 CVM_CSV = os.path.join(DADOS, "raizen_cvm_dfp_itr.csv")
+sys.path.insert(0, DADOS)
+import ri_series  # noqa: E402
 OUT = os.path.join(HERE, "Vision_Brazil_-_Raizen_modelo_integrado_v2.xlsx")
 
 # ----------------------------------------------------------------------------------------------- estilo Vision
@@ -78,7 +83,7 @@ LBL = {k: (f"{k}A" if k in HIST else (f"{k}A" if isinstance(k, str) else f"{k}E"
 ENDD = {2023: date(2023, 3, 31), 2024: date(2024, 3, 31), 2025: date(2025, 3, 31), "1S26": date(2025, 9, 30), 2026: date(2026, 3, 31),
         "1S27": date(2026, 9, 30), 2027: date(2027, 3, 31), **{y: date(y, 3, 31) for y in P}}
 PREV = {2024: 2023, 2025: 2024, 2026: 2025, "1S27": "1S26", 2027: "1S27", **{y: y - 1 for y in P}}
-BPQ = {"1S26": "2T26", "1S27": "2T27"}          # saldo de balanço no fim do semestre
+PB = {2024: 2023, 2025: 2024, "1S26": 2025, 2026: 2025, "1S27": 2026, 2027: 2026, **{y: y - 1 for y in range(2028, 2036)}}   # saldo inicial do período
 SCEN = ["Pessimista", "Base", "Otimista", "Plano Cia."]
 
 # macro: curvas de mercado (DI futuro e inflação implícita) com data-base do template Vision (12/08/2026); atualizar antes do comitê
@@ -217,48 +222,101 @@ RI_ABA = {"R": "RAÍZEN S.A", "BP": "BP RAÍZEN S.A", "DFC": "DFC CONSOLIDADO", 
           "EAB": "ETANOL, AÇÚCAR E BIOENERGIA", "DIS": "DISTRIBUIÇÃO COMBUSTÍVEIS BR"}
 
 
-def build_ri(wb):
-    ws = wb.create_sheet("Dados RI")
-    ws["B2"] = "Dados RI | planilha de fundamentos da Raízen (2T26/27)"
-    ws["B2"].font = FTITLE
-    ws["B3"] = ("Fonte: RI Raízen, planilha de fundamentos 2T26/27 (extraída por cases/raizen/dados/extrair_fundamentos_ri.py). R$ milhões, exceto unidades da linha. "
-                "Trimestres de ano-safra (1T = abr-jun). 1S = acumulado abr-set (colunas YTD). Balanço e dívida: saldo no fim do trimestre.")
-    ws["B3"].font = FI
-    heads = ["Aba", "Linha", "Rótulo"] + RI_PER
-    for j, h in enumerate(heads):
-        c = ws.cell(5, 2 + j, h)
-        c.font, c.border, c.fill = FB, Border(bottom=thin), FILL_SUB
-    data = {}
-    for r in csv.DictReader(open(RI_CSV, encoding="utf-8")):
-        key = (r["aba"], int(r["linha"]))
-        data.setdefault(key, {"rot": r["rotulo"]})[r["periodo"]] = float(r["valor"])
-    pos, rr = {}, 6
-    for ab_key, ab in RI_ABA.items():
-        lines = sorted(k for k in data if k[0] == ab)
-        for k in lines:
-            ws.cell(rr, 2, ab).font = FG
-            ws.cell(rr, 3, k[1]).font = FG
-            ws.cell(rr, 4, data[k]["rot"]).font = F
-            for j, per in enumerate(RI_PER):
-                if per in data[k]:
-                    c = ws.cell(rr, 5 + j, data[k][per])
-                    c.font, c.number_format = FBLUE, NUM1
-            pos[(ab_key, k[1])] = rr
-            rr += 1
-        rr += 1
-    ws.column_dimensions["A"].width = 2
-    ws.column_dimensions["B"].width = 26
-    ws.column_dimensions["C"].width = 7
-    ws.column_dimensions["D"].width = 70
-    for j in range(len(RI_PER)):
-        ws.column_dimensions[CL(5 + j)].width = 11
-    ws.freeze_panes = "E6"
-    ws.sheet_view.showGridLines = False
+class RIData:
+    """Aba 'Dados RI': série trimestral resolvida (1T23-2T27), uma linha por item, e helpers de agregação por período."""
+    PER = {2023: ["1T23", "2T23", "3T23", "4T23"], 2024: ["1T24", "2T24", "3T24", "4T24"], 2025: ["1T25", "2T25", "3T25", "4T25"],
+           2026: ["1T26", "2T26", "3T26", "4T26"], "1S26": ["1T26", "2T26"], "1S27": ["1T27", "2T27"], "2S26": ["3T26", "4T26"],
+           "LTM": ["3T26", "4T26", "1T27", "2T27"]}
 
-    def ri(ab, ln, per):
-        assert (ab, ln) in pos, f"linha {ln} da aba {ab} não encontrada no CSV do RI"
-        return f"'Dados RI'!{CL(5 + RI_PER.index(per))}{pos[(ab, ln)]}"
-    return ri
+    def __init__(self, wb):
+        val, src, conf = ri_series.resolve()
+        ws = wb.create_sheet("Dados RI")
+        ws["B2"] = "Dados RI | série trimestral resolvida (1T23-2T27)"
+        ws["B2"].font = FTITLE
+        ws["B3"] = ("Fontes: planilha de fundamentos 2T26/27 (ITR2T27), série histórica até o 4T26 (HIST26) e até o 4T25 (HIST25). Em conflito vale a planilha do "
+                    "trimestre mais recente (ITR2T27 > HIST26 > HIST25). Cor da fonte: azul = ITR2T27 · preto = HIST26 · roxo = derivado (consolidado ex-Argentina).")
+        ws["B3"].font = FI
+        self.Q = ri_series.QUARTERS
+        heads = ["Chave", "Item", "Unidade"] + self.Q + ["Fontes"]
+        for j, h in enumerate(heads):
+            c = ws.cell(5, 2 + j, h)
+            c.font, c.fill, c.border = FB, FILL_SUB, Border(bottom=thin)
+        self.qcol = {q: CL(5 + i) for i, q in enumerate(self.Q)}
+        labels = {k: v[0] for k, v in ri_series.ITEMS.items()}
+        kinds = {k: v[2] for k, v in ri_series.ITEMS.items()}
+        units = {k: v[1] for k, v in ri_series.ITEMS.items()}
+        for k in [k for k in val if k.startswith("x_")]:
+            base = k[2:]
+            labels[k] = (labels.get(base, "EBIT da Argentina dentro do consolidado") + " | consolidado ex-Argentina") if base in labels else "EBIT da Argentina dentro do consolidado (série histórica)"
+            kinds[k], units[k] = "f", "R$ mm"
+        order = list(ri_series.ITEMS) + sorted(k for k in val if k.startswith("x_"))
+        self.row, self.kind = {}, kinds
+        r = 6
+        FPURP = Font(name=A, size=10, color="FF7030A0")
+        FNAVY = Font(name=A, size=10, color="FF1F4E79")
+        for k in order:
+            if k not in val:
+                continue
+            ws.cell(r, 2, k).font = FG
+            ws.cell(r, 3, labels[k]).font = F
+            ws.cell(r, 4, units[k]).font = FG
+            used = collections.OrderedDict()
+            for q in self.Q:
+                if q in val[k]:
+                    c = ws[f"{self.qcol[q]}{r}"]
+                    c.value = round(val[k][q], 4)
+                    s = src[k][q]
+                    c.number_format = NUM1 if kinds[k] != "a" or units[k] != "%" else PCT
+                    c.font = FNAVY if s.startswith("ITR") else (FPURP if "ARG" in s else F)
+                    used.setdefault(s, []).append(q)
+            ws.cell(r, 5 + len(self.Q), " | ".join(f"{s}: {qs[0]}–{qs[-1]}" for s, qs in used.items())).font = FG
+            self.row[k] = r
+            r += 1
+        ws.column_dimensions["A"].width = 2
+        ws.column_dimensions["B"].width = 12
+        ws.column_dimensions["C"].width = 52
+        ws.column_dimensions["D"].width = 10
+        for q in self.Q:
+            ws.column_dimensions[self.qcol[q]].width = 10
+        ws.column_dimensions[CL(5 + len(self.Q))].width = 60
+        ws.freeze_panes = "E6"
+        ws.sheet_view.showGridLines = False
+        # conflitos
+        wc = wb.create_sheet("Conflitos RI")
+        wc["B2"] = "Conflitos entre as planilhas do RI (resolvidos pela planilha do trimestre mais recente)"
+        wc["B2"].font = FTITLE
+        wc["B3"] = (f"{len(conf)} divergências acima de 0,5% (ou R$ 0,5 mm). ITR2T27 × HIST26: reapresentação de 1T26-2T26 sem a Argentina (descontinuada) e "
+                    "realocação de despesas corporativas aos segmentos. HIST26 × HIST25: reapresentações da série (Argentina, estoques, fornecedores, imobilizado, IFRS 16).")
+        wc["B3"].font = FI
+        for j, h in enumerate(["Chave", "Item", "Trimestre", "Fonte usada", "Valor usado", "Outra fonte", "Valor da outra fonte", "Diferença", "Diferença %"]):
+            c = wc.cell(5, 2 + j, h)
+            c.font, c.fill = FB, FILL_SUB
+        for i, (k, lab, q, f1, v1, f2, v2) in enumerate(sorted(conf, key=lambda t: (t[3], t[0], int(t[2][2:]), t[2][0])), start=6):
+            for j, v in enumerate([k, lab, q, f1, v1, f2, v2]):
+                c = wc.cell(i, 2 + j, v)
+                c.font = F
+                if isinstance(v, float):
+                    c.number_format = NUM1
+            wc.cell(i, 9, f"=F{i}-H{i}").number_format = NUM1
+            wc.cell(i, 10, f"=IFERROR(F{i}/H{i}-1,0)").number_format = PCT
+        for col, w in zip("ABCDEFGHIJ", [2, 12, 46, 10, 12, 12, 12, 14, 12, 11]):
+            wc.column_dimensions[col].width = w
+        wc.freeze_panes = "B6"
+        wc.sheet_view.showGridLines = False
+
+    def R(self, key, per):
+        qs = self.PER[per]
+        return f"'Dados RI'!{self.qcol[qs[0]]}{self.row[key]}:{self.qcol[qs[-1]]}{self.row[key]}"
+
+    def A(self, key, per):
+        """Agrega o item no período: soma (fluxo) ou saldo do último trimestre (estoque)."""
+        if self.kind.get(key) == "s":
+            return f"'Dados RI'!{self.qcol[self.PER[per][-1]]}{self.row[key]}"
+        return f"SUM({self.R(key, per)})"
+
+    def W(self, key, wkey, per):
+        """Média ponderada (preços, ATR, mix, custo caixa)."""
+        return f'IF(COUNT({self.R(key, per)})<COUNT({self.R(wkey, per)}),"n.d.",SUMPRODUCT({self.R(key, per)},{self.R(wkey, per)})/SUM({self.R(wkey, per)}))'
 
 
 FLOW_PER = [("2022-04-01", "2023-03-31"), ("2023-04-01", "2024-03-31"), ("2024-04-01", "2025-03-31"), ("2025-04-01", "2026-03-31")]
@@ -352,7 +410,7 @@ def build(scenario=2, snapshots=None):
     wb = Workbook()
     ws = wb.active
     ws.title = "Modelo"
-    ri = build_ri(wb)
+    RI = RIData(wb)
     cvm = build_cvm(wb)
 
     M = Sheet(ws, 8, COL)
@@ -362,6 +420,11 @@ def build(scenario=2, snapshots=None):
     rng = lambda k, a="1S27", b=2035: f"{COL[a]}{M(k)}:{COL[b]}{M(k)}"
     gfont = lambda c: FGREEN if (c in HIST or c in SEM) else F
     on = lambda ks, f: (lambda c: f(c) if c in ks else None)
+    HS = HIST + SEM
+    g = gfont
+    hA = lambda key, scale="": (lambda c: f"={RI.A(key, c)}{scale}" if c in HS else None)
+    s1 = lambda key: RI.A(key, "1S27")
+    s2 = lambda key: RI.A(key, "2S26")
 
     # =========================================================================================== RESUMO
     M.sec("Resumo | cenário ativo")
@@ -374,10 +437,12 @@ def build(scenario=2, snapshots=None):
     M.row("r_irr1", "TIR | Cenário I (carregar até o vencimento)", "%", d=lambda: f"={d('t_irr1')}", dfmt=PCT)
     M.row("r_moic2", "MOIC | Cenário II", "x", d=lambda: f"={d('t_moic2')}", dfmt=MULT2)
     M.row("r_pmax", "Preço máximo para a TIR-alvo (Cenário II)", "%", d=lambda: f"={d('t_pmax2')}", dfmt=PCT)
+    M.row("r_recon", "Sanity check: EBITDA 26/27 Vision − blowout out/26 | caixa no closing Vision − blowout", "R$ mm",
+          d=lambda: f'=TEXT({d("sc_e26")},"#,##0")&" | "&TEXT({d("sc_cash")},"#,##0")', dfmt="@")
     M.row("r_chk", "Checks: balanço + caixa + reconciliação com o RI (deve ser zero)", "R$ mm",
           d=lambda: f"=SUMPRODUCT(ABS({rng('b_chk', 2028)}))+SUMPRODUCT(ABS({rng('f_chk', 2028)}))+SUMPRODUCT(ABS({rng('c_chk', 2028)}))"
-                    f"+SUMPRODUCT(ABS({rng('e_chk', 2028)}))+SUMPRODUCT(ABS({COL['1S26']}{M('c_rchk')}:{COL['1S27']}{M('c_rchk')}))"
-                    f"+SUMPRODUCT(ABS({COL['1S26']}{M('e_rchk')}:{COL['1S27']}{M('e_rchk')}))", dfmt=NUM1, style="bold")
+                    f"+SUMPRODUCT(ABS({rng('e_chk', 2028)}))+SUMPRODUCT(ABS({rng('c_rchk', 2023, '1S27')}))"
+                    f"+SUMPRODUCT(ABS({rng('e_rchk', 2023, '1S27')}))+SUMPRODUCT(ABS({rng('d_llchk', 2023, '1S27')}))+SUMPRODUCT(ABS({rng('f_chk', 2024, 2035)}))", dfmt=NUM1, style="bold")
     M.blank()
 
     # =========================================================================================== 1. PREMISSAS GERAIS
@@ -392,7 +457,9 @@ def build(scenario=2, snapshots=None):
     M.row("scn", "Cenário ativo (1 Pessimista · 2 Base · 3 Otimista · 4 Plano da companhia)", "#", d=scenario, dfmt="0", din=True)
     params = [("s_mg", "Margem EBITDA normalizada da Distribuição (0 = trajetória do plano da companhia)", "R$/m³", [150, 210, 240, 0], NUM),
               ("s_mult", "EV/EBITDA da Distribuição (equity da Raízen S.A.)", "x", [5.0, 6.0, 6.5, 6.0], MULT),
-              ("s_hc", "Haircut no EBITDA da Energia contra o plano da companhia", "%", [0.35, 0.20, 0.05, 0.0], PCT),
+              ("s_em", "EBITDA ajustado da EAB por t de açúcar equivalente, R$ de 2028 (Pess. = últimos 12 meses · Otim. = FY26 · Base = média · 0 = plano)", "R$/t",
+               [f"={RI.A('e_eaj', 'LTM')}/{RI.A('e_v_aeq', 'LTM')}*1000", lambda: f"=AVERAGE({d('s_em1')},{d('s_em3')})",
+                f"={RI.A('e_eaj', 2026)}/{RI.A('e_v_aeq', 2026)}*1000", 0], NUM),
               ("s_y", "Ajuste no yield exigido dos títulos RSA", "p.p.", [0.02, 0.0, -0.005, 0.0], PCT2)]
     for key, lab, unit, vals, fmt in params:
         for i, v in enumerate(vals):
@@ -403,208 +470,271 @@ def build(scenario=2, snapshots=None):
 
     # =========================================================================================== 2. DISTRIBUIÇÃO
     M.sec("2. Distribuição de Combustíveis BR | Raízen S.A. (títulos RSA e units)")
+    M.note("Histórico (2023A-1S27A): série trimestral do RI (aba Dados RI). 2027E = 1S27A + 2S27E, com o 2S27E na sazonalidade do 2S26A. 2028E+: premissas calibradas no histórico.")
     M.sub("2.1 Dados operacionais")
-    rs = lambda ab, ln: on(SEM, lambda c: f"={ri(ab, ln, c)}")
-    M.row("c_vol", "Volume total vendido Brasil", "mi m³",
-          vals=lambda c: (f"={ri('DIS', 8, c)}/1000" if c in SEM else (f"={x('c_vol', '1S27')}*2" if c == OPEN else (f"={xp('c_vol', c)}*(1+{x('c_vg', c)})" if c in P else None))),
-          fmt=NUM2, style="bold", vfont=gfont)
-    M.row("c_vg", "% crescimento", "%", vals=lambda c: 0.02 if c in P else None, fmt=PCT, style="grey", vin=P)
-    for i, (lab, ln) in enumerate([("Etanol", 9), ("Gasolina", 10), ("Diesel", 11), ("Aviação", 12), ("Outros produtos", 13)]):
-        M.row(f"c_v{i}", f"   {lab}", "mi m³", d=f"={ri('DIS', ln, '1S27')}/{ri('DIS', 8, '1S27')}", dfmt=PCT,
-              vals=lambda c, ln=ln, i=i: (f"={ri('DIS', ln, c)}/1000" if c in SEM else (f"={x('c_vol', c)}*{d(f'c_v{i}')}" if c in PO else None)),
-              fmt=NUM2, vfont=gfont)
-    M.row("c_postos", "Postos Shell (fim do período)", "#", vals=rs("DIS", 14), vfont=FGREEN)
-    M.note("Coluna D: participação no volume do 1S27A, mantida na projeção. 2027E = 2 × 1S27A.")
-    M.sub("2.2 DRE do segmento (gerencial, despesas sem D&A)")
+    v2s = lambda: f"({x('c_vol', OPEN)}*1000-{s1('c_vol')})"                       # volume do 2S27E (mi litros)
+    f2s = lambda: f"({v2s()}/{s2('c_vol')})"                                          # 2S27E / 2S26A
+    M.row("c_vol", "Volume vendido Brasil", "mi m³",
+          vals=lambda c: (f"={RI.A('c_vol', c)}/1000" if c in HS else (f"=({s1('c_vol')}+{s2('c_vol')}*(1+{d('c_vg2s')}))/1000" if c == OPEN else
+                          (f"={xp('c_vol', c)}*(1+{x('c_vg', c)})" if c in P else None))), fmt=NUM2, style="bold", vfont=lambda c: FGREEN if c in HS else FB)
+    M.row("c_vg", "% crescimento", "%", vals=lambda c: (f"={x('c_vol', c)}/{xp('c_vol', c)}-1" if c in (2024, 2025, 2026) else (0.02 if c in P else None)),
+          fmt=PCT, style="grey", vin=P)
+    M.row("c_vg2s", "Crescimento do volume no 2S27E contra o 2S26A | premissa Vision", "%", d=0.02, dfmt=PCT, din=True)
+    for i, (lab, ik) in enumerate([("Etanol", "c_v_et"), ("Gasolina", "c_v_ga"), ("Diesel", "c_v_di"), ("Aviação", "c_v_av"), ("Outros produtos", "c_v_ou")]):
+        M.row(f"c_v{i}", f"   {lab} (coluna D: participação nos últimos 12 meses)", "mi m³", d=f"={RI.A(ik, 'LTM')}/{RI.A('c_vol', 'LTM')}", dfmt=PCT,
+              vals=lambda c, ik=ik, i=i: (f"={RI.A(ik, c)}/1000" if c in HS else (f"={x('c_vol', c)}*{d(f'c_v{i}')}" if c in PO else None)), fmt=NUM2, vfont=g)
+    M.row("c_postos", "Postos Shell (fim do período)", "#", vals=hA("c_postos"), vfont=FGREEN)
+    M.sub("2.2 DRE do segmento (gerencial: custos e despesas sem D&A)")
     M.row("c_rpm", "Receita líquida por m³", "R$/m³",
-          vals=lambda c: (f"={x('c_rev', c)}/{x('c_vol', c)}" if c in SEM else (f"={x('c_rpm', '1S27')}" if c == OPEN else (f"={xp('c_rpm', c)}*(1+{x('ipca', c)})" if c in P else None))),
-          style="grey")
-    M.row("c_rev", "Receita operacional líquida", "R$ mm", vals=lambda c: (f"={ri('DIS', 19, c)}" if c in SEM else (f"={x('c_vol', c)}*{x('c_rpm', c)}" if c in PO else None)),
-          style="bold", vfont=lambda c: FGREEN if c in SEM else FB)
-    M.row("c_cpv", "Custo dos produtos vendidos (sem D&A)", "R$ mm",
-          vals=lambda c: (f"={ri('DIS', 20, c)}+{ri('DIS', 31, c)}" if c in SEM else (f"={x('c_lb', c)}-{x('c_rev', c)}" if c in PO else None)), vfont=gfont)
+          vals=lambda c: (f"={x('c_rev', c)}/{x('c_vol', c)}" if c in HS + [OPEN] else (f"={xp('c_rpm', c)}*(1+{x('ipca', c)})" if c in P else None)), style="grey")
+    M.row("c_rev", "Receita operacional líquida", "R$ mm",
+          vals=lambda c: (f"={RI.A('c_rev', c)}" if c in HS else (f"={s1('c_rev')}+{s2('c_rev')}*{f2s()}*(1+{x('ipca', OPEN)})" if c == OPEN else
+                          (f"={x('c_vol', c)}*{x('c_rpm', c)}" if c in P else None))), style="bold", vfont=lambda c: FGREEN if c in HS else FB)
+    M.row("c_cpv", "Custo do produto vendido (sem D&A)", "R$ mm",
+          vals=lambda c: (f"={RI.A('c_cpv', c)}-{RI.A('c_da_cpv', c)}" if c in HS else (f"={x('c_lb', c)}-{x('c_rev', c)}" if c in PO else None)), vfont=g)
     M.row("c_lb", "Lucro bruto (sem D&A)", "R$ mm",
-          vals=lambda c: (f"={x('c_rev', c)}+{x('c_cpv', c)}" if c in SEM else
-                          (f"={x('c_ebitda', c)}-{x('c_sell', c)}-{x('c_ga', c)}-{x('c_oth', c)}" if c in PO else None)), style="bold")
-    M.row("c_lbm", "Lucro bruto por m³", "R$/m³", vals=on(SEM + PO, lambda c: f"={x('c_lb', c)}/{x('c_vol', c)}"), style="grey")
-    M.row("c_sell", "Despesas com vendas (sem D&A)", "R$ mm",
-          vals=lambda c: (f"={ri('DIS', 22, c)}+{ri('DIS', 32, c)}" if c in SEM else (f"={x('c_sell', '1S27')}*2" if c == OPEN else
-                          (f"={xp('c_sell', c)}*{x('c_vol', c)}/{xp('c_vol', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=gfont)
-    M.row("c_ga", "Despesas gerais e administrativas (sem D&A)", "R$ mm",
-          vals=lambda c: (f"={ri('DIS', 23, c)}+{ri('DIS', 33, c)}" if c in SEM else (f"={x('c_ga', '1S27')}*2" if c == OPEN else
-                          (f"={xp('c_ga', c)}*{x('c_vol', c)}/{xp('c_vol', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={x('c_rev', c)}+{x('c_cpv', c)}" if c in HS else (f"={x('c_ebitda', c)}-{x('c_sell', c)}-{x('c_ga', c)}-{x('c_oth', c)}" if c in PO else None)),
+          style="bold")
+    M.row("c_lbm", "Lucro bruto por m³", "R$/m³", vals=on(HS + PO, lambda c: f"={x('c_lb', c)}/{x('c_vol', c)}"), style="grey")
+    for key, it_, itd, lab in [("c_sell", "c_sell", "c_da_sell", "Despesas com vendas (sem D&A)"), ("c_ga", "c_ga", "c_da_ga", "Despesas gerais e administrativas (sem D&A)")]:
+        M.row(key, lab, "R$ mm",
+              vals=lambda c, key=key, it_=it_, itd=itd: (f"={RI.A(it_, c)}-{RI.A(itd, c)}" if c in HS else
+                                                        (f"={s1(it_)}-{s1(itd)}+({s2(it_)}-{s2(itd)})*{f2s()}*(1+{x('ipca', OPEN)})" if c == OPEN else
+                                                         (f"={xp(key, c)}*{x('c_vol', c)}/{xp('c_vol', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=g)
+        M.row(key + "_u", "   por m³", "R$/m³", vals=on(HS + PO, lambda c, key=key: f"={x(key, c)}/{x('c_vol', c)}"), style="grey")
     M.row("c_oth", "Outras receitas (despesas) operacionais e equivalência", "R$ mm",
-          vals=lambda c: (f"={ri('DIS', 24, c)}+{ri('DIS', 25, c)}" if c in SEM else (f"={x('c_oth', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('c_oth', c)}+{RI.A('c_eq', c)}" if c in HS else (f"={x('c_oth', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=g)
     M.row("c_ebitda", "EBITDA", "R$ mm",
-          vals=lambda c: (f"={x('c_lb', c)}+{x('c_sell', c)}+{x('c_ga', c)}+{x('c_oth', c)}" if c in SEM else
+          vals=lambda c: (f"={x('c_lb', c)}+{x('c_sell', c)}+{x('c_ga', c)}+{x('c_oth', c)}" if c in HS else
                           (f"={x('c_eaj', c)}-{x('c_ifrs15', c)}-{x('c_pont', c)}" if c in PO else None)), style="bold")
     M.row("c_ifrs15", "(+) IFRS 15: amortização de ativos de contratos com clientes", "R$ mm",
-          vals=lambda c: (f"={ri('DIS', 37, c)}" if c in SEM else (f"={x('c_ifrs15', '1S27')}*2" if c == OPEN else
-                          (f"={xp('c_ifrs15', c)}*{x('c_vol', c)}/{xp('c_vol', c)}" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('c_ifrs15', c)}" if c in HS else (f"={s1('c_ifrs15')}+{s2('c_ifrs15')}*{f2s()}" if c == OPEN else
+                          (f"={xp('c_ifrs15', c)}*{x('c_vol', c)}/{xp('c_vol', c)}" if c in P else None))), vfont=g)
     M.row("c_pont", "(+) Efeitos pontuais", "R$ mm",
-          vals=lambda c: (f"={ri('DIS', 38, c)}" if c in SEM else (f"={x('c_pont', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('c_pont', c)}" if c in HS else (f"={x('c_pont', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=g)
     M.row("c_eaj", "EBITDA ajustado", "R$ mm",
-          vals=lambda c: (f"={x('c_ebitda', c)}+{x('c_ifrs15', c)}+{x('c_pont', c)}" if c in SEM else
-                          (f"={x('c_eaj', '1S27')}+{d('c_mg2s')}*({x('c_vol', c)}-{x('c_vol', '1S27')})" if c == OPEN else
-                           (f"={x('c_vol', c)}*{x('c_mg', c)}" if c in P else None))), style="key")
+          vals=lambda c: (f"={x('c_ebitda', c)}+{x('c_ifrs15', c)}+{x('c_pont', c)}" if c in HS else
+                          (f"={s1('c_eaj')}+{d('c_mg2s')}*{v2s()}/1000" if c == OPEN else (f"={x('c_vol', c)}*{x('c_mg', c)}" if c in P else None))), style="key")
     M.row("c_mg", "Margem EBITDA ajustada", "R$/m³",
-          vals=lambda c: (f"={x('c_eaj', c)}/{x('c_vol', c)}" if c in SEM + [OPEN] else
+          vals=lambda c: (f"={x('c_eaj', c)}/{x('c_vol', c)}" if c in HS + [OPEN] else
                           (f"=IF({d('s_mg')}=0,{x('c_eaj_bo', c)}/{x('c_vol', c)},{d('s_mg')})" if c in P else None)), style="bold")
-    M.row("c_mg2s", "Margem EBITDA ajustada no 2S da safra 26/27 (out/26-mar/27) | premissa Vision", "R$/m³", d=230, dfmt=NUM, din=True)
+    M.row("c_mg2s", "Margem EBITDA ajustada no 2S27E (out/26-mar/27) = 2S26A", "R$/m³", d=f"={s2('c_eaj')}/{s2('c_vol')}*1000", dfmt=NUM, din=True)
+    M.row("c_mgref", "Referência: margem média FY23-FY26 (RI)", "R$/m³", d=lambda: f"=AVERAGE({COL[2023]}{M('c_mg')}:{COL[2026]}{M('c_mg')})", dfmt=NUM, style="grey")
     M.row("c_da", "(-) Depreciação e amortização", "R$ mm",
-          vals=lambda c: (f"=-{ri('DIS', 30, c)}" if c in SEM else (f"={x('c_da', '1S27')}*2" if c == OPEN else (f"={xp('c_da', c)}*(1+{x('ipca', c)})" if c in P else None))),
-          vfont=gfont)
-    M.row("c_ebit", "EBIT", "R$ mm", vals=on(SEM + PO, lambda c: f"={x('c_ebitda', c)}+{x('c_da', c)}"), style="bold")
-    M.row("c_rchk", "Check: EBITDA ajustado e EBIT contra o RI", "R$ mm",
-          vals=on(SEM, lambda c: f"=ROUND({x('c_eaj', c)}-{ri('DIS', 39, c)},1)+ROUND({x('c_ebit', c)}-{ri('DIS', 34, c)},1)"), fmt=NUM1, style="grey")
+          vals=lambda c: (f"={RI.A('c_da', c)}" if c in HS else (f"={s1('c_da')}+{s2('c_da')}" if c == OPEN else (f"={xp('c_da', c)}*(1+{x('ipca', c)})" if c in P else None))),
+          vfont=g)
+    M.row("c_ebit", "EBIT", "R$ mm", vals=on(HS + PO, lambda c: f"={x('c_ebitda', c)}+{x('c_da', c)}"), style="bold")
+    M.row("c_rchk", "Check: EBITDA, EBITDA ajustado e EBIT contra o RI (tolerância de arredondamento: R$ 1 mm)", "R$ mm",
+          vals=on(HS, lambda c: f"=IF(ABS({x('c_ebitda', c)}-{RI.A('c_ebitda', c)})<1,0,ROUND({x('c_ebitda', c)}-{RI.A('c_ebitda', c)},1))+IF(ABS({x('c_eaj', c)}-{RI.A('c_eaj', c)})<1,0,ROUND({x('c_eaj', c)}-{RI.A('c_eaj', c)},1))+IF(ABS({x('c_ebit', c)}-{RI.A('c_ebit', c)})<1,0,ROUND({x('c_ebit', c)}-{RI.A('c_ebit', c)},1))"),
+          fmt=NUM1, style="grey")
     M.sub("2.3 Investimentos")
-    inv = lambda ln: (lambda c: f"={ri('INV', ln, c)}" if c in SEM else (f"={ri('INV', ln, 'FY26')}" if c == 2026 else None))
     M.row("c_capm", "Capex recorrente (inclui ativos de contratos com clientes)", "R$ mm",
-          vals=lambda c: inv(21)(c) if c in SEM + [2026] else BO["c_capm"].get(c), vin=PO, vfont=FGREEN)
-    M.row("c_cape", "Capex de expansão", "R$ mm", vals=lambda c: inv(22)(c) if c in SEM + [2026] else BO["c_cape"].get(c), vin=PO, vfont=FGREEN)
-    M.row("c_capex", "Capex total", "R$ mm", vals=on(SEM + [2026] + PO, lambda c: f"={x('c_capm', c)}+{x('c_cape', c)}"), style="bold")
-    M.sub("2.4 Plano da companhia e itens fora do EBITDA (blowout mai/26, p. 56)")
-    M.row("c_eaj_bo", "EBITDA ajustado | plano da companhia", "R$ mm", vals=BO["c_eaj"], vin=PO)
-    M.row("c_cred", "Créditos fiscais não caixa reconhecidos no EBITDA (PIS/COFINS)", "R$ mm", vals=BO["c_cred"], vin=PO)
-    M.row("c_gacorp", "G&A corporativo não alocado (fora do EBITDA)", "R$ mm", vals=BO["c_ga"], vin=PO)
-    M.row("c_wc", "Investimento em capital de giro", "R$ mm", vals=BO["c_wc"], vin=PO)
-    M.row("c_tax", "IR/CS caixa (compensado com créditos fiscais)", "R$ mm", vals=on(P, lambda c: 0), vin=P)
-    M.row("c_sale", "Venda de ativos (pré-paga 75% dos títulos RSA)", "R$ mm", vals=on(P, lambda c: 0), vin=P)
-    M.row("c_nsam", "Amortização programada da dívida não sujeita", "R$ mm", vals=BO["c_nsam"], vin=PO)
+          vals=lambda c: (f"={RI.A('i_c_rec', c)}" if c in HS else (f"={s1('i_c_rec')}+{s2('i_c_rec')}*(1+{x('ipca', OPEN)})" if c == OPEN else
+                          (f"={xp('c_capm', c)}*{x('c_vol', c)}/{xp('c_vol', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=g)
+    M.row("c_cape", "Capex de expansão", "R$ mm",
+          vals=lambda c: (f"={RI.A('i_c_exp', c)}" if c in HS else (f"={s1('i_c_exp')}+{s2('i_c_exp')}" if c == OPEN else
+                          (f"={xp('c_cape', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=g)
+    M.row("c_capex", "Capex total", "R$ mm", vals=on(HS + PO, lambda c: f"={x('c_capm', c)}+{x('c_cape', c)}"), style="bold")
+    M.row("c_capu", "Capex recorrente por m³", "R$/m³", vals=on(HS + PO, lambda c: f"={x('c_capm', c)}/{x('c_vol', c)}"), style="grey")
+    M.sub("2.4 Itens fora do EBITDA, capital de giro e impostos (calibrados no histórico)")
+    M.row("h_imp", "Impostos e IR/CS a recuperar (saldo consolidado, RI)", "R$ mm", vals=hA("b_imp"), vfont=FGREEN)
+    M.row("c_cred_u", "Créditos fiscais não caixa no EBITDA: variação média dos impostos a recuperar FY23-FY26 ÷ volume FY26", "R$/m³",
+          d=lambda: f"=({x('h_imp', 2026)}-{x('h_imp', 2023)})/3/{x('c_vol', 2026)}", dfmt=NUM, din=True)
+    M.row("c_cred", "Créditos fiscais não caixa reconhecidos no EBITDA (PIS/COFINS)", "R$ mm",
+          vals=on(P, lambda c: (f"={x('c_vol', c)}*{d('c_cred_u')}" if c == 2028 else f"={xp('c_cred', c)}*{x('c_vol', c)}/{xp('c_vol', c)}*(1+{x('ipca', c)})")))
+    M.row("h_wc", "Capital de giro operacional (recebíveis + estoques + ativo biológico − fornecedores, consolidado)", "R$ mm",
+          vals=on(HS, lambda c: f"={RI.A('b_cr', c)}+{RI.A('b_est', c)}+{RI.A('b_bio', c)}-{RI.A('b_forn', c)}"), vfont=FGREEN)
+    M.row("wc_r", "Capital de giro / receita (mar/26, consolidado ex-Argentina) | aplicado à variação da receita de cada segmento", "%",
+          d=lambda: f"={x('h_wc', 2026)}/{RI.A('x_rev', 2026)}", dfmt=PCT, din=True)
+    M.row("c_wc", "Investimento em capital de giro", "R$ mm", vals=on(P, lambda c: f"={d('wc_r')}*({x('c_rev', c)}-{xp('c_rev', c)})"))
+    M.row("h_irp", "IR e CS pagos (DFC consolidado, RI)", "R$ mm", vals=hA("f_irp"), vfont=FGREEN)
+    M.row("tx_r", "IR/CS caixa ÷ EBITDA ajustado (média FY24-FY26, consolidado)", "%",
+          d=lambda: f"=-SUM({COL[2024]}{M('h_irp')},{COL[2025]}{M('h_irp')},{COL[2026]}{M('h_irp')})/({RI.A('x_eaj', 2024)}+{RI.A('x_eaj', 2025)}+{RI.A('x_eaj', 2026)})",
+          dfmt=PCT, din=True)
+    M.row("c_tax", "IR/CS caixa", "R$ mm", vals=on(P, lambda c: f"=MAX(0,{x('c_eaj', c)}*{d('tx_r')})"))
+    M.row("c_sale", "Venda de ativos (pré-paga 75% dos títulos RSA) | premissa", "R$ mm", vals=on(P, lambda c: 0), vin=P)
+    M.row("c_nsam", "Amortização da dívida não sujeita | cronograma contratual, ref. blowout (sem série no RI)", "R$ mm", vals=BO["c_nsam"], vin=PO)
+    M.sub("2.5 Plano da companhia (blowout mai/26, p. 56) | só referência: sanity check e cenário Plano Cia.")
+    M.row("c_eaj_bo", "EBITDA ajustado | plano", "R$ mm", vals=BO["c_eaj"], vin=PO)
+    M.row("c_cred_bo", "Créditos fiscais não caixa | plano", "R$ mm", vals=BO["c_cred"], vin=PO)
+    M.row("c_ga_bo", "G&A corporativo não alocado | plano", "R$ mm", vals=BO["c_ga"], vin=PO)
+    M.row("c_wc_bo", "Investimento em capital de giro | plano", "R$ mm", vals=BO["c_wc"], vin=PO)
+    M.row("c_capex_bo", "Capex | plano", "R$ mm", vals={k: BO["c_capm"][k] + BO["c_cape"][k] for k in PO}, vin=PO)
     M.blank()
 
     # =========================================================================================== 3. EAB
     M.sec("3. Etanol, Açúcar e Bioenergia | Raízen Energia (títulos RESA)")
-    M.sub("3.1 Dados agroindustriais e operacionais (histórico)")
-    for key, lab, unit, ln, div, fmt in [
-            ("e_cana", "Cana moída", "mi t", 8, 1000, NUM1), ("e_canap", "   Própria", "mi t", 9, 1000, NUM1), ("e_canat", "   Terceiros", "mi t", 10, 1000, NUM1),
-            ("e_atr", "ATR", "kg/t", 11, 1, NUM1), ("e_tch", "TCH cana própria", "t/ha", 12, 1, NUM1), ("e_mix", "Mix de produção: açúcar", "%", 14, 1, PCT),
-            ("e_pac", "Produção de açúcar", "mil t", 19, 1, NUM), ("e_pet", "Produção de etanol", "mil m³", 20, 1, NUM),
-            ("e_pe2g", "Produção de E2G", "mil m³", 21, 1, NUM1), ("e_paeq", "Produção em açúcar equivalente", "mil t", 22, 1, NUM),
-            ("e_vac", "Venda de açúcar próprio", "mil t", 28, 1, NUM), ("e_vet", "Venda de etanol próprio", "mil m³", 29, 1, NUM),
-            ("e_vcog", "Venda de energia (cogeração)", "mil MWh", 30, 1, NUM), ("e_vaeq", "Venda própria em açúcar equivalente", "mil t", 31, 1, NUM),
-            ("e_xac", "Preço médio do açúcar próprio", "R$/t", 33, 1, NUM), ("e_xet", "Preço médio do etanol próprio", "R$/m³", 34, 1, NUM),
-            ("e_xen", "Preço médio da energia própria", "R$/MWh", 35, 1, NUM), ("e_cc", "Custo caixa por t de açúcar equivalente", "R$/t", 55, 1, NUM)]:
-        M.row(key, lab, unit, vals=on(SEM, lambda c, ln=ln, div=div: f"={ri('EAB', ln, c)}" + (f"/{div}" if div != 1 else "")), fmt=fmt, vfont=FGREEN)
-    M.sub("3.2 DRE do segmento (gerencial, despesas sem D&A)")
+    M.sub("3.1 Dados agroindustriais e operacionais")
+    ve2s = lambda: f"({x('e_v_aeq', OPEN)}-{s1('e_v_aeq')})"
+    for key, lab, unit, ik, div, fmt in [("e_cana", "Cana moída", "mi t", "e_cana", 1000, NUM1), ("e_canap", "   Própria", "mi t", "e_canap", 1000, NUM1),
+                                         ("e_canat", "   Terceiros", "mi t", "e_canat", 1000, NUM1), ("e_p_ac", "Produção de açúcar", "mil t", "e_p_ac", 1, NUM),
+                                         ("e_p_et", "Produção de etanol", "mil m³", "e_p_et", 1, NUM), ("e_p_e2g", "Produção de E2G", "mil m³", "e_p_e2g", 1, NUM1),
+                                         ("e_p_aeq", "Produção em açúcar equivalente", "mil t", "e_p_aeq", 1, NUM),
+                                         ("e_v_ac", "Venda de açúcar próprio", "mil t", "e_v_ac", 1, NUM), ("e_v_et", "Venda de etanol próprio", "mil m³", "e_v_et", 1, NUM),
+                                         ("e_v_cg", "Venda de energia própria", "mil MWh", "e_v_cg", 1, NUM)]:
+        M.row(key, lab, unit, vals=hA(ik, f"/{div}" if div != 1 else ""), fmt=fmt, vfont=FGREEN)
+    for key, lab, unit, ik, wk, fmt in [("e_atr", "ATR", "kg/t", "e_atr", "e_cana", NUM1), ("e_tch", "TCH cana própria", "t/ha", "e_tch", "e_canap", NUM1),
+                                        ("e_mix", "Mix de produção: açúcar", "%", "e_mix", "e_cana", PCT), ("e_x_ac", "Preço médio do açúcar próprio", "R$/t", "e_x_ac", "e_v_ac", NUM),
+                                        ("e_x_et", "Preço médio do etanol próprio", "R$/m³", "e_x_et", "e_v_et", NUM),
+                                        ("e_x_en", "Preço médio da energia própria", "R$/MWh", "e_x_en", "e_v_cg", NUM),
+                                        ("e_cc", "Custo caixa por t de açúcar equivalente", "R$/t", "e_cc", "e_v_aeq", NUM)]:
+        M.row(key, lab + " (média ponderada)", unit, vals=on(HS, lambda c, ik=ik, wk=wk: f"={RI.W(ik, wk, c)}"), fmt=fmt, vfont=FGREEN)
+    M.row("e_v_aeq", "Venda própria em açúcar equivalente", "mil t",
+          vals=lambda c: (f"={RI.A('e_v_aeq', c)}" if c in HS else (f"={s1('e_v_aeq')}+{s2('e_v_aeq')}*{s1('e_v_aeq')}/{RI.A('e_v_aeq', '1S26')}" if c == OPEN else
+                          (f"={xp('e_v_aeq', c)}*(1+{x('e_vg', c)})" if c in P else None))), style="bold", vfont=lambda c: FGREEN if c in HS else FB)
+    M.row("e_vg", "% crescimento (2028E-29E: recuperação da moagem ao nível do FY26 | premissa Vision)", "%",
+          vals=lambda c: (f"={x('e_v_aeq', c)}/{xp('e_v_aeq', c)}-1" if c in (2024, 2025, 2026) else ({2028: 0.05, 2029: 0.05}.get(c, 0.0) if c in P else None)),
+          fmt=PCT, style="grey", vin=P)
+    M.note("2S27E: venda própria do 2S26A × (1S27A / 1S26A), mantendo a quebra de safra do 1S27 (moagem de 44,3 mi t contra 59,6 mi t).")
+    M.sub("3.2 DRE do segmento (gerencial: custos e despesas sem D&A)")
+    M.row("e_rpt", "Receita líquida por t de açúcar equivalente vendido (inclui revenda)", "R$/t",
+          vals=lambda c: (f"={x('e_rev', c)}/{x('e_v_aeq', c)}*1000" if c in HS + [OPEN] else (f"={xp('e_rpt', c)}*(1+{x('ipca', c)})" if c in P else None)), style="grey")
     M.row("e_rev", "Receita operacional líquida", "R$ mm",
-          vals=lambda c: (f"={ri('EAB', 44, c)}" if c in SEM else (f"={x('e_rev', '1S27')}*2" if c == OPEN else (f"={xp('e_rev', c)}*(1+{x('ipca', c)})" if c in P else None))),
-          style="bold", vfont=lambda c: FGREEN if c in SEM else FB)
-    for key, lab, ln in [("e_rac", "   Açúcar próprio", 45), ("e_ret", "   Etanol próprio", 46), ("e_rcg", "   Cogeração própria", 47),
-                         ("e_rou", "   Revenda, subprodutos e outros", 48)]:
-        M.row(key, lab, "R$ mm", vals=rs("EAB", ln), vfont=FGREEN)
+          vals=lambda c: (f"={RI.A('e_rev', c)}" if c in HS else (f"={s1('e_rev')}+{s2('e_rev')}*{ve2s()}/{s2('e_v_aeq')}" if c == OPEN else
+                          (f"={x('e_v_aeq', c)}*{x('e_rpt', c)}/1000" if c in P else None))), style="bold", vfont=lambda c: FGREEN if c in HS else FB)
+    for key, lab, ik in [("e_r_ac", "   Açúcar", "e_r_ac"), ("e_r_et", "   Etanol", "e_r_et"), ("e_r_en", "   Energia elétrica", "e_r_en"), ("e_r_ou", "   Outros produtos e serviços", "e_r_ou")]:
+        M.row(key, lab + " (série histórica)", "R$ mm", vals=on(HIST + ["1S26"], lambda c, ik=ik: f"={RI.A(ik, c)}"), vfont=FGREEN)
     M.row("e_cpv", "Custo dos produtos vendidos (sem D&A, inclui valor justo do ativo biológico)", "R$ mm",
-          vals=lambda c: (f"={ri('EAB', 49, c)}+{ri('EAB', 66, c)}" if c in SEM else (f"={x('e_lb', c)}-{x('e_rev', c)}" if c in PO else None)), vfont=gfont)
+          vals=lambda c: (f"={RI.A('e_cpv', c)}-{RI.A('e_da_cpv', c)}" if c in HS else (f"={x('e_lb', c)}-{x('e_rev', c)}" if c in PO else None)), vfont=g)
     M.row("e_lb", "Lucro bruto (sem D&A)", "R$ mm",
-          vals=lambda c: (f"={x('e_rev', c)}+{x('e_cpv', c)}" if c in SEM else (f"={x('e_ebitda', c)}-{x('e_sga', c)}-{x('e_oth', c)}" if c in PO else None)), style="bold")
+          vals=lambda c: (f"={x('e_rev', c)}+{x('e_cpv', c)}" if c in HS else (f"={x('e_ebitda', c)}-{x('e_sga', c)}-{x('e_oth', c)}" if c in PO else None)), style="bold")
     M.row("e_sga", "Despesas com vendas, gerais e administrativas (sem D&A)", "R$ mm",
-          vals=lambda c: (f"={ri('EAB', 57, c)}+{ri('EAB', 58, c)}+{ri('EAB', 67, c)}" if c in SEM else (f"={x('e_sga', '1S27')}*2" if c == OPEN else
-                          (f"={xp('e_sga', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('e_sell', c)}+{RI.A('e_ga', c)}-{RI.A('e_da_sga', c)}" if c in HS else
+                          (f"={s1('e_sell')}+{s1('e_ga')}-{s1('e_da_sga')}+({s2('e_sell')}+{s2('e_ga')}-{s2('e_da_sga')})*(1+{x('ipca', OPEN)})" if c == OPEN else
+                           (f"={xp('e_sga', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=g)
     M.row("e_oth", "Outras receitas (despesas) operacionais e equivalência", "R$ mm",
-          vals=lambda c: (f"={ri('EAB', 59, c)}+{ri('EAB', 60, c)}" if c in SEM else (f"={x('e_oth', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('e_oth', c)}+{RI.A('e_eq', c)}" if c in HS else (f"={x('e_oth', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=g)
     M.row("e_ebitda", "EBITDA", "R$ mm",
-          vals=lambda c: (f"={x('e_lb', c)}+{x('e_sga', c)}+{x('e_oth', c)}" if c in SEM else
+          vals=lambda c: (f"={x('e_lb', c)}+{x('e_sga', c)}+{x('e_oth', c)}" if c in HS else
                           (f"={x('e_eaj', c)}-{x('e_lease', c)}-{x('e_bio', c)}-{x('e_pont', c)}" if c in PO else None)), style="bold")
     M.row("e_lease", "(-) IFRS 16: arrendamentos pagos (custo da terra)", "R$ mm",
-          vals=lambda c: (f"={ri('EAB', 71, c)}" if c in SEM else (f"={x('e_lease', '1S27')}*2" if c == OPEN else (f"={xp('e_lease', c)}*(1+{x('ipca', c)})" if c in P else None))),
-          vfont=gfont)
+          vals=lambda c: (f"={RI.A('e_ifrs16', c)}" if c in HS else (f"={s1('e_ifrs16')}+{s2('e_ifrs16')}" if c == OPEN else
+                          (f"={xp('e_lease', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=g)
     M.row("e_bio", "(+) Efeitos do ativo biológico", "R$ mm",
-          vals=lambda c: (f"={ri('EAB', 72, c)}" if c in SEM else (f"={x('e_bio', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('e_bio', c)}" if c in HS else (f"={x('e_bio', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=g)
     M.row("e_pont", "(+) Efeitos pontuais", "R$ mm",
-          vals=lambda c: (f"={ri('EAB', 73, c)}" if c in SEM else (f"={x('e_pont', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('e_pont', c)}" if c in HS else (f"={x('e_pont', '1S27')}" if c == OPEN else ("=0" if c in P else None))), vfont=g)
+    idx = lambda c: "*".join(f"(1+{x('ipca', t)})" for t in range(2029, c + 1)) or "1"
     M.row("e_eaj", "EBITDA ajustado (pré-IFRS 16)", "R$ mm",
-          vals=lambda c: (f"={x('e_ebitda', c)}+{x('e_lease', c)}+{x('e_bio', c)}+{x('e_pont', c)}" if c in SEM else
-                          (f"={d('o_eaj')}-{x('c_eaj', c)}-{x('k_eaj', c)}" if c == OPEN else
-                           (f"={x('e_eaj_bo', c)}*(1-{d('s_hc')})" if c in P else None))), style="key")
-    M.row("e_mg", "Margem EBITDA ajustada", "%", vals=on(SEM + PO, lambda c: f"={x('e_eaj', c)}/{x('e_rev', c)}"), fmt=PCT, style="grey")
+          vals=lambda c: (f"={x('e_ebitda', c)}+{x('e_lease', c)}+{x('e_bio', c)}+{x('e_pont', c)}" if c in HS else
+                          (f"={s1('e_eaj')}+{ve2s()}*{d('e_mg2s')}/1000" if c == OPEN else
+                           (f"=IF({d('s_em')}=0,{x('e_eaj_bo', c)},{x('e_v_aeq', c)}*{d('s_em')}*{idx(c)}/1000)" if c in P else None))), style="key")
+    M.row("e_mgt", "EBITDA ajustado por t de açúcar equivalente vendido", "R$/t", vals=on(HS + PO, lambda c: f"={x('e_eaj', c)}/{x('e_v_aeq', c)}*1000"), style="bold")
+    M.row("e_mg2s", "EBITDA ajustado por t no 2S27E = últimos 12 meses (RI)", "R$/t", d=f"={RI.A('e_eaj', 'LTM')}/{RI.A('e_v_aeq', 'LTM')}*1000", dfmt=NUM, din=True)
+    M.row("e_mref", "Referência: EBITDA ajustado por t, média FY23-FY26 (RI)", "R$/t", d=lambda: f"=AVERAGE({COL[2023]}{M('e_mgt')}:{COL[2026]}{M('e_mgt')})", dfmt=NUM, style="grey")
+    M.row("e_mg", "Margem EBITDA ajustada", "%", vals=on(HS + PO, lambda c: f"={x('e_eaj', c)}/{x('e_rev', c)}"), fmt=PCT, style="grey")
     M.row("e_da", "(-) Depreciação e amortização", "R$ mm",
-          vals=lambda c: (f"=-{ri('EAB', 65, c)}" if c in SEM else (f"={x('e_da', '1S27')}*2" if c == OPEN else (f"=-{x('e_capm', c)}" if c in P else None))),
-          vfont=gfont)
+          vals=lambda c: (f"={RI.A('e_da', c)}" if c in HS else (f"={s1('e_da')}+{s2('e_da')}" if c == OPEN else (f"=-{x('e_capm', c)}" if c in P else None))), vfont=g)
     M.row("e_ebit", "EBIT", "R$ mm",
-          vals=lambda c: (f"={x('e_ebitda', c)}+{x('e_da', c)}" if c in SEM + [OPEN] else (f"={x('e_eaj', c)}+{x('e_da', c)}" if c in P else None)), style="bold")
-    M.row("e_rchk", "Check: EBITDA ajustado e EBIT contra o RI", "R$ mm",
-          vals=on(SEM, lambda c: f"=ROUND({x('e_eaj', c)}-{ri('EAB', 74, c)},1)+ROUND({x('e_ebit', c)}-{ri('EAB', 68, c)},1)"), fmt=NUM1, style="grey")
-    M.note("Projeção (2028E+) pré-IFRS 16: arrendamentos de terra dentro do EBITDA ajustado; D&A sem direito de uso, igual ao capex recorrente (plantio e manutenção).")
+          vals=lambda c: (f"={x('e_ebitda', c)}+{x('e_da', c)}" if c in HS + [OPEN] else (f"={x('e_eaj', c)}+{x('e_da', c)}" if c in P else None)), style="bold")
+    M.row("e_rchk", "Check: EBITDA, EBITDA ajustado e EBIT contra o RI (tolerância de arredondamento: R$ 1 mm)", "R$ mm",
+          vals=on(HS, lambda c: f"=IF(ABS({x('e_ebitda', c)}-{RI.A('e_ebitda', c)})<1,0,ROUND({x('e_ebitda', c)}-{RI.A('e_ebitda', c)},1))+IF(ABS({x('e_eaj', c)}-{RI.A('e_eaj', c)})<1,0,ROUND({x('e_eaj', c)}-{RI.A('e_eaj', c)},1))+IF(ABS({x('e_ebit', c)}-{RI.A('e_ebit', c)})<1,0,ROUND({x('e_ebit', c)}-{RI.A('e_ebit', c)},1))"),
+          fmt=NUM1, style="grey")
+    M.note("Projeção (2028E+) pré-IFRS 16: arrendamento de terra dentro do EBITDA ajustado; D&A sem direito de uso, igual ao capex recorrente (plantio e manutenção).")
     M.sub("3.3 Investimentos")
     M.row("e_capm", "Capex recorrente (plantio, tratos, entressafra e agroindustrial)", "R$ mm",
-          vals=lambda c: inv(11)(c) if c in SEM + [2026] else BO["e_capm"].get(c), vin=PO, vfont=FGREEN)
+          vals=lambda c: (f"={RI.A('i_e_rec', c)}" if c in HS else (f"={s1('i_e_rec')}+{s2('i_e_rec')}*(1+{x('ipca', OPEN)})" if c == OPEN else
+                          (f"={xp('e_capm', c)}*{x('e_v_aeq', c)}/{xp('e_v_aeq', c)}*(1+{x('ipca', c)})" if c in P else None))), vfont=g)
+    M.row("e_cape_pct", "Capex de expansão: % do ritmo do 1S27A anualizado | premissa Vision (restrição do plano)", "%", d=0.5, dfmt=PCT, din=True)
     M.row("e_cape", "Capex de expansão (E2G, energia e outros)", "R$ mm",
-          vals=lambda c: inv(15)(c) if c in SEM + [2026] else BO["e_cape"].get(c), vin=PO, vfont=FGREEN)
-    M.row("e_capex", "Capex total", "R$ mm", vals=on(SEM + [2026] + PO, lambda c: f"={x('e_capm', c)}+{x('e_cape', c)}"), style="bold")
-    M.sub("3.4 Plano da companhia e itens fora do EBITDA (blowout mai/26, p. 57; inclui a Argentina, vendida em set/26)")
-    M.row("e_eaj_bo", "EBITDA ajustado | plano da companhia", "R$ mm", vals=BO["e_eaj"], vin=PO)
-    M.row("e_adv", "Efeitos adversos: adiantamentos de clientes e forfaiting (passivo que se desfaz)", "R$ mm", vals=BO["e_adv"], vin=PO)
-    M.row("e_wc", "Investimento em capital de giro", "R$ mm", vals=BO["e_wc"], vin=PO)
-    M.row("e_tax", "IR/CS caixa", "R$ mm", vals=BO["e_tax"], vin=PO)
-    M.row("e_sale", "Venda de usinas (pré-paga 75% dos títulos RESA)", "R$ mm", vals=on(P, lambda c: 0), vin=P)
-    M.row("e_nsam", "Amortização programada da dívida não sujeita", "R$ mm", vals=BO["e_nsam"], vin=PO)
+          vals=lambda c: (f"={RI.A('i_e_exp', c)}" if c in HS else (f"={s1('i_e_exp')}+{s2('i_e_exp')}" if c == OPEN else
+                          (f"=2*{s1('i_e_exp')}*{d('e_cape_pct')}" if c == 2028 else (f"={xp('e_cape', c)}*(1+{x('ipca', c)})" if c in P else None)))), vfont=g)
+    M.row("e_capex", "Capex total", "R$ mm", vals=on(HS + PO, lambda c: f"={x('e_capm', c)}+{x('e_cape', c)}"), style="bold")
+    M.row("e_capu", "Capex recorrente por t de açúcar equivalente", "R$/t", vals=on(HS + PO, lambda c: f"={x('e_capm', c)}/{x('e_v_aeq', c)}*1000"), style="grey")
+    M.sub("3.4 Itens fora do EBITDA, capital de giro e impostos")
+    M.row("e_adv", "Efeitos adversos: adiantamentos de clientes e forfaiting | premissa sem série no RI (calibrada no plano da companhia)", "R$ mm",
+          vals=BO["e_adv"], vin=PO)
+    M.row("e_wc", "Investimento em capital de giro (capital de giro / receita × variação da receita)", "R$ mm",
+          vals=on(P, lambda c: f"={d('wc_r')}*({x('e_rev', c)}-{xp('e_rev', c)})"))
+    M.row("e_tax", "IR/CS caixa (% do EBITDA ajustado, média FY24-FY26)", "R$ mm", vals=on(P, lambda c: f"=MAX(0,{x('e_eaj', c)}*{d('tx_r')})"))
+    M.row("e_sale", "Venda de usinas (pré-paga 75% dos títulos RESA) | premissa", "R$ mm", vals=on(P, lambda c: 0), vin=P)
+    M.row("e_nsam", "Amortização da dívida não sujeita | cronograma contratual, ref. blowout (sem série no RI)", "R$ mm", vals=BO["e_nsam"], vin=PO)
     M.row("e_thr", "Cash sweep RESA: caixa máximo (Anexo I do plano)", "R$ mm", vals=BO["e_thr"], vin=P)
-    M.blank()
-    M.sub("3.5 Corporativo e eliminações")
+    M.sub("3.5 Plano da companhia (blowout mai/26, p. 57; inclui a Argentina) | só referência")
+    M.row("e_eaj_bo", "EBITDA ajustado | plano", "R$ mm", vals=BO["e_eaj"], vin=PO)
+    M.row("e_wc_bo", "Investimento em capital de giro | plano", "R$ mm", vals=BO["e_wc"], vin=PO)
+    M.row("e_tax_bo", "IR/CS | plano", "R$ mm", vals=BO["e_tax"], vin=PO)
+    M.row("e_capex_bo", "Capex | plano", "R$ mm", vals={k: BO["e_capm"][k] + BO["e_cape"][k] for k in PO}, vin=PO)
+    M.sub("3.6 Distribuição Argentina (vendida em set/26; fora da base da projeção)")
+    HA = HIST + ["1S26"]
+    M.row("a_vol", "Volume vendido", "mi m³", vals=on(HA, lambda c: f"={RI.A('a_vol', c)}/1000"), fmt=NUM2, vfont=FGREEN)
+    M.row("a_rev", "Receita operacional líquida", "R$ mm", vals=on(HA, lambda c: f"={RI.A('a_rev', c)}"), vfont=FGREEN)
+    M.row("a_eaj", "EBITDA ajustado", "R$ mm", vals=on(HA, lambda c: f"={RI.A('a_eaj', c)}"), vfont=FGREEN, style="bold")
+    M.row("a_mg", "Margem EBITDA ajustada", "R$/m³", vals=on(HA, lambda c: f"={x('a_eaj', c)}/{x('a_vol', c)}"), style="grey")
+    M.row("a_capex", "Capex", "R$ mm", vals=on(HA, lambda c: f"={RI.A('i_a', c)}"), vfont=FGREEN)
+    M.sub("3.7 Corporativo e eliminações")
     M.row("k_rev", "Receita: corporativo e eliminações", "R$ mm",
-          vals=lambda c: (f"={ri('R', 8, c)}-{x('c_rev', c)}-{x('e_rev', c)}" if c in SEM else (f"={x('k_rev', '1S27')}*2" if c == OPEN else
-                          (f"={xp('k_rev', c)}*{x('e_rev', c)}/{xp('e_rev', c)}" if c in P else None))))
+          vals=lambda c: (f"={RI.A('x_rev', c)}-{x('c_rev', c)}-{x('e_rev', c)}" if c in HS else
+                          (f"={x('k_rev', '1S27')}+({RI.A('x_rev', '2S26')}-{s2('c_rev')}-{s2('e_rev')})*(1+{x('ipca', OPEN)})" if c == OPEN else
+                           (f"={xp('k_rev', c)}*{x('e_rev', c)}/{xp('e_rev', c)}" if c in P else None))))
     M.row("k_eaj", "EBITDA ajustado: corporativo e eliminações", "R$ mm",
-          vals=lambda c: (f"={ri('R', 39, c)}-{x('c_eaj', c)}-{x('e_eaj', c)}" if c in SEM else (f"={x('k_eaj', '1S27')}" if c == OPEN else ("=0" if c in P else None))))
-    M.row("o_eaj", "EBITDA ajustado consolidado da safra 26/27, ex-Argentina (blowout out/26)", "R$ mm", d=13100, din=True)
-    M.note("2027E: Raízen Energia = EBITDA da safra (blowout out/26) − Distribuição (1S27A + 2S a R$ 230/m³) − corporativo.")
+          vals=lambda c: (f"={RI.A('x_eaj', c)}-{x('c_eaj', c)}-{x('e_eaj', c)}" if c in HS else (f"=2*{x('k_eaj', '1S27')}" if c == OPEN else
+                          (f"={xp('k_eaj', c)}*(1+{x('ipca', c)})" if c in P else None))))
+    M.note("Na base do 2T27 o G&A corporativo já está alocado aos segmentos (resíduo de R$ 11 mm no 1S27A); a projeção mantém esse ritmo.")
     M.blank()
 
     # =========================================================================================== 4. DRE
-    M.sec("4. DRE consolidada e por entidade")
-    hist = lambda key: (lambda c: f"={cvm(key, c)}" if c in HIST else None)
+    M.sec("4. DRE consolidada (ex-Argentina) e por entidade")
     M.row("d_rev", "Receita operacional líquida", "R$ mm",
-          vals=lambda c: (hist("rec")(c) if c in HIST else (f"={ri('R', 8, c)}" if c in SEM else f"={x('c_rev', c)}+{x('e_rev', c)}+{x('k_rev', c)}")),
-          style="bold", vfont=lambda c: FGREEN if c in HIST + SEM else FB)
-    M.row("d_rev_c", "   Distribuição de combustíveis", "R$ mm", vals=on(SEM + PO, lambda c: f"={x('c_rev', c)}"))
-    M.row("d_rev_e", "   Etanol, açúcar e bioenergia", "R$ mm", vals=on(SEM + PO, lambda c: f"={x('e_rev', c)}"))
-    M.row("d_rev_k", "   Corporativo e eliminações", "R$ mm", vals=on(SEM + PO, lambda c: f"={x('k_rev', c)}"))
+          vals=lambda c: (f"={RI.A('x_rev', c)}" if c in HS else f"={x('c_rev', c)}+{x('e_rev', c)}+{x('k_rev', c)}"),
+          style="bold", vfont=lambda c: FGREEN if c in HS else FB)
+    M.row("d_rev_c", "   Distribuição de combustíveis", "R$ mm", vals=on(HS + PO, lambda c: f"={x('c_rev', c)}"))
+    M.row("d_rev_e", "   Etanol, açúcar e bioenergia", "R$ mm", vals=on(HS + PO, lambda c: f"={x('e_rev', c)}"))
+    M.row("d_rev_k", "   Corporativo e eliminações", "R$ mm", vals=on(HS + PO, lambda c: f"={x('k_rev', c)}"))
+    M.row("d_rev_g", "% crescimento", "%", vals=lambda c: (f"={x('d_rev', c)}/{xp('d_rev', c)}-1" if c in (2024, 2025, 2026) + tuple(P) else None), fmt=PCT, style="grey")
     M.row("d_eaj", "EBITDA ajustado (pré-IFRS 16)", "R$ mm",
-          vals=lambda c: (f"={cvm('ebit', c)}+{cvm('da', c)}-{cvm('ode', c)}-{cvm('ori', c)}+{cvm('lease', c)}" if c in HIST else
-                          (f"={ri('R', 39, c)}" if c in SEM else f"={x('c_eaj', c)}+{x('e_eaj', c)}+{x('k_eaj', c)}")),
-          style="key", vfont=lambda c: FGREEN if c in HIST + SEM else FB)
-    M.row("d_eaj_c", "   Distribuição de combustíveis", "R$ mm", vals=on(SEM + PO, lambda c: f"={x('c_eaj', c)}"))
-    M.row("d_eaj_e", "   Etanol, açúcar e bioenergia", "R$ mm", vals=on(SEM + PO, lambda c: f"={x('e_eaj', c)}"))
-    M.row("d_eaj_k", "   Corporativo e eliminações", "R$ mm", vals=on(SEM + PO, lambda c: f"={x('k_eaj', c)}"))
+          vals=lambda c: (f"={RI.A('x_eaj', c)}" if c in HS else f"={x('c_eaj', c)}+{x('e_eaj', c)}+{x('k_eaj', c)}"),
+          style="key", vfont=lambda c: FGREEN if c in HS else FB)
+    M.row("d_eaj_c", "   Distribuição de combustíveis", "R$ mm", vals=on(HS + PO, lambda c: f"={x('c_eaj', c)}"))
+    M.row("d_eaj_e", "   Etanol, açúcar e bioenergia", "R$ mm", vals=on(HS + PO, lambda c: f"={x('e_eaj', c)}"))
+    M.row("d_eaj_k", "   Corporativo e eliminações", "R$ mm", vals=on(HS + PO, lambda c: f"={x('k_eaj', c)}"))
+    M.row("d_eaj_a", "Memo: EBITDA ajustado da Argentina (fora da base)", "R$ mm", vals=on(HA, lambda c: f"={x('a_eaj', c)}"), style="grey")
     M.row("d_mg", "Margem EBITDA ajustada", "%", vals=lambda c: f"={x('d_eaj', c)}/{x('d_rev', c)}", fmt=PCT, style="grey")
-    M.note("Histórico anual: EBIT + D&A − outras receitas + outras despesas (impairments) − arrendamentos pagos. Semestres: EBITDA ajustado do RI.")
-    M.row("d_adj", "(-) IFRS 15 e efeitos pontuais", "R$ mm",
-          vals=on(P, lambda c: f"=-({x('c_ifrs15', c)}+{x('c_pont', c)}+{x('e_bio', c)}+{x('e_pont', c)})"))
-    M.row("d_ga", "(-) G&A corporativo não alocado", "R$ mm", vals=on(P, lambda c: f"=-{x('c_gacorp', c)}"))
+    M.row("d_adj", "(-) Ajustes do EBITDA: IFRS 15/16, ativo biológico e pontuais (histórico IFRS; projeção pré-IFRS 16)", "R$ mm",
+          vals=lambda c: (f"={RI.A('x_ebitda', c)}-{RI.A('x_eaj', c)}" if c in HS else
+                          (f"=-({x('c_ifrs15', c)}+{x('c_pont', c)}+{x('e_bio', c)}+{x('e_pont', c)})" if c in P else None)), vfont=g)
+    M.row("d_ebitda", "EBITDA", "R$ mm", vals=on(HS + P, lambda c: f"={x('d_eaj', c)}+{x('d_adj', c)}"), style="bold")
     M.row("d_da", "(-) Depreciação e amortização", "R$ mm",
-          vals=lambda c: (f"=-{cvm('da', c)}" if c in HIST else (f"=-{ri('R', 30, c)}" if c in SEM else (f"={x('c_da', c)}+{x('e_da', c)}" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('x_da', c)}" if c in HS else (f"={x('c_da', c)}+{x('e_da', c)}" if c in P else None)), vfont=g)
     M.row("d_ebit", "EBIT", "R$ mm",
-          vals=lambda c: (f"={cvm('ebit', c)}" if c in HIST else (f"={ri('R', 28, c)}" if c in SEM else
-                          (f"={x('d_eaj', c)}+{x('d_adj', c)}+{x('d_ga', c)}+{x('d_da', c)}" if c in P else None))),
-          style="bold", vfont=lambda c: FGREEN if c in HIST + SEM else FB)
+          vals=lambda c: (f"={RI.A('x_ebit', c)}" if c in HS else (f"={x('d_ebitda', c)}+{x('d_da', c)}" if c in P else None)),
+          style="bold", vfont=lambda c: FGREEN if c in HS else FB)
+    M.row("d_arg", "EBIT da Argentina (dentro do consolidado até o 4T26 na série histórica)", "R$ mm", vals=on(HS, lambda c: f"={RI.A('x_arg_ebit', c)}"), vfont=FGREEN)
     M.row("d_rf", "Resultado financeiro", "R$ mm",
-          vals=lambda c: (f"={cvm('rf', c)}" if c in HIST else (f"={ri('R', 16, c)}" if c in SEM else (f"={x('c_rf', c)}+{x('e_rf', c)}" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('rf', c)}" if c in HS else (f"={x('c_rf', c)}+{x('e_rf', c)}" if c in P else None)), vfont=g)
     M.row("d_ebt", "Resultado antes dos tributos", "R$ mm",
-          vals=lambda c: (f"={cvm('ebt', c)}" if c in HIST else (f"={x('d_ebit', c)}+{x('d_rf', c)}" if c in SEM else
-                          (f"={x('d_ebit', c)}+{x('d_rf', c)}" if c in P else None))), vfont=lambda c: FGREEN if c in HIST else F)
+          vals=lambda c: (f"={x('d_ebit', c)}+{x('d_arg', c)}+{x('d_rf', c)}" if c in HS else (f"={x('d_ebit', c)}+{x('d_rf', c)}" if c in P else None)))
     M.row("d_ir", "IR/CS", "R$ mm",
-          vals=lambda c: (f"={cvm('ir', c)}" if c in HIST else (f"={ri('R', 17, c)}" if c in SEM else (f"=-({x('c_tax', c)}+{x('e_tax', c)})" if c in P else None))), vfont=gfont)
-    M.row("d_disc", "Operações descontinuadas (Argentina)", "R$ mm",
-          vals=lambda c: (f"={cvm('disc', c)}" if c in HIST else (f"={ri('R', 19, c)}" if c in SEM else ("=0" if c in P else None))), vfont=gfont)
+          vals=lambda c: (f"={RI.A('ir', c)}" if c in HS else (f"=-({x('c_tax', c)}+{x('e_tax', c)})" if c in P else None)), vfont=g)
+    M.row("d_nci", "Participação de não controladores", "R$ mm", vals=on(HS, lambda c: f"={RI.A('nci', c)}"), vfont=FGREEN)
+    M.row("d_disc", "Operações descontinuadas (Argentina, a partir da reapresentação do 2T27)", "R$ mm",
+          vals=lambda c: (f"={RI.A('disc', c)}" if c in HS else ("=0" if c in P else None)), vfont=g)
     M.row("d_ll", "Lucro (prejuízo) líquido", "R$ mm",
-          vals=lambda c: (f"={cvm('ll', c)}" if c in HIST else (f"={ri('R', 20, c)}" if c in SEM else
-                          (f"={x('d_ebt', c)}+{x('d_ir', c)}+{x('d_disc', c)}" if c in P else None))),
-          style="key", vfont=lambda c: FGREEN if c in HIST + SEM else FB)
-    M.row("c_ll", "   Lucro líquido Raízen S.A. (Distribuição)", "R$ mm",
-          vals=on(P, lambda c: f"={x('c_eaj', c)}-{x('c_ifrs15', c)}-{x('c_pont', c)}-{x('c_gacorp', c)}+{x('c_da', c)}+{x('c_rf', c)}-{x('c_tax', c)}"))
+          vals=lambda c: (f"={x('d_ebt', c)}+{x('d_ir', c)}+{x('d_nci', c)}+{x('d_disc', c)}" if c in HS else (f"={x('d_ebt', c)}+{x('d_ir', c)}" if c in P else None)),
+          style="key")
+    M.row("d_llchk", "Check: lucro líquido contra o RI", "R$ mm", vals=on(HS, lambda c: f"=ROUND({x('d_ll', c)}-{RI.A('ll', c)},1)"), fmt=NUM1, style="grey")
+    M.row("c_ll", "   Lucro líquido Raízen S.A. (Distribuição e corporativo)", "R$ mm",
+          vals=on(P, lambda c: f"={x('c_eaj', c)}-{x('c_ifrs15', c)}-{x('c_pont', c)}+{x('k_eaj', c)}+{x('c_da', c)}+{x('c_rf', c)}-{x('c_tax', c)}"))
     M.row("e_ll", "   Lucro líquido Raízen Energia", "R$ mm",
           vals=on(P, lambda c: f"={x('e_eaj', c)}-{x('e_bio', c)}-{x('e_pont', c)}+{x('e_da', c)}+{x('e_rf', c)}-{x('e_tax', c)}"))
-    M.note("2027E: ano do evento (RE, transação tributária, closing); a DRE para no EBITDA e o balanço de abertura é pro forma (seção 8).")
+    M.note("Histórico na base ex-Argentina: trimestres da série histórica sem o segmento Argentina (EBIT da Argentina em linha própria); 1T26 em diante como reapresentado no 2T27.")
+    M.note("2027E: ano do evento (RE, transação tributária, closing); a DRE consolidada para no EBITDA e o balanço de abertura é pro forma (seção 8).")
+    M.sub("4.1 Conciliação: RI × CVM (consolidado como reportado, com Argentina)")
+    M.row("cv_rev", "Receita: RI (como reportada) − CVM", "R$ mm", vals=on(HIST, lambda c: f"={RI.A('rev', c)}-{cvm('rec', c)}"), fmt=NUM1, style="grey")
+    M.row("cv_ll", "Lucro líquido: RI − CVM", "R$ mm", vals=on(HIST, lambda c: f"={RI.A('ll', c)}-{cvm('ll', c)}"), fmt=NUM1, style="grey")
+    M.row("cv_pl", "Patrimônio líquido: RI − CVM", "R$ mm", vals=on(HIST, lambda c: f"={RI.A('b_pl', c)}-{cvm('pl', c)}"), fmt=NUM1, style="grey")
+    M.note("No FY26 a receita do RI soma 1T26-2T26 sem a Argentina (reapresentação do 2T27) e 3T26-4T26 com a Argentina; a CVM traz o ano todo com a Argentina.")
     M.blank()
-
     # =========================================================================================== 5. FCFF POR SEGMENTO
     M.sec("5. Fluxo de caixa livre para a firma (FCFF) por segmento")
-    for p, ent in (("c", "Raízen S.A. | Distribuição"), ("e", "Raízen Energia | EAB")):
+    for p, ent in (("c", "Raízen S.A. | Distribuição e corporativo"), ("e", "Raízen Energia | EAB")):
         M.sub(ent)
+        M.row(f"{p}_f_hist", "Histórico: EBITDA ajustado − capex (aproximação do caixa operacional antes de capital de giro)", "R$ mm",
+              vals=on(HS, lambda c, p=p: f"={x(p + '_eaj', c)}-{x(p + '_capex', c)}"), style="grey")
         M.row(f"{p}_f_eaj", "EBITDA ajustado (pré-IFRS 16)", "R$ mm", vals=on(P, lambda c, p=p: f"={x(p + '_eaj', c)}"))
         if p == "c":
             M.row("c_f_cred", "(-) Créditos fiscais não caixa", "R$ mm", vals=on(P, lambda c: f"=-{x('c_cred', c)}"))
-            M.row("c_f_ga", "(-) G&A corporativo não alocado", "R$ mm", vals=on(P, lambda c: f"=-{x('c_gacorp', c)}"))
+            M.row("c_f_ga", "(+/-) Corporativo e eliminações (EBITDA)", "R$ mm", vals=on(P, lambda c: f"={x('k_eaj', c)}"))
         else:
             M.row("e_f_cred", "(-) Efeitos adversos (adiantamentos de clientes e forfaiting)", "R$ mm", vals=on(P, lambda c: f"=-{x('e_adv', c)}"))
             M.row("e_f_ga", "(-) Outros", "R$ mm", vals=on(P, lambda c: "=0"))
@@ -663,11 +793,27 @@ def build(scenario=2, snapshots=None):
     M.row("sh_ex", "Ações existentes | validar no formulário de referência", "milhões", d=10350, din=True)
     M.row("sh_tot", "Ações totais após o closing", "milhões", d=lambda: f"={d('sh_cred')}+({d('shell')}+{d('agua')})/{d('px_conv')}+{d('sh_ex')}")
     M.row("stake", "Participação dos credores na Raízen S.A.", "%", d=lambda: f"={d('sh_cred')}/{d('sh_tot')}", dfmt=PCT, style="bold")
-    M.row("cash_cons", "Caixa consolidado no fim da safra 26/27 (blowout out/26)", "R$ mm", d=18100, din=True)
-    M.row("cash_en", "Caixa alocado à Raízen Energia, antes do pré-pagamento | divisão não definida no Exhibit 5.4", "R$ mm", d=9400, din=True)
     M.row("prepay_sa", "% do pré-pagamento RESA pago com caixa da Raízen S.A.", "%", d=0.0, dfmt=PCT, din=True)
     M.row("ns_c", "Dívida não sujeita no closing: Raízen S.A.", "R$ mm", d=2800, din=True)
     M.row("ns_e", "Dívida não sujeita no closing: Raízen Energia", "R$ mm", d=4000, din=True)
+    M.sub("6.1b Caixa até o closing: set/26 (RI) → mar/27E (Vision)")
+    M.row("cb_set", "Caixa, equivalentes e caixa restrito em set/26 (RI)", "R$ mm", d=lambda: f"={x('b_cash', '1S27')}", dfont=FGREEN)
+    M.row("cb_eaj", "(+) EBITDA ajustado do 2S27E (Distribuição + EAB + corporativo)", "R$ mm", d=lambda: f"={x('d_eaj', OPEN)}-{x('d_eaj', '1S27')}")
+    M.row("cb_capex", "(-) Capex do 2S27E", "R$ mm",
+          d=lambda: f"=-({x('c_capex', OPEN)}-{x('c_capex', '1S27')}+{x('e_capex', OPEN)}-{x('e_capex', '1S27')})")
+    M.row("cb_wc", "(+/-) Capital de giro do 2S27E | premissa Vision", "R$ mm", d=0, din=True)
+    M.row("cb_tax", "(-) IR/CS caixa do 2S27E", "R$ mm", d=lambda: f"=-MAX(0,{d('cb_eaj')}*{d('tx_r')})")
+    M.row("cb_fin", "(+) Receita financeira do 2S27E (CDI sobre o caixa de set/26)", "R$ mm", d=lambda: f"={d('cb_set')}*{x('cdi', OPEN)}/2")
+    M.row("cb_deal", "(-) Transação tributária federal (fato relevante de 28/10/2026)", "R$ mm", d=-2500, din=True)
+    M.row("cb_shell", "(+) Aporte de capital da Shell no closing", "R$ mm", d=lambda: f"={d('shell')}", dfont=F)
+    M.row("cb_acc", "(-) ACCs, FINEM e derivativos fora do plano | premissa (ref. blowout out/26)", "R$ mm", d=-4000, din=True)
+    M.row("cb_oth", "(+/-) Outros (desinvestimentos do 2S, Aguassanta) | premissa", "R$ mm", d=0, din=True)
+    M.row("cash_cons", "Caixa consolidado no closing, antes do pré-pagamento da RESA", "R$ mm",
+          d=lambda: f"=SUM({d('cb_set')}:{d('cb_oth')})", style="bold")
+    M.row("cash_bo", "Memo: blowout out/26 (caixa final da safra 26/27)", "R$ mm", d=18100, din=True, style="grey")
+    M.row("cash_en_pct", "% do caixa no closing alocado à Raízen Energia, antes do pré-pagamento | divisão não definida no Exhibit 5.4 (ref. blowout: 9,4 ÷ 18,1)",
+          "%", d=0.52, dfmt=PCT, din=True)
+    M.row("cash_en", "Caixa alocado à Raízen Energia, antes do pré-pagamento", "R$ mm", d=lambda: f"={d('cash_cons')}*{d('cash_en_pct')}")
     M.sub("6.2 Liquidez, cash sweep e refinanciamento")
     for key, lab, unit, v, fmt in [("minc_c", "Caixa mínimo: Raízen S.A.", "R$ mm", 2000, NUM), ("minc_e", "Caixa mínimo: Raízen Energia", "R$ mm", 4000, NUM),
                                    ("sweep_c", "Cash sweep RSA: caixa acima de R$ 3,5 bi corrigido pelo IPCA (Anexo II)", "R$ mm", 3500, NUM),
@@ -770,81 +916,75 @@ def build(scenario=2, snapshots=None):
 
     # =========================================================================================== 7. DFC
     M.sec("7. Fluxo de caixa consolidado")
-    ri_v = lambda ln: (lambda c: f"={ri('DFC', ln, c)}")
-    M.row("f_eaj", "EBITDA ajustado (pré-IFRS 16)", "R$ mm", vals=lambda c: (f"={d('o_eaj')}" if c == OPEN else (f"={x('d_eaj', c)}" if c in P else None)))
+    ra = lambda key: (lambda c: f"={RI.A(key, c)}")
+    M.row("f_eaj", "EBITDA ajustado (pré-IFRS 16)", "R$ mm", vals=on(P, lambda c: f"={x('d_eaj', c)}"))
     M.row("f_cred", "(-) Créditos fiscais não caixa (Raízen S.A.)", "R$ mm", vals=on(P, lambda c: f"={x('c_f_cred', c)}"))
-    M.row("f_ga", "(-) G&A corporativo não alocado", "R$ mm", vals=on(P, lambda c: f"={x('c_f_ga', c)}"))
     M.row("f_adv", "(-) Efeitos adversos (Raízen Energia)", "R$ mm", vals=on(P, lambda c: f"={x('e_f_cred', c)}"))
-    M.row("f_wc", "(-) Capital de giro, outros ativos e passivos", "R$ mm",
-          vals=lambda c: (-6100 if c == OPEN else (f"={x('c_f_wc', c)}+{x('e_f_wc', c)}" if c in P else None)), vin=[OPEN])
+    M.row("f_wc", "(-) Capital de giro", "R$ mm", vals=on(P, lambda c: f"={x('c_f_wc', c)}+{x('e_f_wc', c)}"))
     M.row("f_tax", "(-) IR/CS", "R$ mm", vals=on(P, lambda c: f"={x('c_f_tax', c)}+{x('e_f_tax', c)}"))
     M.row("f_cfo", "Fluxo de caixa operacional", "R$ mm",
-          vals=lambda c: (f"={cvm('cfo', c)}" if c in HIST else (ri_v(29)(c) if c in SEM else f"=SUM({COL[c]}{M('f_eaj')}:{COL[c]}{M('f_tax')})")),
-          style="bold", vfont=lambda c: FGREEN if c in HIST + SEM else FB)
+          vals=lambda c: (ra("f_cfo")(c) if c in HS else (f"={RI.A('f_cfo', '1S27')}+{d('cb_eaj')}+{d('cb_wc')}+{d('cb_tax')}" if c == OPEN else
+                          f"=SUM({COL[c]}{M('f_eaj')}:{COL[c]}{M('f_tax')})")), style="bold", vfont=lambda c: FGREEN if c in HS else FB)
     M.row("f_capex", "(-) Capex", "R$ mm",
-          vals=lambda c: (f"={cvm('capex', c)}+{cvm('plant', c)}" if c in HIST else (ri_v(30)(c) if c in SEM else
-                          (-5900 if c == OPEN else f"=-({x('c_capex', c)}+{x('e_capex', c)})"))), vfont=gfont, vin=[OPEN])
-    M.row("f_sale", "(+) Venda de ativos e desinvestimentos", "R$ mm",
-          vals=lambda c: (f"={cvm('cfi', c)}-{cvm('capex', c)}-{cvm('plant', c)}" if c in HIST else
-                          (f"={ri('DFC', 31, c)}+{ri('DFC', 32, c)}+{ri('DFC', 34, c)}" if c in SEM else (6200 if c == OPEN else f"={x('c_sale', c)}+{x('e_sale', c)}"))),
-          vfont=gfont, vin=[OPEN])
+          vals=lambda c: (ra("f_capex")(c) if c in HS else (f"={RI.A('f_capex', '1S27')}+{d('cb_capex')}" if c == OPEN else
+                          f"=-({x('c_capex', c)}+{x('e_capex', c)})")), vfont=g)
+    M.row("f_sale", "(+) Venda de ativos, desinvestimentos e outros investimentos", "R$ mm",
+          vals=lambda c: (f"={RI.A('f_cfi', c)}-{RI.A('f_capex', c)}" if c in HS else (f"={RI.A('f_cfi', '1S27')}-{RI.A('f_capex', '1S27')}+{d('cb_oth')}" if c == OPEN else
+                          f"={x('c_sale', c)}+{x('e_sale', c)}")), vfont=g)
     M.row("f_fcff", "FCFF consolidado", "R$ mm", vals=lambda c: f"={x('f_cfo', c)}+{x('f_capex', c)}+{x('f_sale', c)}", style="key")
     M.row("f_int", "(-) Juros pagos", "R$ mm",
-          vals=lambda c: (f"={cvm('jur', c)}" if c in HIST else (ri_v(38)(c) if c in SEM else
-                          (f"=-({x('c_icash', c)}-{x('c_iunp', c)}+{x('e_icash', c)}-{x('e_iunp', c)})+{x('c_int_ns', c)}+{x('e_int_ns', c)}+{x('c_int_rv', c)}+{x('e_int_rv', c)}" if c in P else None))),
-          vfont=gfont)
-    M.row("f_fin", "(+) Receita financeira", "R$ mm", vals=lambda c: (1200 if c == OPEN else (f"={x('c_fin', c)}+{x('e_fin', c)}" if c in P else None)), vin=[OPEN])
-    M.row("f_evt", "(+/-) Ano do evento: transação tributária (−2,5), aporte Shell (+3,5), ACCs/FINEM/derivativos (−4,0)", "R$ mm",
-          vals=lambda c: -3000 if c == OPEN else None, vin=[OPEN])
+          vals=lambda c: (ra("f_jur")(c) if c in HS else (f"={RI.A('f_jur', '1S27')}" if c == OPEN else
+                          f"=-({x('c_icash', c)}-{x('c_iunp', c)}+{x('e_icash', c)}-{x('e_iunp', c)})+{x('c_int_ns', c)}+{x('e_int_ns', c)}+{x('c_int_rv', c)}+{x('e_int_rv', c)}")),
+          vfont=g)
+    M.row("f_fin", "(+) Receita financeira", "R$ mm", vals=lambda c: (f"={d('cb_fin')}" if c == OPEN else (f"={x('c_fin', c)}+{x('e_fin', c)}" if c in P else None)))
+    M.row("f_evt", "(+/-) Ano do evento: transação tributária, aporte da Shell, ACCs/FINEM/derivativos", "R$ mm",
+          vals=lambda c: f"={d('cb_deal')}+{d('cb_shell')}+{d('cb_acc')}" if c == OPEN else None)
     M.row("f_pre", "(-) Pré-pagamento RESA e cash sweep", "R$ mm",
           vals=lambda c: (f"=-{d('prepay')}" if c == OPEN else (f"={x('c_sweep', c)}+{x('c_asw', c)}+{x('e_sweep', c)}+{x('e_asw', c)}" if c in P else None)))
     M.row("f_due", "(-) Vencimentos pagos dos títulos", "R$ mm", vals=on(P, lambda c: f"={x('c_due', c)}+{x('c_unpaid', c)}+{x('e_due', c)}+{x('e_unpaid', c)}"))
     M.row("f_ns", "(-) Amortização da dívida não sujeita", "R$ mm", vals=on(P, lambda c: f"={x('c_nspd', c)}+{x('e_nspd', c)}"))
     M.row("f_rv", "(+/-) Refinanciamento, líquido", "R$ mm", vals=on(P, lambda c: f"={x('c_draw', c)}+{x('c_rvrep', c)}+{x('e_draw', c)}+{x('e_rvrep', c)}"))
-    M.row("f_ohist", "(+/-) Captações, amortizações, arrendamentos e outros (histórico)", "R$ mm",
-          vals=lambda c: (f"={cvm('cff', c)}-{cvm('jur', c)}" if c in HIST else
-                          (f"={ri('DFC', 44, c)}-{ri('DFC', 38, c)}+{ri('DFC', 45, c)}+{ri('DFC', 48, c)}" if c in SEM else None)), vfont=FGREEN)
-    M.row("f_dcash", "Variação de caixa", "R$ mm",
-          vals=lambda c: (f"=SUM({COL[c]}{M('f_fcff')}:{COL[c]}{M('f_ohist')})"), style="bold")
+    M.row("f_ohist", "(+/-) Captações, amortizações, arrendamentos, dividendos e outros (RI)", "R$ mm",
+          vals=lambda c: (f"={RI.A('f_cff', c)}-{RI.A('f_jur', c)}" if c in HS else (f"={RI.A('f_cff', '1S27')}-{RI.A('f_jur', '1S27')}" if c == OPEN else None)),
+          vfont=FGREEN)
+    M.row("f_recon", "(+/-) Variação cambial, caixa restrito e TVM (diferença para o balanço)", "R$ mm",
+          vals=lambda c: (f"={x('b_cash', c)}-{x('b_cash', PB[c])}-SUM({COL[c]}{M('f_fcff')}:{COL[c]}{M('f_ohist')})" if c in HS and c != 2023 else
+                          (f"={x('f_recon', '1S27')}" if c == OPEN else None)), style="grey")
+    M.row("f_dcash", "Variação de caixa", "R$ mm", vals=lambda c: (f"=SUM({COL[c]}{M('f_fcff')}:{COL[c]}{M('f_recon')})"), style="bold")
     M.row("f_cash", "Caixa no fim do período (balanço)", "R$ mm", vals=lambda c: f"={x('b_cash', c)}", style="bold")
     M.row("f_chk", "Check: caixa final − (caixa inicial + variação)", "R$ mm",
-          vals=on(P, lambda c: f"=ROUND({x('f_cash', c)}-({xp('f_cash', c)}+{x('f_dcash', c)}),1)"), fmt=NUM1, style="grey")
-    M.note("2027E: fluxo da safra 26/27 ex-Argentina (blowout out/26) e pré-pagamento de R$ 3 bi da RESA. O caixa no closing (R$ 15,1 bi) é dividido entre as entidades na seção 6.")
-    M.note("Histórico: DFC contábil (IFRS 16; arrendamentos no financiamento). Caixa inclui caixa restrito.")
+          vals=on([2024, 2025, "1S26", 2026, "1S27", OPEN] + P, lambda c: f"=ROUND({x('f_cash', c)}-({x('f_cash', PB[c])}+{x('f_dcash', c)}),1)"), fmt=NUM1, style="grey")
+    M.note("1S26A e 1S27A: variação desde o fim do ano-safra anterior (mar). 2027E = 1S27A (RI) + 2S27E (ponte da seção 6.1b) e pré-pagamento de R$ 3 bi da RESA.")
+    M.note("Histórico: DFC contábil (IFRS 16; arrendamentos no financiamento; inclui a Argentina). Caixa inclui caixa restrito.")
     M.blank()
 
     # =========================================================================================== 8. BALANÇO
     M.sec("8. Balanço patrimonial")
-    M.sub("8.1 Consolidado (capital empregado)")
-    bq = lambda ln: (lambda c: ri("BP", ln, BPQ[c]))
+    M.sub("8.1 Consolidado (capital empregado; histórico como reportado no RI)")
     M.row("b_cash", "Caixa, equivalentes e caixa restrito", "R$ mm",
-          vals=lambda c: (f"={cvm('cx', c)}+{cvm('cxr', c)}" if c in HIST else (f"={bq(9)(c)}+{bq(10)(c)}" if c in SEM else f"={x('c_cash', c)}+{x('e_cash', c)}")),
-          vfont=lambda c: FGREEN if c in HIST + SEM else F)
+          vals=lambda c: (f"={RI.A('b_cash', c)}+{RI.A('b_restr', c)}" if c in HS else f"={x('c_cash', c)}+{x('e_cash', c)}"),
+          vfont=lambda c: FGREEN if c in HS else F)
     M.row("b_wc", "Capital de giro operacional (recebíveis + estoques + ativo biológico − fornecedores)", "R$ mm",
-          vals=lambda c: (f"={cvm('cr', c)}+{cvm('est', c)}+{cvm('bio', c)}-{cvm('forn', c)}" if c in HIST else
-                          (f"={bq(11)(c)}+{bq(20)(c)}+{bq(13)(c)}+{bq(14)(c)}-{bq(34)(c)}" if c in SEM else f"={x('c_wcb', c)}+{x('e_wcb', c)}")),
-          vfont=lambda c: FGREEN if c in HIST + SEM else F)
+          vals=lambda c: (f"={x('h_wc', c)}" if c in HS else f"={x('c_wcb', c)}+{x('e_wcb', c)}"))
     M.row("b_fa", "Imobilizado e intangível", "R$ mm",
-          vals=lambda c: (f"={cvm('imo', c)}+{cvm('int', c)}" if c in HIST else (f"={bq(27)(c)}+{bq(28)(c)}" if c in SEM else f"={x('c_fab', c)}+{x('e_fab', c)}")),
-          vfont=lambda c: FGREEN if c in HIST + SEM else F)
+          vals=lambda c: (f"={RI.A('b_imob', c)}+{RI.A('b_int', c)}" if c in HS else f"={x('c_fab', c)}+{x('e_fab', c)}"),
+          vfont=lambda c: FGREEN if c in HS else F)
     M.row("b_oth", "Tributos a recuperar e outros ativos e passivos operacionais, líquidos", "R$ mm",
-          vals=lambda c: (f"=({cvm('at', c)}-{x('b_cash', c)}-({cvm('pt', c)}-{cvm('pl', c)}-{cvm('ecp', c)}-{cvm('elp', c)}))-{x('b_wc', c)}-{x('b_fa', c)}" if c in HIST else
-                          (f"=({bq(31)(c)}-{x('b_cash', c)}-({bq(51)(c)}-{bq(49)(c)}-{bq(35)(c)}-{bq(43)(c)}))-{x('b_wc', c)}-{x('b_fa', c)}" if c in SEM else
-                           f"={x('c_othb', c)}+{x('e_othb', c)}")))
+          vals=lambda c: (f"=({RI.A('b_at', c)}-{x('b_cash', c)}-({RI.A('b_pt', c)}-{RI.A('b_pl', c)}-{RI.A('b_emp', c)}))-{x('b_wc', c)}-{x('b_fa', c)}" if c in HS else
+                          f"={x('c_othb', c)}+{x('e_othb', c)}"))
     M.row("b_ce", "Capital empregado", "R$ mm", vals=lambda c: f"=SUM({COL[c]}{M('b_cash')}:{COL[c]}{M('b_oth')})", style="key")
     M.row("b_loan", "Empréstimos e financiamentos (antes da RE)", "R$ mm",
-          vals=lambda c: (f"={cvm('ecp', c)}+{cvm('elp', c)}" if c in HIST else (f"={bq(35)(c)}+{bq(43)(c)}" if c in SEM else "=0")),
-          vfont=lambda c: FGREEN if c in HIST + SEM else F)
+          vals=lambda c: (f"={RI.A('b_emp', c)}" if c in HS else "=0"), vfont=lambda c: FGREEN if c in HS else F)
     M.row("b_rsa", "Títulos RSA", "R$ mm", vals=on(PO, lambda c: f"={x('c_tit', c)}"))
     M.row("b_resa", "Títulos RESA", "R$ mm", vals=on(PO, lambda c: f"={x('e_tit', c)}"))
     M.row("b_ns", "Dívida não sujeita à RE", "R$ mm", vals=on(PO, lambda c: f"={x('c_ns', c)}+{x('e_ns', c)}"))
     M.row("b_rv", "Refinanciamento (revolver)", "R$ mm", vals=on(PO, lambda c: f"={x('c_rv', c)}+{x('e_rv', c)}"))
     M.row("b_debt", "Dívida bruta", "R$ mm", vals=lambda c: f"=SUM({COL[c]}{M('b_loan')}:{COL[c]}{M('b_rv')})", style="bold")
     M.row("b_pl", "Patrimônio líquido", "R$ mm",
-          vals=lambda c: (f"={cvm('pl', c)}" if c in HIST else (f"={bq(49)(c)}" if c in SEM else f"={x('c_eq', c)}+{x('e_eq', c)}")),
-          style="bold", vfont=lambda c: FGREEN if c in HIST + SEM else FB)
+          vals=lambda c: (f"={RI.A('b_pl', c)}" if c in HS else f"={x('c_eq', c)}+{x('e_eq', c)}"), style="bold", vfont=lambda c: FGREEN if c in HS else FB)
     M.row("b_tot", "Dívida + patrimônio líquido", "R$ mm", vals=lambda c: f"={x('b_debt', c)}+{x('b_pl', c)}", style="key")
     M.row("b_chk", "Check: capital empregado − (dívida + PL)", "R$ mm", vals=lambda c: f"=ROUND({x('b_ce', c)}-{x('b_tot', c)},1)", fmt=NUM1, style="grey")
+    M.row("b_dlri", "Memo: dívida líquida reportada pelo RI (inclui derivativos de dívida)", "R$ mm", vals=on(HS, lambda c: f"={RI.A('d_dl', c)}"), vfont=FGREEN, style="grey")
     M.sub("8.2 Por entidade (a partir do closing)")
     M.row("al_wc", "Abertura: % do capital de giro de set/26 na Raízen S.A. | PROVISÓRIO", "%", d=0.50, dfmt=PCT, din=True)
     M.row("al_fa", "Abertura: % do imobilizado e intangível de set/26 na Raízen S.A. | PROVISÓRIO", "%", d=0.25, dfmt=PCT, din=True)
@@ -885,6 +1025,28 @@ def build(scenario=2, snapshots=None):
                                   f"+6.72*{cvm('ebit', c)}/{cvm('at', c)}+1.05*{cvm('pl', c)}/({cvm('pc', c)}+{cvm('pnc', c)})"), fmt=NUM2, style="bold")
     M.row("i_zz", "Zona (> 2,6 segura · 1,1-2,6 cinzenta · < 1,1 distress)", "",
           vals=on(HIST, lambda c: f'=IF({x("i_z", c)}>2.6,"segura",IF({x("i_z", c)}>1.1,"cinzenta","distress"))'), fmt="@", style="grey")
+    M.blank()
+
+    M.sub("9.1 Sanity check: modelo Vision × plano da companhia (blowout mai/26 e out/26)")
+    pct_d = lambda a, b: (lambda c: f"=IFERROR({x(a, c)}/{x(b, c)}-1,0)")
+    M.row("sc_c", "EBITDA ajustado Distribuição: Vision", "R$ mm", vals=on(PO, lambda c: f"={x('c_eaj', c)}"))
+    M.row("sc_c_bo", "EBITDA ajustado Distribuição: plano", "R$ mm", vals=on(PO, lambda c: f"={x('c_eaj_bo', c)}"))
+    M.row("sc_c_d", "   Vision / plano − 1", "%", vals=on(PO, pct_d("sc_c", "sc_c_bo")), fmt=PCT, style="grey")
+    M.row("sc_e", "EBITDA ajustado EAB: Vision", "R$ mm", vals=on(PO, lambda c: f"={x('e_eaj', c)}"))
+    M.row("sc_e_bo", "EBITDA ajustado Energia: plano (inclui a Argentina)", "R$ mm", vals=on(PO, lambda c: f"={x('e_eaj_bo', c)}"))
+    M.row("sc_e_d", "   Vision / plano − 1", "%", vals=on(PO, pct_d("sc_e", "sc_e_bo")), fmt=PCT, style="grey")
+    M.row("sc_cx", "Capex consolidado: Vision", "R$ mm", vals=on(PO, lambda c: f"={x('c_capex', c)}+{x('e_capex', c)}"))
+    M.row("sc_cx_bo", "Capex consolidado: plano", "R$ mm", vals=on(PO, lambda c: f"={x('c_capex_bo', c)}+{x('e_capex_bo', c)}"))
+    M.row("sc_cx_d", "   Vision / plano − 1", "%", vals=on(PO, pct_d("sc_cx", "sc_cx_bo")), fmt=PCT, style="grey")
+    M.row("sc_fc", "FCFF Raízen S.A.: Vision", "R$ mm", vals=on(P, lambda c: f"={x('c_fcff', c)}"))
+    M.row("sc_fc_bo", "FCFF Raízen S.A.: plano (EBITDA − créditos − G&A − capital de giro − capex)", "R$ mm",
+          vals=on(P, lambda c: f"={x('c_eaj_bo', c)}-{x('c_cred_bo', c)}-{x('c_ga_bo', c)}-{x('c_wc_bo', c)}-{x('c_capex_bo', c)}"))
+    M.row("sc_fe", "FCFF Raízen Energia: Vision", "R$ mm", vals=on(P, lambda c: f"={x('e_fcff', c)}"))
+    M.row("sc_fe_bo", "FCFF Raízen Energia: plano (EBITDA − efeitos adversos − capital de giro − IR − capex)", "R$ mm",
+          vals=on(P, lambda c: f"={x('e_eaj_bo', c)}-{x('e_adv', c)}-{x('e_wc_bo', c)}-{x('e_tax_bo', c)}-{x('e_capex_bo', c)}"))
+    M.row("sc_cash", "Caixa consolidado no closing antes do pré-pagamento: Vision × blowout out/26", "R$ mm",
+          d=lambda: f"={d('cash_cons')}-{d('cash_bo')}", vals={OPEN: f"=0"} if False else None, style="bold")
+    M.row("sc_e26", "EBITDA ajustado da safra 26/27 (ex-Argentina): Vision × blowout out/26 (R$ 13,1 bi)", "R$ mm", d=lambda: f"={x('d_eaj', OPEN)}-13100", style="bold")
     M.blank()
 
     # =========================================================================================== 10. VALUATION E RECOVERY

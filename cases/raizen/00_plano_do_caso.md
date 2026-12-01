@@ -21,9 +21,37 @@
 | **Preço máximo (TIR de 25%)** | **~55% do crédito** no caso-base; ~50% com a ponderação dos cenários |
 | **Leitura** | A RSA recebe tudo, mas por refinanciamento: com o CDI da curva (~14%), o FCFF da Distribuição não cobre nem os juros, e os vencimentos de 2032-34 exigem ~R$ 23 bi novos. A RESA depende de refinanciamento ou venda da Energia. O equity depende do múltiplo: o DCF dá EV de R$ 16,6 bi contra R$ 38,1 bi a 6x. **Compra só abaixo de ~55% do crédito.** |
 
-## Modelo integrado v2 (resultados, cenário base, RAIZ13 a 57,3% do crédito)
-| | Pessimista | Base | Otimista | Plano Cia. | Plano cai |
+## Modelo integrado v2 (base histórica do RI; cenário base, RAIZ13 a 57,3% do crédito)
+**Dados:** série trimestral 1T23-2T27 montada das planilhas do RI (série histórica até o 4T25 e até o 4T26 e fundamentos do 2T27). Em conflito vale a planilha
+do trimestre mais recente; 317 divergências registradas na aba `Conflitos RI` (a principal: 1T26-2T26 reapresentados no 2T27 sem a Argentina). O histórico
+consolidado fica na base ex-Argentina, com a Argentina em linha própria. CVM só para conciliação e Z''. Blowout só como sanity check e cenário Plano Cia.
+
+**Premissas calibradas no histórico (em vez do plano):**
+- Distribuição: 2S27E na margem do 2S26A (R$ 230/m³); 2028E+ na margem normalizada do cenário (base R$ 210/m³; média FY23-FY26 = R$ 173/m³);
+  despesas, IFRS 15 e capex por m³ do histórico; créditos fiscais não caixa = variação média dos impostos a recuperar FY23-FY26 (R$ 27/m³ ≈ R$ 0,8 bi/ano,
+  contra R$ 1,6 bi/ano no plano); capital de giro de 4,5% da receita; IR caixa de 3,9% do EBITDA ajustado; G&A corporativo já alocado aos segmentos (base 2T27).
+- EAB: EBITDA ajustado por t de açúcar equivalente (pessimista = últimos 12 meses R$ 325/t · base R$ 401/t · otimista = FY26 R$ 477/t; média FY23-FY26 = R$ 611/t);
+  volume de 8,4 mi t em 2027E (quebra de safra do 1S27) voltando ao nível do FY26 em 2029E; capex recorrente por t do histórico (R$ 578-619/t).
+- Caixa no closing: set/26 (RI) + 2S27E Vision + eventos (transação tributária, Shell, ACCs) = **R$ 15,2 bi antes do pré-pagamento, contra R$ 18,1 bi no blowout**.
+
+| | Pessimista | Base | Otimista | Plano Cia.* | Plano cai |
 |---|---|---|---|---|---|
+| Peso | 20% | 50% | 15% | 10% | 5% |
+| Recovery da Opção A | 40,0% | **67,6%** | 79,1% | 67,3% | 35% |
+| TIR Cenário II (saída mar/29) | 1,1% | **27,1%** | 39,3% | 32,1% | −21,9% |
+| TIR Cenário I (até o vencimento) | 12,4% | **24,6%** | 33,1% | 28,3% | −21,9% |
+
+\* EBITDA do plano da companhia; capex, capital de giro e demais itens pela base histórica.
+
+- **Base:** RSA 42,0% + equity Raízen S.A. 19,3% + RESA 6,3% (pré-pagamento de R$ 3 bi + valor residual). Ponderado: recovery de 62,2%, MOIC de 1,43x, TIR média de 21,8%.
+- **Preço máximo para TIR de 25%:** 59,0% do crédito (Cenário II) e 56,8% (Cenário I). TIR × preço (II / I): 50%: 37,6% / 30,7% · 55%: 30,2% / 26,4% · 60%: 23,8% / 22,7%.
+- **Sanity check contra o plano:** EBITDA 26/27 Vision R$ 13,04 bi × blowout R$ 13,1 bi; EBITDA da Distribuição em linha em 2028E e 9-36% abaixo depois (margem
+  constante); EBITDA da EAB 18% abaixo em 2028E e ~40% abaixo a partir de 2030E (o plano supõe recuperação de margem que o histórico não mostra); capex 16-39% acima.
+- **Leitura:** pelo histórico, a EAB não cobre o próprio capex (FY24-FY26: EBITDA de R$ 4,4-7,3 bi contra capex de R$ 6,8-10,1 bi). Na projeção a Raízen Energia
+  deixa de pagar juros a partir de 2031E e os vencimentos de 2033/35, com necessidade de liquidez não coberta crescente: a RESA vale pouco além do pré-pagamento em
+  todos os cenários e o valor da Opção A está na RSA e no equity da Distribuição. A Raízen S.A. gera FCFF de R$ 2,9-3,8 bi/ano e desalavanca para 1,6x em 2035E.
+
+---|---|---|---|---|---|
 | Peso | 20% | 50% | 15% | 10% | 5% |
 | Recovery da Opção A | 37,5% | **70,5%** | 84,5% | 72,3% | 35% |
 | TIR Cenário II (saída mar/29) | −3,8% | **29,0%** | 44,3% | 36,7% | −21,9% |
