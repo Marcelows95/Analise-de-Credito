@@ -55,14 +55,20 @@
   Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
 
 ## Modelo v1 (`modelos/Vision_Brazil_-_Americanas_modelo_v1.xlsx`, gerado por `modelos/build_americanas_modelo.py`)
-- **Abas:** Modelo (seções 1-8), Dados (CVM e releases por período, com a origem) e Conflitos (CVM entre entregas e releases entre versões).
-- **Hierarquia:** contábil pela CVM (entrega mais recente; fluxo de caixa trimestral pela diferença dos acumulados, só com a entrega mais recente de cada
-  data, porque os códigos das contas mudam); gerencial pelos releases (canais, GMV, despesas da RJ, ajustes, arrendamentos, extemporâneos).
-- **Checks em zero nos três cenários:** balanço (capital empregado = dívida + PL), caixa, e conciliação de EBIT/lucro com a CVM e de EBITDA ajustado e
-  ex-IFRS 16 com os releases (2022 em diante; 2021 tem diferença de R$ 40 mi de D&A entre CVM e release 2022, registrada).
-- **Histórico (bate com os releases):** receita 2025 R$ 12.305 mi; EBITDA ajustado R$ 1.106 mi; ex-IFRS 16 R$ 278 mi, mas resultado operacional sem
-  extemporâneos de −R$ 572 mi. 9M26: ex-IFRS 16 −R$ 389 mi, resultado operacional −R$ 449 mi. Caixa e TVM de R$ 1.054 mi (dez/25) para R$ 454 mi (set/26);
-  recebíveis de cartão de R$ 1.429 mi para ~R$ 700 mi.
+- **Três demonstrações integradas**, com histórico completo em todas as colunas (2021-24 anual; 1T25-3T26 trimestral):
+  - **DRE e breakdown de receitas e custos pelos releases:** GMV (físico, digital, outros), receita bruta por canal (2025-26), receita líquida
+    por segmento (varejo, HNT, Uni.Co; varejo comparável), CMV, lucro bruto, SG&A sem D&A, outras, EBITDA, despesas da RJ, ajustes, EBITDA ajustado,
+    arrendamentos, ex-IFRS 16, extemporâneos, D&A, financeiro, IR, descontinuadas e lucro. O lucro bate com a CVM em todos os períodos.
+  - **Balanço pela CVM:** caixa e aplicações, recebíveis, estoques, tributos a recuperar, ativos mantidos para venda, depósitos judiciais,
+    imobilizado (com direito de uso) e intangível; fornecedores, risco sacado, dívida, arrendamentos, obrigações fiscais, passivos do PRJ (release),
+    provisões, passivos de descontinuadas e PL. "Outros" por diferença do total publicado.
+  - **Fluxo de caixa pela CVM** (operacional antes e depois do capital de giro, capex, aplicações, venda de ativos, captações, amortizações,
+    arrendamentos, aumento de capital) e **fluxo projetado pelo método indireto**, que fecha o balanço (check zero em todas as colunas).
+- **Regra de dados:** CVM com só a entrega mais recente de cada data (misturar entregas somava contas duas vezes: fornecedores LP de 2024 e capex de 2025);
+  releases com o mais recente prevalecendo (2021 do release 2022, 2022 do release 2023, 2023 do release 2024, 2024-25 do release 2025).
+- **Projeção pré-IFRS 16** a partir do 4T26E: arrendamentos pagos no EBITDA ajustado ex-IFRS 16; direito de uso e passivo de arrendamento constantes.
+  Capital de giro pela receita (saldos de dez/25); tributos parcelados e passivos do PRJ quitados pelos cronogramas; tributos a recuperar constantes
+  (monetização como upside); caixa negativo = antecipação dos recebíveis de cartão (R$ 0,7 bi).
 - **PRJ consolidado (16/07/2024) recebido**, com a minuta da escritura da 22ª emissão (anexo 6.2.6.3(ii)). O que ele muda no modelo:
   - **Séries confirmadas:** AMERE2 = prioritária em real (128% do CDI, bullet no 48º mês = jul/28); AMERF2 = simples em real (128% do CDI, 60º mês);
     AMERG2 = simples em dólar (8,35%, 60º mês). Carência de 24 meses com juros incorporados; juros trimestrais a partir do 27º mês. Sem covenants.
@@ -77,17 +83,17 @@
 - **Outros ajustes do v1:** o fluxo de caixa de 12 meses do release do 3T26 (resultado operacional −441, capital de giro +408, capex −162, outros +8 = −187)
   não tem linha financeira. O resultado financeiro contábil além dos juros (−2,8% da receita) é quase todo AVP e correção de passivos, sem caixa, e saiu.
   Ficou um custo de antecipação de recebíveis de −0,5% da receita (premissa). A liquidez passou a contar os recebíveis de cartão (R$ 0,7 bi em set/26).
-- **Resultado (base: +3% real, SG&A −1 p.p./ano até 2029, margem bruta estável, sem aporte):** o EBITDA ajustado ex-IFRS 16 continua negativo
-  (2026E −R$ 485 mi; 2028E −R$ 321 mi). Mesmo com os recebíveis de cartão, a liquidez não cobre os juros de 2027 → **default em 2027**. O capital necessário
-  para pagar tudo em dia até o vencimento da AMERE2 é de ~R$ 3,7 bi.
-- **AMERE2:** recebe ~R$ 10 por R$ 100 do sweep em 2027 e o recovery em 2028. Com EV de 0,25x a receita, fornecedores concorrendo e a AMERE2 pari passu,
-  as debêntures ficam com ~R$ 1,5 bi contra ~R$ 2,5 bi devidos → recovery de 61% para todas as séries.
+- **Resultado (base: +3% real, SG&A −1 p.p./ano até 2029, margem bruta estável, sem aporte):** EBITDA ajustado ex-IFRS 16 negativo no horizonte
+  (2026E −R$ 466 mi; 2028E −R$ 298 mi); o caixa (com os recebíveis de cartão) não cobre os juros de 2027 → **default em 2027**. Capital necessário para pagar
+  tudo em dia até o vencimento da AMERE2: ~R$ 3,6 bi. PL fica negativo em 2030E.
+- **AMERE2:** recebe ~R$ 10 por R$ 100 do sweep em 2027 e o recovery em 2028. EV de 0,25x a receita, fornecedores e risco sacado do balanço projetado
+  concorrendo e AMERE2 pari passu → recovery de 52% para todas as séries.
 
 | Cenário | Recovery AMERE2 | TIR a 90% do par | Preço máximo (TIR 20%) |
 |---|---|---|---|
-| Pessimista (0% real, sem ganho de margem, EV 0,15x) | 32% | −37% | 34% |
-| Base (EV 0,25x) | 61% | −11% | 57% |
-| Otimista (+5% real, margem +0,5 p.p./ano, EV 0,35x) | 91% | 12% | 81% |
+| Pessimista (0% real, sem ganho de margem, EV 0,15x) | 27% | −42% | 30% |
+| Base (EV 0,25x) | 52% | −18% | 49% |
+| Otimista (+5% real, margem +0,5 p.p./ano, EV 0,35x) | 78% | 4% | 72% |
 
 - **Leitura:** pelo PRJ, a AMERE2 não é um crédito protegido. É um crédito quirografário com recebimento antecipado do sweep, e o valor depende do EV
   numa nova reestruturação e de quantos credores concorrem. Sensibilidades no modelo: prioridade absoluta (`rc_prio` = 1) e fornecedores fora do concurso.

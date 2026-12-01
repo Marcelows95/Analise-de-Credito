@@ -60,6 +60,18 @@ Release 2022 (nov/23),2023-11-16,p.16 Endividamento 2022,2022,div_bruta,37331
 Release 2022 (nov/23),2023-11-16,p.16 Endividamento 2022,2022,risco_sacado,15910
 Release 2022 (nov/23),2023-11-16,p.16 Endividamento 2022,2022,disp_tot,11045
 Release 2022 (nov/23),2023-11-16,p.16 Endividamento 2022,2022,caixa_liq,-26287
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2022,rl_fis,12820
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2022,rl_dig,12055
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2022,rl_hnt,2009
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2022,rl_ame,1296
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2022,rl_uni,145
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2022,rl_elim,-2516
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2021,rl_fis,7046
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2021,rl_dig,16530
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2021,rl_hnt,314
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2021,rl_ame,473
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2021,rl_uni,35
+Release 2022 (nov/23),2023-11-16,p.14 Receita líquida por segmento,2021,rl_elim,-1877
 Release 2023 e 6M24 (ago/24),2024-08-15,p.5 Resumo Financeiro,2023,gmv,22794.0
 Release 2023 e 6M24 (ago/24),2024-08-15,p.5 Resumo Financeiro,2022,gmv,42117.0
 Release 2023 e 6M24 (ago/24),2024-08-15,p.5 Resumo Financeiro,6M24,gmv,10060.0
@@ -135,6 +147,16 @@ Release 2023 e 6M24 (ago/24),2024-08-15,p.5 Resumo Financeiro,6M24,eaj_x16,-240.
 Release 2023 e 6M24 (ago/24),2024-08-15,p.5 Resumo Financeiro,6M23,eaj_x16,-1677.0
 Release 2023 e 6M24 (ago/24),2024-08-15,p.5 Resumo Financeiro (soma dos ajustes não RJ),2023,aj,-152
 Release 2023 e 6M24 (ago/24),2024-08-15,p.5 Resumo Financeiro (soma dos ajustes não RJ),2022,aj,3235
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2023,rl_var,13365
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2023,rl_hnt,1849
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2023,rl_ame,283
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2023,rl_uni,239
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2023,rl_elim,-794
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2022,rl_var,25318
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2022,rl_hnt,2012
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2022,rl_ame,1296
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2022,rl_uni,259
+Release 2023 e 6M24 (ago/24),2024-08-15,p.7 Receita líquida por segmento,2022,rl_elim,-3064
 Release 2024 (mar/25),2025-03-27,p.5 e p.11 Resumo Financeiro,4T24,gmv,6521
 Release 2024 (mar/25),2025-03-27,p.5 e p.11 Resumo Financeiro,4T23,gmv,6678
 Release 2024 (mar/25),2025-03-27,p.5 e p.11 Resumo Financeiro,2024,gmv,21380
@@ -219,6 +241,12 @@ Release 2024 (mar/25),2025-03-27,p.14 Endividamento,2024,disp_tot,2744
 Release 2024 (mar/25),2025-03-27,p.14 Endividamento,2023,disp_tot,5975
 Release 2024 (mar/25),2025-03-27,p.14 Endividamento,2024,caixa_liq,962
 Release 2024 (mar/25),2025-03-27,p.14 Endividamento,2023,caixa_liq,-33456
+Release 2024 (mar/25),2025-03-27,p.8 Receita líquida por segmento (varejo inclui AME e eliminações),2024,rl_var,12317
+Release 2024 (mar/25),2025-03-27,p.8 Receita líquida por segmento (varejo inclui AME e eliminações),2024,rl_hnt,1796
+Release 2024 (mar/25),2025-03-27,p.8 Receita líquida por segmento (varejo inclui AME e eliminações),2024,rl_uni,236
+Release 2024 (mar/25),2025-03-27,p.8 Receita líquida por segmento (varejo inclui AME e eliminações),2023,rl_var,12671
+Release 2024 (mar/25),2025-03-27,p.8 Receita líquida por segmento (varejo inclui AME e eliminações),2023,rl_hnt,1849
+Release 2024 (mar/25),2025-03-27,p.8 Receita líquida por segmento (varejo inclui AME e eliminações),2023,rl_uni,239
 Release 2025 (mar/26),2026-03-25,p.5 e p.10 Resumo Financeiro (HNT e Uni.Co descontinuadas),4T25,gmv,5150
 Release 2025 (mar/26),2026-03-25,p.5 e p.10 Resumo Financeiro (HNT e Uni.Co descontinuadas),4T24,gmv,5456
 Release 2025 (mar/26),2026-03-25,p.5 e p.10 Resumo Financeiro (HNT e Uni.Co descontinuadas),2025,gmv,17013
