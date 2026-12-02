@@ -136,7 +136,7 @@ def header_skip(lines):
 
 B4 = lambda c, p: {"BPA": (4, {2: c, 3: p}), "BPP": (4, {2: c, 3: p})}
 PDFS = [  # (posição do arquivo, fonte, data do documento, escala, quadros: {quadro: (nº de colunas, {índice do valor: período})})
-    (1, "DFP 2022 (PDF)", "2023-11-16", 0.001, {"BPA": (6, {3: "2022", 4: "2021"}), "BPP": (6, {3: "2022", 4: "2021"}),
+    (1, "DFP 2022 (PDF)", "2023-11-16", 0.001, {"BPA": (6, {3: "2022", 4: "2021", 5: "2020"}), "BPP": (6, {3: "2022", 4: "2021", 5: "2020"}),
                                                 "DRE": (4, {2: "2022", 3: "2021"}), "DFC": (4, {2: "2022", 3: "2021"})}),
     (2, "DFP 2023 (PDF)", "2024-08-05", 1, {"BPA": (6, {3: "2023", 4: "2022"}), "BPP": (6, {3: "2023", 4: "2022"}),
                                            "DRE": (4, {2: "2023", 3: "2022"}), "DFC": (4, {2: "2023", 3: "2022"})}),
@@ -150,6 +150,10 @@ PDFS = [  # (posição do arquivo, fonte, data do documento, escala, quadros: {q
 
 # entregas da CVM usadas e o período que cada uma cobre (DFP: exercício e comparativo)
 CVM_SEL = [("DFP 2025-12-31", "2024", "DFP 2025 (CVM)", "2026-03-25"), ("DFP 2025-12-31", "2025", "DFP 2025 (CVM)", "2026-03-25")]
+# B2W Companhia Digital (mesmo CNPJ da Americanas S.A. até a reestruturação de 2021): exercícios 2017-2020, entrega mais recente de cada um
+B2W_CSV = os.path.join(HERE, "b2w_cvm_dfp_2017_2020.csv")
+B2W_SEL = [("DFP 2018-12-31", "2017", "DFP 2018 B2W (CVM)", "2019-02-28"), ("DFP 2019-12-31", "2018", "DFP 2019 B2W (CVM)", "2020-03-05"),
+           ("DFP 2020-12-31", "2019", "DFP 2020 B2W (CVM)", "2021-03-11"), ("DFP 2021-12-31", "2020", "DFP 2021 Americanas, ex-B2W (CVM)", "2022-03-24")]
 
 
 def dfp2021_original(path):
@@ -178,10 +182,10 @@ def SEC(cd):
             "6.04": "CX", "6.05": "CX"}.get(cd[:4], "DRE" if cd.startswith("3") else ("TOT" if cd in ("1", "2", "6") else cd[:4]))
 
 
-def cvm_rows():
-    rows = list(csv.DictReader(open(CVM_CSV, encoding="utf-8")))
+def cvm_rows(path=CVM_CSV, sel=CVM_SEL):
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
     out = []
-    for fonte, y, nome, dt in CVM_SEL:
+    for fonte, y, nome, dt in sel:
         sub = [r for r in rows if r["fonte"] == fonte and r["demonstracao"] in STMT and r["dt_fim"] == f"{y}-12-31"
                and (r["dt_ini"] in ("", f"{y}-01-01"))]
         val = {(r["demonstracao"], r["cd_conta"]): float(r["valor_rs_mil"]) / 1000.0 for r in sub}
@@ -210,6 +214,8 @@ def main(paths):
                     out.append({"fonte": fonte, "data_doc": dt, "quadro": q, "secao": sec, "periodo": per, "codigo": "", "linha": label,
                                 "folha": 1, "valor_rs_mm": round(vals[ci] * esc, 3)})
     out += cvm_rows()
+    if os.path.exists(B2W_CSV):
+        out += cvm_rows(B2W_CSV, B2W_SEL)
     if len(paths) > 6:
         out += dfp2021_original(paths[6])
     with open(OUT, "w", newline="", encoding="utf-8") as f:

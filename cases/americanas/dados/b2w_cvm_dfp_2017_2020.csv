@@ -1,0 +1,1361 @@
+fonte,demonstracao,dt_ini,dt_fim,cd_conta,ds_conta,valor_rs_mil
+DFP 2018-12-31,BPA_con,,2017-12-31,1,Ativo Total,12623127.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01,Ativo Circulante,6959525.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.01,Caixa e Equivalentes de Caixa,1469500.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02,Aplicações Financeiras,2987229.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,2987229.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02.01.03,Títulos e valores mobiliários,2987229.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02.01.04,Outros ativos financeiros,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.03,Contas a Receber,414750.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.03.01,Clientes,414750.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.04,Estoques,1207347.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.04.01,Estoques,1207347.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.05,Ativos Biológicos,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.06,Tributos a Recuperar,397827.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.06.01,Tributos Correntes a Recuperar,397827.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.06.01.01,Impostos a Recuperar,397827.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.07,Despesas Antecipadas,36142.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.07.01,Despesas Antecipadas,36142.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.08,Outros Ativos Circulantes,446730.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.08.03,Outros,446730.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.01.08.03.01,Outros,446730.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02,Ativo Não Circulante,5663602.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01,Ativo Realizável a Longo Prazo,2206597.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.03.01,Clientes,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.03.02,Outras Contas a Receber,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.04,Contas a Receber,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.04.01,Clientes,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.05,Estoques,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.06,Ativos Biológicos,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.07,Tributos Diferidos,953711.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,953711.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.09,Créditos com Partes Relacionadas,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.10,Outros Ativos Não Circulantes,1252886.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.10.03,Depósitos Judiciais,37211.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.10.04,Impostos a recuperar,1142150.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.01.10.05,Outros Ativos Não Circulantes,73525.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.02,Investimentos,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.02.01,Participações Societárias,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.02.01.01,Participações em Coligadas,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.02.01.04,Participações em Controladas em Conjunto,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.03,Imobilizado,469844.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.03.01,Imobilizado em Operação,469844.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.03.02,Direito de Uso em Arrendamento,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.03.03,Imobilizado em Andamento,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.04,Intangível,2987161.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.04.01,Intangíveis,2987161.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP 2018-12-31,BPA_con,,2017-12-31,1.02.04.02,Goodwill,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1,Ativo Total,13027217.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01,Ativo Circulante,7028095.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.01,Caixa e Equivalentes de Caixa,3119948.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02,Aplicações Financeiras,1916761.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,1916761.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02.01.03,Títulos e valores mobiliários,1916761.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02.01.04,Outros ativos financeiros,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.03,Contas a Receber,155489.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.03.01,Clientes,155489.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.04,Estoques,879569.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.04.01,Estoques,879569.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.05,Ativos Biológicos,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.06,Tributos a Recuperar,492407.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.06.01,Tributos Correntes a Recuperar,492407.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.06.01.01,Impostos a Recuperar,492407.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.07,Despesas Antecipadas,37293.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.07.01,Despesas Antecipadas,37293.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.08,Outros Ativos Circulantes,426628.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.08.03,Outros,426628.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.01.08.03.01,Outros,426628.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02,Ativo Não Circulante,5999122.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01,Ativo Realizável a Longo Prazo,2597367.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.03.01,Clientes,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.03.02,Outras Contas a Receber,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.04,Contas a Receber,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.04.01,Clientes,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.05,Estoques,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.05.03,Depósitos Judiciais,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.05.04,Impostos a recuperar,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.05.05,Outros Ativos Não Circulantes,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.06,Ativos Biológicos,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.07,Tributos Diferidos,1163874.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,1163874.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.09,Créditos com Partes Relacionadas,41013.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.09.03,Créditos com Controladores,41013.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.10,Outros Ativos Não Circulantes,1392480.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.10.03,Depósitos Judiciais,66084.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.10.04,Impostos a recuperar,1255524.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.01.10.05,Outros Ativos Não Circulantes,70872.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.02,Investimentos,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.02.01,Participações Societárias,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.02.01.01,Participações em Coligadas,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.02.01.04,Participações em Controladas em Conjunto,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.03,Imobilizado,435499.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.03.01,Imobilizado em Operação,435499.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.03.02,Direito de Uso em Arrendamento,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.03.02.01,Ativo de Direito de Uso,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.03.03,Imobilizado em Andamento,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.04,Intangível,2966256.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.04.01,Intangíveis,2966256.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP 2019-12-31,BPA_con,,2018-12-31,1.02.04.02,Goodwill,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1,Ativo Total,16056570.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01,Ativo Circulante,9431729.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.01,Caixa e Equivalentes de Caixa,3535807.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02,Aplicações Financeiras,2947491.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,2947491.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02.01.03,Títulos e valores mobiliários,2947491.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02.01.04,Outros ativos financeiros,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.03,Contas a Receber,762147.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.03.01,Clientes,762147.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.04,Estoques,951382.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.04.01,Estoques,951382.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.05,Ativos Biológicos,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.06,Tributos a Recuperar,684136.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.06.01,Tributos Correntes a Recuperar,684136.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.06.01.01,Impostos a Recuperar,684136.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.07,Despesas Antecipadas,35422.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.07.01,Despesas Antecipadas,35422.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.08,Outros Ativos Circulantes,515344.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.08.03,Outros,515344.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.01.08.03.01,Outros,515344.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02,Ativo Não Circulante,6624841.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01,Ativo Realizável a Longo Prazo,2908269.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,224775.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.03.01,Clientes,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.03.02,Outras Contas a Receber,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.04,Contas a Receber,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.04.01,Clientes,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.05,Estoques,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.05.03,Depósitos Judiciais,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.05.04,Impostos a recuperar,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.05.05,Outros Ativos Não Circulantes,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.06,Ativos Biológicos,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.07,Tributos Diferidos,1326769.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,1326769.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.09,Créditos com Partes Relacionadas,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.10,Outros Ativos Não Circulantes,1356725.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.10.03,Depósitos Judiciais,90543.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.10.04,Impostos a recuperar,1197168.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.01.10.05,Outros Ativos Não Circulantes,69014.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.02,Investimentos,65693.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.02.01,Participações Societárias,65693.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.02.01.01,Participações em Coligadas,65693.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.02.01.04,Participações em Controladas em Conjunto,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.03,Imobilizado,660024.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.03.01,Imobilizado em Operação,407866.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.03.02,Direito de Uso em Arrendamento,252158.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.03.02.01,Ativo de Direito de Uso,252158.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.03.03,Imobilizado em Andamento,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.04,Intangível,2990855.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.04.01,Intangíveis,2990855.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP 2020-12-31,BPA_con,,2019-12-31,1.02.04.02,Goodwill,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1,Ativo Total,22606775.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01,Ativo Circulante,15779801.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.01,Caixa e Equivalentes de Caixa,6634287.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02,Aplicações Financeiras,4411377.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,4411377.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02.01.03,Títulos e valores mobiliários,4411377.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02.01.04,Outros ativos financeiros,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.03,Contas a Receber,1838917.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.03.01,Clientes,1838917.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.04,Estoques,1701658.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.04.01,Estoques,1701658.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.05,Ativos Biológicos,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.06,Tributos a Recuperar,685309.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.06.01,Tributos Correntes a Recuperar,685309.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.06.01.01,Impostos a Recuperar,685309.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.07,Despesas Antecipadas,32308.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.07.01,Despesas Antecipadas,32308.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.08,Outros Ativos Circulantes,475945.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.08.03,Outros,475945.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.01.08.03.01,Outros,475945.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02,Ativo Não Circulante,6826974.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01,Ativo Realizável a Longo Prazo,2984999.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,80592.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.03.01,Clientes,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.03.02,Outras Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.04,Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.04.01,Clientes,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.05,Estoques,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.05.03,Depósitos Judiciais,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.05.04,Impostos a recuperar,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.05.05,Outros Ativos Não Circulantes,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.06,Ativos Biológicos,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.07,Tributos Diferidos,1421617.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,1421617.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.09,Créditos com Partes Relacionadas,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.09.05,Contas a receber de acionistas - Plano de subscrição de ações,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.10,Outros Ativos Não Circulantes,1482790.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.10.03,Depósitos Judiciais,120755.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.10.04,Impostos a recuperar,1293727.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.01.10.05,Outros Ativos Não Circulantes,68308.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.02,Investimentos,108847.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.02.01,Participações Societárias,108847.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.02.01.01,Participações em Coligadas,108847.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.02.01.04,Participações em Controladas em Conjunto,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.03,Imobilizado,639129.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.03.01,Imobilizado em Operação,392497.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.03.02,Direito de Uso em Arrendamento,246632.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.03.02.01,Ativo de Direito de Uso,246632.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.03.03,Imobilizado em Andamento,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.04,Intangível,3093999.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.04.01,Intangíveis,3093999.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP 2021-12-31,BPA_con,,2020-12-31,1.02.04.02,Goodwill,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1,Ativo Total,44518812.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01,Ativo Circulante,21912888.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.01,Caixa e Equivalentes de Caixa,2706888.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02,Aplicações Financeiras,4224180.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,4224180.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02.01.01,Títulos para Negociação,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02.01.02,Títulos Designados a Valor Justo,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02.01.03,Títulos e valores mobiliários,4224180.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02.01.04,Outros ativos financeiros,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.02.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.03,Contas a Receber,7021579.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.03.01,Clientes,7021579.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.03.02,Outras Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.04,Estoques,5227990.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.04.01,Estoques,5227990.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.05,Ativos Biológicos,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.06,Tributos a Recuperar,1458840.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.06.01,Tributos Correntes a Recuperar,1458840.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.06.01.01,Impostos a Recuperar,1458840.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.07,Despesas Antecipadas,80284.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.07.01,Despesas Antecipadas,80284.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.08,Outros Ativos Circulantes,1193127.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.08.03,Outros,1193127.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.01.08.03.01,Outros,1193127.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02,Ativo Não Circulante,22605924.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01,Ativo Realizável a Longo Prazo,6402284.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo através do Resultado,73345.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.01.01,Títulos Designados a Valor Justo,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.02,Aplicações Financeiras Avaliadas a Valor Justo através de Outros Resultados Abrangentes,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.03,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.03.01,Clientes,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.03.02,Outras Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.04,Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.04.01,Clientes,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.04.02,Outras Contas a Receber,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.05,Estoques,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.05.03,Depósitos Judiciais,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.05.04,Impostos a recuperar,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.05.05,Outros Ativos Não Circulantes,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.06,Ativos Biológicos,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.07,Tributos Diferidos,2008710.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.07.01,Imposto de Renda e Contribuição Social Diferidos,2008710.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.08,Despesas Antecipadas,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.09,Créditos com Partes Relacionadas,7990.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.09.01,Créditos com Coligadas,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.09.03,Créditos com Controladores,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.09.04,Créditos com Outras Partes Relacionadas,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.09.05,Contas a receber de acionistas - Plano de subscrição de ações,7990.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.10,Outros Ativos Não Circulantes,4312239.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.10.01,Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.10.02,Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.10.03,Depósitos Judiciais,414404.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.10.04,Impostos a recuperar,3811455.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.01.10.05,Outros Ativos Não Circulantes,86380.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.02,Investimentos,8558.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.02.01,Participações Societárias,8558.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.02.01.01,Participações em Coligadas,8558.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.02.01.04,Participações em Controladas em Conjunto,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.02.01.05,Outros Investimentos,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.02.02,Propriedades para Investimento,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.03,Imobilizado,7825191.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.03.01,Imobilizado em Operação,4473081.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.03.02,Direito de Uso em Arrendamento,3352110.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.03.02.01,Ativo de Direito de Uso,3352110.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.03.03,Imobilizado em Andamento,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.04,Intangível,8369891.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.04.01,Intangíveis,8369891.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.04.01.01,Contrato de Concessão,0.0
+DFP 2021-12-31,BPA_con,,2021-12-31,1.02.04.02,Goodwill,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2,Passivo Total,12623127.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01,Passivo Circulante,3697406.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.01,Obrigações Sociais e Trabalhistas,52330.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.01.01,Obrigações Sociais,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.01.02,Obrigações Trabalhistas,52330.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.01.02.01,"Salários, encargos e contribuições",52330.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.02,Fornecedores,1766581.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.02.01,Fornecedores Nacionais,1766581.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.02.01.01,Fornecedores Nacionais,1766581.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.02.02,Fornecedores Estrangeiros,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03,Obrigações Fiscais,57070.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.01,Obrigações Fiscais Federais,22834.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,5906.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.01.02,IPI,946.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.01.03,PIS e Cofins,5859.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.01.04,Imposto de Renda Retido na Fonte,5279.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.01.05,Outros,4844.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.02,Obrigações Fiscais Estaduais,32165.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.02.01,Imposto sobre Circulação de Mercadorias Serviços - ICMS,32165.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.03,Obrigações Fiscais Municipais,2071.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.03.03.01,Imposto sobre Serviços - ISS,2071.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.04,Empréstimos e Financiamentos,1563958.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.04.01,Empréstimos e Financiamentos,1563693.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.04.01.01,Em Moeda Nacional,825304.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.04.01.02,Em Moeda Estrangeira,738389.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.04.02,Debêntures,265.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.04.02.01,Debêntures,265.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.04.03,Financiamento por Arrendamento Financeiro,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05,Outras Obrigações,257467.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.01,Passivos com Partes Relacionadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.01.01,Débitos com Coligadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.01.03,Débitos com Controladores,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.02,Outros,257467.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.02.01,Dividendos e JCP a Pagar,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.02.04,Outras Obrigações,208885.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.02.05,Contas a Pagar - Combinação de Negócios,19173.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.05.02.06,Adiantamento Recebido de Clientes,29409.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06,Provisões,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.01.04,Provisões Cíveis,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.02,Outras Provisões,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02,Passivo Não Circulante,5020008.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.01,Empréstimos e Financiamentos,4678071.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.01.01,Empréstimos e Financiamentos,4478071.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.01.01.01,Em Moeda Nacional,4188078.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.01.01.02,Em Moeda Estrangeira,289993.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.01.02,Debêntures,200000.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.01.02.01,Debêntures,200000.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.01.03,Financiamento por Arrendamento Financeiro,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02,Outras Obrigações,152676.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.01,Passivos com Partes Relacionadas,126896.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.01.03,Débitos com Controladores,126896.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.02,Outros,25780.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.02.03,Outras Obrigações,16624.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.02.02.04,Contas a Pagar - Combinação de Negócios,9156.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.03,Tributos Diferidos,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04,Provisões,189261.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,189261.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.01.01,Provisões Fiscais,41585.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,82451.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.01.04,Provisões Cíveis,65225.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.02,Outras Provisões,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03,Patrimônio Líquido Consolidado,3905713.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.01,Capital Social Realizado,5709151.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02,Reservas de Capital,52314.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02.01,Ágio na Emissão de Ações,4081.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02.04,Opções Outorgadas,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02.05,Ações em Tesouraria,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.02.07,Plano de Opção de Ações,48233.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.03,Reservas de Reavaliação,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04,Reservas de Lucros,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.01,Reserva Legal,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.02,Reserva Estatutária,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.03,Reserva para Contingências,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.05,Reserva de Retenção de Lucros,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.05,Lucros/Prejuízos Acumulados,-1854561.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.06,Ajustes de Avaliação Patrimonial,-941.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.08,Outros Resultados Abrangentes,0.0
+DFP 2018-12-31,BPP_con,,2017-12-31,2.03.09,Participação dos Acionistas Não Controladores,-250.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2,Passivo Total,13027217.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01,Passivo Circulante,3205448.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.01,Obrigações Sociais e Trabalhistas,57847.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.01.01,Obrigações Sociais,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.01.02,Obrigações Trabalhistas,57847.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.01.02.01,"Salários, encargos e contribuições",57847.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.02,Fornecedores,2005607.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.02.01,Fornecedores Nacionais,2005607.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.02.01.01,Fornecedores Nacionais,2005607.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.02.02,Fornecedores Estrangeiros,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03,Obrigações Fiscais,75321.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.01,Obrigações Fiscais Federais,34954.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,17580.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.01.02,IPI,971.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.01.03,PIS e Cofins,12515.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.01.04,Imposto de Renda Retido na Fonte,703.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.01.05,Outros,3185.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.02,Obrigações Fiscais Estaduais,36661.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.02.01,Imposto sobre Circulação de Mercadorias Serviços - ICMS,36661.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.03,Obrigações Fiscais Municipais,3706.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.03.03.01,Imposto sobre Serviços - ISS,3706.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.04,Empréstimos e Financiamentos,723337.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.04.01,Empréstimos e Financiamentos,723091.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.04.01.01,Em Moeda Nacional,361373.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.04.01.02,Em Moeda Estrangeira,361718.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.04.02,Debêntures,246.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.04.02.01,Debêntures,246.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.04.03,Financiamento por Arrendamento,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05,Outras Obrigações,343336.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.01,Passivos com Partes Relacionadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.01.01,Débitos com Coligadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.01.03,Débitos com Controladores,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02,Outros,343336.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02.01,Dividendos e JCP a Pagar,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02.04,Outras Obrigações,261539.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02.05,Contas a Pagar - Combinação de Negócios,1534.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02.06,Adiantamento Recebido de Clientes,80263.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.05.02.07,Passivo de arrendamento,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06,Provisões,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.01.04,Provisões Cíveis,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.02,Outras Provisões,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02,Passivo Não Circulante,6284654.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.01,Empréstimos e Financiamentos,6120928.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.01.01,Empréstimos e Financiamentos,5920928.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.01.01.01,Em Moeda Nacional,5118339.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.01.01.02,Em Moeda Estrangeira,802589.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.01.02,Debêntures,200000.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.01.02.01,Debêntures,200000.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.01.03,Financiamento por Arrendamento,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02,Outras Obrigações,13872.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.01,Passivos com Partes Relacionadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.02,Outros,13872.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.02.03,Outras Obrigações,6084.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.02.04,Contas a Pagar - Combinação de Negócios,7788.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.02.02.05,Passivo de arrendamento,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.03,Tributos Diferidos,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04,Provisões,149854.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,149854.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.01.01,Provisões Fiscais,37114.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,61775.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.01.04,Provisões Cíveis,50965.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.02,Outras Provisões,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03,Patrimônio Líquido Consolidado,3537115.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.01,Capital Social Realizado,5742330.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02,Reservas de Capital,46773.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02.01,Ágio na Emissão de Ações,4081.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02.04,Opções Outorgadas,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02.05,Ações em Tesouraria,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.02.07,Plano de Opção de Ações,42692.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.03,Reservas de Reavaliação,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04,Reservas de Lucros,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.01,Reserva Legal,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.02,Reserva Estatutária,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.03,Reserva para Contingências,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.05,Reserva de Retenção de Lucros,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.05,Lucros/Prejuízos Acumulados,-2251988.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.06,Ajustes de Avaliação Patrimonial,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.08,Outros Resultados Abrangentes,0.0
+DFP 2019-12-31,BPP_con,,2018-12-31,2.03.09,Participação dos Acionistas Não Controladores,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2,Passivo Total,16056570.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01,Passivo Circulante,4847910.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.01,Obrigações Sociais e Trabalhistas,60303.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.01.01,Obrigações Sociais,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.01.02,Obrigações Trabalhistas,60303.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.01.02.01,"Salários, encargos e contribuições",60303.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.02,Fornecedores,2758582.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.02.01,Fornecedores Nacionais,2758582.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.02.01.01,Fornecedores Nacionais,2758582.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.02.02,Fornecedores Estrangeiros,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03,Obrigações Fiscais,109890.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.01,Obrigações Fiscais Federais,26588.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,2960.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.01.02,IPI,1033.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.01.03,PIS e Cofins,15951.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.01.04,Imposto de Renda Retido na Fonte,1140.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.01.05,Outros,5504.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.02,Obrigações Fiscais Estaduais,76634.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.02.01,Imposto sobre Circulação de Mercadorias Serviços - ICMS,76634.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.03,Obrigações Fiscais Municipais,6668.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.03.03.01,Imposto sobre Serviços - ISS,6668.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.04,Empréstimos e Financiamentos,1321169.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.04.01,Empréstimos e Financiamentos,1320955.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.04.01.01,Em Moeda Nacional,1304394.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.04.01.02,Em Moeda Estrangeira,16561.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.04.02,Debêntures,214.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.04.02.01,Debêntures,214.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.04.03,Financiamento por Arrendamento,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05,Outras Obrigações,597966.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.01,Passivos com Partes Relacionadas,20367.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.01.01,Débitos com Coligadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.01.03,Débitos com Controladores,20367.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02,Outros,577599.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02.01,Dividendos e JCP a Pagar,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02.04,Outras Obrigações,353398.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02.05,Contas a Pagar - Combinação de Negócios,8092.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02.06,Adiantamento Recebido de Clientes,136461.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.05.02.07,Passivo de arrendamento,79648.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06,Provisões,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.01.04,Provisões Cíveis,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.02,Outras Provisões,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02,Passivo Não Circulante,5474228.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.01,Empréstimos e Financiamentos,5112171.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.01.01,Empréstimos e Financiamentos,4912171.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.01.01.01,Em Moeda Nacional,4112171.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.01.01.02,Em Moeda Estrangeira,800000.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.01.02,Debêntures,200000.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.01.02.01,Debêntures,200000.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.01.03,Financiamento por Arrendamento,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02,Outras Obrigações,213359.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.01,Passivos com Partes Relacionadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.02,Outros,213359.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.02.03,Outras Obrigações,3612.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.02.04,Contas a Pagar - Combinação de Negócios,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.02.05,Passivo de arrendamento,209747.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.02.02.06,Passivo descoberto,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.03,Tributos Diferidos,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04,Provisões,148698.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,148698.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.01.01,Provisões Fiscais,32355.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,72639.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.01.04,Provisões Cíveis,43704.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.02,Outras Provisões,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03,Patrimônio Líquido Consolidado,5734432.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.01,Capital Social Realizado,8289558.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02,Reservas de Capital,38513.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02.01,Ágio na Emissão de Ações,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02.04,Opções Outorgadas,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02.05,Ações em Tesouraria,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.02.07,Plano de Opção de Ações,38513.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.03,Reservas de Reavaliação,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04,Reservas de Lucros,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.01,Reserva Legal,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.02,Reserva Estatutária,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.03,Reserva para Contingências,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.05,Reserva de Retenção de Lucros,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.05,Lucros/Prejuízos Acumulados,-2593639.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.06,Ajustes de Avaliação Patrimonial,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.08,Outros Resultados Abrangentes,0.0
+DFP 2020-12-31,BPP_con,,2019-12-31,2.03.09,Participação dos Acionistas Não Controladores,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2,Passivo Total,22606775.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01,Passivo Circulante,5386842.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.01,Obrigações Sociais e Trabalhistas,75189.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.01.01,Obrigações Sociais,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.01.02,Obrigações Trabalhistas,75189.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.01.02.01,"Salários, encargos e contribuições",75189.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.02,Fornecedores,4068103.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.02.01,Fornecedores Nacionais,4068103.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.02.01.01,Fornecedores Nacionais,4068103.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.02.02,Fornecedores Estrangeiros,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03,Obrigações Fiscais,102562.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.01,Obrigações Fiscais Federais,30512.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,4258.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.01.02,IPI,1254.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.01.03,PIS e Cofins,18295.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.01.04,Imposto de Renda Retido na Fonte,2365.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.01.05,Outros,4340.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.02,Obrigações Fiscais Estaduais,65042.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.02.01,Imposto sobre Circulação de Mercadorias Serviços - ICMS,65042.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.03,Obrigações Fiscais Municipais,7008.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.03.03.01,Imposto sobre Serviços - ISS,7008.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.04,Empréstimos e Financiamentos,430955.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.04.01,Empréstimos e Financiamentos,429058.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.04.01.01,Em Moeda Nacional,409356.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.04.01.02,Em Moeda Estrangeira,19702.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.04.02,Debêntures,1897.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.04.02.01,Debêntures,1897.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.04.03,Financiamento por Arrendamento,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05,Outras Obrigações,654264.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.01,Passivos com Partes Relacionadas,113908.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.01.01,Débitos com Coligadas,2304.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.01.03,Débitos com Controladores,111604.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02,Outros,540356.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.01,Dividendos e JCP a Pagar,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.04,Outras Obrigações,343795.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.05,Contas a Pagar - Combinação de Negócios,1234.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.06,Adiantamento Recebido de Clientes,104893.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.07,Passivo de arrendamento,90434.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.05.02.08,Dividendos e participações propostos,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06,Provisões,55769.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,55769.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.01.01,Provisões Fiscais,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,38875.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.01.04,Provisões Cíveis,16894.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.02,Outras Provisões,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02,Passivo Não Circulante,7734227.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.01,Empréstimos e Financiamentos,7331084.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.01.01,Empréstimos e Financiamentos,6941946.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.01.01.01,Em Moeda Nacional,3585414.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.01.01.02,Em Moeda Estrangeira,3356532.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.01.02,Debêntures,389138.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.01.02.01,Debêntures,389138.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.01.03,Financiamento por Arrendamento,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02,Outras Obrigações,297689.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.01,Passivos com Partes Relacionadas,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.02,Outros,297689.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.02.03,Outras Obrigações,87569.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.02.04,Contas a Pagar - Combinação de Negócios,13210.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.02.05,Passivo de arrendamento,195078.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.02.02.06,Provisão para perdas em investimentos,1832.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.03,Tributos Diferidos,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04,Provisões,105454.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,105454.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.01.01,Provisões Fiscais,33241.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,46030.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.01.04,Provisões Cíveis,26183.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.02,Outras Provisões,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03,Patrimônio Líquido Consolidado,9485706.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.01,Capital Social Realizado,12340651.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02,Reservas de Capital,47140.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.01,Ágio na Emissão de Ações,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.04,Opções Outorgadas,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.05,Ações em Tesouraria,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.07,Plano de Opção de Ações,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.02.08,Plano de subscrição de ações,47140.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.03,Reservas de Reavaliação,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04,Reservas de Lucros,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.01,Reserva Legal,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.02,Reserva Estatutária,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.03,Reserva para Contingências,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.05,Reserva de Retenção de Lucros,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.10,Acervo Líquido incorporado,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.04.11,Reserva para novos empreendimentos,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.05,Lucros/Prejuízos Acumulados,-2804397.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.06,Ajustes de Avaliação Patrimonial,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.08,Outros Resultados Abrangentes,-97688.0
+DFP 2021-12-31,BPP_con,,2020-12-31,2.03.09,Participação dos Acionistas Não Controladores,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2,Passivo Total,44518812.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01,Passivo Circulante,13336854.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.01,Obrigações Sociais e Trabalhistas,308177.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.01.01,Obrigações Sociais,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.01.02,Obrigações Trabalhistas,308177.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.01.02.01,"Salários, encargos e contribuições",308177.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.02,Fornecedores,8646372.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.02.01,Fornecedores Nacionais,8646372.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.02.01.01,Fornecedores Nacionais,8646372.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.02.02,Fornecedores Estrangeiros,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03,Obrigações Fiscais,231008.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.01,Obrigações Fiscais Federais,77307.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,7761.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.01.02,IPI,17264.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.01.03,PIS e Cofins,28056.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.01.04,Imposto de Renda Retido na Fonte,4091.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.01.05,Outros,20135.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.02,Obrigações Fiscais Estaduais,123051.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.02.01,Imposto sobre Circulação de Mercadorias Serviços - ICMS,123051.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.03,Obrigações Fiscais Municipais,30650.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.03.03.01,Imposto sobre Serviços - ISS,30650.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.04,Empréstimos e Financiamentos,1052914.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.04.01,Empréstimos e Financiamentos,946155.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.04.01.01,Em Moeda Nacional,855560.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.04.01.02,Em Moeda Estrangeira,90595.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.04.02,Debêntures,106759.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.04.02.01,Debêntures,106759.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.04.03,Financiamento por Arrendamento,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05,Outras Obrigações,2973298.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.01,Passivos com Partes Relacionadas,11678.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.01.01,Débitos com Coligadas,11678.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.01.03,Débitos com Controladores,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02,Outros,2961620.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.01,Dividendos e JCP a Pagar,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.04,Outras Obrigações,920542.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.05,Contas a Pagar - Combinação de Negócios,41761.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.06,Adiantamento Recebido de Clientes,724111.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.07,Passivo de arrendamento,766900.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.05.02.08,Dividendos e participações propostos,508306.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06,Provisões,125085.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,125085.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.01.01,Provisões Fiscais,79620.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,35915.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.01.04,Provisões Cíveis,9550.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.02,Outras Provisões,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.02.01,Provisões para Garantias,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.02.02,Provisões para Reestruturação,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02,Passivo Não Circulante,15270982.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.01,Empréstimos e Financiamentos,11287837.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.01.01,Empréstimos e Financiamentos,9245885.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.01.01.01,Em Moeda Nacional,3202647.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.01.01.02,Em Moeda Estrangeira,6043238.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.01.02,Debêntures,2041952.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.01.02.01,Debêntures,2041952.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.01.03,Financiamento por Arrendamento,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02,Outras Obrigações,3247705.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.01,Passivos com Partes Relacionadas,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.01.01,Débitos com Coligadas,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.01.03,Débitos com Controladores,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.01.04,Débitos com Outras Partes Relacionadas,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.02,Outros,3247705.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.02.03,Outras Obrigações,78104.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.02.04,Contas a Pagar - Combinação de Negócios,351180.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.02.05,Passivo de arrendamento,2818421.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.02.02.06,Provisão para perdas em investimentos,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.03,Tributos Diferidos,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04,Provisões,735440.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,735440.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.01.01,Provisões Fiscais,468128.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,211160.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.01.04,Provisões Cíveis,56152.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.02,Outras Provisões,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.02.01,Provisões para Garantias,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.02.02,Provisões para Reestruturação,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.06,Lucros e Receitas a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.06.01,Lucros a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.06.02,Receitas a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03,Patrimônio Líquido Consolidado,15910976.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.01,Capital Social Realizado,14882609.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02,Reservas de Capital,34866.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.01,Ágio na Emissão de Ações,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.02,Reserva Especial de Ágio na Incorporação,144590.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.04,Opções Outorgadas,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.05,Ações em Tesouraria,-227604.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.07,Plano de Opção de Ações,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.02.08,Plano de subscrição de ações,117880.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.03,Reservas de Reavaliação,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04,Reservas de Lucros,1212941.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.01,Reserva Legal,27190.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.02,Reserva Estatutária,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.03,Reserva para Contingências,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.04,Reserva de Lucros a Realizar,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.05,Reserva de Retenção de Lucros,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.08,Dividendo Adicional Proposto,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.09,Ações em Tesouraria,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.10,Acervo Líquido incorporado,1003760.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.04.11,Reserva para novos empreendimentos,181991.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.05,Lucros/Prejuízos Acumulados,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.06,Ajustes de Avaliação Patrimonial,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.07,Ajustes Acumulados de Conversão,0.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.08,Outros Resultados Abrangentes,-219440.0
+DFP 2021-12-31,BPP_con,,2021-12-31,2.03.09,Participação dos Acionistas Não Controladores,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01,Caixa Líquido Atividades Operacionais,-442410.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.01,Caixa Gerado nas Operações,-90920.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.01.01,Prejuízo do Exercício,-411750.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.01.03,Depreciação e Amortização,335428.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.01.04,Imposto de renda e contribuição social diferidos,-230941.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.01.05,Juros e variações sobre financiamentos e demais débitos,232606.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.01.07,Outros,-16263.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.01.08,Ganho na alienação de investimento,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02,Variações nos Ativos e Passivos,-349283.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.01,Contas a receber de clientes,517964.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.02,Estoques,333805.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.03,Impostos a recuperar,-31182.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.04,Despesas antecipadas (circulante e não circulante),15810.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.05,Depósitos Judiciais,-19504.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.06,Demais contas a receber (circulante e não circulante),-200723.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.07,Fornecedores,-519485.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.08,Salários e encargos trabalhistas,-13011.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.09,"Impostos, taxas e contribuições (circulante e não circulante)",-15029.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.10,Adiantamentos recebidos de clientes,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.11,Demais contas a pagar (circulante e não circulante),-63253.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.12,Contas a receber/pagar empresas ligadas,45076.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.02.13,Liquidação de Juros sobre empréstimos e debêntures,-399751.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.03,Outros,-2207.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.01.03.01,Imposto de Renda e Contribuição Social Pagos,-2207.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.02,Caixa Líquido Atividades de Investimento,-1666693.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.02.01,Títulos e valores mobiliários,-1244688.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.02.02,Investimentos em controladas,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.02.03,Imobilizado,-3903.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.02.04,Intangível,-376037.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.02.05,Valor pago pelas aquisições de controladas,-42065.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.02.06,Valor recebido pela venda de controladas,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03,Caixa Líquido Atividades de Financiamento,3354355.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.01,Captações,2681443.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.02,Liquidações,-538448.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.03,Aumento de capital em dinheiro,1211360.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.04,Adiantamento para futuro aumento de capital,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.06,Reserva de Capital,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.07,Dividendos,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.08,Debêntures (circulante e não circulante),0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.03.09,Ajuste de Avaliação patrimonial,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.04,Variação Cambial s/ Caixa e Equivalentes,0.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.05,Aumento (Redução) de Caixa e Equivalentes,1245252.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,224248.0
+DFP 2018-12-31,DFC_MI_con,2017-01-01,2017-12-31,6.05.02,Saldo Final de Caixa e Equivalentes,1469500.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01,Caixa Líquido Atividades Operacionais,402999.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.01,Caixa Gerado nas Operações,291162.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.01.01,Prejuízo do Exercício,-397914.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.01.03,Depreciação e Amortização,435153.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.01.04,Imposto de renda e contribuição social diferidos,-211827.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.01.05,Juros e variações sobre financiamentos e demais débitos,502634.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.01.07,Outros,-36884.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.01.08,Equivalência patrimonial,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02,Variações nos Ativos e Passivos,127453.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.01,Contas a receber de clientes,388753.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.02,Estoques,328240.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.03,Impostos a recuperar,-207955.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.04,Despesas antecipadas (circulante e não circulante),-1151.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.05,Depósitos Judiciais,-28873.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.06,Demais contas a receber (circulante e não circulante),22793.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.07,Fornecedores,120659.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.08,Salários e encargos trabalhistas,5517.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.09,"Impostos, taxas e contribuições (circulante e não circulante)",22193.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.10,Adiantamentos recebidos de clientes,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.11,Demais contas a pagar (circulante e não circulante),111166.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.12,Contas a receber/pagar empresas ligadas,-167909.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.13,Liquidação de Juros sobre empréstimos e debêntures,-465980.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.02.14,Liquidação de Juros sobre Arrendamentos,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.03,Outros,-15616.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.01.03.01,Imposto de Renda e Contribuição Social Pagos,-15616.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02,Caixa Líquido Atividades de Investimento,699321.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02.01,Títulos e valores mobiliários,1070468.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02.02,Investimentos em controladas,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02.03,Imobilizado,-26222.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02.04,Intangível,-325588.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02.05,Valor pago pelas aquisições de controladas,-21371.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02.06,Valor recebido pela venda de controladas,2034.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.02.08,Aumento de capital em coligadas,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03,Caixa Líquido Atividades de Financiamento,548128.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.01,Captações,2398884.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.02,Liquidações,-1861467.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.03,Aumento de capital em dinheiro,10711.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.04,Adiantamento para futuro aumento de capital,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.05,Pagamentos de passivo de arrendamento,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.06,Reserva de Capital,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.07,Dividendos,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.08,Debêntures (circulante e não circulante),0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.03.09,Ajuste de Avaliação patrimonial,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.04,Variação Cambial s/ Caixa e Equivalentes,0.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.05,Aumento (Redução) de Caixa e Equivalentes,1650448.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,1469500.0
+DFP 2019-12-31,DFC_MI_con,2018-01-01,2018-12-31,6.05.02,Saldo Final de Caixa e Equivalentes,3119948.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01,Caixa Líquido Atividades Operacionais,157938.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01,Caixa Gerado nas Operações,566808.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.01,Prejuízo do Exercício,-318238.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.03,Depreciação e Amortização,522704.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.04,Imposto de renda e contribuição social diferidos,-162203.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.05,Juros e variações sobre financiamentos e demais débitos,523098.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.07,Outros,-9282.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.08,Equivalência patrimonial,3714.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.09,Constituição de provisão para contingências,18503.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.01.10,Reversão de provisão para processos judiciais e contingências,-11488.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02,Variações nos Ativos e Passivos,-397679.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.01,Contas a receber de clientes,-422496.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.02,Estoques,-56992.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.03,Impostos a recuperar,-121815.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.04,Despesas antecipadas (circulante e não circulante),1871.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.05,Depósitos Judiciais,-24459.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.06,Demais contas a receber (circulante e não circulante),-86858.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.07,Fornecedores,595509.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.08,Salários e encargos trabalhistas,2456.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.09,"Impostos, taxas e contribuições (circulante e não circulante)",49189.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.10,Adiantamentos recebidos de clientes,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.11,Demais contas a pagar (circulante e não circulante),129244.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.12,Contas a receber/pagar empresas ligadas,61381.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.13,Liquidação de Juros sobre empréstimos e debêntures,-489459.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.14,Liquidação de Juros sobre Arrendamentos,-23047.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.02.15,Pagamento de contingências,-12203.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.03,Outros,-11191.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.01.03.01,Imposto de Renda e Contribuição Social Pagos,-11191.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02,Caixa Líquido Atividades de Investimento,-1723688.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02.01,Títulos e valores mobiliários,-1251528.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02.02,Investimentos em controladas,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02.03,Imobilizado,-31928.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02.04,Intangível,-411118.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02.05,Valor pago pelas aquisições de controladas,-1547.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02.06,Valor recebido pela venda de controladas,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.02.08,Aumento de capital em coligadas,-27567.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03,Caixa Líquido Atividades de Financiamento,1981609.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.01,Captações de debêntures e empréstimos e financiamentos,2215282.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.02,Liquidações de debêntures e empréstimos e financiamentos,-2679936.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.03,Aumento de capital em dinheiro,2516004.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.04,Adiantamento para futuro aumento de capital,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.05,Pagamentos de passivo de arrendamento,-69741.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.06,Reserva de Capital,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.07,Dividendos,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.08,Debêntures (circulante e não circulante),0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.03.09,Ajuste de Avaliação patrimonial,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.04,Variação Cambial s/ Caixa e Equivalentes,0.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.05,Aumento (Redução) de Caixa e Equivalentes,415859.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,3119948.0
+DFP 2020-12-31,DFC_MI_con,2019-01-01,2019-12-31,6.05.02,Saldo Final de Caixa e Equivalentes,3535807.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01,Caixa Líquido Atividades Operacionais,-61768.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01,Caixa Gerado nas Operações,656943.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.01,Lucro/Prejuízo do Exercício,-210758.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.03,Depreciação e Amortização,601763.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.04,Imposto de renda e contribuição social diferidos e corrente,-43867.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.05,Juros e variações sobre financiamentos e demais débitos,247387.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.07,Outros,-48483.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.08,Equivalência patrimonial,85594.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.09,Constituição de provisão para contingências,41056.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.01.10,Reversão de provisão para processos judiciais e contingências,-15749.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02,Variações nos Ativos e Passivos,-718711.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.01,Contas a receber de clientes,-859174.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.02,Estoques,-754820.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.03,Impostos a recuperar,-97732.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.04,Despesas antecipadas (circulante e não circulante),3114.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.05,Depósitos Judiciais,-30212.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.06,Demais contas a receber (circulante e não circulante),40576.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.07,Fornecedores,1165858.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.08,Salários e encargos trabalhistas,14456.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.09,"Impostos, taxas e contribuições (circulante e não circulante)",-8941.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.10,Adiantamentos recebidos de clientes,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.11,Demais contas a pagar (circulante e não circulante),57860.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.12,Contas a receber/pagar empresas ligadas,83704.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.13,Liquidação de Juros sobre empréstimos e debêntures,-289582.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.14,Liquidação de Juros sobre Arrendamentos,-22033.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.15,Pagamento de contingências,-16164.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.02.16,Imposto de Renda e Contribuição Social Pagos,-5621.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.03,Outros,0.0
+DFP 2020-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.01.03.01,Imposto de Renda e Contribuição Social Pagos,-5621.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02,Caixa Líquido Atividades de Investimento,-1988551.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.01,Títulos e valores mobiliários,-1319612.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.02,Investimentos em controladas,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.03,Imobilizado,-52170.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.04,Intangível,-480110.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.05,Valor pago pelas aquisições de controladas,-9744.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.06,Valor recebido pela venda de controladas,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.07,Caixa líquido incorporado / adquirido em combinação de negócios,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.02.08,Aumento de capital em coligadas,-126915.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03,Caixa Líquido Atividades de Financiamento,5148799.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.01,Captações,4074208.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.02,Liquidações,-2856075.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.03,Aumento de capital em dinheiro,4019871.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.04,Adiantamento para futuro aumento de capital,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.05,Pagamentos de passivo de arrendamento,-89205.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.06,Reserva de Capital,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.07,Dividendos,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.08,Debêntures (circulante e não circulante),0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.09,Ajuste de Avaliação patrimonial,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.10,Contas a receber plano de ações,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.03.11,Alienação (aquisição) de ações em tesouraria,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.04,Variação Cambial s/ Caixa e Equivalentes,0.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.05,Aumento (Redução) de Caixa e Equivalentes,3098480.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,3535807.0
+DFP 2021-12-31,DFC_MI_con,2020-01-01,2020-12-31,6.05.02,Saldo Final de Caixa e Equivalentes,6634287.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01,Caixa Líquido Atividades Operacionais,-825649.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01,Caixa Gerado nas Operações,2512705.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.01,Lucro/Prejuízo do Exercício,543795.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.03,Depreciação e Amortização,1300292.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.04,Imposto de renda e contribuição social diferidos e corrente,-560031.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.05,Juros e variações sobre financiamentos e demais débitos,861297.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.07,Outros,247168.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.08,Equivalência patrimonial,83812.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.09,Constituição de provisão para contingências,122589.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.01.10,Reversão de provisão para processos judiciais e contingências,-86217.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02,Variações nos Ativos e Passivos,-3338354.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.01,Contas a receber de clientes,-4020329.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.02,Estoques,-1048024.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.03,Impostos a recuperar,-816063.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.04,Despesas antecipadas (circulante e não circulante),29017.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.05,Depósitos Judiciais,-39190.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.06,Demais contas a receber (circulante e não circulante),-190052.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.07,Fornecedores,3372366.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.08,Salários e encargos trabalhistas,972.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.09,"Impostos, taxas e contribuições (circulante e não circulante)",-62519.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.10,Adiantamentos recebidos de clientes,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.11,Demais contas a pagar (circulante e não circulante),561471.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.12,Contas a receber/pagar empresas ligadas,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.13,Liquidação de Juros sobre empréstimos e debêntures,-924794.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.14,Liquidação de Juros sobre Arrendamentos,-123752.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.15,Pagamento de contingências,-60142.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.02.16,Imposto de Renda e Contribuição Social Pagos,-17315.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.01.03,Outros,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02,Caixa Líquido Atividades de Investimento,3650020.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.01,Títulos e valores mobiliários,2149232.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.02,Investimentos em controladas,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.03,Imobilizado,-445554.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.04,Intangível,-1044933.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.05,Valor pago pelas aquisições de controladas,-2307367.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.06,Valor recebido pela venda de controladas,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.07,Caixa líquido incorporado / adquirido em combinação de negócios,5471792.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.02.08,Aumento de capital em coligadas,-173150.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03,Caixa Líquido Atividades de Financiamento,-6751770.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.01,Captações,9757.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.02,Liquidações,-6140424.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.03,Aumento de capital em dinheiro,32069.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.04,Adiantamento para futuro aumento de capital,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.05,Pagamentos de passivo de arrendamento,-448007.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.06,Reserva de Capital,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.07,Dividendos,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.08,Debêntures (circulante e não circulante),0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.09,Ajuste de Avaliação patrimonial,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.10,Contas a receber plano de ações,22439.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.03.11,Alienação (aquisição) de ações em tesouraria,-227604.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.04,Variação Cambial s/ Caixa e Equivalentes,0.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.05,Aumento (Redução) de Caixa e Equivalentes,-3927399.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.05.01,Saldo Inicial de Caixa e Equivalentes,6634287.0
+DFP 2021-12-31,DFC_MI_con,2021-01-01,2021-12-31,6.05.02,Saldo Final de Caixa e Equivalentes,2706888.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.01,Receita de Venda de Bens e/ou Serviços,6285862.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-4956822.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.03,Resultado Bruto,1329040.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04,Despesas/Receitas Operacionais,-1318044.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.01,Despesas com Vendas,-841311.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.02,Despesas Gerais e Administrativas,-436995.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.04,Outras Receitas Operacionais,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.05,Outras Despesas Operacionais,-39738.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.05.02,Honorários Administradores,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.05.03,Outras (despesas) receitas operacionais,-39738.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.04.06,Resultado de Equivalência Patrimonial,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,10996.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.06,Resultado Financeiro,-631686.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.06.01,Receitas Financeiras,500961.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.06.02,Despesas Financeiras,-1132647.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-620690.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,208940.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.08.01,Corrente,-22001.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.08.02,Diferido,230941.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.09,Resultado Líquido das Operações Continuadas,-411750.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.11,Lucro/Prejuízo Consolidado do Período,-411750.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.11.01,Atribuído a Sócios da Empresa Controladora,-411450.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.11.02,Atribuído a Sócios Não Controladores,-300.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.99.01,Lucro Básico por Ação,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.99.01.01,ON,-1.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP 2018-12-31,DRE_con,2017-01-01,2017-12-31,3.99.02.01,ON,-1.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.01,Receita de Venda de Bens e/ou Serviços,6488473.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-4813573.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.03,Resultado Bruto,1674900.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04,Despesas/Receitas Operacionais,-1697738.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.01,Despesas com Vendas,-1095587.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.02,Despesas Gerais e Administrativas,-557144.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.04,Outras Receitas Operacionais,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.05,Outras Despesas Operacionais,-45007.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.05.02,Honorários Administradores,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.05.03,Outras (despesas) receitas operacionais,-45007.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.04.06,Resultado de Equivalência Patrimonial,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,-22838.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.06,Resultado Financeiro,-566334.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.06.01,Receitas Financeiras,448054.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.06.02,Despesas Financeiras,-1014388.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-589172.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,191258.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.08.01,Corrente,-20569.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.08.02,Diferido,211827.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.09,Resultado Líquido das Operações Continuadas,-397914.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.11,Lucro/Prejuízo Consolidado do Período,-397914.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.11.01,Atribuído a Sócios da Empresa Controladora,-397427.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.11.02,Atribuído a Sócios Não Controladores,-487.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.99.01,Lucro Básico por Ação,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.99.01.01,ON,-0.9
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP 2019-12-31,DRE_con,2018-01-01,2018-12-31,3.99.02.01,ON,-0.9
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.01,Receita de Venda de Bens e/ou Serviços,6767982.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-4756354.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.03,Resultado Bruto,2011628.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04,Despesas/Receitas Operacionais,-1907973.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.01,Despesas com Vendas,-1120760.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.02,Despesas Gerais e Administrativas,-736902.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.04,Outras Receitas Operacionais,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.05,Outras Despesas Operacionais,-46597.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.05.02,Honorários Administradores,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.05.03,Outras (despesas) receitas operacionais,-46597.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.04.06,Resultado de Equivalência Patrimonial,-3714.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,103655.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.06,Resultado Financeiro,-566351.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.06.01,Receitas Financeiras,534428.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.06.02,Despesas Financeiras,-1100779.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-462696.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,144458.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.08.01,Corrente,-17745.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.08.02,Diferido,162203.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.09,Resultado Líquido das Operações Continuadas,-318238.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.11,Lucro/Prejuízo Consolidado do Período,-318238.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.11.01,Atribuído a Sócios da Empresa Controladora,-318238.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.11.02,Atribuído a Sócios Não Controladores,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.99.01,Lucro Básico por Ação,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.99.01.01,ON,-0.7
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP 2020-12-31,DRE_con,2019-01-01,2019-12-31,3.99.02.01,ON,-0.7
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.01,Receita de Venda de Bens e/ou Serviços,10124347.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-7247256.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.03,Resultado Bruto,2877091.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04,Despesas/Receitas Operacionais,-2696518.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.01,Despesas com Vendas,-1705978.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.02,Despesas Gerais e Administrativas,-829353.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.04,Outras Receitas Operacionais,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.05,Outras Despesas Operacionais,-75593.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.05.02,Honorários Administradores,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.05.03,Outras (despesas) receitas operacionais,-75593.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.04.06,Resultado de Equivalência Patrimonial,-85594.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,180573.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.06,Resultado Financeiro,-430176.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.06.01,Receitas Financeiras,348643.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.06.02,Despesas Financeiras,-778819.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-249603.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,38845.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.08.01,Corrente,-5022.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.08.02,Diferido,43867.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.09,Resultado Líquido das Operações Continuadas,-210758.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.11,Lucro/Prejuízo Consolidado do Período,-210758.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.11.01,Atribuído a Sócios da Empresa Controladora,-210758.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.11.02,Atribuído a Sócios Não Controladores,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.99.01,Lucro Básico por Ação,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.99.01.01,ON,-0.4
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP 2021-12-31,DRE_con,2020-01-01,2020-12-31,3.99.02.01,ON,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.01,Receita de Venda de Bens e/ou Serviços,22695861.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.02,Custo dos Bens e/ou Serviços Vendidos,-15934094.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.03,Resultado Bruto,6761767.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04,Despesas/Receitas Operacionais,-6005599.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.01,Despesas com Vendas,-3990108.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.02,Despesas Gerais e Administrativas,-1774476.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.04,Outras Receitas Operacionais,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.05,Outras Despesas Operacionais,-157203.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.05.02,Honorários Administradores,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.05.03,Outras (despesas) receitas operacionais,-157203.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.04.06,Resultado de Equivalência Patrimonial,-83812.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,756168.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.06,Resultado Financeiro,-772404.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.06.01,Receitas Financeiras,623682.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.06.02,Despesas Financeiras,-1396086.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.07,Resultado Antes dos Tributos sobre o Lucro,-16236.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,560031.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.08.01,Corrente,122723.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.08.02,Diferido,437308.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.09,Resultado Líquido das Operações Continuadas,543795.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.11,Lucro/Prejuízo Consolidado do Período,543795.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.11.01,Atribuído a Sócios da Empresa Controladora,543795.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.11.02,Atribuído a Sócios Não Controladores,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.99,Lucro por Ação - (Reais / Ação),0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.99.01,Lucro Básico por Ação,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.99.01.01,ON,0.7
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.99.02,Lucro Diluído por Ação,0.0
+DFP 2021-12-31,DRE_con,2021-01-01,2021-12-31,3.99.02.01,ON,0.7

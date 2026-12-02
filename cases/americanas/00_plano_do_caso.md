@@ -54,6 +54,19 @@
   `dados/americanas_releases.csv` (536 valores com página) e `dados/americanas_releases_conflitos.csv` (53 conflitos entre versões; vale o mais recente).
   Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
 
+## Modelo v3: histórico desde 2017 (02/12/2026)
+- **Arquivo:** `modelos/Vision_Brazil_-_Americanas_modelo_v3.xlsx`, gerado por `modelos/add_historico_2017.py`.
+  - Parte do v2 ajustado pelo usuário (`modelos/base/Vision_Brazil_-_Americanas_modelo_v2_ajustado.xlsx`) e insere 2017A a 2020A.
+  - As colunas existentes ficaram idênticas, salvo as variações de 2021A contra 2020A, que passam a ter base.
+- **Fonte de 2017 a 2020:** B2W Companhia Digital, mesmo CNPJ da Americanas S.A. e antecessora jurídica (PDFs das DFPs 2017 a 2020 e dados
+  abertos da CVM). Vale a entrega mais recente: 2017 reapresentado na DFP 2018; balanço de 31/12/2020 reapresentado na DFP 2022 (fraude).
+  O ativo passa de R$ 22,6 bi para R$ 16,6 bi.
+- **Conferência:** EBIT, lucro, ativo = passivo + PL e atividades do fluxo batem com os publicados. As notas (receita, natureza das despesas,
+  financeiro) fecham com a DRE.
+- **Quebra de perímetro:** de 2017 a 2020 é só o digital (B2W). 2021 inclui o varejo físico da LASA a partir de jun/21; 2022 em diante é o combinado.
+  O consolidado da Lojas Americanas (que consolidava a B2W) de 2017 a 2020 está extraído em `dados/lasa_cvm_dfp_2017_2021.csv` como alternativa
+  comparável, ainda não usado no modelo.
+
 ## Modelo v2: premissas e projeções da DRE (01/12/2026)
 - **Arquivo:** `modelos/Vision_Brazil_-_Americanas_modelo_v2.xlsx`, gerado por `modelos/build_premissas_dre.py`.
   - Parte da base ajustada pelo usuário (`modelos/base/Americanas_3_demonstracoes_ajustado.xlsx`) e cria por cima dela a seção de premissas.
