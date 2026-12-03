@@ -54,6 +54,28 @@
   `dados/americanas_releases.csv` (536 valores com página) e `dados/americanas_releases_conflitos.csv` (53 conflitos entre versões; vale o mais recente).
   Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
 
+## Precificação das debêntures da 22ª emissão (03/12/2026)
+- **Arquivo:** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v1.xlsx`, gerado por `modelos/build_americanas_pricing_model.py`.
+  - Usa o template de precificação da Oncoclínicas ("Aquisição CRI Itaú Proposta 2 v5", fora do git), no mesmo padrão da Raízen.
+  - Abas: Resumo, uma aba Model por série (AMERE2, AMERF2, AMERG2) e as abas de curva e calendário do template.
+- **Termos:** Plano de RJ (cl. 6.2.6.3) e ITR 3T26, nota 20.
+  - Emissão em 26/07/2024; carência até jul/26; juros trimestrais a partir de 26/10/2026 (R$ 88 mi pagos nessa data).
+  - AMERE2: 128% do CDI, jul/28, prioritária no cash sweep e nas garantias.
+  - AMERF2: 128% do CDI, jul/29.
+  - AMERG2: PTAX + 8,35%, jul/29.
+  - Saldos em set/26: R$ 1.363 / 689 / 174 mi; quantidades: 12.442.937 / 4.827.464 / 1.404.158.
+- **Mecânica:** timeline mensal em dias úteis.
+  - PU PAR = VNU após o cupom de 26/10 + juros acumulados.
+  - Cenário adimplente e cenário de inadimplência: default em jul/27 e recovery de 52% em 24 meses, vindos do modelo da companhia.
+  - Fluxo esperado ponderado pela probabilidade de inadimplência (50%, premissa) e saída no secundário pelo retorno exigido do comprador.
+  - Saídas: TIR, MOIC, spread sobre o CDI, preço máximo para a TIR-alvo de 20%, e quatro tabelas de sensibilidade (tabelas de dados do Excel).
+- **Resultado com preços provisórios** (AMERE2 a 85% do PU PAR; F2 e G2 a 70%):
+  - TIR adimplente de 32% / 39% / 26%;
+  - TIR esperada de 6% / 18% / 10%;
+  - preço máximo esperado para 20% a.a. de 70% / 68% / 57% do PU PAR.
+- **Pendências:** PU ANBIMA ou último negócio de cada série; cronograma do cash sweep (Uni.Co e HNT); probabilidade de default e recovery
+  calibrados no modelo da companhia; curva DI atualizada; escritura assinada (prioridade e eventos de vencimento antecipado).
+
 ## Modelo v3: histórico desde 2017 (02/12/2026)
 - **Arquivo:** `modelos/Vision_Brazil_-_Americanas_modelo_v3.xlsx`, gerado por `modelos/add_historico_2017.py`.
   - Parte do v2 ajustado pelo usuário (`modelos/base/Vision_Brazil_-_Americanas_modelo_v2_ajustado.xlsx`) e insere 2017A a 2020A.
