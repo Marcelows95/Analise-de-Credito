@@ -290,3 +290,11 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   - Pacote da Opção II em gráfico empilhado por preço da ação.
   - Preço máximo em gráficos por PD e recovery.
   - Recovery só debêntures a partir de IPCA + 15%.
+
+## Deck de comitê v3 (secundário)
+
+- Negócios da B3 recebidos (dados/Historico_AMERF2_AMERE2.xlsx), extraídos para `dados/americanas_22a_negocios_secundario.csv` e `dados/americanas_22a_pu_historico.csv`.
+- Slides AMERF2 e AMERE2 preenchidos: card da série, quantidade mensal com % do PU ponderado e bolhas por negócio (data × % do PU, tamanho = quantidade).
+- AMERF2: último negócio em 03/12/2026, 436 mil debêntures a 40,0% do PU (R$ 24,6 mi), o que confirma a premissa de 40%. Em set-out/26 negociou a 12-20%. Ponderado: 39,7% em 2025 e 25,1% em 2026.
+- AMERE2: 4 registros (dois pares, 14 debêntures) em 2025; sem formação de preço. É precificada por analogia com a AMERF2.
+- Os volumes estão como registrados pela B3: negócios intermediados aparecem em pares.

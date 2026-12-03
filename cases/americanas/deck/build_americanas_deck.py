@@ -23,6 +23,7 @@ from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION
+from pptx.chart.data import BubbleChartData
 from pptx.enum.dml import MSO_LINE
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
@@ -44,6 +45,7 @@ PX = os.path.join(CASE, "modelos", "base", "Vision_Brazil_-_Americanas_precifica
 H3S = os.path.join(CASE, "modelos", "Americanas_historico_3_demonstracoes.xlsx")
 REL = os.path.join(CASE, "dados", "americanas_releases.csv")
 EVT = os.path.join(CASE, "dados", "americanas_22a_eventos.csv")
+NEG = os.path.join(CASE, "dados", "americanas_22a_negocios_secundario.csv")
 
 
 BAND = RGBColor(0xF2, 0xF2, 0xF2)
@@ -261,11 +263,39 @@ def load(px):
                     ("R$ 0,33 (14/08/24, base)", 33), ("R$ 0,69 (12/07/24)", 69), ("R$ 1,30 (emissão)", 130)):
         pk.append((lab, sh * pr, max(0.0, sh * bon * (pr - ex)), deb))
     D["pacote"] = pk
+    # ---- negócios no secundário (B3, arquivo Historico_AMERF2_AMERE2.xlsx)
+    sec = {}
+    for r in csv.DictReader(open(NEG, encoding="utf-8")):
+        sec.setdefault(r["papel"], []).append(r)
+    D["sec"] = {}
+    for p_, rr in sec.items():
+        months = [dt.date(2025 + i // 12, i % 12 + 1, 1) for i in range(24)]
+        m = {k: [0, 0, 0.0, 0.0, 9.0, 0.0] for k in months}
+        tr = []
+        for r in rr:
+            d = dt.date.fromisoformat(r["data"])
+            q, v, pu_, pc = int(r["quantidade"]), float(r["volume_rs"]), float(r["pu_dia_rs"]), float(r["pct_pu"])
+            a = m[dt.date(d.year, d.month, 1)]
+            a[0] += 1; a[1] += q; a[2] += v; a[3] += q * pu_; a[4] = min(a[4], pc); a[5] = max(a[5], pc)
+            tr.append((d, q, pc, v))
+        yr = {}
+        for k, a in m.items():
+            y_ = yr.setdefault(k.year, [0, 0, 0.0, 0.0])
+            for i in range(4):
+                y_[i] += a[i]
+        last_d = max(t[0] for t in tr)
+        ld = [t for t in tr if t[0] == last_d]
+        D["sec"][p_] = {"m": [(mlab(k), a[1], (a[2] / a[3]) if a[3] else None) for k, a in m.items()], "tr": tr,
+                        "y": {k: (v[0], v[1], v[2], v[2] / v[3] if v[3] else None) for k, v in yr.items()},
+                        "last": (last_d, sum(t[3] for t in ld) / sum(t[1] * t[3] / t[2] / t[1] for t in ld) if ld else None,
+                                 sum(t[1] for t in ld), sum(t[3] for t in ld)),
+                        "min": min(t[2] for t in tr), "max": max(t[2] for t in tr), "n": len(tr)}
     return D
 
 
 def build(template, px, out):
     D = load(px)
+    SE, SF = D["sec"]["AMERE2"], D["sec"]["AMERF2"]
     res, E, F, rec, rel = D["res"], D["E"], D["F"], D["rec"], D["rel"]
     R = lambda r, c=3: res.cell(r, c).value          # Resumo: C = AMERE2, D = AMERF2
     RC = lambda r, c: rec.cell(r, c).value           # Recovery RJ
@@ -325,7 +355,7 @@ def build(template, px, out):
     dk.card(s, 6.78, 2.8, 6.0, 3.95, "Recomendação (preliminar)", [
         [("Preço-teto de ~65% do PU PAR ", {"bold": True}), (f"para as duas séries (TIR esperada de 20% com 50% de default em jul/27 e recovery de 50%; ref.: {pct(R(38, 3), 0)} e {pct(R(38, 4), 0)}).", {})],
         [("Preferência pela AMERE2: ", {"bold": True}), ("prazo menor (jul/28), prioridade no sweep e nas garantias; a AMERF2 só compensa com desconto maior.", {})],
-        [("Preço de referência: ", {"bold": True}), (f"{pct(pE, 0)} do PU PAR (R$ {br(R(22, 3), 2)} e R$ {br(R(22, 4), 2)} por debênture) é premissa da planilha, a confirmar com os negócios do secundário (slides do secundário).", {})],
+        [("Preço de referência: ", {"bold": True}), (f"{pct(pE, 0)} do PU PAR (R$ {br(R(22, 3), 2)} e R$ {br(R(22, 4), 2)} por debênture) é confirmado pelo secundário: em 03/12/2026 a AMERF2 negociou 436 mil debêntures a 40,0% do PU (R$ 24,6 mi); em set-out/26 chegou a 12-20%. A AMERE2 não tem liquidez e é precificada por analogia.", {})],
         [("Monitorar: ", {"bold": True}), ("cupons trimestrais (jan/abr/jul/out), cash sweep da venda da HNT e recebíveis da Uni.Co, cesta de dívida nova (R$ 750 mi) e cross-default acima de R$ 50 mi.", {})],
     ], size=10.5)
 
@@ -449,7 +479,8 @@ def build(template, px, out):
             ["Quem recebeu", "Bancos (no lugar da simples, até R$ 1,39 bi)", "Demais credores financeiros", "Credores em US$"],
             ["Prioridade", "Cash sweep das UPIs e garantias (ações Uni.Co e HNT)", "Pari passu fora das garantias", "Pari passu"],
             ["Volume da série (30/09/2026)", "R$ 1.363 milhões", "R$ 689 milhões", "R$ 174 milhões"],
-            ["% PU no secundário", "a preencher", "a preencher", "a preencher"]]
+            ["% PU no secundário", f"{mlab(SE['last'][0]).capitalize()}: {pct(SE['last'][1])} ({br(SE['last'][2], 0)} deb.)",
+             f"Dez/26: {pct(SF['last'][1])} | 2026: {pct(SF['y'][2026][3])}", "n.d."]]
     dk.table(s, rows, 0.53, 1.5, [2.65, 3.35, 3.15, 3.1], rowh=0.33, size=10, aligns=[L, C, C, C],
              styles=["h", "b"] + ["n"] * 9, hl={(10, j): "DCEBF7" for j in range(4)})
     dk.card(s, 0.53, 5.35, 12.25, 1.45, "Proteções e restrições da escritura (minuta)", [
@@ -538,27 +569,79 @@ def build(template, px, out):
         "Juros de 2027 (~R$ 340 mi) superam o EBITDA ajustado: sem aporte, o modelo Vision v1 projeta default em 2027.",
     ], size=9.5)
 
-    # ------------------------------------------------------------------ secundário por série (layout Oncoclínicas, a preencher)
-    for ser_, col_, nome, venc, prazo, vol in (("AMERE2", 3, "1ª série (prioritária) da 22ª emissão", "Jul/2028", "4 anos", "R$ 1.363 milhões"),
-                                               ("AMERF2", 4, "2ª série (simples) da 22ª emissão", "Jul/2029", "5 anos", "R$ 689 milhões")):
-        s = dk.prep(next(it), f"Debêntures Americanas | {ser_}",
-                    "Negócios no mercado secundário: a preencher com os números recebidos",
-                    "Fontes | SND/B3; ITR 3T26, nota 20. Negócios e descontos: a definir (B3/ANBIMA, mesas).")
+    # ------------------------------------------------------------------ secundário por série (layout Oncoclínicas)
+    fqty = lambda q: br(q / 1000, 0) + " mil" if q >= 1000 else br(q, 0)
+    for ser_, col_, nome, venc, prazo, vol in (("AMERF2", 4, "2ª série (simples) da 22ª emissão", "Jul/2029", "5 anos", "R$ 689 milhões"),
+                                               ("AMERE2", 3, "1ª série (prioritária) da 22ª emissão", "Jul/2028", "4 anos", "R$ 1.363 milhões")):
+        S_ = D["sec"][ser_]
+        y26 = S_["y"].get(2026, (0, 0, 0.0, None))
+        ld, lp, lq, lv = S_["last"]
+        if ser_ == "AMERF2":
+            sub = (f"De volta a ~{pct(lp, 0)} do PU após o encerramento da RJ e o 1º cupom; em set-out/26, blocos de até 188 mil debêntures negociaram a 12-20%")
+        else:
+            sub = "Praticamente sem liquidez: 4 registros (14 debêntures) em 2025; o preço de referência vem da AMERF2"
+        s = dk.prep(next(it), f"Debêntures Americanas | {ser_}", sub,
+                    "Fontes | B3, negócios e PU diário (Historico_AMERF2_AMERE2.xlsx); ITR 3T26, nota 20. % do PU = preço ÷ PU do dia. "
+                    "Volumes como registrados: negócios intermediados aparecem em pares (compra e venda no mesmo minuto).")
         dk.box(s, 0.53, 1.5, 4.3, 5.3, LIGHT)
-        dk.text(s, nome, 0.75, 1.75, 3.9, 0.3, 11.5, NAVY, bold=True)
-        dk.bullets(s, [[("Código: ", {"bold": True}), (ser_, {})], [("Data de emissão: ", {"bold": True}), ("Jul/2024", {})],
-                       [("Data de vencimento: ", {"bold": True}), (venc, {})], [("Prazo: ", {"bold": True}), (prazo, {})],
+        dk.text(s, nome, 0.75, 1.72, 3.9, 0.3, 11.5, NAVY, bold=True)
+        dk.bullets(s, [[("Código: ", {"bold": True}), (ser_, {})], [("Vencimento: ", {"bold": True}), (f"{venc} ({prazo}, bullet)", {})],
                        [("Remuneração: ", {"bold": True}), ("128% do CDI", {})], [("Volume da série: ", {"bold": True}), (vol, {})],
                        [("PU PAR em 03/12/2026: ", {"bold": True}), (f"R$ {br(R(13, col_), 2)}", {})],
-                       [("Quantidade negociada 2026: ", {"bold": True}), ("a preencher", {"color": RED})],
-                       [("Desconto ponderado 2026: ", {"bold": True}), ("a preencher", {"color": RED})]],
-                   0.75, 2.3, 3.9, 4.3, 11, gap=9)
-        for j, t in enumerate(["Quantidade e descontos do PU no mercado secundário | #, %", "Negócios por data | % do PU PAR (tamanho = quantidade)"]):
-            y = 1.5 + j * 2.7
-            dk.text(s, t, 5.1, y, 7.6, 0.3, 11, NAVY, bold=True)
-            b = dk.box(s, 5.1, y + 0.35, 7.65, 2.2, WHITE, line=PALE)
-            b.line.dash_style = MSO_LINE.DASH
-            dk.text(s, "Aguardando os negócios do secundário", 5.1, y + 1.3, 7.65, 0.3, 10, GREY, italic=True, align=C)
+                       [("Registros desde jan/25: ", {"bold": True}), (f"{S_['n']}", {})],
+                       [("Quantidade negociada 2026: ", {"bold": True}), (fqty(y26[1]) if y26[1] else "sem negócios", {})],
+                       [("% do PU ponderado 2026: ", {"bold": True}), (pct(y26[3]) if y26[3] else "–", {})],
+                       [("% do PU ponderado 2025: ", {"bold": True}), (pct(S_["y"][2025][3]), {})],
+                       [("Faixa desde jan/25: ", {"bold": True}), (f"{pct(S_['min'])} a {pct(S_['max'])} do PU", {})],
+                       [("Último negócio: ", {"bold": True}), (f"{ld.strftime('%d/%m/%Y')}, {pct(lp)} do PU ({fqty(lq)} deb., R$ {br(lv / 1e6, 1)} mi)" if lv > 1e5
+                                                             else f"{ld.strftime('%d/%m/%Y')}, {pct(lp)} do PU ({br(lq, 0)} deb.)", {})]],
+                   0.75, 2.2, 3.9, 3.4, 10.5, gap=6)
+        lei = ("O volume se concentra em poucos blocos: set/26 (1,1 mi de debêntures a 12-20%, vendedor forçado) e dez/26 "
+               "(436 mil a 40%, após o 1º cupom). O preço de 40% do PU usado na precificação é o do último negócio."
+               if ser_ == "AMERF2" else
+               "Sem formação de preço: os 4 registros são dois pares de 1 e 6 debêntures (100% e 40% do PU). "
+               "A precificação usa 40% do PU por analogia com a AMERF2; a AMERE2 é prioritária e merece prêmio.")
+        dk.text(s, [[("Leitura: ", {"bold": True}), (lei, {})]], 0.75, 5.55, 3.9, 1.15, 10, NAVY)
+        # mensal: quantidade e % do PU ponderado
+        mm = S_["m"]
+        dk.text(s, "Quantidade negociada por mês e % do PU ponderado | #, %", 5.1, 1.45, 7.6, 0.3, 11, NAVY, bold=True)
+        gf = dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [k for k, _, _ in mm], [("Quantidade", [q for _, q, _ in mm])],
+                      5.1, 1.7, 7.65, 2.55, labels=False, size=7, gap=40)
+        ser0 = gf.chart.plots[0].series[0]
+        for i, (_, q, pc_) in enumerate(mm):
+            if q:
+                dl = ser0.points[i].data_label
+                dl.has_text_frame = True
+                dl.text_frame.text = f"{pct(pc_, 0)}\n{fqty(q)}"
+                for para in dl.text_frame.paragraphs:
+                    for run in para.runs:
+                        run.font.size = Pt(7)
+                        run.font.bold = True
+                        run.font.color.rgb = NAVY
+                dl.position = XL_LABEL_POSITION.OUTSIDE_END
+        # negócios: bolhas (data × % do PU, tamanho = quantidade)
+        dk.text(s, "Negócios por data | % do PU (tamanho da bolha = quantidade)", 5.1, 4.3, 7.6, 0.3, 11, NAVY, bold=True)
+        bc = BubbleChartData()
+        se = bc.add_series(ser_)
+        for d, q, pc_, _ in S_["tr"]:
+            se.add_data_point((d - dt.date(1899, 12, 30)).days, pc_, max(q, 1))
+        gb = s.shapes.add_chart(XL_CHART_TYPE.BUBBLE, Inches(5.1), Inches(4.6), Inches(7.65), Inches(2.4), bc).chart
+        gb.has_legend = False
+        gb.has_title = False
+        gb.font.size, gb.font.name = Pt(8), "Arial"
+        pl = gb.plots[0]
+        pl.bubble_scale = 35 if ser_ == "AMERF2" else 15
+        pl.series[0].format.fill.solid()
+        pl.series[0].format.fill.fore_color.rgb = NAVY
+        xa, ya = gb.category_axis, gb.value_axis
+        xa.minimum_scale, xa.maximum_scale = (dt.date(2025, 1, 1) - dt.date(1899, 12, 30)).days, (dt.date(2026, 12, 31) - dt.date(1899, 12, 30)).days
+        xa.major_unit = 91
+        xa.tick_labels.number_format, xa.tick_labels.number_format_is_linked = "[$-416]mmm/yy", False
+        xa.has_major_gridlines = False
+        ya.minimum_scale, ya.maximum_scale, ya.major_unit = 0, 1.0, 0.2
+        ya.tick_labels.number_format, ya.tick_labels.number_format_is_linked = "0%", False
+        ya.has_major_gridlines = True
+        ya.major_gridlines.format.line.color.rgb = RGBColor(0xE5, 0xE5, 0xE5)
 
     # ------------------------------------------------------------------ 6a. recovery só debêntures
     s = dk.prep(next(it), "Recovery do credor pré-RJ | só debêntures",
@@ -756,7 +839,7 @@ def build(template, px, out):
         "Suporte dos acionistas de referência: aportaram R$ 12 bi em 2024, mas não há compromisso de novo aporte.",
     ], size=10.5)
     dk.card(s, 6.78, 1.5, 6.0, 5.2, "Próximos passos", [
-        "Receber os negócios do secundário (slides do secundário) e reprecificar as duas séries.",
+        "Monitorar o secundário da AMERF2: janelas de vendedor forçado (set-out/26, 12-20% do PU) dão TIR muito acima do alvo; buscar blocos da AMERE2 com mesas.",
         "Escritura assinada e aditamentos: prioridade da AMERE2, eventos de vencimento antecipado e cesta de dívida.",
         "Cronograma do cash sweep: HNT (Oba), recebíveis da Uni.Co, imóveis em leilão (Laranjeiras e Tijuca).",
         "Calibrar probabilidade de default e recovery no modelo da companhia (v3) com o 4T26.",
@@ -816,7 +899,7 @@ def build(template, px, out):
         "Eventos das debêntures: SND/B3 (PU de eventos, PU histórico, agenda), conciliados com o ITR 3T26 e fatos relevantes. Agente fiduciário: Vórtx.",
         "Dados da companhia: releases de resultados (2021-3T26) e CVM (DFP 2021-2025, ITR 1T26-3T26), sempre pela versão mais recente (reapresentações).",
         "Documentos: Plano de RJ consolidado (16/07/2024) e minuta da escritura; DFP 2023 (créditos do PRJ); DFP 2024 (implementação); ITR 3T26 (encerramento da RJ).",
-        "Premissas a validar: preço de aquisição (secundário), probabilidade de default (50%) e recovery (50%), data do default (jul/27), retorno do comprador (CDI + 10%).",
+        "Secundário: negócios e PU diário da B3 (jan/25 a dez/26); % do PU = preço ÷ PU do dia; ponderação por volume. O PU da B3 bate com a reconstrução pelo CDI (diferença ~0,02%). Premissas a validar: probabilidade de default (50%) e recovery (50%), data do default (jul/27), retorno do comprador (CDI + 10%).",
     ], 0.53, 1.55, 12.2, 5.2, 11)
     prs.save(out)
     return out
@@ -826,7 +909,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--template", default=rz.TEMPLATE)
     ap.add_argument("--px", default=PX)
-    ap.add_argument("--out", default=os.path.join(HERE, "VisionBrazil_Americanas_v2.pptx"))
+    ap.add_argument("--out", default=os.path.join(HERE, "VisionBrazil_Americanas_v3.pptx"))
     a = ap.parse_args()
     if not rz.SKILL:
         raise SystemExit("Defina PPTX_SKILL com o diretório do skill pptx (scripts add_slide.py e clean.py).")
