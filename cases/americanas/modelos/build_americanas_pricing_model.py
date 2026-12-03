@@ -15,6 +15,7 @@ recebimento), fluxo esperado ponderado pela probabilidade de inadimplência, sa�
 Uso: python3 build_americanas_pricing_model.py [--template <Aquisicao_CRI_Itau_Proposta_2_v5.xlsx>] [--out <saida.xlsx>]
 """
 import argparse
+import csv
 import os
 from datetime import date
 
@@ -26,7 +27,21 @@ from openpyxl.worksheet.formula import DataTableFormula
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TEMPLATE = os.path.join(ROOT, "referencias", "privado", "templates", "Aquisicao_CRI_Itau_Proposta_2_v5.xlsx")
-OUT = os.path.join(HERE, "Vision_Brazil_-_Americanas_precificacao_22a_emissao_v1.xlsx")
+OUT = os.path.join(HERE, "Vision_Brazil_-_Americanas_precificacao_22a_emissao_v2.xlsx")
+EVENTOS = os.path.join(HERE, "..", "dados", "americanas_22a_eventos.csv")
+EV0 = 102                        # primeira linha da tabela de eventos nas abas Model
+SND_URL = "https://www.debentures.com.br/exploreosnd/consultaadados/eventosfinanceiros/pudeeventos_f.asp"
+
+
+def load_eventos():
+    ev = {}
+    for r in csv.DictReader(open(EVENTOS, encoding="utf-8")):
+        y, m, d = map(int, r["data"].split("-"))
+        ev.setdefault(r["papel"], []).append(dict(r, data=date(y, m, d), pu=float(r["pu_evento_rs"]) if r["pu_evento_rs"] else None))
+    for v in ev.values():
+        v.sort(key=lambda e: (e["status"] == "previsto", e["data"]))
+    return ev
+
 
 AN = "Arial Narrow"
 F = Font(name=AN, size=11)
@@ -66,7 +81,7 @@ SERIES = [  # papel, descrição, indexador, remuneração, vencimento, qtd, sal
 ]
 
 
-def model_sheet(wb, s, pos):
+def model_sheet(wb, s, pos, eventos):
     ws = wb.create_sheet(f"Model {s['code']}", pos)
     ws.sheet_view.showGridLines = False
     ws.sheet_view.zoomScale = 85
@@ -122,19 +137,24 @@ def model_sheet(wb, s, pos):
     inp(15, "Saldo devedor da série em 30/09/2026 (ITR 3T26, nota 20)", "R$ mm", s["bal"], NUM)
     inp(16, "Data-base do saldo", "data", date(2026, 9, 30), DATEF)
     inp(17, "Início do período de juros na data-base (fim da carência)", "data", date(2026, 7, 26), DATEF)
-    inp(18, "CDI médio no período de juros (a.a.)", "% a.a.", 0.149, PCT2)
+    inp(18, "CDI médio no período de juros (a.a.; 13,7%% = implícito no cupom pago em 26/10/2026, ver linha %d)" % (EV0 - 4), "% a.a.", 0.137, PCT2)
     put("B19", "Taxa efetiva da série (a.a.)"); put("C19", "% a.a.", FI)
     put("D19", '=IF($D$8="CDI",(1+$D$9*((1+$D$18)^(1/252)-1))^252-1,$D$9)', F, PCT2)
-    put("B20", "VNU após o cupom de 26/10/2026 (saldo ÷ quantidade, sem os juros do período)"); put("C20", "R$", FI)
-    put("D20", f"=$D$15*1000000/$D$14/(1+$D$19)^((NETWORKDAYS($D$17,$D$16,{FER})-1)/252)", F, NUM4)
+    evs = eventos.get(s["code"], [])
+    e1, e2 = EV0, EV0 + max(len(evs), 1) - 1
+    EVB, EVC, EVD = f"$B${e1}:$B${e2}", f"$C${e1}:$C${e2}", f"$D${e1}:$D${e2}"
+    put("B20", "VNU na aquisição (saldo 30/09 ÷ quantidade, sem juros do período, − amortizações extraordinárias pagas após 30/09; eventos na linha %d)" % e1)
+    put("C20", "R$", FI)
+    put("D20", f'=$D$15*1000000/$D$14/(1+$D$19)^((NETWORKDAYS($D$17,$D$16,{FER})-1)/252)'
+               f'-SUMIFS({EVD},{EVB},"Amortização*",{EVC},">"&$D$16,{EVC},"<="&$D$33)', F, NUM4)
     inp(21, "PU PAR ANBIMA na data de aquisição (opcional: substitui o cálculo)", "R$", None, NUM4, red=True)
     put("B22", "PU PAR na aquisição (VNU + juros desde 26/10/2026)"); put("C22", "R$", FI)
     put("D22", f"=IF(ISNUMBER($D$21),$D$21,$D$20*(1+$D$19)^((NETWORKDAYS($D$12,$D$33,{FER})-1)/252))", F, NUM4)
     put("B23", "Juros acumulados por debênture na aquisição"); put("C23", "R$", FI); put("D23", "=$D$22-$D$20", F, NUM4)
     inp(24, "Variação cambial esperada (USD/BRL, a.a.; só AMERG2)", "% a.a.", 0.0 if s["idx"] == "USD" else 0.0, PCT1)
 
-    sec(26, "Amortização extraordinária obrigatória (cash sweep das UPIs) | premissa")
-    put("B27", "Recebíveis de Uni.Co e HNT (R$ 169 mi em set/26) vão primeiro à AMERE2; % do VNU = valor ÷ saldo da série", FNOTE)
+    sec(26, "Amortização extraordinária obrigatória (cash sweep das UPIs) | premissa futura; realizado na tabela de eventos (linha %d)" % EV0)
+    put("B27", "Recebíveis de Uni.Co e HNT (R$ 169 mi em set/26) e 65% da venda de imóveis/ativo fixo acima de R$ 200 mi (AGD fev/26) vão primeiro à AMERE2", FNOTE)
     put("C27", "data", FI); put("D27", "R$ mm", FI); put("E27", "% do VNU", FI)
     for k, (dd, v) in enumerate(s["sweep"]):
         r = 28 + k
@@ -287,16 +307,41 @@ def model_sheet(wb, s, pos):
     notes = [
         "1. Termos: Plano de RJ consolidado (16/07/2024), cl. 6.2.6.3, e minuta da escritura (anexo 6.2.6.3(ii)); saldos e quantidades do ITR 3T26, nota 20.",
         "2. Juros trimestrais pagos no mês de jan/abr/jul/out (dia 26); o modelo acumula até o fim do mês (aproximação de poucos dias).",
-        "3. PU PAR = VNU após o cupom de 26/10/2026 + juros acumulados até a aquisição; preencha D21 com o PU PAR da ANBIMA quando disponível.",
+        "3. PU PAR = VNU (após o cupom de 26/10/2026 e as amortizações extraordinárias já pagas, tabela de eventos) + juros desde 26/10/2026; D21 substitui.",
         "4. Cash sweep: venda das UPIs (Uni.Co R$ 142 mi a receber; lojas da HNT); a AMERE2 recebe antes das séries simples. Datas e valores são premissa.",
         "5. Inadimplência: sem pagamento a partir da data do default; recovery sobre principal + juros, pago após o prazo (nova reestruturação).",
         "   Recovery base de 52% e default em 2027 vêm do modelo da companhia (v1/v2: liquidez não cobre os juros de 2027; EV 0,25x a receita, pari passu).",
         "6. AMERG2: VNU em dólar convertido pela PTAX; a variação cambial é premissa (D24). Juros de 8,35% a.a. sobre o VNU atualizado.",
         "7. Tabelas de sensibilidade são tabelas de dados do Excel (Dados > Teste de hipóteses); recalcule com F9 se o cálculo estiver em 'Automático exceto tabelas'.",
         "8. Curva CDI herdada do template (DI x pré de 03/09/2026): atualizar antes do comitê.",
+        "9. AGD de fev/26: conta de M&A passa ao agente fiduciário; 65% do produto líquido de venda de imóveis/ativo fixo acima de R$ 200 mi amortiza/resgata as debêntures.",
     ]
     for k, t in enumerate(notes):
         put(f"B{63 + k}", t, FNOTE)
+
+    # ---------------- eventos de pagamento (agente fiduciário / SND)
+    sec(EV0 - 6, "Eventos de juros e amortização | SND/B3 (PU de eventos e agenda), informados pela emissora e pelo agente fiduciário (Vórtx)")
+    put(f"B{EV0 - 5}", f"Fonte: {SND_URL} (consulta em 03/12/2026). Valores por debênture (R$); total = PU × quantidade em circulação.", FNOTE)
+    put(f"B{EV0 - 4}", "Juros do cupom de 26/10/2026: pago (SND) × modelo (VNU × fator da taxa efetiva no período)", F)
+    put(f"C{EV0 - 4}", "R$/deb", FI)
+    put(f"D{EV0 - 4}", f'=SUMIFS({EVD},{EVB},"Juros (1º*",{EVC},$D$12)', F, NUM4)
+    put(f"E{EV0 - 4}", f'=($D$20+SUMIFS({EVD},{EVB},"Amortização*",{EVC},">"&$D$16,{EVC},"<="&$D$33))*((1+$D$19)^((NETWORKDAYS($D$17,$D$12,{FER})-1)/252)-1)', F, NUM4)
+    put(f"F{EV0 - 4}", f'=IFERROR("modelo/pago − 1: "&TEXT(E{EV0 - 4}/D{EV0 - 4}-1,"0.0%"),"-")', FI)
+    for j, h in enumerate(["Evento", "Data", "PU do evento (R$/deb)", "Total (R$ mm)", "Situação | fonte"]):
+        put(f"{'BCDEF'[j]}{EV0 - 1}", h, FB)
+    for k, e in enumerate(evs):
+        r = EV0 + k
+        fut = e["status"] == "previsto"
+        put(f"B{r}", e["evento"], FI if fut else F)
+        put(f"C{r}", e["data"], FI if fut else F, DATEF)
+        if e["pu"] is not None:
+            put(f"D{r}", e["pu"], FBLUE, NUM4, YFILL)
+            put(f"E{r}", f"=D{r}*$D$14/1000000", F, NUM2)
+        put(f"F{r}", f"{e['status']} | {e['fonte']}", FNOTE)
+    r = EV0 + len(evs)
+    put(f"B{r}", "Total pago (liquidado)", FB)
+    put(f"D{r}", f'=SUMIFS({EVD},F{EV0}:F{r - 1},"liquidado*")', FB, NUM4)
+    put(f"E{r}", f'=D{r}*$D$14/1000000', FB, NUM2)
     ws.freeze_panes = "G5"
     return ws
 
@@ -319,7 +364,10 @@ def resumo(wb):
         ("Termos", None, None),
         ("Remuneração", "D9", PCT2), ("Indexador", "D8", None), ("Vencimento", "D13", DATEF),
         ("Saldo da série em 30/09/2026 (R$ mm)", "D15", NUM), ("Quantidade em circulação", "D14", "#,##0"),
-        ("VNU após o cupom de 26/10/2026 (R$)", "D20", NUM4), ("PU PAR na aquisição (R$)", "D22", NUM4),
+        ("VNU na aquisição, após amortizações extraordinárias (R$)", "D20", NUM4), ("PU PAR na aquisição (R$)", "D22", NUM4),
+        ("Eventos pagos (SND/B3)", None, None),
+        ("Juros pagos em 26/10/2026 (R$/deb)", f"D{EV0 - 4}", NUM4), ("Juros de 26/10/2026 pelo modelo (R$/deb)", f"E{EV0 - 4}", NUM4),
+        ("Total pago por debênture até 03/12/2026 (R$/deb)", "EVTOT", NUM4),
         ("Aquisição", None, None),
         ("Preço de aquisição (% do PU PAR)", "D34", PCT1), ("Preço por debênture (R$)", "D42", NUM4), ("Data de aquisição", "D33", DATEF),
         ("Retorno (% a.a.)", None, None),
@@ -344,7 +392,8 @@ def resumo(wb):
         else:
             ws.cell(r, 2, lab).font = F
             for j, s in enumerate(SERIES):
-                c = ws.cell(r, 3 + j, f"='Model {s['code']}'!{ref}")
+                rr = f"D{EV0 + len(EVT.get(s['code'], []))}" if ref == "EVTOT" else ref
+                c = ws.cell(r, 3 + j, f"='Model {s['code']}'!{rr}")
                 c.font = F
                 if fmt:
                     c.number_format = fmt
@@ -359,6 +408,9 @@ def resumo(wb):
     return ws
 
 
+EVT = load_eventos()
+
+
 def build(template, out):
     wb = load_workbook(template)
     for n in ["Model A", "Model C", "Model D", "Model RJ", "Support >>>"]:
@@ -371,7 +423,7 @@ def build(template, out):
     cv["C15"] = "São Paulo, Brazil | dezembro de 2026"
     resumo(wb)
     for k, s in enumerate(SERIES):
-        model_sheet(wb, s, 2 + k)
+        model_sheet(wb, s, 2 + k, EVT)
     wb.calculation.fullCalcOnLoad = True
     order = ["Cover", "Resumo"] + [f"Model {s['code']}" for s in SERIES] + ["Suporte", "CDI", "IPCA", "TR", "feriados"]
     wb._sheets = [wb[n] for n in order if n in wb.sheetnames] + [s for s in wb._sheets if s.title not in order]

@@ -55,9 +55,21 @@
   Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
 
 ## Precificação das debêntures da 22ª emissão (03/12/2026)
-- **Arquivo:** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v1.xlsx`, gerado por `modelos/build_americanas_pricing_model.py`.
+- **Arquivo:** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v2.xlsx` (v2: eventos pagos; v1 mantida), gerado por `modelos/build_americanas_pricing_model.py`.
   - Usa o template de precificação da Oncoclínicas ("Aquisição CRI Itaú Proposta 2 v5", fora do git), no mesmo padrão da Raízen.
   - Abas: Resumo, uma aba Model por série (AMERE2, AMERF2, AMERG2) e as abas de curva e calendário do template.
+- **Eventos pagos (v2, 03/12/2026):** `dados/americanas_22a_eventos.csv`, tirado do SND/B3 (PU de eventos e agenda), com os eventos
+  informados pela emissora e pelo agente fiduciário (Vórtx). O portal de operações da Vórtx é renderizado em JS e não abriu daqui.
+  - AMERE2: juros de 26/10/2026 de R$ 4,4997/deb (R$ 56,0 mi) e oito amortizações extraordinárias desde dez/25, somando R$ 1,8349/deb
+    (R$ 22,8 mi). As de 2026 até set/26 somam R$ 17,1 mi, o que bate com o ITR; a de 22/10 soma R$ 974 mil, o que bate com o fato relevante.
+    Em 23/12/2025 houve juros de carência de R$ 17,88/deb incorporados ao VNU, sem pagamento.
+  - AMERF2: juros de R$ 5,8604/deb (R$ 28,3 mi).
+  - AMERG2: juros de R$ 2,4623/deb (R$ 3,5 mi) e um "evento genérico" de R$ 0,0767/deb em 23/11/2026, de natureza não informada.
+  - Os juros das três séries somam R$ 87,7 mi, contra R$ 88 mi no ITR.
+  - Agenda: juros no dia 26 de jan/abr/jul/out até o vencimento.
+  - O VNU de cada aba deduz as amortizações pagas após 30/09/2026 e entre a data-base e a aquisição.
+  - O CDI do período foi calibrado em 13,7% a.a., implícito no cupom pago. Com isso, modelo e pago diferem em menos de 1%.
+  - O VNU da AMERF2 (R$ 138,51) bate com o VN do SND (R$ 138,50).
 - **Termos:** Plano de RJ (cl. 6.2.6.3) e ITR 3T26, nota 20.
   - Emissão em 26/07/2024; carência até jul/26; juros trimestrais a partir de 26/10/2026 (R$ 88 mi pagos nessa data).
   - AMERE2: 128% do CDI, jul/28, prioritária no cash sweep e nas garantias.
