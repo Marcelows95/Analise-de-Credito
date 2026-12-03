@@ -254,3 +254,21 @@
 InfoMoney (linha do tempo), Agência Brasil (homologação), Mais Retorno (pedido de RJ e plano v1), Money Times e Trademap (debêntures),
 Folha PE (participação dos acionistas de referência), Bloomberg Línea e InvestNews (encerramento e resultados 2025–26), plano no RI (mziq).
 Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de imprensa entra nos modelos.
+
+## Deck de comitê v1 (03/12/2026)
+- **Arquivo:** `deck/VisionBrazil_Americanas_v1.pptx`, gerado por `deck/build_americanas_deck.py`.
+  - Reaproveita as classes de slide do deck da Raízen e o template Alliança v5 (fora do git).
+  - Para rodar: `PPTX_SKILL=<skill pptx> python3 deck/build_americanas_deck.py`.
+- **Fonte dos números:** valores calculados da precificação v3 ajustada pelo usuário (`modelos/base/..._v3_ajustado.xlsx`), mais a base histórica
+  em três demonstrações, os releases e os eventos do SND.
+- **Roteiro (foco nas debêntures e no preço de aquisição):**
+  - sumário executivo;
+  - overview da companhia e da RJ;
+  - plano: opções da classe III e termos da 22ª emissão;
+  - causas da crise e momento atual;
+  - debêntures emitidas e secundário (este último ainda é placeholder);
+  - recovery do credor pré-RJ: só debêntures e pacote da Opção II;
+  - precificação: resumo, sensibilidades e preço máximo;
+  - conclusão;
+  - anexo com DRE, balanço, fluxo de caixa e metodologia.
+- **Pendente:** números do secundário. Com eles, atualizar o preço (D35 das abas Model) e regerar o deck.
