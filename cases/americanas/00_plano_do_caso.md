@@ -66,6 +66,12 @@
     - Desconto a IPCA + 20%: recovery de 79,7% (AMERE2) e 76,5% (AMERF2) em 25/09/2024; 54,5% e 52,4% na data do pedido de RJ.
     - TIR do fluxo: 17,8% nominal, cerca de IPCA + 12,6%.
     - O principal com juros incorporados na carência (1,3553 por R$ 1) bate com o SND da AMERF2 (138,50 ÷ 102,19).
+  - Pacote da Opção II, sem leilão reverso e sem recompra:
+    - 86,7% do crédito virou ações e 13,3% debêntures (R$ 12.007 e R$ 1.841 mi, DFP 2024).
+    - Ações a R$ 130 pós-grupamento (R$ 1,30), com 1 bônus a cada 3 ações.
+    - Base de R$ 33 por ação (R$ 0,33 em 14/08/2024) a 100%: recovery de 39,7% (AMERE2) e 39,3% (AMERF2) na data-base;
+      27% na data do pedido de RJ.
+    - Ao preço atual de R$ 4,27: cerca de 14%.
 - **Arquivo:** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v2.xlsx` (v2: eventos pagos; v1 mantida), gerado por `modelos/build_americanas_pricing_model.py`.
   - Usa o template de precificação da Oncoclínicas ("Aquisição CRI Itaú Proposta 2 v5", fora do git), no mesmo padrão da Raízen.
   - Abas: Resumo, uma aba Model por série (AMERE2, AMERF2, AMERG2) e as abas de curva e calendário do template.

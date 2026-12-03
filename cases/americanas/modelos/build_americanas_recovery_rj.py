@@ -171,7 +171,7 @@ def recovery(wb, pos):
     inp(18, "Último IPCA realizado (BCB, mês)", "data", f"=MAX({HE})", "mmm-yy", calc=True)
 
     # ------------- cronograma (linhas = aniversários mensais no dia 26)
-    T0, N = 46, 58                        # linha da data-base e nº de períodos (out/24 a jul/29)
+    T0, N = 92, 58                        # linha da data-base e nº de períodos (out/24 a jul/29)
     T1, TN = T0 + 1, T0 + N
     hdr = {"A": "#", "B": "Fim do período", "C": "Início", "D": "Dias úteis CDI realizado", "E": "Dias úteis CDI projetado",
            "F": "CDI projetado (a.a.)", "G": "Fator de juros (128% CDI)", "H": "IPCA do mês", "I": "Índice IPCA (base 1)",
@@ -283,6 +283,8 @@ def recovery(wb, pos):
             fl = CL(ws[f"{c0}1"].column + 6)
             put(f"{col}{r}", f"=SUMPRODUCT({rng(fl)}/({rng('I')}*(1+$B{r})^(({rng('B')}-$D$10)/365)))/$D$6", F, PCT1)
 
+    pacote(ws, put, inp)
+
     notas = [
         "Notas",
         "1. Opção de Reestruturação II (cl. 6.2.6.1): o crédito remanescente após o leilão reverso foi pago com ações (capitalização), debêntures e recompra em dinheiro.",
@@ -293,11 +295,68 @@ def recovery(wb, pos):
         "4. Sem cash sweep e sem amortização extraordinária (a AMERE2 recebeu R$ 1,83 por debênture desde dez/25), sem default: fluxo contratual integral.",
         "5. CDI: realizado (BCB SGS 12, aba Hist BCB) até a última data e curva DI x pré (aba CDI) depois. IPCA: realizado (BCB SGS 433) e projetado (D15) depois.",
         "6. Desconto: índice IPCA acumulado × (1 + taxa real)^(dias/365), a partir da data-base. Recovery no pedido de RJ desconta também de jan/23 a set/24.",
+        "7. Pacote (linhas 44-75): proporção ações/debêntures pelos valores efetivos da DFP 2024 (R$ 12.007 mi em ações; R$ 1.841 mi em debêntures).",
+        "   Ficam fora a recompra em dinheiro (R$ 933 mi), os créditos comprados pelos acionistas de referência (R$ 10.709 mi) e o leilão reverso.",
     ]
     for k, t in enumerate(notas):
         put(f"F{20 + k}", t, FB if k == 0 else FNOTE)
     ws.freeze_panes = f"C{T0}"
     return ws
+
+
+def pacote(ws, put, inp):
+    """Pacote da Opção II sem leilão reverso e sem recompra: ações (+ bônus) e debêntures por R$ 1,00 de crédito."""
+    put("A44", "x"); put("B44", "Pacote Opção II por R$ 1,00 de crédito: ações + debêntures (sem leilão reverso, sem recompra em dinheiro)", FB)
+    put("B45", "Premissa", FB, fill=HFILL); put("C45", "AMERE2", FB, fill=HFILL); put("D45", "AMERF2", FB, fill=HFILL)
+    rows = [
+        (46, "Créditos dos credores financeiros capitalizados em ações (DFP 2024, nota 1.1)", "R$ mm", 12007, "#,##0", False),
+        (47, "Créditos convertidos na 22ª emissão de debêntures (DFP 2024, nota 1.1)", "R$ mm", 1841, "#,##0", False),
+        (48, "% do crédito pago em ações", "%", "=$D$46/($D$46+$D$47)", PCT1, True),
+        (49, "% do crédito pago em debêntures", "%", "=$D$47/($D$46+$D$47)", PCT1, True),
+        (50, "Preço de emissão das novas ações (R$ 1,30; ×100 pelo grupamento de 26/08/2024)", "R$/ação", 130, NUM2, False),
+        (51, "Bônus de subscrição por ação nova (1 para cada 3)", "#", "=1/3", "0.0000", False),
+        (52, "Preço de exercício do bônus (R$ 0,01 ×100)", "R$/ação", 1, NUM2, False),
+        (53, "Preço de negociação de referência (pós-grupamento; R$ 0,33 em 14/08/2024, 1º pregão livre após o bloqueio)", "R$/ação", 33, NUM2, False),
+        (54, "% do preço de negociação (premissa: desconto por volume, liquidez e lock-up)", "%", 1.0, PCT1, False),
+        (55, "Incluir bônus de subscrição (1 = sim)", "(0/1)", 1, "0", False),
+        (56, "Preço atual (B3, preço médio de 02/12/2026), só para memória", "R$/ação", 4.27, NUM2, False),
+    ]
+    for r, lab, un, v, fmt, calc in rows:
+        inp(r, lab, un, v, fmt, calc)
+    put("B58", "Resultado por R$ 1,00 de crédito", FB, fill=HFILL); put("C58", "AMERE2", FB, fill=HFILL); put("D58", "AMERF2", FB, fill=HFILL)
+    res = [
+        (59, "Ações recebidas (pós-grupamento)", "=$D$48/$D$50", "0.000000", False),
+        (60, "Valor das ações (preço de referência × %)", "={c}59*$D$53*$D$54", PCT1, False),
+        (61, "Valor dos bônus de subscrição (preço × % − exercício)", "=$D$55*{c}59*$D$51*MAX($D$53*$D$54-$D$52,0)", PCT1, False),
+        (62, "Valor das debêntures (% em debêntures × recovery da linha 22)", "=$D$49*{c}22", PCT1, False),
+        (63, "Recovery do pacote na data-base", "=SUM({c}60:{c}62)", PCT1, True),
+        (64, "Recovery do pacote na data do pedido de RJ (mesmo desconto da linha 23)", "={c}63*{c}23/{c}22", PCT1, True),
+        (65, "Memória: pacote com as ações ao preço atual (sem desconto)", "={c}59*$D$56*$D$54+$D$55*{c}59*$D$51*MAX($D$56*$D$54-$D$52,0)+{c}62", PCT1, False),
+    ]
+    for r, lab, f, fmt, b in res:
+        put(f"B{r}", lab, FB if b else F)
+        for c in "CD":
+            put(f"{c}{r}", f.format(c=c), FB if b else F, fmt)
+
+    put("B67", "Sensibilidade: recovery do pacote na data-base × preço de referência e % do preço", FB)
+    pcts, prices = [0.25, 0.50, 0.75, 1.00], [5, 14, 33, 69, 130]
+    put("B68", "Preço de referência (R$/ação, pós-grupamento)", FB, fill=HFILL)
+    for j, x in enumerate(pcts):
+        put(f"{CL(3 + j)}68", x, FB, '"AMERE2 "0%', HFILL)
+        put(f"{CL(8 + j)}68", x, FB, '"AMERF2 "0%', HFILL)
+    lbl = {5: "R$ 0,05 em 26/08/24 (mínima)", 14: "R$ 0,14 em 15/08/24", 33: "R$ 0,33 em 14/08/24", 69: "R$ 0,69 em 12/07/24", 130: "R$ 1,30 (emissão)"}
+    for k, pr in enumerate(prices):
+        r = 69 + k
+        put(f"B{r}", f"{pr} ({lbl[pr]})")
+        for j in range(len(pcts)):
+            for base, col_res in ((3, "C"), (8, "D")):
+                cc = CL(base + j)
+                put(f"{cc}{r}", f"={col_res}$59*({pr}*{cc}$68+$D$55*$D$51*MAX({pr}*{cc}$68-$D$52,0))+{col_res}$62", F, PCT1)
+    for c in "EFGHIJK":
+        if ws.column_dimensions[c].width in (None, 13.0):
+            ws.column_dimensions[c].width = 12
+    put("B75", "Preços pré-grupamento de notícias (Money Times, Seu Dinheiro); o preço atual vem do arquivo de negócios da B3. "
+               "Ações e bônus avaliados na data do preço, sem desconto até a data-base.", FNOTE)
 
 
 def build(base, out):
