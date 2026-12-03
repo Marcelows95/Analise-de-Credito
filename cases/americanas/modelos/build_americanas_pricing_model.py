@@ -30,6 +30,11 @@ TEMPLATE = os.path.join(ROOT, "referencias", "privado", "templates", "Aquisicao_
 OUT = os.path.join(HERE, "Vision_Brazil_-_Americanas_precificacao_22a_emissao_v2.xlsx")
 EVENTOS = os.path.join(HERE, "..", "dados", "americanas_22a_eventos.csv")
 EV0 = 102                        # primeira linha da tabela de eventos nas abas Model
+BCB = os.path.join(HERE, "..", "dados", "bcb_cdi_ptax_diario.csv")
+HIST0 = 124                      # primeira linha do bloco de histórico nas abas Model
+HIST_INI, HIST_FIM = date(2024, 7, 31), date(2026, 11, 30)   # mês da emissão até o último mês fechado antes da aquisição
+VNU0 = {"AMERE2": 79.462165, "AMERF2": 102.189090, "AMERG2": 111.272378}  # VN no início da rentabilidade (SND, 25/09/2024)
+HB = "'Hist BCB'"
 SND_URL = "https://www.debentures.com.br/exploreosnd/consultaadados/eventosfinanceiros/pudeeventos_f.asp"
 
 
@@ -342,6 +347,53 @@ def model_sheet(wb, s, pos, eventos):
     put(f"B{r}", "Total pago (liquidado)", FB)
     put(f"D{r}", f'=SUMIFS({EVD},F{EV0}:F{r - 1},"liquidado*")', FB, NUM4)
     put(f"E{r}", f'=D{r}*$D$14/1000000', FB, NUM2)
+
+    # ---------------- histórico desde a emissão (por debênture)
+    h = HIST0
+    months, d = [], HIST_INI
+    while d <= HIST_FIM:
+        months.append(d)
+        nxt = date(d.year + (d.month >= 11), (d.month + 1) % 12 + 1, 1)   # 1º dia do mês seguinte ao próximo
+        d = date.fromordinal(nxt.toordinal() - 1)
+    HC = [CL(C0 + i) for i in range(len(months))]
+    A, B_, C_ = f"{HB}!$A$3:$A$800", f"{HB}!$B$3:$B$800", f"{HB}!$C$3:$C$800"
+    sec(h, f"Histórico desde a emissão (R$ por debênture) | CDI e PTAX diários do BCB (aba Hist BCB), eventos da tabela da linha {EV0}")
+    put(f"B{h + 1}", "Início da rentabilidade (SND)"); put(f"C{h + 1}", "data", FI)
+    put(f"D{h + 1}", date(2024, 9, 25), FBLUE, DATEF, YFILL)
+    put(f"B{h + 2}", "Valor nominal no início da rentabilidade (SND/ANBIMA)"); put(f"C{h + 2}", "R$", FI)
+    put(f"D{h + 2}", VNU0[s["code"]], FBLUE, NUM4, YFILL)
+    put(f"B{h + 3}", "Saldo da série em 30/09/2026: histórico − ITR 3T26"); put(f"C{h + 3}", "R$ mm", FI)
+    put(f"D{h + 3}", f"=INDEX({HC[0]}{h + 16}:{HC[-1]}{h + 16},MATCH($D$16,{HC[0]}{h + 1}:{HC[-1]}{h + 1},0))-$D$15", F, NUM2)
+    put(f"B{h + 5}", "Mecânica: saldo = saldo anterior × (1 + juros) × (1 + variação cambial) − eventos pagos no mês (debitados no fim do mês).", FNOTE)
+    put(f"B{h + 6}", "Juros da carência foram incorporados ao VNU (AMERE2 em 23/12/2025; demais em 26/07/2026); aqui ficam no saldo desde o início.", FNOTE)
+    labels = {1: "Data (fim do mês)", 2: "Dias úteis com rentabilidade", 3: "CDI do mês (a.a.)", 4: "Juros do mês (%)",
+              5: "Variação cambial do mês (%)", 6: "Saldo BoP (VNU + juros)", 7: "(+) Juros e variação cambial",
+              8: "(-) Amortização extraordinária paga", 9: "(-) Juros pagos", 10: "(-) Outros eventos pagos",
+              11: "Saldo EoP (VNU + juros)", 12: "Memo: juros incorporados ao VNU (evento SND, sem pagamento)",
+              14: "Fluxo pago por debênture", 15: "Fluxo pago à série (R$ mm)", 16: "Saldo da série (R$ mm)"}
+    for k, lab in labels.items():
+        put(f"F{h + k}", lab, FB if k in (1, 6, 11, 14, 16) else F)
+    for i, c in enumerate(HC):
+        p = HC[i - 1] if i else None
+        eom, prv = f"{c}{h + 1}", (f"{p}{h + 1}" if p else f"EOMONTH({c}{h + 1},-1)")
+        lo = f"MAX({prv}+1,$D${h + 1})"
+        mask = f'({A}>={lo})*({A}<={eom})'
+        put(eom, f"=EOMONTH($D$11,0)" if i == 0 else f"=EOMONTH({p}{h + 1},1)", FB, "mmm-yy")
+        put(f"{c}{h + 2}", f'=COUNTIFS({A},">="&{lo},{A},"<="&{eom},{B_},"<>")', F, "0")
+        put(f"{c}{h + 3}", f"=IF({c}{h + 2}=0,0,EXP(SUMPRODUCT({mask}*LN(1+{B_}/100)))^(252/{c}{h + 2})-1)", F, PCT2)
+        put(f"{c}{h + 4}", f'=IF($D$8="CDI",EXP(SUMPRODUCT({mask}*LN(1+$D$9*{B_}/100)))-1,(1+$D$9)^({c}{h + 2}/252)-1)', F, PCT2)
+        put(f"{c}{h + 5}", f'=IF(OR($D$8<>"USD",{c}{h + 2}=0),0,VLOOKUP({eom},{HB}!$A$3:$C$800,3,1)/VLOOKUP({lo}-1,{HB}!$A$3:$C$800,3,1)-1)', F, PCT2)
+        put(f"{c}{h + 6}", f"=$D${h + 2}" if i == 0 else f"={p}{h + 11}", FB, NUM4)
+        put(f"{c}{h + 7}", f"={c}{h + 6}*((1+{c}{h + 4})*(1+{c}{h + 5})-1)", F, NUM4)
+        crit = f'{EVC},">"&{prv},{EVC},"<="&{eom},$F${e1}:$F${e2},"liquidado*"'
+        put(f"{c}{h + 8}", f'=-SUMIFS({EVD},{EVB},"Amortização*",{crit})', F, NUM4)
+        put(f"{c}{h + 9}", f'=-SUMIFS({EVD},{EVB},"Juros*",{crit})', F, NUM4)
+        put(f"{c}{h + 10}", f'=-SUMIFS({EVD},{EVB},"Evento*",{crit})', F, NUM4)
+        put(f"{c}{h + 11}", f"=SUM({c}{h + 6}:{c}{h + 10})", FB, NUM4)
+        put(f"{c}{h + 12}", f'=SUMIFS({EVD},{EVB},"Juros (carência*",{EVC},">"&{prv},{EVC},"<="&{eom})', FI, NUM4)
+        put(f"{c}{h + 14}", f"=-SUM({c}{h + 8}:{c}{h + 10})", FB, NUM4)
+        put(f"{c}{h + 15}", f"={c}{h + 14}*$D$14/1000000", F, NUM2)
+        put(f"{c}{h + 16}", f"={c}{h + 11}*$D$14/1000000", FB, NUM)
     ws.freeze_panes = "G5"
     return ws
 
@@ -411,6 +463,22 @@ def resumo(wb):
 EVT = load_eventos()
 
 
+def hist_bcb(wb):
+    ws = wb.create_sheet("Hist BCB")
+    ws["A1"] = "CDI diário (BCB SGS 12, % a.d.) e PTAX venda (BCB SGS 1, R$/US$) | api.bcb.gov.br, consulta em 03/12/2026"
+    ws["A1"].font = FB
+    for j, h in enumerate(["Data", "CDI (% a.d.)", "PTAX venda"]):
+        ws.cell(2, 1 + j, h).font = FB
+    for k, r in enumerate(csv.DictReader(open(BCB, encoding="utf-8"))):
+        y, m, d = map(int, r["data"].split("-"))
+        ws.cell(3 + k, 1, date(y, m, d)).number_format = DATEF
+        ws.cell(3 + k, 2, float(r["cdi_pct_ad"]) if r["cdi_pct_ad"] else None).number_format = "0.000000"
+        ws.cell(3 + k, 3, float(r["ptax_venda"]) if r["ptax_venda"] else None).number_format = "0.0000"
+    for c, w in (("A", 12), ("B", 13), ("C", 12)):
+        ws.column_dimensions[c].width = w
+    return ws
+
+
 def build(template, out):
     wb = load_workbook(template)
     for n in ["Model A", "Model C", "Model D", "Model RJ", "Support >>>"]:
@@ -422,10 +490,11 @@ def build(template, out):
     cv["C14"] = "Modelo Financeiro - Aquisição de debêntures secundárias | Americanas - 22ª emissão (AMERE2, AMERF2, AMERG2)"
     cv["C15"] = "São Paulo, Brazil | dezembro de 2026"
     resumo(wb)
+    hist_bcb(wb)
     for k, s in enumerate(SERIES):
         model_sheet(wb, s, 2 + k, EVT)
     wb.calculation.fullCalcOnLoad = True
-    order = ["Cover", "Resumo"] + [f"Model {s['code']}" for s in SERIES] + ["Suporte", "CDI", "IPCA", "TR", "feriados"]
+    order = ["Cover", "Resumo"] + [f"Model {s['code']}" for s in SERIES] + ["Suporte", "CDI", "Hist BCB", "IPCA", "TR", "feriados"]
     wb._sheets = [wb[n] for n in order if n in wb.sheetnames] + [s for s in wb._sheets if s.title not in order]
     wb.active = 1
     wb.save(out)

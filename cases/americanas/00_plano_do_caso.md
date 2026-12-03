@@ -70,6 +70,11 @@
   - O VNU de cada aba deduz as amortizações pagas após 30/09/2026 e entre a data-base e a aquisição.
   - O CDI do período foi calibrado em 13,7% a.a., implícito no cupom pago. Com isso, modelo e pago diferem em menos de 1%.
   - O VNU da AMERF2 (R$ 138,51) bate com o VN do SND (R$ 138,50).
+- **Histórico desde a emissão (v2, 03/12/2026):** bloco a partir da linha 124 de cada aba Model, de jul/24 a nov/26, por debênture.
+  - Saldo (VNU + juros) parte do VN do SND no início da rentabilidade (25/09/2024: R$ 79,46 / 102,19 / 111,27).
+  - Juros pelo CDI diário (128%) ou 8,35% a.a. com a PTAX diária; base em `dados/bcb_cdi_ptax_diario.csv`, aba Hist BCB (SGS 12 e 1).
+  - Subtrai os eventos pagos da tabela de eventos e mostra o fluxo pago e o saldo da série em R$ mi.
+  - Em 30/09/2026 o saldo da série difere do ITR em R$ +0,6 / +0,7 / −0,2 mi.
 - **Termos:** Plano de RJ (cl. 6.2.6.3) e ITR 3T26, nota 20.
   - Emissão em 26/07/2024; carência até jul/26; juros trimestrais a partir de 26/10/2026 (R$ 88 mi pagos nessa data).
   - AMERE2: 128% do CDI, jul/28, prioritária no cash sweep e nas garantias.
