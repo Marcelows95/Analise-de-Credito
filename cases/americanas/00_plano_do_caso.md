@@ -55,6 +55,17 @@
   Faltam os releases trimestrais de 2025 (1T25-3T25): os trimestres de 2025 vêm das comparações dos releases de 2026 e da CVM.
 
 ## Precificação das debêntures da 22ª emissão (03/12/2026)
+- **v3 (03/12/2026):** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v3.xlsx`, gerada por
+  `modelos/build_americanas_recovery_rj.py` sobre a v2 ajustada pelo usuário (`modelos/base/..._v2_ajustado.xlsx`).
+  - Só AMERE2 e AMERF2, as séries em reais.
+  - A aba da AMERF2 é uma cópia da AMERE2 revisada, com estas premissas:
+    - CDI 13,75%, sem cash sweep, comprador a CDI + 10% e recovery de 50%;
+    - preço da AMERF2 em 40% do PAR (ajuste do usuário).
+  - Nova aba Recovery RJ: R$ 1,00 de crédito pré-RJ vira R$ 1,00 de debênture (cl. 6.2.6.3).
+    - Cenário conservador: só o fluxo contratual (CDI realizado e depois a curva), sem sweep, ações ou recompra.
+    - Desconto a IPCA + 20%: recovery de 79,7% (AMERE2) e 76,5% (AMERF2) em 25/09/2024; 54,5% e 52,4% na data do pedido de RJ.
+    - TIR do fluxo: 17,8% nominal, cerca de IPCA + 12,6%.
+    - O principal com juros incorporados na carência (1,3553 por R$ 1) bate com o SND da AMERF2 (138,50 ÷ 102,19).
 - **Arquivo:** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v2.xlsx` (v2: eventos pagos; v1 mantida), gerado por `modelos/build_americanas_pricing_model.py`.
   - Usa o template de precificação da Oncoclínicas ("Aquisição CRI Itaú Proposta 2 v5", fora do git), no mesmo padrão da Raízen.
   - Abas: Resumo, uma aba Model por série (AMERE2, AMERF2, AMERG2) e as abas de curva e calendário do template.
