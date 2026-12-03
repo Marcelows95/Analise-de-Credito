@@ -13,15 +13,20 @@ Os números de recovery e precificação vêm dos valores calculados (cache do E
 """
 import argparse
 import csv
+import datetime as dt
 import importlib.util
 import os
 import tempfile
 
 import openpyxl
+from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION
-from pptx.enum.text import PP_ALIGN
+from pptx.enum.dml import MSO_LINE
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from pptx.util import Inches, Pt, Emu
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CASE = os.path.abspath(os.path.join(HERE, ".."))
@@ -39,6 +44,102 @@ PX = os.path.join(CASE, "modelos", "base", "Vision_Brazil_-_Americanas_precifica
 H3S = os.path.join(CASE, "modelos", "Americanas_historico_3_demonstracoes.xlsx")
 REL = os.path.join(CASE, "dados", "americanas_releases.csv")
 EVT = os.path.join(CASE, "dados", "americanas_22a_eventos.csv")
+
+
+BAND = RGBColor(0xF2, 0xF2, 0xF2)
+SKY = RGBColor(0x5B, 0x9B, 0xD5)
+OGREEN = RGBColor(0x1E, 0x8E, 0x4E)
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+CDI_CSV = os.path.join(CASE, "dados", "bcb_cdi_ptax_diario.csv")
+VN0 = {"AMERE2": (79.462165, 12442937), "AMERF2": (102.189090, 4827464)}
+
+
+def mlab(d):
+    return f"{MESES[d.month - 1]}/{str(d.year)[2:]}"
+
+
+def otl(dk, s, steps, x, y, w, states):
+    """Linha do tempo no padrão Oncoclínicas: d = realizado (navy), now = etapa atual (verde, data em destaque), f = futuro (azul)."""
+    n = len(steps)
+    step = w / (n - 1)
+    ln = s.shapes.add_connector(1, Inches(x), Inches(y + 0.17), Inches(x + w + 0.35), Inches(y + 0.17))
+    ln.line.color.rgb = NAVY
+    ln.line.width = Pt(1.5)
+    ln.line._get_or_add_ln().append(etree.fromstring('<a:tailEnd xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" type="triangle"/>'))
+    for i, ((lab, dt), st) in enumerate(zip(steps, states)):
+        cx = x + i * step
+        col = {"d": NAVY, "now": OGREEN, "f": SKY}[st]
+        c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - 0.17), Inches(y), Inches(0.34), Inches(0.34))
+        c.fill.solid()
+        c.fill.fore_color.rgb = col
+        c.line.fill.background()
+        c.shadow.inherit = False
+        tf = c.text_frame
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Emu(0)
+        p = tf.paragraphs[0]
+        p.alignment = C
+        r = p.add_run()
+        r.text = str(i + 1)
+        r.font.size, r.font.bold, r.font.name = Pt(10), True, "Arial"
+        r.font.color.rgb = WHITE
+        dk.text(s, lab, cx - 0.72, y + 0.45, 1.44, 0.45, 9.5, NAVY, bold=True, align=C)
+        if st == "now":
+            b = dk.box(s, cx - 0.68, y + 0.9, 1.36, 0.3, RGBColor(0xEA, 0xF6, 0xEE), line=OGREEN)
+        dk.text(s, dt, cx - 0.72, y + 0.95, 1.44, 0.25, 9, TXT, align=C)
+
+
+def bracket(s, x0, x1, y, label):
+    """Colchete tracejado acima da linha do tempo ligando duas etapas (padrão Oncoclínicas)."""
+    for (a, b, c_, d) in ((x0, y, x1, y), (x0, y, x0, 3.05 if y > 2.0 else 2.05), (x1, y, x1, 3.05 if y > 2.0 else 2.05)):
+        ln = s.shapes.add_connector(1, Inches(a), Inches(b), Inches(c_), Inches(d))
+        ln.line.color.rgb = NAVY
+        ln.line.width = Pt(1)
+        ln.line.dash_style = MSO_LINE.DASH
+    tb = s.shapes.add_textbox(Inches(x0 + 0.1), Inches(y - 0.27), Inches(x1 - x0 - 0.2), Inches(0.25))
+    tf = tb.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Emu(0)
+    p = tf.paragraphs[0]
+    p.alignment = C
+    r = p.add_run()
+    r.text = label
+    r.font.size, r.font.name, r.font.italic = Pt(9), "Arial", True
+    r.font.color.rgb = GREY
+
+
+def deb_hist(evt):
+    """PU (VNU + juros) por debênture pelo CDI diário (128%) desde o início da rentabilidade, menos os eventos liquidados."""
+    cdi = {}
+    for r in csv.DictReader(open(CDI_CSV, encoding="utf-8")):
+        if r["cdi_pct_ad"]:
+            cdi[r["data"]] = float(r["cdi_pct_ad"])
+    ev = {}
+    for e in evt:
+        if e["status"] == "liquidado":
+            ev[(e["papel"], e["data"])] = ev.get((e["papel"], e["data"]), 0) + float(e["pu_evento_rs"])
+    out = {}
+    for p, (v, q) in VN0.items():
+        path = {}
+        for d in sorted(cdi):
+            if d <= "2024-09-25":
+                continue
+            v *= 1 + 1.28 * cdi[d] / 100
+            v -= ev.get((p, d), 0)
+            path[d] = v
+        out[p] = path
+    return out
+
+
+def wl(gf, idx, fmt="#,##0;;;"):
+    """Rótulos brancos e centralizados nas séries escuras de um gráfico empilhado."""
+    for i in idx:
+        dl = gf.chart.plots[0].series[i].data_labels
+        dl.show_value = True
+        dl.number_format = fmt
+        dl.number_format_is_linked = False
+        dl.font.size = Pt(8)
+        dl.font.color.rgb = WHITE
+        dl.position = XL_LABEL_POSITION.CENTER
+    return gf
 
 
 def low(gf):
@@ -70,6 +171,96 @@ def load(px):
         rel[(r["item"], r["periodo"])] = float(r["valor_rs_mm"])
     D["rel"] = rel
     D["evt"] = list(csv.DictReader(open(EVT, encoding="utf-8")))
+    # ---- debêntures: histórico de PU, saldo, pagamentos realizados e projetados
+    H = deb_hist(D["evt"])
+    days = sorted(H["AMERE2"])
+    me = {}
+    for d in days:
+        me[d[:7]] = d
+    pu = [("set/24", 79.462165, 102.189090)]
+    for k in sorted(me):
+        if k == "2024-09":
+            continue
+        d = me[k]
+        dd = dt.date(int(d[:4]), int(d[5:7]), int(d[8:]))
+        pu.append((mlab(dd) if dd.month in (3, 6, 9, 12) else " " * dd.month, H["AMERE2"][d], H["AMERF2"][d]))
+    D["pu"] = pu
+    sq = [("set/24", 79.462165 * VN0["AMERE2"][1] / 1e6, 102.189090 * VN0["AMERF2"][1] / 1e6)]
+    for k in sorted(me):
+        if (k[5:7] in ("12", "03", "06", "09") or k == max(me)) and k != "2024-09":
+            d = me[k]
+            dd = dt.date(int(d[:4]), int(d[5:7]), int(d[8:]))
+            sq.append((mlab(dd), H["AMERE2"][d] * VN0["AMERE2"][1] / 1e6, H["AMERF2"][d] * VN0["AMERF2"][1] / 1e6))
+    D["saldo_q"] = sq
+    D["saldo_hoje"] = sq[-1][1] + sq[-1][2]
+    D["vnu_pc"] = {p: H[p]["2026-07-24"] for p in VN0}
+    tri = lambda d: f"{(d.month - 1) // 3 + 1}T{str(d.year)[2:]}"
+    pag, tot, jinc = {}, {p: {"am": 0.0, "jr": 0.0} for p in VN0}, {p: 0.0 for p in VN0}
+    for e in D["evt"]:
+        if e["papel"] not in VN0 or e["status"] == "previsto":
+            continue
+        d = dt.date.fromisoformat(e["data"])
+        v = float(e["pu_evento_rs"])
+        if e["tipo"] == "juros_incorporado":
+            jinc[e["papel"]] += v
+            continue
+        k = "am" if e["tipo"] == "amort_extra" else "jr"
+        mm = v * VN0[e["papel"]][1] / 1e6
+        tot[e["papel"]][k] += mm
+        pag.setdefault(tri(d), {"am": 0.0, "jr": 0.0, "jp": 0.0, "o": d})[k] += mm
+    princ = {}
+    for p, ws in (("AMERE2", D["E"]), ("AMERF2", D["F"])):
+        q = VN0[p][1]
+        for c in range(7, ws.max_column + 1):
+            d = ws.cell(3, c).value
+            if d is None:
+                continue
+            j = -(ws.cell(23, c).value or 0) * q / 1e5 / 1e6
+            a = -(ws.cell(19, c).value or 0) * q / 1e5 / 1e6
+            if a:
+                princ[p] = a
+            if j and d.date() > dt.date(2026, 12, 3):
+                pag.setdefault(tri(d), {"am": 0.0, "jr": 0.0, "jp": 0.0, "o": d.date()})["jp"] += j
+    D["pag"] = [(k, v) for k, v in sorted(pag.items(), key=lambda kv: kv[1]["o"])]
+    D["tot"], D["jinc"], D["princ"] = tot, jinc, princ
+    # ---- FCFF (base em três demonstrações + releases)
+    h, hc, hr = D["h"], D["hcols"], D["hrows"]
+    cols = ["2022A", "2023A", "2024A", "2025A", "1T26", "2T26", "3T26", "9M26"]
+    relk = {"2022A": "2022", "2023A": "2023", "2024A": "2024", "2025A": "2025", "1T26": "1T26", "2T26": "2T26", "3T26": "3T26", "9M26": "9M26"}
+    g = lambda lab, c: h.cell(hr[lab], hc[c]).value if c in hc and h.cell(hr[lab], hc[c]).value is not None else None
+    fc = {k: {} for k in ("rl", "eaj", "arr", "ex16", "cfo", "jur", "capex", "lease", "fcff", "caixa", "div", "dl")}
+    for c in cols:
+        rk = relk[c]
+        fc["rl"][c] = br(g("Receita operacional líquida", c), 0)
+        fc["eaj"][c] = br(rel.get(("eaj", rk)), 0)
+        fc["arr"][c] = br(rel.get(("arr", rk)), 0)
+        fc["ex16"][c] = br(rel.get(("eaj_x16", rk)), 0)
+        cfo, jur = g("Caixa líquido das atividades operacionais", c), g("Juros pagos sobre empréstimos e debêntures", c)
+        capex, lease = g("Aquisição de imobilizado e intangível", c), g("Pagamentos de passivo de arrendamento", c)
+        fc["cfo"][c], fc["jur"][c], fc["capex"][c], fc["lease"][c] = br(cfo, 0), br(-jur, 0), br(capex, 0), br(lease, 0)
+        f = cfo - jur + capex + lease
+        fc["fcff"][c] = br(f, 0)
+        bpc = "3T26" if c == "9M26" else c
+        cx = (g("Caixa e equivalentes de caixa", bpc) or 0) + (g("Títulos e valores mobiliários", bpc) or 0) + (g("Títulos e valores mobiliários#2", bpc) or 0)
+        dv = g("Dívida bruta (empréstimos + debêntures, CP + LP)", bpc)
+        fc["caixa"][c], fc["div"][c], fc["dl"][c] = br(cx, 0), br(dv, 0), br(dv - cx, 0)
+    D["fc"], D["fc_cols"] = fc, cols
+    D["fc_rows"] = [("Receita líquida", "rl", "n"), ("EBITDA ajustado", "eaj", "b"), ("(−) Arrendamentos", "arr", "n"),
+                    ("EBITDA ajustado ex-IFRS 16", "ex16", "b"), ("Caixa operacional", "cfo", "n"), ("(+) Juros de dívida pagos", "jur", "n"),
+                    ("(−) Capex", "capex", "n"), ("(−) Arrendamentos pagos (principal)", "lease", "n"), ("FCFF", "fcff", "t"),
+                    ("Caixa e TVM (fim do período)", "caixa", "n"), ("Dívida bruta", "div", "n"), ("Dívida líquida", "dl", "t")]
+    j27 = sum(v["jp"] for k, v in D["pag"] if k.endswith("27")) + 2.462284 * 1404158 * 4 / 1e6
+    D["j27"] = j27
+    D["fcff_chart"] = [(c.replace("A", ""), float(fc["fcff"][c].replace(".", "").replace("(", "-").replace(")", ""))) for c in ("2022A", "2023A", "2024A", "2025A", "9M26")] + \
+                      [("Juros 2027E", -j27)]
+    # ---- pacote da Opção II por preço da ação (AMERE2)
+    rc = D["rec"]
+    sh, bon, ex, deb = rc.cell(58, 3).value, rc.cell(50, 4).value, rc.cell(51, 4).value, rc.cell(61, 3).value
+    pk = []
+    for lab, pr in ((f"Hoje R$ {br(rc.cell(55, 4).value / 100, 3)}", rc.cell(55, 4).value), ("R$ 0,05 (mín. 26/08/24)", 5), ("R$ 0,14 (15/08/24)", 14),
+                    ("R$ 0,33 (14/08/24, base)", 33), ("R$ 0,69 (12/07/24)", 69), ("R$ 1,30 (emissão)", 130)):
+        pk.append((lab, sh * pr, max(0.0, sh * bon * (pr - ex)), deb))
+    D["pacote"] = pk
     return D
 
 
@@ -78,7 +269,7 @@ def build(template, px, out):
     res, E, F, rec, rel = D["res"], D["E"], D["F"], D["rec"], D["rel"]
     R = lambda r, c=3: res.cell(r, c).value          # Resumo: C = AMERE2, D = AMERF2
     RC = lambda r, c: rec.cell(r, c).value           # Recovery RJ
-    N_CONTENT, N_APP = 15, 4
+    N_CONTENT, N_APP = 19, 4
     work = tempfile.mkdtemp()
     base = structure(template, N_CONTENT, N_APP, work)
     prs = Presentation(base)
@@ -101,6 +292,21 @@ def build(template, px, out):
     dk.n = 1
 
     pE, pF = R(21, 3), R(21, 4)
+    S = [None]
+
+    def grid(ws, r0, r1, c0, c1, head, row_lab, fmt_row, fmt_cell, x, y, title, target=None):
+        dk.text(S[0], title, x, y, 6.0, 0.3, 12, NAVY, bold=True)
+        hdr = [head] + [fmt_row(ws.cell(r0, c).value) for c in range(c0, c1 + 1)]
+        rows = [hdr]
+        hl = {}
+        for i, r in enumerate(range(r0 + 1, r1 + 1)):
+            vals = [ws.cell(r, c).value for c in range(c0, c1 + 1)]
+            rows.append([row_lab(ws.cell(r, 7).value)] + [fmt_cell(v) for v in vals])
+            for j, v in enumerate(vals):
+                if target is not None and isinstance(v, (int, float)):
+                    hl[(i + 1, j + 1)] = "D5F0DC" if v >= target else "F8D7D3"
+        dk.table(S[0], rows, x, y + 0.38, [1.4] + [0.76] * (c1 - c0 + 1), rowh=0.27, size=9, aligns=[L] + [C] * (c1 - c0 + 1), hl=hl)
+
     # ------------------------------------------------------------------ sumário executivo
     s = dk.prep(next(it), "Sumário executivo",
                 f"A {pct(pE, 0)} do PU PAR, as debêntures pagam a TIR-alvo mesmo com 50% de chance de default; o risco é a geração de caixa da companhia até 2028-29",
@@ -119,12 +325,12 @@ def build(template, px, out):
     dk.card(s, 6.78, 2.8, 6.0, 3.95, "Recomendação (preliminar)", [
         [("Preço-teto de ~65% do PU PAR ", {"bold": True}), (f"para as duas séries (TIR esperada de 20% com 50% de default em jul/27 e recovery de 50%; ref.: {pct(R(38, 3), 0)} e {pct(R(38, 4), 0)}).", {})],
         [("Preferência pela AMERE2: ", {"bold": True}), ("prazo menor (jul/28), prioridade no sweep e nas garantias; a AMERF2 só compensa com desconto maior.", {})],
-        [("Preço de referência: ", {"bold": True}), (f"{pct(pE, 0)} do PU PAR (R$ {br(R(22, 3), 2)} e R$ {br(R(22, 4), 2)} por debênture) é premissa da planilha, a confirmar com os negócios do secundário (seção 5).", {})],
+        [("Preço de referência: ", {"bold": True}), (f"{pct(pE, 0)} do PU PAR (R$ {br(R(22, 3), 2)} e R$ {br(R(22, 4), 2)} por debênture) é premissa da planilha, a confirmar com os negócios do secundário (slides do secundário).", {})],
         [("Monitorar: ", {"bold": True}), ("cupons trimestrais (jan/abr/jul/out), cash sweep da venda da HNT e recebíveis da Uni.Co, cesta de dívida nova (R$ 750 mi) e cross-default acima de R$ 50 mi.", {})],
     ], size=10.5)
 
     # ------------------------------------------------------------------ 1. overview da companhia
-    s = dk.prep(next(it), "1. Overview da Companhia | Americanas",
+    s = dk.prep(next(it), "Overview | Americanas",
                 "Varejista de 95 anos que perdeu dois terços do GMV desde a fraude e hoje é, essencialmente, uma rede de lojas físicas",
                 "Fontes | ITR 3T26 (nota 1); releases de resultados 2022-3T26; CVM (DFP/ITR, reapresentados). EBITDA ajustado conforme release (com IFRS 16).")
     dk.text(s, "AMERICANAS S.A. | AMER3", 0.53, 1.5, 5.9, 0.3, 16, NAVY, bold=True)
@@ -148,79 +354,8 @@ def build(template, px, out):
     dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["2021PF", "2022", "2023", "2024", "2025"], gm,
              9.8, 4.25, 2.95, 2.6, title="GMV | R$ bi", fmt='#,##0', colors=[PALE])
 
-    # ------------------------------------------------------------------ 2. overview da RJ
-    s = dk.prep(next(it), "2. Overview da RJ",
-                "Do fato relevante ao encerramento em 3 anos e 9 meses: plano aprovado por 97% do valor e implementado em jul/24",
-                "Fontes | Fatos relevantes (CVM/IPE); DFP 2023 (estimativa dos créditos do PRJ); DFP 2024 (nota 1.1); ITR 3T26 (nota 1).")
-    dk.text(s, "Processo 0803087-20.2023.8.19.0001 | 4ª Vara Empresarial da Comarca do Rio de Janeiro", 0.53, 1.5, 12.2, 0.3, 12, NAVY, bold=True)
-    steps = [("Fato relevante (~R$ 20 bi)", "11/01/23"), ("Pedido de RJ", "19/01/23"), ("1º plano", "mar/23"), ("Acordo com bancos (PSA)", "nov/23"),
-             ("AGC aprova", "19/12/23"), ("Homologação", "26/02/24"), ("Capitalização e closing", "25-26/07/24"), ("RJ encerrada", "19/10/26")]
-    dk.timeline(s, steps, 1.0, 2.0, 11.2, 7)
-    rows = [["Créditos do PRJ (R$ mi, DFP 2023)", "Valor", "Haircut est.", "Valor justo"],
-            ["Classe I (trabalhistas)", "83", "–", "83"],
-            ["Classe III (quirografários)", "42.122", "13.033", "28.515"],
-            ["   Financeiros (empréstimos e debêntures)", "36.637", "12.176", "24.119"],
-            ["   Fornecedores", "5.485", "857", "4.396"],
-            ["Classe IV (ME e EPP)", "180", "–", "180"],
-            ["Total", "42.385", "13.033", "28.778"]]
-    dk.table(s, rows, 0.53, 3.5, [3.3, 0.9, 1.0, 0.95], rowh=0.3, size=9.5, styles=["h", "n", "b", "n", "n", "n", "t"])
-    dk.text(s, "Valor justo após haircut e AVP estimados pela companhia em dez/23. Classe II (garantia real) sem créditos relevantes.",
-            0.53, 5.65, 6.1, 0.4, 8.5, GREY)
-    dk.card(s, 6.75, 3.5, 6.0, 3.2, "AGC e implementação", [
-        "AGC de 19/12/2023: ~91,1% dos credores presentes por cabeça e ~97,2% por valor.",
-        "Jul/24: aumento de capital de R$ 24,5 bi a R$ 1,30/ação (R$ 12 bi dos acionistas de referência e R$ 12 bi em créditos capitalizados); leilão reverso de R$ 2,0 bi; recompra de R$ 0,9 bi; 22ª emissão de debêntures de R$ 1,87 bi.",
-        "Haircut contábil de R$ 12,2 bi em 2024 (lucro de R$ 8,3 bi no ano). Grupamento de 100:1 em 26/08/2024.",
-        "Sentença de encerramento: obrigações com vencimento em até 2 anos da homologação cumpridas.",
-    ], size=10)
-
-    # ------------------------------------------------------------------ 3a. plano: opções da classe III
-    s = dk.prep(next(it), "3. Plano de RJ | Opções da Classe III",
-                "Os credores financeiros que não litigaram foram para a Opção II: ações, debêntures novas e recompra em dinheiro",
-                "Fonte | Plano de RJ consolidado (16/07/2024), cl. 6.2.2 a 6.2.11.")
-    rows = [["Opção", "Quem", "Termos"],
-            ["Até R$ 12 mil (6.2.3 / 6.2.4)", "Todos", "Pagamento à vista de até R$ 12 mil, sem deságio, em 30 dias da homologação (R$ 40 mi para créditos acima de R$ 12 mil)"],
-            ["Leilão reverso (6.2.2)", "Quirografários", "R$ 2,0 bi (IPCA) para quitar créditos com desconto mínimo de 70%; antes do pacote da Opção II"],
-            ["Opção de Reestruturação I (6.2.5)", "Quirografários", "Deságio de 70%; bullet em jan/2039; TR (R$) ou sem juros (US$); pré-pagamento só após quitar as debêntures"],
-            ["Opção de Reestruturação II (6.2.6)", "Credores financeiros com compromisso de não litigar", "Pacote: novas ações (capitalização de créditos) + debêntures da 22ª emissão (R$ 1 de debênture por R$ 1 de crédito) + recompra em dinheiro (até R$ 6,7 bi × IPCA)"],
-            ["Fornecedores (6.2.8 / 6.2.9)", "Fornecedores", "Deságio de 50% e 48 parcelas mensais com IPCA; colaboradores: R$ 3,7 bi reservados"],
-            ["Pagamento Geral (6.2.11)", "Quem não elege ou litiga", "Deságio de 80%; bullet em jan/2044; TR (R$) ou sem juros (US$)"]]
-    dk.table(s, rows, 0.53, 1.55, [2.9, 2.6, 6.75], rowh=0.55, size=10, styles=["h", "n", "n", "n", "b", "n", "n"],
-             aligns=[L, L, L], hl={(4, 0): "DCEBF7", (4, 1): "DCEBF7", (4, 2): "DCEBF7"})
-    rows = [["Opção II na prática (DFP 2024, nota 1.1)", "R$ mi"],
-            ["Créditos capitalizados em ações (credores)", "12.007"],
-            ["Créditos convertidos em debêntures da 22ª emissão", "1.841"],
-            ["Leilão reverso pago", "2.037"],
-            ["Recompra paga", "933"],
-            ["Haircut reconhecido", "12.203"]]
-    dk.table(s, rows, 0.53, 5.5, [4.4, 1.2], rowh=0.25, size=9.5)
-    dk.text(s, [[("Leitura: ", {"bold": True, "color": NAVY}),
-                 ("para cada R$ 1,00 que foi ao pacote (sem leilão reverso e sem recompra), ~87% virou ações e ~13% virou debênture. "
-                  "As ações vieram a R$ 1,30 (R$ 130 após o grupamento) com 1 bônus de subscrição a cada 3 ações (R$ 0,01) e lock-up.", {})]],
-            6.6, 5.55, 6.15, 1.2, 10.5)
-
-    # ------------------------------------------------------------------ 3b. plano: novas debêntures
-    s = dk.prep(next(it), "3. Plano de RJ | Debêntures da 22ª emissão",
-                "Dívida nova de longo prazo, sem covenants financeiros: carência de 24 meses com juros capitalizados e bullet em 2028-29",
-                "Fontes | Plano de RJ, cl. 6.2.6.3 e minuta da escritura (anexo 6.2.6.3(ii)); SND/B3; ITR 3T26, nota 20.")
-    rows = [["", "AMERE2 (prioritária R$)", "AMERF2 (simples R$)", "AMERG2 (simples US$)"],
-            ["Remuneração", "128% do CDI", "128% do CDI", "PTAX + 8,35% a.a."],
-            ["Emissão / início da rentabilidade", "26/07/2024 / 25/09/2024", "26/07/2024 / 25/09/2024", "26/07/2024 / 25/09/2024"],
-            ["Carência", "24 meses, juros incorporados", "24 meses, juros incorporados", "24 meses, juros incorporados"],
-            ["Juros", "Trimestrais (dia 26 de jan/abr/jul/out) desde 26/10/2026", "Idem", "Idem"],
-            ["Amortização", "Bullet em 26/07/2028 (48 meses)", "Bullet em 26/07/2029 (60 meses)", "Bullet em 26/07/2029"],
-            ["Quem recebeu", "Bancos (no lugar da simples, até R$ 1,39 bi)", "Demais credores financeiros", "Credores em US$"],
-            ["Prioridade", "Cash sweep das UPIs e garantias (ações Uni.Co e HNT)", "Pari passu fora das garantias", "Pari passu"],
-            ["Quantidade em circulação", "12.442.937", "4.827.464", "1.404.158"],
-            ["Saldo em 30/09/2026 (R$ mi)", "1.363", "689", "174"]]
-    dk.table(s, rows, 0.53, 1.55, [2.6, 3.4, 3.1, 3.15], rowh=0.37, size=10, aligns=[L, L, L, L],
-             styles=["h"] + ["n"] * 8 + ["t"])
-    dk.card(s, 0.53, 5.4, 12.25, 1.45, "Proteções e restrições da escritura (minuta)", [
-        "Vencimento antecipado automático por falta de pagamento (sem cura), cross-default acima de R$ 50 mi e novo pedido de RJ/RE. Sem covenants financeiros.",
-        "Dívida nova limitada a R$ 750 mi (IPCA), sem garantia real, fora antecipação de recebíveis; ônus até R$ 200 mi; sem dividendos. Cash sweep da venda de UPIs (até R$ 1 bi acumulado).",
-    ], size=10)
-
     # ------------------------------------------------------------------ 4a. causas da crise
-    s = dk.prep(next(it), "4. Causas da crise",
+    s = dk.prep(next(it), "Causas da crise",
                 "Fraude contábil: dívida bancária de risco sacado fora do balanço e verbas de fornecedores fictícias inflavam o resultado",
                 "Fontes | Fatos relevantes de 11/01/2023 e 13/06/2023; DFP 2022 (reapresentação de 2021); releases 2022-2025.")
     ev = [("11/01/23", "Inconsistências de ~R$ 20 bi", "Novo CEO revela lançamentos em fornecedores que não refletiam operações de risco sacado (dívida com bancos)."),
@@ -244,72 +379,189 @@ def build(template, px, out):
     low(dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["2021", "2022", "2023", "2024", "2025"], [("PL", pl)],
              6.73, 5.35, 6.0, 1.65, title="Patrimônio líquido | R$ bi", fmt='#,##0.0;(#,##0.0)', colors=[NAVY], size=8))
 
-    # ------------------------------------------------------------------ 4b. momento atual
-    s = dk.prep(next(it), "4. Momento atual",
-                "Fora da RJ, com balanço limpo mas sem geração de caixa: o fluxo livre de 9M26 foi de −R$ 0,75 bi antes dos juros das debêntures",
-                "Fontes | ITR 3T26 e release 3T26; release 2025; base histórica em três demonstrações (CVM). Caixa = caixa + TVM.")
-    q = ["1T25", "2T25", "3T25", "4T25", "1T26", "2T26", "3T26"]
-    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, q, [("Receita líquida", [rel[("rl", k)] / 1000 for k in q])],
-             0.53, 1.5, 6.0, 2.55, title="Receita líquida trimestral | R$ bi", fmt='#,##0.0', label_pos=XL_LABEL_POSITION.OUTSIDE_END)
-    low(dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, q, [("EBITDA ajustado", [rel[("eaj", k)] for k in q])],
-             0.53, 4.15, 6.0, 2.55, title="EBITDA ajustado trimestral | R$ mi", fmt='#,##0;(#,##0)', colors=[MID]))
-    rows = [["R$ mi", "9M25", "9M26", "Var."],
-            ["Receita líquida", "8.616", "9.356", "+8,6%"],
-            ["Margem bruta", "28,2%", "27,2%", "−1,0 p.p."],
-            ["EBITDA ajustado", "830", "213", "−74%"],
-            ["Lucro líquido", "(227)", "(955)", ""],
-            ["Caixa operacional", "n.d.", "(353)", ""],
-            ["FCL após arrendamentos", "n.d.", "(751)", ""]]
-    dk.table(s, rows, 6.75, 1.55, [2.6, 1.1, 1.1, 1.2], rowh=0.29, size=10, styles=["h", "n", "n", "b", "n", "n", "t"])
-    dk.card(s, 6.75, 3.75, 6.0, 3.0, "Leitura para o credor", [
-        "Set/26: dívida bruta de R$ 2,3 bi (debêntures + nota comercial de R$ 100 mi); caixa e TVM de R$ 0,45 bi e R$ 0,7 bi de recebíveis de cartão.",
-        "Juros anuais de ~R$ 0,34 bi (128% do CDI) contra EBITDA ajustado de R$ 0,2-0,3 bi: o serviço da dívida depende de venda de ativos (HNT, imóveis) e de antecipar recebíveis.",
-        "Modelo Vision v1 (base): caixa não cobre os juros de 2027 sem aporte; capital para pagar tudo até jul/28 de ~R$ 3,6 bi. Daí a probabilidade de default de 50% nos cenários.",
+    # ------------------------------------------------------------------ overview da RJ (layout Oncoclínicas)
+    s = dk.prep(next(it), "Cenário da recuperação judicial",
+                "Do fato relevante ao encerramento em 3 anos e 9 meses: plano aprovado por 97% do valor e implementado em jul/24",
+                "Fontes | Fatos relevantes (CVM/IPE); DFP 2023 (estimativa dos créditos do PRJ); DFP 2024 (nota 1.1); ITR 3T26 (nota 1). Processo 0803087-20.2023.8.19.0001, 4ª Vara Empresarial do Rio de Janeiro.")
+    dk.box(s, 0.0, 1.45, 13.33, 2.75, BAND, rounded=False)
+    dk.text(s, "Etapas do processo | do fato relevante ao encerramento", 0.75, 1.6, 8, 0.3, 12, NAVY, bold=True)
+    steps = [("Fato relevante", "11/01/2023"), ("Pedido de RJ", "19/01/2023"), ("1º plano", "mar/2023"), ("Acordo com bancos (PSA)", "nov/2023"),
+             ("AGC aprova o plano", "19/12/2023"), ("Homologação", "26/02/2024"), ("Capitalização e closing", "25-26/07/2024"), ("RJ encerrada", "19/10/2026")]
+    otl(dk, s, steps, 0.95, 3.05, 11.4, ["d"] * 7 + ["now"])
+    bracket(s, 0.95 + 11.4 / 7 * 1, 0.95 + 11.4 / 7 * 4, 2.55, "AGC em 11 meses")
+    bracket(s, 0.95 + 11.4 / 7 * 5, 0.95 + 11.4 / 7 * 7, 2.25, "Encerramento 2 anos e 8 meses após a homologação")
+    dk.text(s, "Adesão e implementação", 0.53, 4.35, 6, 0.3, 12, NAVY, bold=True)
+    for i, (lab, v, sub) in enumerate([("Adesão por valor", "97,2%", "AGC de 19/12/2023"), ("Adesão por cabeça", "91,1%", "Credores presentes"),
+                                       ("Aumento de capital", "R$ 24,5 bi", "R$ 12 bi em créditos a R$ 1,30/ação"), ("Haircut contábil", "R$ 12,2 bi", "Lucro de R$ 8,3 bi em 2024")]):
+        x, y = 0.53 + (i % 2) * 3.05, 4.75 + (i // 2) * 1.05
+        dk.box(s, x, y, 2.9, 0.95, LBLUE)
+        dk.text(s, lab.upper(), x + 0.15, y + 0.1, 2.6, 0.2, 8.5, NAVY, bold=True)
+        dk.text(s, v, x + 0.15, y + 0.3, 2.6, 0.35, 16, NAVY, bold=True)
+        dk.text(s, sub, x + 0.15, y + 0.67, 2.6, 0.2, 8.5, GREY)
+    dk.text(s, "Base de créditos do PRJ | R$ bi (DFP 2023)", 6.9, 4.35, 6, 0.3, 12, NAVY, bold=True)
+    rows = [["Credores", "Valor", "% do total"],
+            ["Créditos abrangidos", "R$ 42,39 bi", ""],
+            ["   Financeiros (empréstimos e debêntures)", "R$ 36,64 bi", "86,4%"],
+            ["   Fornecedores", "R$ 5,49 bi", "12,9%"],
+            ["   Classe IV (ME e EPP)", "R$ 0,18 bi", "0,4%"],
+            ["   Classe I (trabalhistas)", "R$ 0,08 bi", "0,2%"]]
+    dk.table(s, rows, 6.9, 4.75, [3.4, 1.4, 1.1], rowh=0.33, size=10, styles=["h", "b", "n", "n", "n", "n"])
+
+    # ------------------------------------------------------------------ opções da classe III (layout Oncoclínicas)
+    s = dk.prep(next(it), "Opções de pagamento da Classe III",
+                "Os credores financeiros que não litigaram foram para a Opção II: ações, debêntures novas e recompra em dinheiro",
+                "Fonte | Plano de RJ consolidado (16/07/2024), cl. 6.2.2 a 6.2.11; DFP 2024 (nota 1.1).")
+    opts = [
+        ("Opção de\nReestruturação II\n(credores financeiros)", [
+            [("Pacote por R$ 1,00 de crédito: ", {"bold": True}), ("novas ações (capitalização a R$ 1,30, com 1 bônus de subscrição a cada 3 ações) + debêntures da 22ª emissão (R$ 1 de debênture por R$ 1 de crédito) + recompra em dinheiro (até R$ 6,7 bi × IPCA, rateada)", {})],
+            [("Debêntures: ", {"bold": True}), ("128% do CDI, carência de 24 meses com juros incorporados, bullet em jul/28 (série prioritária, bancos) ou jul/29 (simples)", {})],
+            [("Na prática (DFP 2024): ", {"bold": True}), ("R$ 12,0 bi capitalizados em ações, R$ 1,8 bi convertidos em debêntures, R$ 0,9 bi de recompra; lock-up das ações", {})],
+            [("Requisito: ", {"bold": True}), ("compromisso de não litigar; adesão em até 30 dias da homologação", {})]], 1.75, LBLUE),
+        ("Leilão reverso", [
+            [("Condições: ", {"bold": True}), ("R$ 2,0 bi (IPCA) para quitar créditos com desconto mínimo de 70%, antes do pacote da Opção II; R$ 2,04 bi pagos", {})]], 0.62, LIGHT),
+        ("Opção de\nReestruturação I", [
+            [("Condições: ", {"bold": True}), ("deságio de 70%; bullet em jan/2039; TR (R$) ou sem juros (US$); pré-pagamento só depois de quitadas as debêntures", {})]], 0.62, LIGHT),
+        ("Fornecedores", [
+            [("Condições: ", {"bold": True}), ("deságio de 50% e 48 parcelas mensais com IPCA; fornecedores colaboradores com R$ 3,7 bi reservados", {})]], 0.62, LIGHT),
+        ("Até R$ 12 mil", [
+            [("Condições: ", {"bold": True}), ("pagamento à vista de até R$ 12 mil, sem deságio, em 30 dias da homologação", {})]], 0.55, LIGHT),
+        ("Pagamento Geral", [
+            [("Enquadramento automático: ", {"bold": True}), ("quem não elege ou litiga; deságio de 80%, bullet em jan/2044, TR (R$) ou sem juros (US$)", {})]], 0.62, LIGHT)]
+    y = 1.5
+    for name, items, h, fill in opts:
+        dk.box(s, 0.53, y, 2.6, h, NAVY, rounded=False)
+        dk.text(s, name.split("\n"), 0.6, y, 2.46, h, 11, WHITE, bold=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
+        dk.box(s, 3.16, y, 9.62, h, fill, rounded=False)
+        dk.bullets(s, items, 3.3, y + 0.1, 9.35, h - 0.15, 10, gap=3)
+        y += h + 0.04
+
+    # ------------------------------------------------------------------ debêntures da 22ª emissão (termos, layout "Debêntures e CRIs")
+    s = dk.prep(next(it), "Debêntures da 22ª emissão",
+                "Dívida nova de longo prazo, sem covenants financeiros: carência de 24 meses com juros capitalizados e bullet em 2028-29",
+                "Fontes | Plano de RJ, cl. 6.2.6.3 e minuta da escritura (anexo 6.2.6.3(ii)); SND/B3; ITR 3T26, nota 20.")
+    rows = [["", "1ª série | prioritária R$", "2ª série | simples R$", "3ª série | simples US$"],
+            ["Ticker", "AMERE2", "AMERF2", "AMERG2"],
+            ["Data de emissão", "Jul/2024", "Jul/2024", "Jul/2024"],
+            ["Data de vencimento", "Jul/2028", "Jul/2029", "Jul/2029"],
+            ["Prazo", "4 anos (bullet)", "5 anos (bullet)", "5 anos (bullet)"],
+            ["Remuneração", "128% do CDI", "128% do CDI", "PTAX + 8,35% a.a."],
+            ["Carência e juros", "24 meses com juros incorporados; depois trimestrais (dia 26 de jan/abr/jul/out)", "Idem", "Idem"],
+            ["Quem recebeu", "Bancos (no lugar da simples, até R$ 1,39 bi)", "Demais credores financeiros", "Credores em US$"],
+            ["Prioridade", "Cash sweep das UPIs e garantias (ações Uni.Co e HNT)", "Pari passu fora das garantias", "Pari passu"],
+            ["Volume da série (30/09/2026)", "R$ 1.363 milhões", "R$ 689 milhões", "R$ 174 milhões"],
+            ["% PU no secundário", "a preencher", "a preencher", "a preencher"]]
+    dk.table(s, rows, 0.53, 1.5, [2.65, 3.35, 3.15, 3.1], rowh=0.33, size=10, aligns=[L, C, C, C],
+             styles=["h", "b"] + ["n"] * 9, hl={(10, j): "DCEBF7" for j in range(4)})
+    dk.card(s, 0.53, 5.35, 12.25, 1.45, "Proteções e restrições da escritura (minuta)", [
+        "Vencimento antecipado automático por falta de pagamento (sem cura), cross-default acima de R$ 50 mi e novo pedido de RJ/RE. Sem covenants financeiros.",
+        "Dívida nova limitada a R$ 750 mi (IPCA), sem garantia real, fora antecipação de recebíveis; ônus até R$ 200 mi; sem dividendos. Cash sweep da venda de UPIs (até R$ 1 bi acumulado).",
     ], size=10)
 
-    # ------------------------------------------------------------------ 5a. debêntures emitidas
-    s = dk.prep(next(it), "5. Debêntures emitidas | 22ª emissão",
-                "R$ 1,64 bi entregues em set/24 viraram R$ 2,23 bi com a carência; AMERE2 já recebe o cash sweep",
-                "Fontes | SND/B3 (PU de eventos, PU histórico e agenda); ITR 3T26, nota 20; planilha de precificação v3 (aba Resumo).")
-    vn0 = {"AMERE2": (79.462165, 12442937), "AMERF2": (102.189090, 4827464), "AMERG2": (111.272378, 1404158)}
-    rows = [["Série", "VN em 25/09/24 (R$)", "Saldo inicial (R$ mi)", "Saldo 30/09/26 (R$ mi)", "VNU na aquisição (R$)", "PU PAR em 03/12/26 (R$)", "Juros pagos 26/10/26 (R$/deb)"]]
-    for k, sal, vnu, par, cup in (("AMERE2", "1.363", R(12, 3), R(13, 3), R(16, 3)), ("AMERF2", "689", R(12, 4), R(13, 4), R(16, 4)),
-                                  ("AMERG2", "174", None, None, 2.462284)):
-        v, q_ = vn0[k]
-        rows.append([k, br(v, 2), br(v * q_ / 1e6, 0), sal, br(vnu, 2) if vnu else "US$", br(par, 2) if par else "US$", br(cup, 4)])
-    rows.append(["Total", "", br(sum(a * b for a, b in vn0.values()) / 1e6, 0), "2.226", "", "", ""])
-    dk.table(s, rows, 0.53, 1.55, [1.3, 1.65, 1.75, 1.85, 1.85, 1.85, 2.0], rowh=0.33, size=10, styles=["h", "n", "n", "n", "t"])
-    rows = [["Data", "Série", "Evento", "R$/deb"]]
-    for e in D["evt"]:
-        if e["status"] == "previsto" or e["papel"] == "AMERG2":
-            continue
-        d = e["data"][8:10] + "/" + e["data"][5:7] + "/" + e["data"][2:4]
-        ev_ = e["evento"].split(" (R$")[0].replace("Amortização extraordinária obrigatória", "Amort. extraordinária (cash sweep)")
-        rows.append([d, e["papel"], ev_, br(float(e["pu_evento_rs"]), 4)])
-    dk.table(s, rows, 0.53, 3.35, [0.95, 1.0, 3.65, 0.9], rowh=0.255, size=8.5, aligns=[L, L, L, PP_ALIGN.RIGHT])
-    dk.card(s, 7.25, 3.35, 5.5, 3.45, "Leitura", [
-        "Na carência os juros foram incorporados ao VNU: a AMERF2 passou de R$ 102,19 para R$ 138,50 (×1,355), igual ao recovery bruto do credor por R$ 1,00.",
-        "A AMERE2 recebeu R$ 1,83/deb (R$ 22,8 mi) em 8 amortizações extraordinárias desde dez/25: recebíveis de Uni.Co/HNT e venda de imóveis.",
-        "1º cupom pago em 26/10/2026 nas três séries (R$ 87,7 mi), em linha com o modelo (diferença < 1%).",
-        "Próximos cupons: 26/01, 26/04, 26/07 e 26/10 de cada ano até o vencimento.",
-    ], size=10)
+    # ------------------------------------------------------------------ linha do tempo e pagamentos das debêntures
+    s = dk.prep(next(it), "Debêntures | linha do tempo e pagamentos",
+                "Carência encerrada em jul/26; desde então a companhia paga ~R$ 85 mi de juros por trimestre e a AMERE2 recebe o cash sweep",
+                "Fontes | SND/B3 (PU de eventos e agenda); fato relevante de 22/10/2026; projeção: planilha de precificação v3 (cenário adimplente, curva DI × pré).")
+    dk.box(s, 0.0, 1.45, 13.33, 2.2, BAND, rounded=False)
+    steps = [("Emissão", "26/07/2024"), ("Entrega e início da rentabilidade", "25/09/2024"), ("1º cash sweep (AMERE2)", "23/12/2025"),
+             ("Fim da carência", "26/07/2026"), ("1º cupom trimestral", "26/10/2026"), ("Hoje", "03/12/2026"),
+             ("Vencimento AMERE2", "26/07/2028"), ("Vencimento AMERF2", "26/07/2029")]
+    otl(dk, s, steps, 0.95, 2.05, 11.4, ["d"] * 5 + ["now", "f", "f"])
+    bracket(s, 0.95 + 11.4 / 7 * 1, 0.95 + 11.4 / 7 * 3, 1.72, "Carência: juros incorporados ao VNU")
+    H = D["pag"]
+    cats = [c for c, _ in H]
+    ser = [("Amortização extraordinária (realizado)", [v["am"] for _, v in H]), ("Juros (realizado)", [v["jr"] for _, v in H]),
+           ("Juros (projetado)", [v["jp"] for _, v in H])]
+    gf = dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, cats, ser, 0.53, 3.8, 8.1, 3.1,
+                  title="Pagamentos aos debenturistas (AMERE2 + AMERF2) | R$ milhões", colors=[GREEN, NAVY, PALE], fmt='#,##0;;;', size=8, overlap=100,
+                  label_pos=XL_LABEL_POSITION.CENTER)
+    wl(gf, [0, 1])
+    rows = [["Pago até 03/12/2026", "AMERE2", "AMERF2"],
+            ["PU: início → fim da carência (R$/deb)", f"{br(VN0['AMERE2'][0], 1)} → {br(D['vnu_pc']['AMERE2'], 1)}", f"{br(VN0['AMERF2'][0], 1)} → {br(D['vnu_pc']['AMERF2'], 1)}"],
+            ["Amortizações extraordinárias (R$ mi)", br(D["tot"]["AMERE2"]["am"], 1), "–"],
+            ["Juros pagos (R$ mi)", br(D["tot"]["AMERE2"]["jr"], 1), br(D["tot"]["AMERF2"]["jr"], 1)],
+            ["Principal no vencimento (R$ mi, projetado)", br(D["princ"]["AMERE2"], 0), br(D["princ"]["AMERF2"], 0)]]
+    dk.table(s, rows, 8.75, 3.85, [1.85, 1.1, 1.1], rowh=0.33, size=9.5, styles=["h", "n", "n", "n", "t"])
+    dk.text(s, "O principal (R$ 1,3 bi em jul/28 e R$ 0,7 bi em jul/29) fica fora do gráfico para não achatar a escala. Juros incorporados na carência: "
+               "R$ 17,88/deb na AMERE2 em 23/12/2025 (evento não liquidado no SND).", 8.85, 5.65, 3.95, 1.2, 9, GREY)
 
-    # ------------------------------------------------------------------ 5b. secundário (placeholder)
-    s = dk.prep(next(it), "5. Negociação no secundário",
-                "A preencher com os negócios e indicativos recebidos (preço, volume e taxa por série)",
-                "Fontes | A definir: negócios B3/ANBIMA (REUNE), indicativos de mesas e PU ANBIMA.")
-    rows = [["Data", "Série", "PU negociado (R$)", "% do PU PAR", "Quantidade", "Volume (R$ mi)", "Taxa implícita", "Fonte"]] + \
-           [["", "AMERE2" if i % 2 == 0 else "AMERF2", "", "", "", "", "", ""] for i in range(8)]
-    dk.table(s, rows, 0.53, 1.55, [1.2, 1.2, 1.7, 1.4, 1.4, 1.5, 1.6, 2.25], rowh=0.33, size=10)
-    dk.box(s, 0.53, 4.75, 12.25, 1.95, LBLUE)
-    dk.text(s, "Pendente", 0.73, 4.9, 3, 0.3, 12, NAVY, bold=True)
-    dk.bullets(s, [
-        f"A precificação usa {pct(pE, 0)} do PU PAR para as duas séries (R$ {br(R(22, 3), 2)} AMERE2 e R$ {br(R(22, 4), 2)} AMERF2). Com os números do secundário, atualizar o input D35 de cada aba Model e regerar este deck.",
-        "Gráfico sugerido: histórico de PU negociado × PU PAR desde set/24, com os marcos (fim da carência, 1º cupom, encerramento da RJ, amortizações extraordinárias).",
-    ], 0.73, 5.3, 11.8, 1.3, 10.5)
+    # ------------------------------------------------------------------ debêntures emitidas (visual)
+    s = dk.prep(next(it), "Debêntures emitidas | evolução do saldo",
+                "R$ 1,48 bi entregues em set/24 nas séries em reais viraram R$ 2,05 bi com a carência; o 1º cupom e o cash sweep começaram a reduzir o saldo",
+                "Fontes | SND/B3 (VN no início da rentabilidade e eventos); BCB (CDI diário, SGS 12); ITR 3T26, nota 20. PU = VNU + juros, 128% do CDI.")
+    for i, (v, l) in enumerate([("R$ 1.482 mi", "Saldo entregue set/24"), (f"R$ {br(D['saldo_hoje'], 0)} mi", "Saldo em 02/12/26"),
+                                (f"R$ {br(D['tot']['AMERE2']['jr'] + D['tot']['AMERF2']['jr'], 1)} mi", "Juros pagos"),
+                                (f"R$ {br(D['tot']['AMERE2']['am'], 1)} mi", "Cash sweep (AMERE2)"),
+                                (br(R(12, 4) / 102.189090, 3, x=True), "VNU AMERF2 / VN inicial"), ("R$ 85 mi", "Juros por trimestre")]):
+        dk.kpi(s, 0.53 + i * 2.07, 1.5, 1.92, v, l, h=0.85, vsize=16)
+    P = D["pu"]
+    gf = dk.chart(s, XL_CHART_TYPE.LINE, [d for d, _, _ in P], [("AMERE2", [e for _, e, _ in P]), ("AMERF2", [f for _, _, f in P])],
+                  0.53, 2.55, 6.1, 4.3, title="PU por debênture (VNU + juros) | R$", labels=False, size=8)
+    gf.chart.value_axis.visible = True
+    gf.chart.value_axis.has_major_gridlines = True
+    gf.chart.value_axis.major_gridlines.format.line.color.rgb = RGBColor(0xE5, 0xE5, 0xE5)
+    gf.chart.value_axis.tick_labels.font.size = Pt(8)
+    gf.chart.value_axis.minimum_scale = 60
+    ax = gf.chart.category_axis._element
+    CN = "{http://schemas.openxmlformats.org/drawingml/2006/chart}"
+    anchor = ax.find(CN + "noMultiLvlLbl")
+    for tag in ("tickLblSkip", "tickMarkSkip"):
+        el = etree.fromstring(f'<c:{tag} xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" val="1"/>')
+        if anchor is not None:
+            anchor.addprevious(el)
+        else:
+            ax.append(el)
+    Q = D["saldo_q"]
+    wl(dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, [d for d, _, _ in Q], [("AMERE2", [e for _, e, _ in Q]), ("AMERF2", [f for _, _, f in Q])],
+                6.85, 2.55, 5.9, 4.3, title="Saldo devedor por série | R$ milhões", fmt='#,##0', size=8, overlap=100, label_pos=XL_LABEL_POSITION.CENTER,
+                colors=[NAVY, MID]), [0, 1], '#,##0')
+
+    # ------------------------------------------------------------------ momento atual (tabela + FCFF)
+    s = dk.prep(next(it), "Momento atual | geração de caixa",
+                "Fora da RJ e com balanço limpo, mas o FCFF segue negativo: os ~R$ 340 mi/ano de juros das debêntures dependem de venda de ativos e recebíveis",
+                "Fontes | CVM (DFP/ITR) e releases; base histórica em três demonstrações. FCFF = caixa operacional + juros de dívida pagos − capex − arrendamentos pagos. "
+                "2024 inclui pagamentos da RJ. Juros 2027E: planilha de precificação v3 (AMERE2 + AMERF2) + AMERG2 ao cupom de out/26.")
+    cols = D["fc_cols"]
+    rows = [["R$ milhões"] + [c.replace("A", "") for c in cols]]
+    st = ["h"]
+    for lab, key, sty in D["fc_rows"]:
+        rows.append([lab] + [D["fc"][key].get(c, "–") for c in cols])
+        st.append(sty)
+    dk.table(s, rows, 0.53, 1.45, [3.4] + [1.1] * len(cols), rowh=0.25, size=9, styles=st)
+    ff = D["fcff_chart"]
+    gf = low(dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [c for c, _ in ff], [("FCFF", [v for _, v in ff])], 0.53, 4.85, 6.6, 2.15,
+                      title="FCFF × juros das debêntures | R$ milhões", fmt='#,##0;(#,##0)', size=8))
+    pts = gf.chart.plots[0].series[0].points
+    pts[len(ff) - 1].format.fill.solid()
+    pts[len(ff) - 1].format.fill.fore_color.rgb = RED
+    dk.card(s, 7.35, 4.85, 5.4, 2.15, "Leitura para o credor", [
+        "9M26: FCFF de R$ −0,75 bi; caixa e TVM de R$ 0,45 bi e R$ 0,7 bi de recebíveis de cartão.",
+        "Juros de 2027 (~R$ 340 mi) superam o EBITDA ajustado: sem aporte, o modelo Vision v1 projeta default em 2027.",
+    ], size=9.5)
+
+    # ------------------------------------------------------------------ secundário por série (layout Oncoclínicas, a preencher)
+    for ser_, col_, nome, venc, prazo, vol in (("AMERE2", 3, "1ª série (prioritária) da 22ª emissão", "Jul/2028", "4 anos", "R$ 1.363 milhões"),
+                                               ("AMERF2", 4, "2ª série (simples) da 22ª emissão", "Jul/2029", "5 anos", "R$ 689 milhões")):
+        s = dk.prep(next(it), f"Debêntures Americanas | {ser_}",
+                    "Negócios no mercado secundário: a preencher com os números recebidos",
+                    "Fontes | SND/B3; ITR 3T26, nota 20. Negócios e descontos: a definir (B3/ANBIMA, mesas).")
+        dk.box(s, 0.53, 1.5, 4.3, 5.3, LIGHT)
+        dk.text(s, nome, 0.75, 1.75, 3.9, 0.3, 11.5, NAVY, bold=True)
+        dk.bullets(s, [[("Código: ", {"bold": True}), (ser_, {})], [("Data de emissão: ", {"bold": True}), ("Jul/2024", {})],
+                       [("Data de vencimento: ", {"bold": True}), (venc, {})], [("Prazo: ", {"bold": True}), (prazo, {})],
+                       [("Remuneração: ", {"bold": True}), ("128% do CDI", {})], [("Volume da série: ", {"bold": True}), (vol, {})],
+                       [("PU PAR em 03/12/2026: ", {"bold": True}), (f"R$ {br(R(13, col_), 2)}", {})],
+                       [("Quantidade negociada 2026: ", {"bold": True}), ("a preencher", {"color": RED})],
+                       [("Desconto ponderado 2026: ", {"bold": True}), ("a preencher", {"color": RED})]],
+                   0.75, 2.3, 3.9, 4.3, 11, gap=9)
+        for j, t in enumerate(["Quantidade e descontos do PU no mercado secundário | #, %", "Negócios por data | % do PU PAR (tamanho = quantidade)"]):
+            y = 1.5 + j * 2.7
+            dk.text(s, t, 5.1, y, 7.6, 0.3, 11, NAVY, bold=True)
+            b = dk.box(s, 5.1, y + 0.35, 7.65, 2.2, WHITE, line=PALE)
+            b.line.dash_style = MSO_LINE.DASH
+            dk.text(s, "Aguardando os negócios do secundário", 5.1, y + 1.3, 7.65, 0.3, 10, GREY, italic=True, align=C)
 
     # ------------------------------------------------------------------ 6a. recovery só debêntures
-    s = dk.prep(next(it), "6. Recovery do credor pré-RJ | só debêntures",
+    s = dk.prep(next(it), "Recovery do credor pré-RJ | só debêntures",
                 f"R$ 1,00 de crédito virou R$ 1,00 de debênture: vale {pct(RC(22, 3), 0)} (AMERE2) e {pct(RC(22, 4), 0)} (AMERF2) na entrega, descontado a IPCA + 20%",
                 "Fonte | Precificação v3, aba Recovery RJ. Cenário conservador: fluxo contratual (CDI realizado e curva DI), sem cash sweep, ações ou recompra.")
     for i, (v, l) in enumerate([(pct(RC(22, 3)), "AMERE2 | VP em 25/09/24"), (pct(RC(22, 4)), "AMERF2 | VP em 25/09/24"),
@@ -326,44 +578,46 @@ def build(template, px, out):
             ["Recovery na entrega (IPCA + 20%)", pct(RC(22, 3)), pct(RC(22, 4))],
             ["Recovery na data do pedido", pct(RC(23, 3)), pct(RC(23, 4))]]
     dk.table(s, rows, 0.53, 2.75, [3.5, 1.2, 1.2], rowh=0.33, size=10, styles=["h", "b", "n", "n", "n", "n", "n", "t", "t"])
-    taxas = [RC(r, 2) for r in range(36, 42)]
+    taxas = [RC(r, 2) for r in range(38, 42)]
     dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["IPCA + " + pct(t, 0) for t in taxas],
-             [("AMERE2", [RC(r, 3) for r in range(36, 42)]), ("AMERF2", [RC(r, 4) for r in range(36, 42)])],
+             [("AMERE2", [RC(r, 3) for r in range(38, 42)]), ("AMERF2", [RC(r, 4) for r in range(38, 42)])],
              6.6, 2.7, 6.15, 3.0, title="Recovery na entrega × taxa real de desconto", fmt='0%')
     dk.text(s, [[("Leitura: ", {"bold": True, "color": NAVY}),
                  ("o fluxo contratual paga ~IPCA + 12,6%: só com desconto abaixo dessa taxa o credor recupera o valor de face. Ao custo de capital de distressed (20%+), "
                   "a troca por debênture já embutia perda de 20-25% na entrega, sem contar o risco de default.", {})]],
             0.53, 5.9, 12.2, 0.9, 10.5)
 
-    # ------------------------------------------------------------------ 6b. recovery do pacote
-    s = dk.prep(next(it), "6. Recovery do credor pré-RJ | pacote da Opção II",
-                f"Com ~87% do crédito em ações, o recovery do pacote foi de {pct(RC(62, 3), 0)} na entrega e cai para ~{pct(RC(64, 3), 0)} ao preço atual da ação",
-                "Fontes | Precificação v3, aba Recovery RJ; DFP 2024 (nota 1.1); B3 (AMER3). Sem leilão reverso e sem recompra em dinheiro.")
-    rows = [["Por R$ 1,00 de crédito", "AMERE2", "AMERF2"],
-            ["% em ações / % em debêntures", f"{pct(RC(47, 4), 0)} / {pct(RC(48, 4), 0)}", f"{pct(RC(47, 4), 0)} / {pct(RC(48, 4), 0)}"],
-            ["Ações recebidas (pós-grupamento)", br(RC(58, 3), 4), br(RC(58, 4), 4)],
-            [f"Valor das ações (R$ {br(RC(52, 4) / 100, 2)} pré-grupamento × {pct(RC(53, 4), 0)})", br(RC(59, 3), 3), br(RC(59, 4), 3)],
-            ["Valor dos bônus de subscrição", br(RC(60, 3), 3), br(RC(60, 4), 3)],
-            ["Valor das debêntures (IPCA + 20%)", br(RC(61, 3), 3), br(RC(61, 4), 3)],
-            ["Recovery do pacote na entrega", pct(RC(62, 3)), pct(RC(62, 4))],
-            ["Recovery na data do pedido", pct(RC(63, 3)), pct(RC(63, 4))],
-            [f"Memória: ações a R$ {br(RC(55, 4), 2)} (preço atual)", pct(RC(64, 3)), pct(RC(64, 4))]]
-    dk.table(s, rows, 0.53, 1.55, [3.7, 1.2, 1.2], rowh=0.33, size=10, styles=["h", "n", "n", "n", "n", "n", "t", "b", "g"])
-    rows = [["AMERE2 | preço de ref. (R$/ação pré-grup.) × % do preço", "25%", "50%", "75%", "100%"]]
-    notas = {5: "mínima, 26/08/24", 14: "15/08/24", 33: "14/08/24 (base)", 69: "12/07/24", 130: "emissão"}
-    for r in range(68, 73):
-        v = float(str(rec.cell(r, 2).value).split(" ")[0])
-        rows.append([f"R$ {br(v / 100, 2)} ({notas.get(int(v), '')})", *[pct(rec.cell(r, c).value) for c in range(3, 7)]])
-    dk.table(s, rows, 6.6, 1.55, [3.15, 0.75, 0.75, 0.75, 0.75], rowh=0.33, size=10, aligns=[L, C, C, C, C],
-             hl={(3, 4): "DCEBF7"})
-    dk.card(s, 6.6, 3.75, 6.15, 3.0, "Leitura", [
-        "Base: R$ 0,33/ação em 14/08/24, primeiro pregão sem bloqueio após a entrega. A ação caiu a R$ 0,05 nos dias seguintes (venda dos credores).",
-        "Pela mínima, o pacote valeu ~11-15% do crédito; ao preço de emissão (R$ 1,30), ~126%. O valor dependeu de quando o credor vendeu.",
-        "Credores que ficaram com as debêntures (13% do pacote) carregam hoje o crédito mais sênior da estrutura: o que analisamos na seção 7.",
+    # ------------------------------------------------------------------ recovery do pacote (visual)
+    s = dk.prep(next(it), "Recovery do credor pré-RJ | pacote da Opção II",
+                f"Quem foi para o pacote recebeu ~87% em ações: o recovery foi de {pct(RC(62, 3), 0)} ao preço do 1º pregão livre e variou de ~11% a ~126% conforme o preço de venda",
+                "Fontes | Precificação v3, aba Recovery RJ; DFP 2024 (nota 1.1); B3 (AMER3). Sem leilão reverso e sem recompra em dinheiro; ações a 100% do preço de referência.")
+    flow = [("R$ 1,00", "de crédito quirografário pré-RJ (credor financeiro, Opção II)"),
+            (f"{pct(RC(47, 4), 1)} em ações", f"capitalizados a R$ 1,30/ação: {br(RC(58, 3) * 100, 3)} ação pré-grupamento por R$ 1 (+ 1 bônus a cada 3 ações, exercício R$ 0,01)"),
+            (f"{pct(RC(48, 4), 1)} em debêntures", f"R$ 1 de debênture por R$ 1 de crédito: vale {pct(RC(22, 3), 0)} (AMERE2) a IPCA + 20% na entrega"),
+            (f"{pct(RC(62, 3), 1)}", f"recovery na entrega com a ação a R$ {br(RC(52, 4) / 100, 2)} (14/08/24); {pct(RC(63, 3), 1)} trazido à data do pedido")]
+    for i, (v, t) in enumerate(flow):
+        x = 0.53 + i * 3.1
+        dk.box(s, x, 1.5, 2.85, 1.35, NAVY if i in (0, 3) else LBLUE)
+        dk.text(s, v, x + 0.15, 1.58, 2.55, 0.4, 16, WHITE if i in (0, 3) else NAVY, bold=True)
+        dk.text(s, t, x + 0.15, 2.05, 2.55, 0.75, 9, WHITE if i in (0, 3) else TXT)
+        if i < 3:
+            a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + 2.88), Inches(2.05), Inches(0.2), Inches(0.25))
+            a.fill.solid(); a.fill.fore_color.rgb = MID; a.line.fill.background()
+    pk = D["pacote"]
+    gf = dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, [c for c, *_ in pk],
+             [("Ações", [a for _, a, _, _ in pk]), ("Bônus de subscrição", [b for _, _, b, _ in pk]), ("Debêntures", [d for _, _, _, d in pk])],
+             0.53, 3.05, 7.4, 3.85, title="Recovery do pacote (AMERE2) por preço de venda da ação | R$ por R$ 1,00 de crédito",
+             colors=[NAVY, PALE, GREEN], fmt='0%;;;', size=8, overlap=100, label_pos=XL_LABEL_POSITION.CENTER)
+    wl(gf, [0, 2], '0%;;;')
+    dk.card(s, 8.15, 3.05, 4.6, 3.85, "Como ler", [
+        "Cada barra é o valor de R$ 1,00 de crédito se o credor vendesse as ações ao preço indicado (pré-grupamento).",
+        "O preço de referência (R$ 0,33) é o do 1º pregão sem bloqueio; depois a ação caiu a R$ 0,05 com a venda dos credores.",
+        f"Hoje, a R$ {br(RC(55, 4), 2)} pós-grupamento, o pacote vale ~{pct(RC(64, 3), 0)}: quase só a parcela em debêntures.",
+        "As debêntures foram a parte mais estável do pacote: são o crédito que analisamos a seguir.",
     ], size=10)
 
     # ------------------------------------------------------------------ 7a. precificação: resumo
-    s = dk.prep(next(it), "7. Precificação | AMERE2 e AMERF2",
+    s = dk.prep(next(it), "Precificação | AMERE2 e AMERF2",
                 f"A {pct(pE, 0)} do PU PAR, ambas pagam mais de 50% a.a. esperado; o preço-teto para 20% a.a. é ~{pct(R(38, 4), 0)}-{pct(R(38, 3), 0)}",
                 "Fonte | Precificação v3 (abas Resumo e Model). CDI pela curva DI × pré; default em 26/07/2027 com recovery de 50% recebido em 24 meses; saída a CDI + 10%.")
     rows = [["", "AMERE2", "AMERF2"],
@@ -392,24 +646,61 @@ def build(template, px, out):
         "Cada 10 p.p. a mais no preço tira ~10-25 p.p. da TIR esperada (próxima página).",
     ], size=10)
 
+    # ------------------------------------------------------------------ cenário I: até o vencimento
+    s = dk.prep(next(it), "Aquisição de debêntures | Cenário I",
+                "Adquirindo os papéis e carregando até o vencimento: TIR por preço de compra, adimplente e esperada (50% de default)",
+                "Fonte | Precificação v3, tabelas de dados das abas Model (default em jul/27, recovery de 50% em 24 meses).")
+    prices = [E.cell(r, 7).value for r in range(61, 68)]
+    gf = dk.chart(s, XL_CHART_TYPE.LINE_MARKERS, [pct(p, 0) for p in prices],
+                  [("AMERE2 adimplente", [E.cell(r, 8).value for r in range(61, 68)]), ("AMERF2 adimplente", [F.cell(r, 8).value for r in range(61, 68)]),
+                   ("AMERE2 esperada", [E.cell(r, 11).value for r in range(61, 68)]), ("AMERF2 esperada", [F.cell(r, 11).value for r in range(61, 68)])],
+                  0.53, 1.5, 8.2, 5.35, title="TIR (% a.a.) × preço pago (% do PU PAR)", fmt='0%', colors=[NAVY, MID, GREEN, RGBColor(0x8F, 0xD1, 0x9E)], size=9,
+                  labels=False)
+    va = gf.chart.value_axis
+    va.visible = True
+    va.has_major_gridlines = True
+    va.major_gridlines.format.line.color.rgb = RGBColor(0xE5, 0xE5, 0xE5)
+    va.tick_labels.font.size = Pt(9)
+    va.tick_labels.number_format = '0%'
+    va.tick_labels.number_format_is_linked = False
+    va.major_unit = 0.2
+    dk.card(s, 8.95, 1.5, 3.8, 5.35, "Leitura", [
+        f"A {pct(pE, 0)} do PU PAR: TIR adimplente de {pct(R(26, 3), 0)} (AMERE2) e {pct(R(26, 4), 0)} (AMERF2); esperada de {pct(R(31, 3), 0)} e {pct(R(31, 4), 0)}.",
+        "A AMERE2 rende mais no mesmo preço porque o desconto é recuperado em 1,6 ano, contra 2,6 anos da AMERF2.",
+        "A diferença entre as séries cai com o preço: a 70% do PU PAR as duas dão ~18% a.a. esperado.",
+        f"TIR esperada de 20% a.a.: ~{pct(R(38, 3), 0)} do PU PAR nas duas séries.",
+    ], size=10.5)
+
+    # ------------------------------------------------------------------ cenário II: venda no secundário
+    s = dk.prep(next(it), "Aquisição de debêntures | Cenário II",
+                f"Adquirindo os papéis a {pct(pE, 0)} do PU PAR e vendendo no secundário: TIR por data de saída e retorno exigido pelo comprador",
+                "Fonte | Precificação v3, tabelas de dados das abas Model. Valor de saída = VP do fluxo adimplente remanescente à taxa do comprador (CDI + spread). Caso-base destacado: saída em jan/28 a CDI + 10%.")
+    for k, (ws, nm) in enumerate(((E, "AMERE2"), (F, "AMERF2"))):
+        x = 0.53 + k * 6.2
+        dk.text(s, f"{nm} | TIR com saída (% a.a.), preço de {pct(pE, 0)}", x, 1.5, 6, 0.3, 12, NAVY, bold=True)
+        rows = [["Comprador \\ saída"] + [ws.cell(82, c).value.strftime("%b/%y").lower() for c in range(8, 13)]]
+        hl = {}
+        for i, r in enumerate(range(83, 89)):
+            rows.append([f"CDI + {pct(ws.cell(r, 7).value, 0)}"] + [pct(ws.cell(r, c).value, 0) for c in range(8, 13)])
+            if abs(ws.cell(r, 7).value - 0.10) < 1e-9:
+                for j in range(1, 6):
+                    hl[(i + 1, j)] = "DCEBF7"
+        dk.table(s, rows, x, 1.9, [1.6] + [0.85] * 5, rowh=0.32, size=10, aligns=[L] + [C] * 5, hl=hl)
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [E.cell(82, c).value.strftime("%b/%y").lower() for c in range(8, 13)],
+             [("AMERE2", [E.cell(87, c).value for c in range(8, 13)]), ("AMERF2", [F.cell(87, c).value for c in range(8, 13)])],
+             0.53, 4.35, 7.6, 2.55, title="TIR com saída por data (comprador a CDI + 10%)", fmt='0%', size=8)
+    dk.card(s, 8.35, 4.35, 4.4, 2.55, "Leitura", [
+        "Sair cedo maximiza a TIR anual, mas exige um comprador que precifique o papel como adimplente (CDI + 10%).",
+        "A taxa do comprador pesa pouco: o ganho vem da reprecificação de 40% para perto do par.",
+        "Depois do vencimento da AMERE2 a tabela repete a TIR até o vencimento.",
+    ], size=10)
+
     # ------------------------------------------------------------------ 7b. sensibilidade TIR esperada
-    s = dk.prep(next(it), "7. Precificação | Sensibilidade da TIR",
+    s = dk.prep(next(it), "Precificação | sensibilidade da TIR",
                 "TIR esperada por preço e probabilidade de default: até ~60% do PU PAR, as duas séries superam 20% a.a. mesmo com 50% de chance de default",
                 "Fonte | Precificação v3, tabelas de dados das abas Model (recovery de 50% em 24 meses; default em jul/27).")
 
-    def grid(ws, r0, r1, c0, c1, head, row_lab, fmt_row, fmt_cell, x, y, title, target=None):
-        dk.text(s, title, x, y, 6.0, 0.3, 12, NAVY, bold=True)
-        hdr = [head] + [fmt_row(ws.cell(r0, c).value) for c in range(c0, c1 + 1)]
-        rows = [hdr]
-        hl = {}
-        for i, r in enumerate(range(r0 + 1, r1 + 1)):
-            vals = [ws.cell(r, c).value for c in range(c0, c1 + 1)]
-            rows.append([row_lab(ws.cell(r, 7).value)] + [fmt_cell(v) for v in vals])
-            for j, v in enumerate(vals):
-                if target is not None and isinstance(v, (int, float)):
-                    hl[(i + 1, j + 1)] = "D5F0DC" if v >= target else "F8D7D3"
-        dk.table(s, rows, x, y + 0.38, [1.4] + [0.76] * (c1 - c0 + 1), rowh=0.27, size=9, aligns=[L] + [C] * (c1 - c0 + 1), hl=hl)
-
+    S[0] = s
     grid(E, 60, 67, 8, 13, "Preço \\ PD", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 0.53, 1.5,
          "AMERE2 | TIR esperada (% a.a.)", target=0.2)
     grid(F, 60, 67, 8, 13, "Preço \\ PD", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 6.75, 1.5,
@@ -422,23 +713,35 @@ def build(template, px, out):
         "A 40% do par, o credor só perde dinheiro no default com recovery abaixo de ~32%.",
     ], size=10)
 
-    # ------------------------------------------------------------------ 7c. preço máximo
-    s = dk.prep(next(it), "7. Precificação | Preço máximo para a TIR-alvo de 20%",
+    # ------------------------------------------------------------------ preço máximo (visual)
+    s = dk.prep(next(it), "Preço máximo para a TIR-alvo de 20%",
                 "O preço-teto fica entre 60% e 70% do PU PAR na maior parte dos cenários; só cai abaixo de 55% com default provável e recovery baixo",
-                "Fonte | Precificação v3, tabelas de dados das abas Model; TIR com saída: saída no secundário à taxa do comprador.")
-    grid(E, 71, 78, 8, 13, "Recov. \\ PD", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 0.53, 1.5,
-         "AMERE2 | preço máximo (% do PU PAR)")
-    grid(F, 71, 78, 8, 13, "Recov. \\ PD", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 6.75, 1.5,
-         "AMERF2 | preço máximo (% do PU PAR)")
-    rows = [["TIR com saída (preço 40%)", "jun/27", "dez/27", "jun/28", "dez/28", "jun/29"]]
-    for ws, nm in ((E, "AMERE2"), (F, "AMERF2")):
-        for r in (83, 87, 88):
-            rows.append([f"{nm} | comprador a CDI + {pct(ws.cell(r, 7).value, 0)}"] + [pct(ws.cell(r, c).value, 0) for c in range(8, 13)])
-    dk.table(s, rows, 0.53, 4.4, [3.0, 0.8, 0.8, 0.8, 0.8, 0.8], rowh=0.3, size=9.5, aligns=[L, C, C, C, C, C])
-    dk.card(s, 8.0, 4.4, 4.75, 2.4, "Leitura", [
-        "Com 50% de default e recovery de 50%: teto de 68% (AMERE2) e 68% (AMERF2).",
-        "Saída cedo maximiza a TIR anual, mas depende de um comprador que precifique o crédito como adimplente.",
-        "Depois do vencimento da AMERE2 (jul/28) a tabela repete a TIR até o vencimento.",
+                "Fonte | Precificação v3, tabelas de dados das abas Model (preço máximo esperado: recovery × probabilidade de default; default em jul/27, recovery em 24 meses).")
+    dk.box(s, 0.53, 1.5, 12.25, 0.95, LBLUE)
+    dk.text(s, [[("Como é calculado: ", {"bold": True, "color": NAVY}),
+                 ("o preço máximo é o preço que faz a TIR esperada igual a 20% a.a. O fluxo esperado pondera o cenário adimplente (cupons trimestrais e principal no vencimento) "
+                  "e o de default (cupons até jul/27 e o recovery sobre principal + juros, recebido 24 meses depois) pela probabilidade de default (PD).", {})]],
+            0.7, 1.6, 11.9, 0.8, 10.5)
+    pds = [E.cell(71, c).value for c in range(8, 14)]
+    recs = [(72, "Recovery 20%"), (74, "Recovery 40%"), (75, "Recovery 52%"), (77, "Recovery 80%")]
+    for k, (ws, nm) in enumerate(((E, "AMERE2"), (F, "AMERF2"))):
+        gf = dk.chart(s, XL_CHART_TYPE.LINE_MARKERS, ["PD " + pct(p, 0) for p in pds],
+                      [(lab, [ws.cell(r, c).value for c in range(8, 14)]) for r, lab in recs],
+                      0.53 + k * 4.15, 2.6, 4.0, 4.3, title=f"{nm} | preço máximo (% do PU PAR)", fmt='0%', size=8,
+                      colors=[RED, MID, NAVY, GREEN], labels=False)
+        va = gf.chart.value_axis
+        va.visible = True
+        va.has_major_gridlines = True
+        va.major_gridlines.format.line.color.rgb = RGBColor(0xE5, 0xE5, 0xE5)
+        va.tick_labels.font.size = Pt(8)
+        va.tick_labels.number_format = '0%'
+        va.tick_labels.number_format_is_linked = False
+        va.minimum_scale, va.maximum_scale = 0.3, 1.0
+    dk.card(s, 8.85, 2.6, 3.9, 4.3, "Leitura", [
+        f"Caso-base (PD 50%, recovery 50%): teto de {pct(R(38, 3), 0)} (AMERE2) e {pct(R(38, 4), 0)} (AMERF2).",
+        f"Sem default, o teto é de {pct(R(36, 3), 0)} e {pct(R(36, 4), 0)} do PU PAR.",
+        "Cada 20 p.p. de PD a mais tira ~8-16 p.p. do preço; quanto menor o recovery, maior a perda: o recovery pesa mais quando o default é provável.",
+        f"Ao preço de {pct(pE, 0)}, há folga de ~25 p.p. contra o teto do caso-base.",
     ], size=10)
 
     # ------------------------------------------------------------------ conclusão e próximos passos
@@ -453,7 +756,7 @@ def build(template, px, out):
         "Suporte dos acionistas de referência: aportaram R$ 12 bi em 2024, mas não há compromisso de novo aporte.",
     ], size=10.5)
     dk.card(s, 6.78, 1.5, 6.0, 5.2, "Próximos passos", [
-        "Receber os negócios do secundário (seção 5) e reprecificar as duas séries.",
+        "Receber os negócios do secundário (slides do secundário) e reprecificar as duas séries.",
         "Escritura assinada e aditamentos: prioridade da AMERE2, eventos de vencimento antecipado e cesta de dívida.",
         "Cronograma do cash sweep: HNT (Oba), recebíveis da Uni.Co, imóveis em leilão (Laranjeiras e Tijuca).",
         "Calibrar probabilidade de default e recovery no modelo da companhia (v3) com o 4T26.",
@@ -523,7 +826,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--template", default=rz.TEMPLATE)
     ap.add_argument("--px", default=PX)
-    ap.add_argument("--out", default=os.path.join(HERE, "VisionBrazil_Americanas_v1.pptx"))
+    ap.add_argument("--out", default=os.path.join(HERE, "VisionBrazil_Americanas_v2.pptx"))
     a = ap.parse_args()
     if not rz.SKILL:
         raise SystemExit("Defina PPTX_SKILL com o diretório do skill pptx (scripts add_slide.py e clean.py).")

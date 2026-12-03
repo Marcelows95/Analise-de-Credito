@@ -272,3 +272,21 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   - conclusão;
   - anexo com DRE, balanço, fluxo de caixa e metodologia.
 - **Pendente:** números do secundário. Com eles, atualizar o preço (D35 das abas Model) e regerar o deck.
+
+## Deck de comitê v2 (03/12/2026)
+- **Arquivo:** `deck/VisionBrazil_Americanas_v2.pptx`. É a revisão do v1 com base no deck Oncoclínicas v6 e nas notas do usuário.
+- **Ordem do usuário:** overview, causas da crise, RJ, plano, termos, linha do tempo, emitidas, momento atual, secundário, recovery, precificação, conclusão.
+  Os títulos ficaram sem numeração de seção, como na Oncoclínicas.
+- **Layouts da Oncoclínicas:**
+  - linha do tempo com etapas e colchetes tracejados (RJ e debêntures);
+  - opções de pagamento com rótulo navy e painel de texto;
+  - tabela de termos com a linha "% PU no secundário";
+  - um slide por série para o secundário (a preencher);
+  - aquisição em Cenário I (até o vencimento) e Cenário II (venda no secundário).
+- **Novos:**
+  - Linha do tempo e pagamentos: realizados pelo SND e projetados pela precificação v3.
+  - Evolução do saldo: PU reconstruído pelo CDI diário. Bate com o SND: AMERF2 em R$ 138,50 em jul/26; PU PAR de dez/26 a 0,1% do modelo.
+  - Momento atual com FCFF (caixa operacional + juros de dívida pagos − capex − arrendamentos) contra os juros de 2027E (~R$ 340 mi).
+  - Pacote da Opção II em gráfico empilhado por preço da ação.
+  - Preço máximo em gráficos por PD e recovery.
+  - Recovery só debêntures a partir de IPCA + 15%.
