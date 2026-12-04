@@ -319,3 +319,5 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   - Sem sensibilidade ao preço da ação, por decisão do usuário.
 - **Planilha:** a v4 só altera a aba Recovery RJ da v3. A edição foi feita no XML, com fórmulas e valores em cache, e as data tables das abas Model foram preservadas. As fórmulas foram conferidas por recálculo de uma cópia no LibreOffice.
 - **Deck v4:** os dois slides de recovery viraram um só, com a cascata por R$ 1,00 de crédito (banco × debenturista). Sumário e metodologia foram atualizados.
+
+- Deck v4: retirado o cenário de saída no secundário dos slides de precificação (papéis curtos; tese é carregar até o vencimento). Slide "Cenário II" removido; "Cenário I" virou "até o vencimento".
