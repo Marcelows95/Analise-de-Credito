@@ -321,3 +321,27 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
 - **Deck v4:** os dois slides de recovery viraram um só, com a cascata por R$ 1,00 de crédito (banco × debenturista). Sumário e metodologia foram atualizados.
 
 - Deck v4: retirado o cenário de saída no secundário dos slides de precificação (papéis curtos; tese é carregar até o vencimento). Slide "Cenário II" removido; "Cenário I" virou "até o vencimento".
+
+## Precificação v5 (AMERF2 replicada da AMERE2 revisada) e slides de preço refeitos
+
+- **Base:** a v4 revisada pelo usuário. Na aba Model AMERE2 houve:
+  - coluna nova (a timeline começa em H);
+  - linha de PU ANBIMA removida;
+  - premissas novas: quantidade 1, recovery de 30% na data do default, venda no secundário desligada;
+  - três data tables novas, com preços de 20% a 50%:
+    - TIR adimplente × preço (H59:N59);
+    - TIR de inadimplência, recovery × preço (I63:O70);
+    - TIR esperada, PD × preço (I74:O78).
+- **AMERF2:** clonada no XML a partir da AMERE2 revisada, com fórmulas, estilos e data tables. As premissas e os eventos próprios da série vieram da AMERF2 anterior:
+  - ticker, série, prioridade, vencimento, quantidade, saldo e texto do cash sweep;
+  - eventos SND;
+  - data de saída igual ao próprio vencimento.
+- **Resumo:** a coluna D agora espelha a C, trocando só a aba.
+- **Correção:** D23 tinha `ISNUMBER(#REF!)` (sobra da linha ANBIMA apagada); simplificado nas duas abas, sem mudar o valor.
+- **Valores em cache da AMERF2:** recalculados no LibreOffice, forçando o recálculo, só numa cópia na scratchpad.
+  - Na AMERE2, o LibreOffice reproduz o Excel com erro de até 1e-8.
+  - A linha H59:N59 dá #VALUE! no LibreOffice; foi calculada rodando o modelo a cada preço.
+  - O arquivo final mantém as data tables do Excel e fullCalcOnLoad.
+- **Deck:** os slides 14-17 (resumo, TIR × preço, sensibilidades e preço máximo) foram refeitos a partir dessas tabelas.
+  - A 40%: TIR esperada de 84% (AMERE2) e 63% (AMERF2); default dá −7%; teto de 65,7% e 65,0%.
+  - Pagamentos projetados agora usam a quantidade adquirida da célula D36.

@@ -6,10 +6,10 @@ Foco nas debêntures e nos preços de aquisição, não no balanço. Roteiro:
   Anexo: DRE, balanço e fluxo de caixa históricos; metodologia e fontes.
 
 Uso:
-    PPTX_SKILL=<dir do skill pptx> python3 build_americanas_deck.py [--px <precificação v3 ajustada.xlsx>] [--out deck.pptx]
+    PPTX_SKILL=<dir do skill pptx> python3 build_americanas_deck.py [--px <precificação v5 ajustada.xlsx>] [--out deck.pptx]
 
 Reaproveita as classes de slide do deck da Raízen (cases/raizen/deck/build_raizen_deck.py) e o template Alliança v5 (fora do git).
-Os números de recovery e precificação vêm dos valores calculados (cache do Excel) da planilha de precificação v4 (v3 do usuário com a aba Recovery RJ refeita).
+Os números de recovery e precificação vêm dos valores calculados (cache do Excel) da planilha de precificação v5 (v4 do usuário com a aba Model AMERF2 replicada da AMERE2 revisada).
 """
 import argparse
 import csv
@@ -22,7 +22,7 @@ import openpyxl
 from lxml import etree
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_TICK_LABEL_POSITION, XL_MARKER_STYLE
 from pptx.chart.data import BubbleChartData
 from pptx.enum.dml import MSO_LINE
 from pptx.enum.shapes import MSO_SHAPE
@@ -41,7 +41,7 @@ NAVY, GREY, TXT, LIGHT, LBLUE, MID, GREEN, RED, WHITE = rz.NAVY, rz.GREY, rz.TXT
 PALE = RGBColor(0xA9, 0xC4, 0xE0)
 L, C = PP_ALIGN.LEFT, PP_ALIGN.CENTER
 
-PX = os.path.join(CASE, "modelos", "base", "Vision_Brazil_-_Americanas_precificacao_22a_emissao_v4_ajustado.xlsx")
+PX = os.path.join(CASE, "modelos", "base", "Vision_Brazil_-_Americanas_precificacao_22a_emissao_v5_ajustado.xlsx")
 H3S = os.path.join(CASE, "modelos", "Americanas_historico_3_demonstracoes.xlsx")
 REL = os.path.join(CASE, "dados", "americanas_releases.csv")
 EVT = os.path.join(CASE, "dados", "americanas_22a_eventos.csv")
@@ -212,13 +212,13 @@ def load(px):
         pag.setdefault(tri(d), {"am": 0.0, "jr": 0.0, "jp": 0.0, "o": d})[k] += mm
     princ = {}
     for p, ws in (("AMERE2", D["E"]), ("AMERF2", D["F"])):
-        q = VN0[p][1]
+        q, qa = VN0[p][1], ws["D36"].value
         for c in range(7, ws.max_column + 1):
             d = ws.cell(3, c).value
             if d is None:
                 continue
-            j = -(ws.cell(23, c).value or 0) * q / 1e5 / 1e6
-            a = -(ws.cell(19, c).value or 0) * q / 1e5 / 1e6
+            j = -(ws.cell(23, c).value or 0) * q / qa / 1e6
+            a = -(ws.cell(19, c).value or 0) * q / qa / 1e6
             if a:
                 princ[p] = a
             if j and d.date() > dt.date(2026, 12, 3):
@@ -316,23 +316,23 @@ def build(template, px, out):
     pE, pF = R(21, 3), R(21, 4)
     S = [None]
 
-    def grid(ws, r0, r1, c0, c1, head, row_lab, fmt_row, fmt_cell, x, y, title, target=None):
+    def grid(ws, r0, r1, c0, c1, head, row_lab, fmt_row, fmt_cell, x, y, title, target=None, lc=7, cw=(1.4, 0.76)):
         dk.text(S[0], title, x, y, 6.0, 0.3, 12, NAVY, bold=True)
         hdr = [head] + [fmt_row(ws.cell(r0, c).value) for c in range(c0, c1 + 1)]
         rows = [hdr]
         hl = {}
         for i, r in enumerate(range(r0 + 1, r1 + 1)):
             vals = [ws.cell(r, c).value for c in range(c0, c1 + 1)]
-            rows.append([row_lab(ws.cell(r, 7).value)] + [fmt_cell(v) for v in vals])
+            rows.append([row_lab(ws.cell(r, lc).value)] + [fmt_cell(v) for v in vals])
             for j, v in enumerate(vals):
                 if target is not None and isinstance(v, (int, float)):
                     hl[(i + 1, j + 1)] = "D5F0DC" if v >= target else "F8D7D3"
-        dk.table(S[0], rows, x, y + 0.38, [1.4] + [0.76] * (c1 - c0 + 1), rowh=0.27, size=9, aligns=[L] + [C] * (c1 - c0 + 1), hl=hl)
+        dk.table(S[0], rows, x, y + 0.38, [cw[0]] + [cw[1]] * (c1 - c0 + 1), rowh=0.27, size=9, aligns=[L] + [C] * (c1 - c0 + 1), hl=hl)
 
     # ------------------------------------------------------------------ sumário executivo
     s = dk.prep(next(it), "Sumário executivo",
                 f"A {pct(pE, 0)} do PU PAR, as debêntures pagam a TIR-alvo mesmo com 50% de chance de default; o risco é a geração de caixa da companhia até 2028-29",
-                "Fontes | Vision, precificação da 22ª emissão v4 (abas Resumo, Model e Recovery RJ); ITR 3T26; Plano de RJ (16/07/2024); SND/B3.")
+                "Fontes | Vision, precificação da 22ª emissão v5 (abas Resumo, Model e Recovery RJ); ITR 3T26; Plano de RJ (16/07/2024); SND/B3.")
     kp = [(pct(R(31, 3)), "TIR esperada AMERE2"), (pct(R(31, 4)), "TIR esperada AMERF2"),
           (pct(R(38, 3)), "Preço máx. AMERE2 (TIR 20%)"), (pct(R(38, 4)), "Preço máx. AMERF2 (TIR 20%)"),
           (pct(RC(70, 3)), "Recovery pré-RJ banco (AMERE2)"), (pct(RC(70, 4)), "Recovery pré-RJ debenturista (AMERF2)")]
@@ -345,7 +345,7 @@ def build(template, px, out):
         f"O credor financeiro pré-RJ recuperou ~{pct(RC(70, 3), 0)} do crédito na entrega (ações após o lock-up + bônus + debêntures + dinheiro): {pct(RC(61, 3), 0)} do crédito virou ações a R$ 1,30 que valiam R$ 0,33, e {pct(RC(64, 3), 0)} foi deságio.",
     ], size=10.5)
     dk.card(s, 6.78, 2.8, 6.0, 3.95, "Recomendação (preliminar)", [
-        [("Preço-teto de ~65% do PU PAR ", {"bold": True}), (f"para as duas séries (TIR esperada de 20% com 50% de default em jul/27 e recovery de 50%; ref.: {pct(R(38, 3), 0)} e {pct(R(38, 4), 0)}).", {})],
+        [("Preço-teto de ~65% do PU PAR ", {"bold": True}), (f"para as duas séries (TIR esperada de 20% com {pct(R(41, 3), 0)} de default em jul/27 e recovery de {pct(R(43, 3), 0)} na data do default; ref.: {pct(R(38, 3), 0)} e {pct(R(38, 4), 0)}).", {})],
         [("Preferência pela AMERE2: ", {"bold": True}), ("prazo menor (jul/28), prioridade no sweep e nas garantias; a AMERF2 só compensa com desconto maior.", {})],
         [("Preço de referência: ", {"bold": True}), (f"{pct(pE, 0)} do PU PAR (R$ {br(R(22, 3), 2)} e R$ {br(R(22, 4), 2)} por debênture) é confirmado pelo secundário: em 03/12/2026 a AMERF2 negociou 436 mil debêntures a 40,0% do PU (R$ 24,6 mi); em set-out/26 chegou a 12-20%. A AMERE2 não tem liquidez e é precificada por analogia.", {})],
         [("Monitorar: ", {"bold": True}), ("cupons trimestrais (jan/abr/jul/out), cash sweep da venda da HNT e recebíveis da Uni.Co, cesta de dívida nova (R$ 750 mi) e cross-default acima de R$ 50 mi.", {})],
@@ -483,7 +483,7 @@ def build(template, px, out):
     # ------------------------------------------------------------------ linha do tempo e pagamentos das debêntures
     s = dk.prep(next(it), "Debêntures | linha do tempo e pagamentos",
                 "Carência encerrada em jul/26; desde então a companhia paga ~R$ 85 mi de juros por trimestre e a AMERE2 recebe o cash sweep",
-                "Fontes | SND/B3 (PU de eventos e agenda); fato relevante de 22/10/2026; projeção: planilha de precificação v3 (cenário adimplente, curva DI × pré).")
+                "Fontes | SND/B3 (PU de eventos e agenda); fato relevante de 22/10/2026; projeção: planilha de precificação v5 (cenário adimplente, curva DI × pré).")
     dk.box(s, 0.0, 1.45, 13.33, 2.2, BAND, rounded=False)
     steps = [("Emissão", "26/07/2024"), ("Entrega e início da rentabilidade", "25/09/2024"), ("1º cash sweep (AMERE2)", "23/12/2025"),
              ("Fim da carência", "26/07/2026"), ("1º cupom trimestral", "26/10/2026"), ("Hoje", "03/12/2026"),
@@ -542,7 +542,7 @@ def build(template, px, out):
     s = dk.prep(next(it), "Momento atual | geração de caixa",
                 "Fora da RJ e com balanço limpo, mas o FCFF segue negativo: os ~R$ 340 mi/ano de juros das debêntures dependem de venda de ativos e recebíveis",
                 "Fontes | CVM (DFP/ITR) e releases; base histórica em três demonstrações. FCFF = caixa operacional + juros de dívida pagos − capex − arrendamentos pagos. "
-                "2024 inclui pagamentos da RJ. Juros 2027E: planilha de precificação v3 (AMERE2 + AMERF2) + AMERG2 ao cupom de out/26.")
+                "2024 inclui pagamentos da RJ. Juros 2027E: planilha de precificação v5 (AMERE2 + AMERF2) + AMERG2 ao cupom de out/26.")
     cols = D["fc_cols"]
     rows = [["R$ milhões"] + [c.replace("A", "") for c in cols]]
     st = ["h"]
@@ -639,7 +639,7 @@ def build(template, px, out):
     s = dk.prep(next(it), "Recovery do credor pré-RJ | pacote da Opção II",
                 f"Por R$ 1,00 de crédito, o credor financeiro recuperou ~{pct(RC(70, 3), 0)} na entrega: as ações somam valor à debênture, "
                 f"mas {pct(RC(61, 3), 0)} do crédito virou ações a R$ 1,30 que valiam R$ 0,33 após o lock-up",
-                "Fontes | Plano de RJ (cl. 5.1.2 e 6.2.6.1 a 6.2.6.4); DFP 2024, nota 1.1; B3 (AMER3, 14/08/2024); Precificação v4, aba Recovery RJ. "
+                "Fontes | Plano de RJ (cl. 5.1.2 e 6.2.6.1 a 6.2.6.4); DFP 2024, nota 1.1; B3 (AMER3, 14/08/2024); Precificação v5, aba Recovery RJ. "
                 f"Créditos da Opção II estimados em R$ {br(RC(54, 4) / 1000, 1)} bi pela movimentação da dívida (leilão a 70% de desconto). Debêntures a IPCA + 20% na entrega.")
     for i, (v, l) in enumerate([(pct(RC(70, 3)), "Recovery banco (AMERE2)"), (pct(RC(70, 4)), "Recovery debenturista (AMERF2)"),
                                 (f"{pct(RC(71, 3), 0)} / {pct(RC(71, 4), 0)}", "Na data do pedido (19/01/23)"),
@@ -672,9 +672,12 @@ def build(template, px, out):
             0.53, 5.95, 12.2, 0.85, 10)
 
     # ------------------------------------------------------------------ 7a. precificação: resumo
+    pd_, rcv = R(41, 3), R(43, 3)
+    prem = (f"default em {R(42, 3).strftime('%d/%m/%Y')} com recovery de {pct(rcv, 0)} do crédito (principal + juros) "
+            + ("recebido na data do default" if R(44, 3) == R(42, 3) else f"recebido em {R(44, 3).strftime('%m/%Y')}"))
     s = dk.prep(next(it), "Precificação | AMERE2 e AMERF2",
-                f"A {pct(pE, 0)} do PU PAR, ambas pagam mais de 50% a.a. esperado; o preço-teto para 20% a.a. é ~{pct(R(38, 4), 0)}-{pct(R(38, 3), 0)}",
-                "Fonte | Precificação v3 (abas Resumo e Model). CDI pela curva DI × pré; default em 26/07/2027 com recovery de 50% recebido em 24 meses. Carregando até o vencimento (sem venda no secundário).")
+                f"A {pct(pE, 0)} do PU PAR, a TIR esperada é de {pct(R(31, 3), 0)} (AMERE2) e {pct(R(31, 4), 0)} (AMERF2); o preço-teto para 20% a.a. é ~{pct(R(38, 4), 0)}-{pct(R(38, 3), 0)}",
+                f"Fonte | Precificação v5 (abas Resumo e Model). CDI pela curva DI × pré; {prem}; PD de {pct(pd_, 0)}. Carregando até o vencimento (sem venda no secundário).")
     rows = [["", "AMERE2", "AMERF2"],
             ["Vencimento", R(9, 3).strftime("%d/%m/%Y"), R(9, 4).strftime("%d/%m/%Y")],
             ["PU PAR em 03/12/2026 (R$)", br(R(13, 3), 2), br(R(13, 4), 2)],
@@ -683,7 +686,7 @@ def build(template, px, out):
             ["TIR adimplente até o vencimento", pct(R(26, 3)), pct(R(26, 4))],
             ["   Spread sobre o CDI", pct(R(27, 3)), pct(R(27, 4))],
             ["TIR no cenário de inadimplência", pct(R(30, 3)), pct(R(30, 4))],
-            ["TIR esperada (50% de default)", pct(R(31, 3)), pct(R(31, 4))],
+            [f"TIR esperada ({pct(pd_, 0)} de default)", pct(R(31, 3)), pct(R(31, 4))],
             ["MOIC esperado", br(R(32, 3), 2, x=True), br(R(32, 4), 2, x=True)],
             ["Preço máximo para TIR de 20%: adimplente", pct(R(36, 3)), pct(R(36, 4))],
             ["Preço máximo: inadimplência", pct(R(37, 3)), pct(R(37, 4))],
@@ -691,25 +694,29 @@ def build(template, px, out):
     dk.table(s, rows, 0.53, 1.5, [3.6, 1.3, 1.3], rowh=0.33, size=10,
              styles=["h", "n", "n", "b", "n", "n", "n", "n", "t", "n", "n", "n", "t"])
     sc = ["Adimplente", "Inadimplência", "Esperado"]
-    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, sc,
-             [("AMERE2", [E.cell(45, c).value for c in range(8, 11)]), ("AMERF2", [F.cell(45, c).value for c in range(8, 11)])],
-             6.85, 1.45, 5.9, 2.9, title=f"TIR por cenário a {pct(pE, 0)} do PU PAR", fmt='0%')
+    gf = dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, sc,
+                  [("AMERE2", [E.cell(45, c).value for c in range(9, 12)]), ("AMERF2", [F.cell(45, c).value for c in range(9, 12)])],
+                  6.85, 1.45, 5.9, 2.9, title=f"TIR por cenário a {pct(pE, 0)} do PU PAR", fmt='0%')
+    wl(gf, [0], '0%')
+    low(gf)
     dk.card(s, 6.85, 4.45, 5.9, 2.35, "Leitura", [
-        "O desconto domina o retorno: a 40% do par, o default com 50% de recovery ainda dá 18% a.a. (o recovery cobre o preço).",
-        "AMERE2 é mais curta (jul/28) e recebe o sweep primeiro: TIR adimplente maior e menos exposição a um default tardio.",
-        "Cada 10 p.p. a mais no preço tira ~10-25 p.p. da TIR esperada (próxima página).",
+        f"O preço domina o retorno: a {pct(pE, 0)} do par, a TIR adimplente é de {pct(R(26, 3), 0)} e {pct(R(26, 4), 0)}; o default em jul/27 com recovery de {pct(rcv, 0)} dá {pct(R(30, 3), 0)}.",
+        f"No default, as séries são iguais: só se paga até {pct(R(37, 3), 0)} do PU PAR para manter 20% a.a. nesse cenário.",
+        "A AMERE2 é mais curta (jul/28) e recebe o sweep primeiro: TIR adimplente maior e menos exposição a um default tardio.",
     ], size=10)
 
-    # ------------------------------------------------------------------ cenário I: até o vencimento
+    # ------------------------------------------------------------------ TIR × preço (tabelas do modelo)
     s = dk.prep(next(it), "Aquisição de debêntures | até o vencimento",
-                "Com vencimentos em jul/28 e jul/29, a tese é carregar o papel: TIR por preço de compra, adimplente e esperada (50% de default)",
-                "Fonte | Precificação v3, tabelas de dados das abas Model (default em jul/27, recovery de 50% em 24 meses).")
-    prices = [E.cell(r, 7).value for r in range(61, 68)]
+                f"Com vencimentos em jul/28 e jul/29, a tese é carregar o papel: TIR adimplente e esperada ({pct(pd_, 0)} de default) por preço de compra",
+                f"Fonte | Precificação v5, tabelas de dados das abas Model (adimplente: linha 59; esperada: PD de {pct(pd_, 0)}, linha 75). {prem[0].upper() + prem[1:]}.")
+    prices = [E.cell(58, c).value for c in range(8, 15)]
+    rpd = next(r for r in range(74, 79) if abs(E.cell(r, 8).value - pd_) < 1e-9)
     gf = dk.chart(s, XL_CHART_TYPE.LINE_MARKERS, [pct(p, 0) for p in prices],
-                  [("AMERE2 adimplente", [E.cell(r, 8).value for r in range(61, 68)]), ("AMERF2 adimplente", [F.cell(r, 8).value for r in range(61, 68)]),
-                   ("AMERE2 esperada", [E.cell(r, 11).value for r in range(61, 68)]), ("AMERF2 esperada", [F.cell(r, 11).value for r in range(61, 68)])],
-                  0.53, 1.5, 8.2, 5.35, title="TIR (% a.a.) × preço pago (% do PU PAR)", fmt='0%', colors=[NAVY, MID, GREEN, RGBColor(0x8F, 0xD1, 0x9E)], size=9,
-                  labels=False)
+                  [("AMERE2 adimplente", [E.cell(59, c).value for c in range(8, 15)]), ("AMERF2 adimplente", [F.cell(59, c).value for c in range(8, 15)]),
+                   ("AMERE2 esperada", [E.cell(rpd, c).value for c in range(9, 16)]), ("AMERF2 esperada", [F.cell(rpd, c).value for c in range(9, 16)]),
+                   ("TIR-alvo (20%)", [R(35, 3)] * len(prices))],
+                  0.53, 1.5, 8.2, 5.35, title="TIR (% a.a.) × preço pago (% do PU PAR)", fmt='0%',
+                  colors=[NAVY, MID, GREEN, RGBColor(0x8F, 0xD1, 0x9E), RED], size=9, labels=False)
     va = gf.chart.value_axis
     va.visible = True
     va.has_major_gridlines = True
@@ -717,61 +724,75 @@ def build(template, px, out):
     va.tick_labels.font.size = Pt(9)
     va.tick_labels.number_format = '0%'
     va.tick_labels.number_format_is_linked = False
-    va.major_unit = 0.2
+    va.minimum_scale, va.major_unit = 0, 0.5
+    hz = gf.chart.plots[0].series[4]
+    hz.format.line.dash_style = MSO_LINE.DASH
+    hz.marker.style = XL_MARKER_STYLE.NONE
+    i40 = prices.index(min(prices, key=lambda p: abs(p - pE)))
     dk.card(s, 8.95, 1.5, 3.8, 5.35, "Leitura", [
-        f"A {pct(pE, 0)} do PU PAR: TIR adimplente de {pct(R(26, 3), 0)} (AMERE2) e {pct(R(26, 4), 0)} (AMERF2); esperada de {pct(R(31, 3), 0)} e {pct(R(31, 4), 0)}.",
+        f"A {pct(pE, 0)} do PU PAR: TIR adimplente de {pct(E.cell(59, 8 + i40).value, 0)} (AMERE2) e {pct(F.cell(59, 8 + i40).value, 0)} (AMERF2); esperada de {pct(E.cell(rpd, 9 + i40).value, 0)} e {pct(F.cell(rpd, 9 + i40).value, 0)}.",
+        f"Mesmo a {pct(prices[-1], 0)} do PU PAR, a TIR esperada fica em {pct(E.cell(rpd, 15).value, 0)} e {pct(F.cell(rpd, 15).value, 0)}: o dobro do alvo.",
         "A AMERE2 rende mais no mesmo preço porque o desconto é recuperado em 1,6 ano, contra 2,6 anos da AMERF2.",
-        "A diferença entre as séries cai com o preço: a 70% do PU PAR as duas dão ~18% a.a. esperado.",
-        f"TIR esperada de 20% a.a.: ~{pct(R(38, 3), 0)} do PU PAR nas duas séries.",
+        f"TIR esperada de 20% a.a.: ~{pct(R(38, 3), 0)} do PU PAR nas duas séries (fora da faixa da tabela, pelo preço máximo do modelo).",
     ], size=10.5)
 
-    # ------------------------------------------------------------------ 7b. sensibilidade TIR esperada
+    # ------------------------------------------------------------------ 7b. sensibilidade da TIR (tabelas do modelo)
     s = dk.prep(next(it), "Precificação | sensibilidade da TIR",
-                "TIR esperada por preço e probabilidade de default: até ~60% do PU PAR, as duas séries superam 20% a.a. mesmo com 50% de chance de default",
-                "Fonte | Precificação v3, tabelas de dados das abas Model (recovery de 50% em 24 meses; default em jul/27).")
-
+                f"Até {pct(prices[-1], 0)} do PU PAR, a TIR esperada supera 20% a.a. com qualquer PD até 70%; no default, o capital só volta com recovery próximo do preço pago",
+                f"Fonte | Precificação v5, tabelas de dados das abas Model (TIR esperada: PD × preço; inadimplência: recovery × preço). {prem[0].upper() + prem[1:]}.")
     S[0] = s
-    grid(E, 60, 67, 8, 13, "Preço \\ PD", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 0.53, 1.5,
-         "AMERE2 | TIR esperada (% a.a.)", target=0.2)
-    grid(F, 60, 67, 8, 13, "Preço \\ PD", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 6.75, 1.5,
-         "AMERF2 | TIR esperada (% a.a.)", target=0.2)
-    grid(E, 91, 98, 8, 13, "Preço \\ Recovery", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 0.53, 4.2,
-         "Cenário de inadimplência | TIR (igual nas duas séries)", target=0.0)
-    dk.card(s, 6.75, 4.2, 6.0, 2.55, "Como ler", [
-        "Verde: TIR ≥ 20% a.a. (hurdle). Vermelho: abaixo. PD = probabilidade de default até o vencimento.",
-        "No default, as duas séries são iguais: credor quirografário pari passu, recovery sobre principal + juros na data do default.",
-        "A 40% do par, o credor só perde dinheiro no default com recovery abaixo de ~32%.",
+    cw = (1.25, 0.66)
+    grid(E, 73, 78, 9, 15, "PD \\ Preço", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 0.53, 1.45,
+         "AMERE2 | TIR esperada (% a.a.)", target=0.2, lc=8, cw=cw)
+    grid(F, 73, 78, 9, 15, "PD \\ Preço", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 6.75, 1.45,
+         "AMERF2 | TIR esperada (% a.a.)", target=0.2, lc=8, cw=cw)
+    grid(E, 62, 70, 9, 15, "Recovery \\ Preço", lambda v: pct(v, 0), lambda v: pct(v, 0), lambda v: pct(v, 0), 0.53, 3.75,
+         "Cenário de inadimplência | TIR (igual nas duas séries)", target=0.0, lc=8, cw=cw)
+    be = next((E.cell(r, 8).value for r in range(63, 71) if E.cell(r, 9 + i40).value >= 0), None)
+    dk.card(s, 6.75, 3.75, 6.0, 3.0, "Como ler", [
+        "Verde: TIR ≥ 20% a.a. (tabelas de cima) ou ≥ 0% (default). Vermelho: abaixo. PD = probabilidade de default até o vencimento.",
+        "No default, as duas séries são iguais: credor quirografário pari passu, recovery sobre principal + juros na data do default (jul/27).",
+        f"A {pct(pE, 0)} do par, o default só devolve o capital com recovery de ~{pct(be, 0)} ou mais; com {pct(rcv, 0)}, a TIR é de {pct(R(30, 3), 0)}.",
+        f"A AMERF2 é menos sensível à PD a preço baixo: o default antecipa o caixa de um papel que só vence em jul/29.",
     ], size=10)
 
-    # ------------------------------------------------------------------ preço máximo (visual)
+    # ------------------------------------------------------------------ preço máximo e margem
     s = dk.prep(next(it), "Preço máximo para a TIR-alvo de 20%",
-                "O preço-teto fica entre 60% e 70% do PU PAR na maior parte dos cenários; só cai abaixo de 55% com default provável e recovery baixo",
-                "Fonte | Precificação v3, tabelas de dados das abas Model (preço máximo esperado: recovery × probabilidade de default; default em jul/27, recovery em 24 meses).")
+                f"O preço-teto esperado é ~{pct(R(38, 4), 0)}-{pct(R(38, 3), 0)} do PU PAR; a {pct(pE, 0)}, a TIR esperada fica acima de 20% mesmo com PD de 80%",
+                f"Fonte | Precificação v5 (Resumo, linhas 36-38; tabela PD × preço das abas Model). {prem[0].upper() + prem[1:]}.")
     dk.box(s, 0.53, 1.5, 12.25, 0.95, LBLUE)
     dk.text(s, [[("Como é calculado: ", {"bold": True, "color": NAVY}),
-                 ("o preço máximo é o preço que faz a TIR esperada igual a 20% a.a. O fluxo esperado pondera o cenário adimplente (cupons trimestrais e principal no vencimento) "
-                  "e o de default (cupons até jul/27 e o recovery sobre principal + juros, recebido 24 meses depois) pela probabilidade de default (PD).", {})]],
+                 ("o preço máximo é o preço que faz a TIR igual a 20% a.a. (VP do fluxo a 20% ÷ PU PAR). O fluxo esperado pondera o cenário adimplente "
+                  f"(cupons trimestrais e principal no vencimento) e o de default (cupons até jul/27 e recovery de {pct(rcv, 0)} sobre principal + juros, "
+                  f"recebido na data do default) pela PD de {pct(pd_, 0)}.", {})]],
             0.7, 1.6, 11.9, 0.8, 10.5)
-    pds = [E.cell(71, c).value for c in range(8, 14)]
-    recs = [(72, "Recovery 20%"), (74, "Recovery 40%"), (75, "Recovery 52%"), (77, "Recovery 80%")]
-    for k, (ws, nm) in enumerate(((E, "AMERE2"), (F, "AMERF2"))):
-        gf = dk.chart(s, XL_CHART_TYPE.LINE_MARKERS, ["PD " + pct(p, 0) for p in pds],
-                      [(lab, [ws.cell(r, c).value for c in range(8, 14)]) for r, lab in recs],
-                      0.53 + k * 4.15, 2.6, 4.0, 4.3, title=f"{nm} | preço máximo (% do PU PAR)", fmt='0%', size=8,
-                      colors=[RED, MID, NAVY, GREEN], labels=False)
-        va = gf.chart.value_axis
-        va.visible = True
-        va.has_major_gridlines = True
-        va.major_gridlines.format.line.color.rgb = RGBColor(0xE5, 0xE5, 0xE5)
-        va.tick_labels.font.size = Pt(8)
-        va.tick_labels.number_format = '0%'
-        va.tick_labels.number_format_is_linked = False
-        va.minimum_scale, va.maximum_scale = 0.3, 1.0
+    gf = dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["Adimplente", "Inadimplência", "Esperado"],
+                  [("AMERE2", [R(36, 3), R(37, 3), R(38, 3)]), ("AMERF2", [R(36, 4), R(37, 4), R(38, 4)])],
+                  0.53, 2.6, 4.1, 4.3, title="Preço máximo (% do PU PAR) por cenário", fmt='0%', size=8)
+    wl(gf, [0], '0%')
+    col = next(c for c in range(9, 16) if abs(E.cell(73, c).value - pE) < 1e-9)
+    pds = [E.cell(r, 8).value for r in range(74, 79)]
+    gf = dk.chart(s, XL_CHART_TYPE.LINE_MARKERS, ["PD " + pct(p, 0) for p in pds],
+                  [("AMERE2", [E.cell(r, col).value for r in range(74, 79)]), ("AMERF2", [F.cell(r, col).value for r in range(74, 79)]),
+                   ("TIR-alvo (20%)", [R(35, 3)] * len(pds))],
+                  4.75, 2.6, 4.0, 4.3, title=f"TIR esperada a {pct(pE, 0)} do PU PAR × PD", fmt='0%', size=8,
+                  colors=[NAVY, MID, RED], labels=False)
+    va = gf.chart.value_axis
+    va.visible = True
+    va.has_major_gridlines = True
+    va.major_gridlines.format.line.color.rgb = RGBColor(0xE5, 0xE5, 0xE5)
+    va.tick_labels.font.size = Pt(8)
+    va.tick_labels.number_format = '0%'
+    va.tick_labels.number_format_is_linked = False
+    va.minimum_scale = 0
+    hz = gf.chart.plots[0].series[2]
+    hz.format.line.dash_style = MSO_LINE.DASH
+    hz.marker.style = XL_MARKER_STYLE.NONE
     dk.card(s, 8.85, 2.6, 3.9, 4.3, "Leitura", [
-        f"Caso-base (PD 50%, recovery 50%): teto de {pct(R(38, 3), 0)} (AMERE2) e {pct(R(38, 4), 0)} (AMERF2).",
-        f"Sem default, o teto é de {pct(R(36, 3), 0)} e {pct(R(36, 4), 0)} do PU PAR.",
-        "Cada 20 p.p. de PD a mais tira ~8-16 p.p. do preço; quanto menor o recovery, maior a perda: o recovery pesa mais quando o default é provável.",
-        f"Ao preço de {pct(pE, 0)}, há folga de ~25 p.p. contra o teto do caso-base.",
+        f"Caso-base (PD {pct(pd_, 0)}, recovery {pct(rcv, 0)}): teto de {pct(R(38, 3), 0)} (AMERE2) e {pct(R(38, 4), 0)} (AMERF2).",
+        f"Sem default, o teto é de {pct(R(36, 3), 0)} e {pct(R(36, 4), 0)}; se o default for certo, cai para {pct(R(37, 3), 0)}.",
+        f"A {pct(pE, 0)} do par, a TIR esperada vai de {pct(E.cell(74, col).value, 0)} (PD {pct(pds[0], 0)}) a {pct(E.cell(78, col).value, 0)} (PD {pct(pds[-1], 0)}) na AMERE2 e de {pct(F.cell(74, col).value, 0)} a {pct(F.cell(78, col).value, 0)} na AMERF2.",
+        f"Folga de ~{pct(R(38, 4) - pE, 0)} contra o teto do caso-base.",
     ], size=10)
 
     # ------------------------------------------------------------------ conclusão e próximos passos
@@ -841,12 +862,12 @@ def build(template, px, out):
     s = dk.prep(next(it), "Anexo | Metodologia e fontes",
                 "Roteiro de análise Vision aplicado ao caso Americanas", "Fonte | Repositório Análise de Crédito: cases/americanas.")
     dk.bullets(s, [
-        "Precificação da 22ª emissão v3 (padrão Oncoclínicas, template CRI Itaú): timeline mensal em dias úteis, VNU após eventos pagos (SND/B3), PU PAR = VNU + juros desde o último cupom; cenários adimplente e inadimplência, carregando até o vencimento; TIR, MOIC, preço máximo e tabelas de dados.",
+        "Precificação da 22ª emissão v5 (padrão Oncoclínicas, template CRI Itaú): timeline mensal em dias úteis, VNU após eventos pagos (SND/B3), PU PAR = VNU + juros desde o último cupom; cenários adimplente e inadimplência, carregando até o vencimento; TIR, MOIC, preço máximo e tabelas de dados.",
         "Recovery pré-RJ: valor de R$ 1,00 de debênture (cl. 6.2.6.3) pelo fluxo com CDI realizado (BCB, SGS 12) e curva DI, descontado a IPCA (SGS 433) + taxa real; pacote da Opção II por R$ 1,00 de crédito pós-leilão: ações, debêntures e recompra pro rata (cl. 5.1.2, 6.2.6.3 e 6.2.6.4; DFP 2024, nota 1.1), ação a R$ 0,33 após o lock-up (B3, 14/08/2024).",
         "Eventos das debêntures: SND/B3 (PU de eventos, PU histórico, agenda), conciliados com o ITR 3T26 e fatos relevantes. Agente fiduciário: Vórtx.",
         "Dados da companhia: releases de resultados (2021-3T26) e CVM (DFP 2021-2025, ITR 1T26-3T26), sempre pela versão mais recente (reapresentações).",
         "Documentos: Plano de RJ consolidado (16/07/2024) e minuta da escritura; DFP 2023 (créditos do PRJ); DFP 2024 (implementação); ITR 3T26 (encerramento da RJ).",
-        "Secundário: negócios e PU diário da B3 (jan/25 a dez/26); % do PU = preço ÷ PU do dia; ponderação por volume. O PU da B3 bate com a reconstrução pelo CDI (diferença ~0,02%). Premissas a validar: probabilidade de default (50%) e recovery (50%), data do default (jul/27).",
+        "Secundário: negócios e PU diário da B3 (jan/25 a dez/26); % do PU = preço ÷ PU do dia; ponderação por volume. O PU da B3 bate com a reconstrução pelo CDI (diferença ~0,02%). Premissas a validar: probabilidade de default (50%), recovery (30% do crédito, recebido na data do default) e data do default (jul/27).",
     ], 0.53, 1.55, 12.2, 5.2, 11)
     prs.save(out)
     return out
