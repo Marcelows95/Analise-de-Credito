@@ -298,3 +298,24 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
 - AMERF2: último negócio em 03/12/2026, 436 mil debêntures a 40,0% do PU (R$ 24,6 mi), o que confirma a premissa de 40%. Em set-out/26 negociou a 12-20%. Ponderado: 39,7% em 2025 e 25,1% em 2026.
 - AMERE2: 4 registros (dois pares, 14 debêntures) em 2025; sem formação de preço. É precificada por analogia com a AMERF2.
 - Os volumes estão como registrados pela B3: negócios intermediados aparecem em pares.
+
+## Recovery do credor pré-RJ refeito (precificação v4 e deck v4)
+
+- **Erro corrigido:** "só debêntures" (80%/77%) não era o recovery do crédito; era o valor de R$ 1 de debênture na entrega (IPCA + 20%).
+  Nenhum credor trocou 100% do crédito por debêntures. Na Opção II, o saldo pós-leilão de cada credor foi pago em cascata:
+  - ações (cl. 5.1.2);
+  - debêntures, a R$ 1 por R$ 1 (cl. 6.2.6.3);
+  - recompra em dinheiro (cl. 6.2.6.4);
+  - o resto é deságio.
+- **Rateio:** tudo é pro rata do saldo, então a proporção ações:debêntures (86,7%:13,3%) é a mesma para todos os credores.
+  - Bancos recebem a série prioritária (AMERE2) no lugar da simples (cl. 6.2.6.3.2).
+  - Debenturistas e bondholders recebem a AMERF2/AMERG2.
+- **Créditos da Opção II pós-leilão (estimados): R$ 21,9 bi,** pela movimentação da dívida da DFP 2024 (nota 1.1):
+  - haircut de R$ 12.203 mi, menos o leilão reverso (R$ 2.037 mi a 70% de desconto) e as Opções I e Geral, dá deságio de R$ 7.108 mi;
+  - somam-se ações (R$ 12.007 mi), debêntures (R$ 1.841 mi) e recompra (R$ 933 mi).
+- **Por R$ 1,00 de crédito:** 54,9% em ações, 8,4% em debêntures, 4,3% em dinheiro e 32,5% de deságio.
+  - Com a ação após o lock-up (R$ 0,33 em 14/08/2024) e as debêntures a IPCA + 20%: recovery de 29,4% para bancos (AMERE2) e 29,1% para debenturistas (AMERF2).
+  - Trazido à data do pedido: ~20%.
+  - Sem sensibilidade ao preço da ação, por decisão do usuário.
+- **Planilha:** a v4 só altera a aba Recovery RJ da v3. A edição foi feita no XML, com fórmulas e valores em cache, e as data tables das abas Model foram preservadas. As fórmulas foram conferidas por recálculo de uma cópia no LibreOffice.
+- **Deck v4:** os dois slides de recovery viraram um só, com a cascata por R$ 1,00 de crédito (banco × debenturista). Sumário e metodologia foram atualizados.
