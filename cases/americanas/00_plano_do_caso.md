@@ -345,3 +345,10 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
 - **Deck:** os slides 14-17 (resumo, TIR × preço, sensibilidades e preço máximo) foram refeitos a partir dessas tabelas.
   - A 40%: TIR esperada de 84% (AMERE2) e 63% (AMERF2); default dá −7%; teto de 65,7% e 65,0%.
   - Pagamentos projetados agora usam a quantidade adquirida da célula D36.
+
+## Precificação v6 (recovery com defasagem de 24 meses)
+
+- Com o recovery recebido na data do default (defasagem 0), o fluxo esperado devolvia a maior parte do capital em jul/27, antes do vencimento, e inflava a TIR esperada (AMERE2 com PD 80%: 43%).
+- Na v6, D49 = 24 meses nas abas Model AMERE2 e Model AMERF2 (recovery em jul/29), em linha com o prazo da própria RJ da Americanas (pedido em jan/23, entrega dos novos títulos ~18-24 meses depois). As tabelas de dados foram preservadas.
+- A 40% do PU PAR: TIR no default (1,9%); TIR esperada com PD 50% de 60,0% (AMERE2) e 47,6% (AMERF2); AMERE2 com PD 80%: 20,7%. O MOIC não muda com a defasagem.
+- Deck v5 (`deck/VisionBrazil_Americanas_v5.pptx`): é a versão editada pelo usuário, com só as tabelas dos slides 13 a 15 atualizadas. Gráfico, subtítulos e notas de fonte continuam com os números da v5.
