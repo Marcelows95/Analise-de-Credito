@@ -277,7 +277,7 @@ def load(px):
                 y_[i] += a[i]
         last_d = max(t[0] for t in tr)
         ld = [t for t in tr if t[0] == last_d]
-        D["sec"][p_] = {"m": [(mlab(k), a[1], (a[2] / a[3]) if a[3] else None) for k, a in m.items()], "tr": tr,
+        D["sec"][p_] = {"m": [(mlab(k), a[2] / 1000, (a[2] / a[3]) if a[3] else None) for k, a in m.items()], "tr": tr,
                         "y": {k: (v[0], v[1], v[2], v[2] / v[3] if v[3] else None) for k, v in yr.items()},
                         "last": (last_d, sum(t[3] for t in ld) / sum(t[1] * t[3] / t[2] / t[1] for t in ld) if ld else None,
                                  sum(t[1] for t in ld), sum(t[3] for t in ld)),
@@ -596,15 +596,15 @@ def build(template, px, out):
         dk.text(s, [[("Leitura: ", {"bold": True}), (lei, {})]], 0.75, 5.55, 3.9, 1.15, 10, NAVY)
         # mensal: quantidade e % do PU ponderado
         mm = S_["m"]
-        dk.text(s, "Quantidade negociada por mês e % do PU ponderado | #, %", 5.1, 1.45, 7.6, 0.3, 11, NAVY, bold=True)
-        gf = dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [k for k, _, _ in mm], [("Quantidade", [q for _, q, _ in mm])],
+        dk.text(s, "Volume negociado por mês e % do PU ponderado | R$ mil, %", 5.1, 1.45, 7.6, 0.3, 11, NAVY, bold=True)
+        gf = dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [k for k, _, _ in mm], [("Volume (R$ mil)", [q for _, q, _ in mm])],
                       5.1, 1.7, 7.65, 2.55, labels=False, size=7, gap=40)
         ser0 = gf.chart.plots[0].series[0]
         for i, (_, q, pc_) in enumerate(mm):
             if q:
                 dl = ser0.points[i].data_label
                 dl.has_text_frame = True
-                dl.text_frame.text = f"{pct(pc_, 0)}\n{fqty(q)}"
+                dl.text_frame.text = f"{pct(pc_, 0)}\n{br(q, 0 if q >= 10 else 1)}"
                 for para in dl.text_frame.paragraphs:
                     for run in para.runs:
                         run.font.size = Pt(7)
