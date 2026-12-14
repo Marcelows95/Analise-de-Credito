@@ -1,0 +1,898 @@
+"""Vision Brazil - Águas do Rio 1 e Águas do Rio 4: modelo de três demonstrações e FCFF, por SPE.
+
+Abas:
+  Leia-me            estrutura, premissas, fontes e pendências
+  Macro              IPCA e CDI (histórico para deflator e projeção)
+  Rio 1 / Rio 4      mesma estrutura, de cima para baixo:
+                       1. Premissas de projeção (linhas por ano, células amarelas) e parâmetros calibrados (coluna D)
+                       2. Operacional (economias, volume faturado, perdas, volume produzido, tarifa média)
+                       3. DRE (receita por volume × tarifa, deduções, receita/custo de construção, custos por natureza)
+                       4. IR/CS e prejuízo fiscal
+                       5. Capex e intangível
+                       6. Dívida
+                       7. FCFF e fluxo de caixa
+                       8. Balanço patrimonial
+                       9. Indicadores
+  Rio 1+4            consolidação simples e covenant (DFL/EBITDA Rio 1 + Rio 4 <= 4,0x)
+  Testes de custo    correlação e estabilidade dos índices para classificar custos em variáveis ou fixos
+  Fonte Rio 1/Rio 4  cópia, nas mesmas coordenadas, das abas "Rio 1" e "Rio 4" da planilha de fundamentos 3T26 (Aegea)
+  Fonte Amortizações cronograma de amortização (principal) proforma, R$ milhões
+
+Colunas: E..K histórico (2021A nov-dez, 2022A-2025A, 9M25A, 9M26A) · M..X projeção 2026E-2037E. R$ mil, exceto quando indicado.
+O histórico vem das abas Fonte (fórmulas); os números das notas explicativas (ITR 3T26 e DFP 2025, CVM) entram como premissas
+com a fonte na coluna de notas.
+
+Uso: python3 build_aguas_do_rio_modelo.py [--out saida.xlsx]
+"""
+import argparse
+import os
+import re
+import warnings
+
+from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter as CL
+
+warnings.filterwarnings("ignore")
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "..", "dados", "aegea_fundamentos_e_planilhas_3t26.xlsx")
+OUT = os.path.join(HERE, "Vision_Brazil_-_Aguas_do_Rio_1_e_4_modelo_v1.xlsx")
+
+# ----------------------------------------------------------------------------------------------- estilo Vision
+A = "Arial"
+F = Font(name=A, size=10, color="FF000000")
+FB = Font(name=A, size=10, bold=True, color="FF000000")
+FG = Font(name=A, size=10, italic=True, color="FF7F7F7F")
+FBLUE = Font(name=A, size=10, color="FF0000FF")
+FGREEN = Font(name=A, size=10, color="FF008000")
+FTITLE = Font(name=A, size=14, bold=True, color="FF0C2842")
+FSEC = Font(name=A, size=10, bold=True, color="FFFFFFFF")
+FNOTE = Font(name=A, size=9, italic=True, color="FF404040")
+FRED = Font(name=A, size=10, bold=True, color="FFC00000")
+FILL_SEC = PatternFill("solid", fgColor="FF0C2842")
+FILL_SUB = PatternFill("solid", fgColor="FFDCEBF7")
+FILL_IN = PatternFill("solid", fgColor="FFFFFCCB")
+FILL_KEY = PatternFill("solid", fgColor="FFF2F2F2")
+NUM = '#,##0;\\(#,##0\\);\\-'
+NUM1 = '#,##0.0;\\(#,##0.0\\);\\-'
+NUM2 = '#,##0.00;\\(#,##0.00\\);\\-'
+NUM4 = '0.0000'
+PCT = '0.0%;\\(0.0%\\);\\-'
+PCT2 = '0.00%;\\(0.00%\\);\\-'
+MULT = '0.00"x";\\(0.00"x"\\);\\-'
+YR = '0'
+thin = Side(style="thin", color="FF000000")
+TOP = Border(top=thin)
+
+# ----------------------------------------------------------------------------------------------- colunas
+HP = [2021, 2022, 2023, 2024, 2025, "9M25", "9M26"]
+HC = dict(zip(HP, "EFGHIJK"))
+PY = list(range(2026, 2038))
+PC = {y: CL(13 + i) for i, y in enumerate(PY)}  # M..X
+NOTE_COL = "Z"
+FIRST, LAST = PC[PY[0]], PC[PY[-1]]
+HLAB = {2021: "2021A¹", 2022: "2022A", 2023: "2023A", 2024: "2024A", 2025: "2025A", "9M25": "9M25A", "9M26": "9M26A"}
+# colunas da fonte (planilha de fundamentos): fluxos (anos e 9M) e saldos (anos e trimestre)
+FLOW = {2021: "N", 2022: "O", 2023: "P", 2024: "Q", 2025: "R", "9M25": "T", "9M26": "U"}
+STOCK = {2021: "N", 2022: "O", 2023: "P", 2024: "Q", 2025: "R", "9M25": "H", "9M26": "L"}
+
+
+def prevc(y):
+    return HC[2025] if y == PY[0] else PC[y - 1]
+
+
+# ----------------------------------------------------------------------------------------------- dados por SPE
+# linhas das abas da planilha de fundamentos (iguais até a linha 85; BP e DFC mudam de posição)
+COMMON = dict(eco_a=6, eco_e=7, eco_t=8, vol_a=22, vol_e=23, vol_t=24, perdas=28, rec_bruta=32, rec_dir=33, rec_constr=34,
+              deducoes=35, rol=36, custo_constr=39, outras_op=42, res_op=43, res_fin=44, rec_fin=45, desp_fin=46, ir=47,
+              ll=48, pes=52, ter=53, mat=54, conc=55, ene=56, pecld=57, loc=58, out=59, sub=60, da=61, rol_x=66,
+              serv_a=68, out_a=69, serv_e=71, out_e=72, cancel=74, trib=75, margem=77, ebitda=80)
+SPE = {
+    "Rio 1": dict(
+        src="Rio 1 ", fonte="Fonte Rio 1", amort_row=11, **COMMON,
+        capex=111, divb=102,
+        bp=dict(at=117, caixa=119, aplic_cp=120, ar_cp=121, trib_cp=123, ar_lp=126, aplic_lp=127, dta=128, trib_lp=130,
+                imob=132, contrato=133, intang=134, pt=135, forn_cp=137, div_cp=138, forn_lp=144, div_lp=145, dtl=148,
+                pl=151),
+        dfc=dict(fco=198, encargos=172, amort_custo=173, juros_arr=179, juros_pagos=200, capt=214, amort=216, afac=221),
+        # notas explicativas e release (ITR 3T26 e DFP 2025, CVM)
+        agua_2025=427600, agua_9m25=356600, agua_9m26=317600, agua_share_2024=0.73,
+        amort_out_9m=166664, amort_intang_9m=226589, nol_dta=1048028, caixa_min=120000, reaj_2027=0.1424,
+    ),
+    "Rio 4": dict(
+        src="Rio 4 ", fonte="Fonte Rio 4", amort_row=12, **COMMON,
+        capex=113, divb=104,
+        bp=dict(at=120, caixa=122, aplic_cp=123, ar_cp=124, trib_cp=126, ar_lp=129, aplic_lp=130, dta=132, trib_lp=133,
+                imob=135, contrato=136, intang=137, pt=138, forn_cp=140, div_cp=141, forn_lp=148, div_lp=149, dtl=150,
+                pl=155),
+        dfc=dict(fco=201, encargos=177, amort_custo=183, juros_arr=180, juros_pagos=204, capt=218, amort=220, afac=223),
+        agua_2025=1353700, agua_9m25=1164000, agua_9m26=1072000, agua_share_2024=0.79,
+        amort_out_9m=152310, amort_intang_9m=270474, nol_dta=900629, caixa_min=180000, reaj_2027=0.1297,
+    ),
+}
+
+
+# ----------------------------------------------------------------------------------------------- helpers
+def style(c, font=F, fmt=None, fill=None, bold=False, align=None):
+    c.font = FB if bold and font is F else font
+    if fmt:
+        c.number_format = fmt
+    if fill:
+        c.fill = fill
+    if align:
+        c.alignment = Alignment(horizontal=align)
+
+
+class Sheet:
+    """Layout em duas passagens: rows() registra as linhas (chave -> número), write() grava as fórmulas."""
+
+    def __init__(self, ws):
+        self.ws = ws
+        self.items = []
+        self.R = {}
+
+    def add(self, kind, key=None, **kw):
+        self.items.append((kind, key, kw))
+
+    def layout(self, start):
+        r = start
+        for kind, key, kw in self.items:
+            if kind == "gap":
+                r += 1
+                continue
+            if key:
+                self.R[key] = r
+            kw["_row"] = r
+            r += 1
+        return r
+
+
+def build_spe(wb, name, cfg, macro):
+    ws = wb.create_sheet(name)
+    S = Sheet(ws)
+    fn = cfg["fonte"]
+    bp, dfc = cfg["bp"], cfg["dfc"]
+    R = S.R
+
+    def f(col, row):
+        return f"'{fn}'!{col}{row}"
+
+    def fl(key):  # fluxo histórico da fonte (N() trata células com "-")
+        return lambda p: f"=N({f(FLOW[p], cfg[key])})"
+
+    def st(row):  # saldo histórico da fonte
+        return lambda p: f"={f(STOCK[p], row)}"
+
+    def D(key):  # resolvido na escrita (as linhas só ganham número depois do layout)
+        return f"§{key}§"
+
+    def rs(v):
+        return re.sub(r"§(\w+)§", lambda m: f"$D${R[m.group(1)]}", v) if isinstance(v, str) else v
+
+    def c_(key, col):
+        return f"{col}{R[key]}"
+
+    def mac(key, col):
+        return f"Macro!{col}{macro[key]}"
+
+    sec = lambda t: S.add("sec", title=t)
+    sub = lambda t: S.add("sub", title=t)
+    gap = lambda: S.add("gap")
+
+    def row(key, label, unit="R$ mil", hist=None, proj=None, base=None, fmt=NUM, kind="calc", note=None, bold=False,
+            hist_periods=HP, top=False):
+        S.add("row", key, label=label, unit=unit, hist=hist, proj=proj, base=base, fmt=fmt, rkind=kind, note=note,
+              bold=bold, hist_periods=hist_periods, top=top)
+
+    def par(key, label, unit, base, fmt, note=None, kind="calc"):
+        S.add("row", key, label=label, unit=unit, hist=None, proj=None, base=base, fmt=fmt, rkind=kind, note=note,
+              bold=False, hist_periods=HP, top=False)
+
+    BAL = [2024, 2025, "9M26"]  # períodos com balanço histórico confiável
+    DFCP = [2022, 2023, 2024, 2025, "9M26"]
+
+    # =========================================================================================== 1. premissas
+    sec("1. Premissas de projeção")
+    sub("Macro e tarifa")
+    row("ipca", "IPCA", "% a.a.", proj=lambda y, c, p: f"={mac('ipca', c)}", fmt=PCT, kind="link")
+    row("cdi", "CDI", "% a.a.", proj=lambda y, c, p: f"={mac('cdi', c)}", fmt=PCT, kind="link")
+    row("reaj", "Reajuste tarifário aplicado no ano", "%",
+        proj=lambda y, c, p: ("=0" if y == 2026 else f"={cfg['reaj_2027']}" if y == 2027 else f"={p}{R['ipca']}"),
+        fmt=PCT2, kind="input",
+        note="2026: tarifa média do 9M26 (já com +2,40% de dez/25). 2027: reajuste publicado em 01/11/2026 (ITR 3T26), "
+             "inclui reequilíbrio pelo fim do desconto CEDAE, pendente de deliberação da AGENERSA. 2028+: cesta ≈ IPCA do ano anterior.")
+    sub("Volume")
+    row("g_a", "Crescimento das economias faturadas de água", "% a.a.", base=f"=({f('L', cfg['eco_a'])}/{f('Q', cfg['eco_a'])})^(1/1.75)-1",
+        proj=lambda y, c, p: f"={D('g_a')}", fmt=PCT2, kind="input",
+        note="Base (col. D): CAGR dez/24-set/26 (base de clientes revisada em 2024). Ajustar por ano se quiser outro cenário.")
+    row("g_e", "Crescimento das economias faturadas de esgoto", "% a.a.", base=f"=({f('L', cfg['eco_e'])}/{f('Q', cfg['eco_e'])})^(1/1.75)-1",
+        proj=lambda y, c, p: f"={D('g_e')}", fmt=PCT2, kind="input",
+        note="Base: CAGR dez/24-set/26. A universalização contratual (90% de esgoto em 2033) exigiria crescimento bem maior.")
+    row("perdas_p", "Índice de perdas na distribuição", "%", base=f"={f('L', cfg['perdas'])}",
+        proj=lambda y, c, p: f"={D('perdas_p')}", fmt=PCT, kind="input", note="Mantido no último dado (3T26).")
+    sub("Capex")
+    row("capex_pct", "Capex total (% da ROL ex-construção)", "%",
+        base=f"=({f('Q', cfg['capex'])}+{f('R', cfg['capex'])}+{f('U', cfg['capex'])})/({f('Q', cfg['rol_x'])}+{f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})",
+        proj=lambda y, c, p: f"={D('capex_pct')}" if y <= 2033 else f"={D('maint_pct')}", fmt=PCT, kind="input",
+        note="Base: média 2024-9M26 (capex ÷ ROL). Até 2033 (universalização) mantém o histórico; depois, só manutenção.")
+    row("maint_pct", "Capex de manutenção (% da ROL ex-construção)", "%",
+        base=f"={D('amort_infra')}/({f('U', cfg['rol_x'])}*4/3)", fmt=PCT, kind="input",
+        note="Proxy: amortização anual da infraestrutura (ex-outorga) ÷ ROL. A companhia não divulga a quebra manutenção × expansão.")
+    row("margem_c", "Margem de construção (% da receita de construção)", "%",
+        base=f"={f('U', cfg['margem'])}/{f('U', cfg['rec_constr'])}", fmt=PCT2, kind="input", note="9M26 (ICPC 01).")
+
+    sub("Parâmetros calibrados no histórico (coluna D)")
+    par("vpe_a", "Volume faturado por economia de água (LTM 3T26)", "m³/econ./ano",
+        f"=SUM({f('I', cfg['vol_a'])}:{f('L', cfg['vol_a'])})*1000/{f('L', cfg['eco_a'])}", NUM1)
+    par("vpe_e", "Volume faturado por economia de esgoto (LTM 3T26)", "m³/econ./ano",
+        f"=SUM({f('I', cfg['vol_e'])}:{f('L', cfg['vol_e'])})*1000/{f('L', cfg['eco_e'])}", NUM1)
+    par("tar_a0", "Tarifa média de água (9M26)", "R$/m³", f"={f('U', cfg['serv_a'])}/{f('U', cfg['vol_a'])}", NUM2)
+    par("tar_e0", "Tarifa média de esgoto (9M26)", "R$/m³", f"={f('U', cfg['serv_e'])}/{f('U', cfg['vol_e'])}", NUM2)
+    par("out_pct", "Outros serviços indiretos (% da receita de serviços, 9M26)", "%",
+        f"=({f('U', cfg['out_a'])}+{f('U', cfg['out_e'])})/({f('U', cfg['serv_a'])}+{f('U', cfg['serv_e'])})", PCT)
+    par("cancel_pct", "Cancelamentos e abatimentos (% da receita direta, 2025+9M26)", "%",
+        f"=-({f('R', cfg['cancel'])}+{f('U', cfg['cancel'])})/({f('R', cfg['rec_dir'])}+{f('U', cfg['rec_dir'])})", PCT)
+    par("trib_pct", "Tributos sobre serviços (% da receita direta, 2025+9M26)", "%",
+        f"=-({f('R', cfg['trib'])}+{f('U', cfg['trib'])})/({f('R', cfg['rec_dir'])}+{f('U', cfg['rec_dir'])})", PCT)
+    par("agua25", "Compra de água CEDAE em 2025 (release DFP 2025)", "R$ mil", f"={cfg['agua_2025']}", NUM, kind="input",
+        note="Release 4T25/DFP 2025.")
+    par("agua9m25", "Compra de água CEDAE no 9M25 (release ITR 3T26)", "R$ mil", f"={cfg['agua_9m25']}", NUM, kind="input")
+    par("agua9m26", "Compra de água CEDAE no 9M26 (release ITR 3T26)", "R$ mil", f"={cfg['agua_9m26']}", NUM, kind="input",
+        note="Inclui o desconto até abr/26 e o acerto de mai-jun/26 reconhecido no 3T26.")
+    par("agua_sh24", "Compra de água em 2024 (% dos serviços de terceiros, release)", "%", f"={cfg['agua_share_2024']}", PCT, kind="input")
+    par("desc", "Desconto na compra de água CEDAE (set/25-abr/26)", "%", "=0.2413", PCT2, kind="input",
+        note="Termo de Conciliação de 03/10/2025.")
+    par("agua25b", "Compra de água 2025 sem desconto (anualizada)", "R$ mil", f"={D('agua25')}/(8+4*(1-{D('desc')}))*12", NUM,
+        note="2025 teve 4 meses com desconto (set-dez).")
+    par("vprod25", "Volume produzido de água em 2025", "mil m³", f"={f('R', cfg['vol_a'])}/(1-{f('R', cfg['perdas'])})", NUM)
+    par("p_agua25", "Custo da água CEDAE por m³ produzido (2025, sem desconto)", "R$/m³", f"={D('agua25b')}/{D('vprod25')}", NUM4,
+        note="Contrato: R$ 2,26/m³ × IPCA, take or pay até 2027. Aqui é um coeficiente calibrado sobre o volume produzido.")
+    par("terx_pct", "Serviços de terceiros ex-água (% da ROL, 2025+9M26)", "%",
+        f"=(({f('R', cfg['ter'])}-{D('agua25')})+({f('U', cfg['ter'])}-{D('agua9m26')}))/({f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})", PCT)
+    par("mat_pct", "Materiais (% da ROL, 2025+9M26)", "%",
+        f"=({f('R', cfg['mat'])}+{f('U', cfg['mat'])})/({f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})", PCT2)
+    par("conc_pct", "Custo de concessão (% da ROL, 2025+9M26)", "%",
+        f"=({f('R', cfg['conc'])}+{f('U', cfg['conc'])})/({f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})", PCT2)
+    par("ene_m3", "Energia por m³ produzido (9M26)", "R$/m³",
+        f"={f('U', cfg['ene'])}/({f('U', cfg['vol_a'])}/(1-AVERAGE({f('J', cfg['perdas'])}:{f('L', cfg['perdas'])})))", NUM4)
+    par("pecld_pct", "PECLD (% da receita direta, 9M26)", "%", f"={f('U', cfg['pecld'])}/{f('U', cfg['rec_dir'])}", PCT,
+        note="9M26: já depois da revisão da política de baixas de 2025.")
+    par("pes0", "Pessoal (9M26 anualizado)", "R$ mil", f"={f('U', cfg['pes'])}*4/3", NUM)
+    par("loc0", "Locação (9M26 anualizado)", "R$ mil", f"={f('U', cfg['loc'])}*4/3", NUM)
+    par("out0", "Outros custos e despesas (9M26 anualizado)", "R$ mil", f"={f('U', cfg['out'])}*4/3", NUM)
+    par("amort_out", "Amortização da outorga (anual)", "R$ mil", f"={cfg['amort_out_9m']}*4/3", NUM, kind="input",
+        note="Nota 10 do ITR 3T26: 9M26 anualizado; linear em 35 anos até 2056.")
+    par("amort_infra", "Amortização da infraestrutura existente (anual)", "R$ mil",
+        f"=({cfg['amort_intang_9m']}-{cfg['amort_out_9m']})*4/3", NUM, kind="input", note="Nota 10 do ITR 3T26: 9M26 anualizado.")
+    par("dep_imob", "Depreciação do imobilizado e direito de uso (anual)", "R$ mil",
+        f"=({f('U', cfg['da'])}-{cfg['amort_intang_9m']})*4/3", NUM, note="D&A total do 9M26 menos amortização do intangível.")
+    par("fim", "Fim da concessão", "ano", "=2056", YR, kind="input")
+    par("j_arr", "Juros de arrendamento (anual)", "R$ mil", f"={f('L', dfc['juros_arr'])}*4/3", NUM)
+    par("ar_d", "Contas a receber (dias de receita direta, dez/25)", "dias",
+        f"=({f('R', bp['ar_cp'])}+{f('R', bp['ar_lp'])})/{f('R', cfg['rec_dir'])}*365", NUM1)
+    par("forn_d", "Fornecedores (dias de custos caixa ex-PECLD + capex, dez/25)", "dias",
+        f"=({f('R', bp['forn_cp'])}+{f('R', bp['forn_lp'])})/({f('R', cfg['sub'])}-{f('R', cfg['pecld'])}+{f('R', cfg['capex'])})*365", NUM1)
+    par("taxa_div", "Custo nominal da dívida (encargos 9M26 anualizados ÷ saldo médio)", "% a.a.",
+        f"={f('L', dfc['encargos'])}*4/3/AVERAGE({f('R', cfg['divb'])},{f('J', cfg['divb'])},{f('K', cfg['divb'])},{f('L', cfg['divb'])})", PCT2)
+    par("spread", "Juro real implícito da dívida (sobre o IPCA)", "% a.a.", f"=(1+{D('taxa_div')})/(1+Macro!$M${macro['ipca']})-1", PCT2,
+        note="Debêntures IPCA + 6,71% a 7,69%; BNDES IPCA + 7,97%; BID CDI + 3,5%; BTG TR + 8,2%.")
+    par("pct_cx", "Juros pagos em caixa (% dos encargos, 9M26)", "%", f"=-{f('L', dfc['juros_pagos'])}/{f('L', dfc['encargos'])}", PCT,
+        note="O restante (correção monetária do IPCA) é incorporado ao saldo.")
+    par("amort_custo", "Amortização do custo de captação (anual, não caixa)", "R$ mil", f"={f('L', dfc['amort_custo'])}*4/3", NUM)
+    par("out_fin", "Outras despesas financeiras (anual)", "R$ mil",
+        f"=(-{f('U', cfg['desp_fin'])}-{f('L', dfc['encargos'])}-{f('L', dfc['juros_arr'])}-{f('L', dfc['amort_custo'])})*4/3", NUM,
+        note="Despesa financeira do 9M26 menos encargos, juros de arrendamento e custo de captação.")
+    par("cx_med", "Caixa e aplicações médios (dez/25-set/26)", "R$ mil",
+        "=AVERAGE(" + ",".join(f"{f(c, bp['caixa'])}+{f(c, bp['aplic_cp'])}+{f(c, bp['aplic_lp'])}" for c in "RJKL") + ")", NUM)
+    par("out_recfin", "Outras receitas financeiras (anual: acréscimos de clientes etc.)", "R$ mil",
+        f"={f('U', cfg['rec_fin'])}*4/3-{D('cx_med')}*Macro!$M${macro['cdi']}", NUM)
+    par("cx_min", "Caixa mínimo contratual", "R$ mil", f"={cfg['caixa_min']}", NUM, kind="input",
+        note="Visão geral dos ativos (planilha Aegea).")
+    par("nol_dta", "IR/CS diferido sobre prejuízo fiscal (dez/25)", "R$ mil", f"={cfg['nol_dta']}", NUM, kind="input",
+        note="Nota de tributos do ITR 3T26.")
+    par("nol0", "Prejuízo fiscal e base negativa (dez/25)", "R$ mil", f"={D('nol_dta')}/0.34", NUM)
+    par("aliq", "Alíquota de IR/CS", "%", "=0.34", PCT, kind="input")
+    par("lim", "Limite de compensação do prejuízo fiscal", "% do lucro", "=0.3", PCT, kind="input")
+    gap()
+
+    # =========================================================================================== 2. operacional
+    sec("2. Operacional")
+    row("eco_a", "Economias faturadas de água (fim do período)", "#", hist=fl("eco_a"),
+        proj=lambda y, c, p: (f"={f('L', cfg['eco_a'])}*(1+{c}{R['g_a']})^0.25" if y == 2026 else f"={p}{R['eco_a']}*(1+{c}{R['g_a']})"),
+        note="2022-2023 em base anterior à revisão cadastral de 2024 (não comparáveis).")
+    row("eco_e", "Economias faturadas de esgoto (fim do período)", "#", hist=fl("eco_e"),
+        proj=lambda y, c, p: (f"={f('L', cfg['eco_e'])}*(1+{c}{R['g_e']})^0.25" if y == 2026 else f"={p}{R['eco_e']}*(1+{c}{R['g_e']})"))
+    row("eco_t", "Economias faturadas totais", "#", hist=lambda p: f"={HC[p]}{R['eco_a']}+{HC[p]}{R['eco_e']}",
+        proj=lambda y, c, p: f"={c}{R['eco_a']}+{c}{R['eco_e']}", bold=True)
+    row("vol_a", "Volume faturado de água", "mil m³", hist=fl("vol_a"), proj=lambda y, c, p: f"={c}{R['eco_a']}*{D('vpe_a')}/1000")
+    row("vol_e", "Volume faturado de esgoto", "mil m³", hist=fl("vol_e"), proj=lambda y, c, p: f"={c}{R['eco_e']}*{D('vpe_e')}/1000")
+    row("vol_t", "Volume faturado total", "mil m³", hist=lambda p: f"={HC[p]}{R['vol_a']}+{HC[p]}{R['vol_e']}",
+        proj=lambda y, c, p: f"={c}{R['vol_a']}+{c}{R['vol_e']}", bold=True)
+    row("vpe_a_m", "Volume por economia de água", "m³/econ./ano",
+        hist=lambda p: f"={HC[p]}{R['vol_a']}*1000/{HC[p]}{R['eco_a']}" + ("*4/3" if str(p).startswith("9M") else ""),
+        proj=lambda y, c, p: f"={c}{R['vol_a']}*1000/{c}{R['eco_a']}", fmt=NUM1, hist_periods=HP[1:])
+    row("vpe_e_m", "Volume por economia de esgoto", "m³/econ./ano",
+        hist=lambda p: f"={HC[p]}{R['vol_e']}*1000/{HC[p]}{R['eco_e']}" + ("*4/3" if str(p).startswith("9M") else ""),
+        proj=lambda y, c, p: f"={c}{R['vol_e']}*1000/{c}{R['eco_e']}", fmt=NUM1, hist_periods=HP[1:])
+    row("perdas", "Índice de perdas na distribuição", "%", hist=st(cfg["perdas"]),
+        proj=lambda y, c, p: f"={c}{R['perdas_p']}", fmt=PCT, note="Histórico: anual e último trimestre do período (9M = 3T).")
+    row("vprod", "Volume produzido de água (faturado ÷ (1 − perdas))", "mil m³",
+        hist=lambda p: f"={HC[p]}{R['vol_a']}/(1-{HC[p]}{R['perdas']})",
+        proj=lambda y, c, p: f"={c}{R['vol_a']}/(1-{c}{R['perdas']})", hist_periods=HP[1:])
+    row("tar_a", "Tarifa média de água", "R$/m³", hist=lambda p: f"={f(FLOW[p], cfg['serv_a'])}/{f(FLOW[p], cfg['vol_a'])}",
+        proj=lambda y, c, p: (f"={D('tar_a0')}*(1+{c}{R['reaj']})" if y == 2026 else f"={p}{R['tar_a']}*(1+{c}{R['reaj']})"), fmt=NUM2)
+    row("tar_e", "Tarifa média de esgoto", "R$/m³", hist=lambda p: f"={f(FLOW[p], cfg['serv_e'])}/{f(FLOW[p], cfg['vol_e'])}",
+        proj=lambda y, c, p: (f"={D('tar_e0')}*(1+{c}{R['reaj']})" if y == 2026 else f"={p}{R['tar_e']}*(1+{c}{R['reaj']})"), fmt=NUM2)
+    row("p_agua", "Custo da água CEDAE por m³ produzido", "R$/m³",
+        proj=lambda y, c, p: (f"={D('p_agua25')}*(1+{c}{R['ipca']})" if y == 2026 else f"={p}{R['p_agua']}*(1+{c}{R['ipca']})"), fmt=NUM4)
+    row("idx", "Índice de inflação (2026 = 1,00)", "x",
+        proj=lambda y, c, p: ("=1" if y == 2026 else f"={p}{R['idx']}*(1+{c}{R['ipca']})"), fmt=NUM4)
+    gap()
+
+    # =========================================================================================== 3. DRE
+    sec("3. DRE")
+    row("rec_a", "Receita de serviços de água", hist=fl("serv_a"), proj=lambda y, c, p: f"={c}{R['vol_a']}*{c}{R['tar_a']}")
+    row("rec_e", "Receita de serviços de esgoto", hist=fl("serv_e"), proj=lambda y, c, p: f"={c}{R['vol_e']}*{c}{R['tar_e']}")
+    row("rec_o", "Outros serviços indiretos", hist=lambda p: f"=N({f(FLOW[p], cfg['out_a'])})+N({f(FLOW[p], cfg['out_e'])})",
+        proj=lambda y, c, p: f"={D('out_pct')}*({c}{R['rec_a']}+{c}{R['rec_e']})")
+    row("rec_dir", "Receita direta (bruta, ex-construção)", hist=fl("rec_dir"),
+        proj=lambda y, c, p: f"={c}{R['rec_a']}+{c}{R['rec_e']}+{c}{R['rec_o']}", bold=True, top=True)
+    row("cancel", "(−) Cancelamentos e abatimentos", hist=fl("cancel"), proj=lambda y, c, p: f"=-{D('cancel_pct')}*{c}{R['rec_dir']}")
+    row("trib", "(−) Tributos sobre serviços", hist=fl("trib"), proj=lambda y, c, p: f"=-{D('trib_pct')}*{c}{R['rec_dir']}")
+    row("rol_x", "Receita operacional líquida ex-construção", hist=fl("rol_x"),
+        proj=lambda y, c, p: f"={c}{R['rec_dir']}+{c}{R['cancel']}+{c}{R['trib']}", bold=True, top=True)
+    row("g_rol", "  Crescimento", "%", hist=lambda p: f"={HC[p]}{R['rol_x']}/{HC[p - 1]}{R['rol_x']}-1",
+        proj=lambda y, c, p: f"={c}{R['rol_x']}/{p}{R['rol_x']}-1", fmt=PCT, hist_periods=[2023, 2024, 2025])
+    row("rec_c", "Receita de construção (ICPC 01)", hist=fl("rec_constr"),
+        proj=lambda y, c, p: f"={c}{R['capex']}/(1-{D('margem_c')})",
+        note="Proposta: receita de construção = capex ÷ (1 − margem). Sem efeito caixa; a margem (~2%) aumenta o intangível.")
+    row("rol", "Receita operacional líquida total", hist=fl("rol"), proj=lambda y, c, p: f"={c}{R['rol_x']}+{c}{R['rec_c']}", bold=True)
+    row("cus_c", "(−) Custo de construção", hist=fl("custo_constr"), proj=lambda y, c, p: f"=-{c}{R['capex']}")
+    sub("Custos e despesas operacionais (caixa, ex-D&A)")
+    row("c_agua", "Compra de água CEDAE", hist=lambda p: {2024: f"=-{D('agua_sh24')}*{f('Q', cfg['ter'])}", 2025: f"=-{D('agua25')}",
+                                                         "9M25": f"=-{D('agua9m25')}", "9M26": f"=-{D('agua9m26')}"}[p],
+        proj=lambda y, c, p: f"=-{c}{R['vprod']}*{c}{R['p_agua']}", hist_periods=[2024, 2025, "9M25", "9M26"],
+        note="Variável: volume produzido × custo por m³ (IPCA). 2024 estimado pela participação divulgada.")
+    row("c_desc", "Desconto CEDAE (jan-abr/26)", proj=lambda y, c, p: (f"=-{c}{R['c_agua']}*{D('desc')}*4/12" if y == 2026 else "=0"))
+    row("c_terx", "Serviços de terceiros ex-água", hist=lambda p: f"=-{f(FLOW[p], cfg['ter'])}-{HC[p]}{R['c_agua']}",
+        proj=lambda y, c, p: f"=-{D('terx_pct')}*{c}{R['rol_x']}", hist_periods=[2024, 2025, "9M25", "9M26"], note="Variável: % da ROL.")
+    row("c_pes", "Pessoal", hist=lambda p: f"=-{f(FLOW[p], cfg['pes'])}", proj=lambda y, c, p: f"=-{D('pes0')}*{c}{R['idx']}",
+        note="Fixo: 9M26 anualizado × IPCA.")
+    row("c_mat", "Materiais, equipamentos e veículos", hist=lambda p: f"=-{f(FLOW[p], cfg['mat'])}",
+        proj=lambda y, c, p: f"=-{D('mat_pct')}*{c}{R['rol_x']}", note="Variável: % da ROL.")
+    row("c_conc", "Custo de concessão", hist=lambda p: f"=-{f(FLOW[p], cfg['conc'])}",
+        proj=lambda y, c, p: f"=-{D('conc_pct')}*{c}{R['rol_x']}", note="Variável: % da ROL (taxa regulatória).")
+    row("c_ene", "Energia elétrica", hist=lambda p: f"=-{f(FLOW[p], cfg['ene'])}",
+        proj=lambda y, c, p: f"=-{c}{R['vprod']}*{D('ene_m3')}*{c}{R['idx']}", note="Variável: R$/m³ produzido do 9M26 × IPCA.")
+    row("c_pecld", "PECLD (perdas + baixas)", hist=lambda p: f"=-{f(FLOW[p], cfg['pecld'])}",
+        proj=lambda y, c, p: f"=-{D('pecld_pct')}*{c}{R['rec_dir']}", note="Inadimplência histórica: % da receita direta (9M26).")
+    row("c_loc", "Locação", hist=lambda p: f"=-{f(FLOW[p], cfg['loc'])}", proj=lambda y, c, p: f"=-{D('loc0')}*{c}{R['idx']}",
+        note="Fixo × IPCA.")
+    row("c_out", "Outros", hist=lambda p: f"=-{f(FLOW[p], cfg['out'])}", proj=lambda y, c, p: f"=-{D('out0')}*{c}{R['idx']}",
+        note="Fixo × IPCA.")
+    row("custos", "Custos e despesas operacionais", hist=lambda p: f"=-{f(FLOW[p], cfg['sub'])}",
+        proj=lambda y, c, p: f"=SUM({c}{R['c_agua']}:{c}{R['c_out']})", bold=True, top=True)
+    row("c_ter_tot", "  Memo: serviços de terceiros (total, como reportado)", hist=lambda p: f"=-{f(FLOW[p], cfg['ter'])}",
+        proj=lambda y, c, p: f"={c}{R['c_agua']}+{c}{R['c_desc']}+{c}{R['c_terx']}")
+    row("outras_op", "Outras receitas e despesas operacionais", hist=lambda p: f"=N({f(FLOW[p], cfg['outras_op'])})",
+        proj=lambda y, c, p: "=0")
+    row("margem_cx", "Margem de construção", hist=lambda p: f"={HC[p]}{R['rec_c']}+{HC[p]}{R['cus_c']}",
+        proj=lambda y, c, p: f"={c}{R['rec_c']}+{c}{R['cus_c']}")
+    row("ebitda", "EBITDA (CVM 156)", hist=fl("ebitda"),
+        proj=lambda y, c, p: f"={c}{R['rol_x']}+{c}{R['margem_cx']}+{c}{R['custos']}+{c}{R['outras_op']}", bold=True, top=True)
+    row("ebitda_x", "EBITDA ex-margem de construção", hist=lambda p: f"={HC[p]}{R['ebitda']}-{HC[p]}{R['margem_cx']}",
+        proj=lambda y, c, p: f"={c}{R['ebitda']}-{c}{R['margem_cx']}", bold=True)
+    row("mg_ebitda", "  Margem EBITDA (% da ROL ex-construção)", "%", hist=lambda p: f"={HC[p]}{R['ebitda_x']}/{HC[p]}{R['rol_x']}",
+        proj=lambda y, c, p: f"={c}{R['ebitda_x']}/{c}{R['rol_x']}", fmt=PCT)
+    row("da", "(−) Depreciação e amortização", hist=lambda p: f"=-{f(FLOW[p], cfg['da'])}",
+        proj=lambda y, c, p: f"=-({D('amort_out')}+{D('amort_infra')}+{c}{R['am_nov']}+{D('dep_imob')})")
+    row("ebit", "EBIT", hist=lambda p: f"={HC[p]}{R['ebitda']}+{HC[p]}{R['da']}",
+        proj=lambda y, c, p: f"={c}{R['ebitda']}+{c}{R['da']}", bold=True, top=True)
+    row("rec_fin", "Receitas financeiras", hist=fl("rec_fin"),
+        proj=lambda y, c, p: f"={p}{R['cx']}*{c}{R['cdi']}+{D('out_recfin')}", note="Caixa inicial × CDI + outras (constante).")
+    row("j_div", "  Juros e correção da dívida", proj=lambda y, c, p: f"=-{c}{R['d_jur']}")
+    row("j_arr_r", "  Juros de arrendamento", proj=lambda y, c, p: f"=-{D('j_arr')}")
+    row("am_custo", "  Amortização do custo de captação", proj=lambda y, c, p: f"=-{D('amort_custo')}")
+    row("out_fin_r", "  Outras despesas financeiras", proj=lambda y, c, p: f"=-{D('out_fin')}")
+    row("desp_fin", "Despesas financeiras", hist=fl("desp_fin"), proj=lambda y, c, p: f"=SUM({c}{R['j_div']}:{c}{R['out_fin_r']})")
+    row("res_fin", "Resultado financeiro", hist=fl("res_fin"), proj=lambda y, c, p: f"={c}{R['rec_fin']}+{c}{R['desp_fin']}",
+        bold=True, top=True)
+    row("lair", "Resultado antes de IR/CS", hist=lambda p: f"={HC[p]}{R['ebit']}+{HC[p]}{R['res_fin']}",
+        proj=lambda y, c, p: f"={c}{R['ebit']}+{c}{R['res_fin']}", bold=True)
+    row("ir", "IR/CS (corrente + diferido)", hist=fl("ir"), proj=lambda y, c, p: f"=-{D('aliq')}*{c}{R['lair']}")
+    row("ll", "Lucro líquido", hist=fl("ll"), proj=lambda y, c, p: f"={c}{R['lair']}+{c}{R['ir']}", bold=True, top=True)
+    gap()
+
+    # =========================================================================================== 4. IR/CS
+    sec("4. IR/CS e prejuízo fiscal")
+    row("comp", "Compensação de prejuízo fiscal",
+        proj=lambda y, c, p: f"=MIN({D('nol0') if y == 2026 else p + str(R['nol'])},{D('lim')}*MAX(0,{c}{R['lair']}))")
+    row("nol", "Saldo de prejuízo fiscal (fim do ano)",
+        proj=lambda y, c, p: f"={(D('nol0') if y == 2026 else p + str(R['nol']))}-{c}{R['comp']}+MAX(0,-{c}{R['lair']})")
+    row("ir_c", "IR/CS corrente (caixa)", proj=lambda y, c, p: f"=-{D('aliq')}*MAX(0,{c}{R['lair']}-{c}{R['comp']})")
+    row("ir_d", "IR/CS diferido", proj=lambda y, c, p: f"={c}{R['ir']}-{c}{R['ir_c']}")
+    gap()
+
+    # =========================================================================================== 5. capex
+    sec("5. Capex e intangível")
+    row("capex", "Capex total", hist=lambda p: f"={f(FLOW[p], cfg['capex'])}", proj=lambda y, c, p: f"={c}{R['capex_pct']}*{c}{R['rol_x']}",
+        bold=True, note="Histórico: capex gerencial (planilha Aegea), sem outorga.")
+    row("capex_m", "  Manutenção", proj=lambda y, c, p: f"=MIN({c}{R['capex']},{D('maint_pct')}*{c}{R['rol_x']})")
+    row("capex_e", "  Expansão", proj=lambda y, c, p: f"={c}{R['capex']}-{c}{R['capex_m']}")
+    row("capex_r", "  Capex (% da ROL ex-construção)", "%",
+        hist=lambda p: f"={HC[p]}{R['capex']}/{HC[p]}{R['rol_x']}", proj=lambda y, c, p: f"={c}{R['capex']}/{c}{R['rol_x']}", fmt=PCT,
+        hist_periods=HP[1:])
+    row("am_nov", "Amortização das adições projetadas",
+        proj=lambda y, c, p: ("=0" if y == 2026 else f"={p}{R['am_nov']}+{p}{R['rec_c']}/({D('fim')}-{y - 1})"),
+        note="Cada adição é amortizada linearmente até o fim da concessão, a partir do ano seguinte.")
+    row("am_int", "Amortização do intangível", proj=lambda y, c, p: f"={D('amort_out')}+{D('amort_infra')}+{c}{R['am_nov']}")
+    row("intang", "Intangível + ativo de contrato (líquido)",
+        hist=lambda p: f"={f(STOCK[p], bp['contrato'])}+{f(STOCK[p], bp['intang'])}",
+        proj=lambda y, c, p: f"={p}{R['intang']}+{c}{R['rec_c']}-{c}{R['am_int']}", hist_periods=BAL, bold=True)
+    row("imob", "Imobilizado (inclui direito de uso)", hist=st(bp["imob"]), proj=lambda y, c, p: f"={p}{R['imob']}", hist_periods=BAL,
+        note="Constante: renovações de arrendamento = depreciação.")
+    gap()
+
+    # =========================================================================================== 6. dívida
+    sec("6. Dívida")
+    row("d_ini", "Saldo inicial", proj=lambda y, c, p: f"={p}{R['d_fim']}")
+    row("d_capt", "(+) Captações", proj=lambda y, c, p: (f"={f('L', dfc['capt'])}" if y == 2026 else "=0"), kind="input",
+        note="2026: captado no 9M26. Linhas BNDES ainda não sacadas não entram.")
+    am = lambda col: f"'Fonte Amortizações'!{col}{cfg['amort_row']}*1000"
+    row("d_amort", "(−) Amortização de principal",
+        proj=lambda y, c, p: (f"={am('C')}*3/12" if y == 2026 else f"={am('C')}*9/12+{am('D')}" if y == 2027 else f"={am(CL(5 + y - 2028))}"),
+        kind="input", note="Cronograma proforma (planilha Aegea). 2026: out-dez do CP; 2027: jan-set do CP + out-dez/27.")
+    row("d_acr", "(+) Juros e correção incorporados ao saldo",
+        proj=lambda y, c, p: f"={c}{R['d_jur']}*(1-{D('pct_cx')})+{D('amort_custo')}")
+    row("d_fim", "Saldo final (dívida bruta)", hist=lambda p: f"={f(STOCK[p], bp['div_cp'])}+{f(STOCK[p], bp['div_lp'])}",
+        proj=lambda y, c, p: f"={c}{R['d_ini']}+{c}{R['d_capt']}-{c}{R['d_amort']}+{c}{R['d_acr']}", hist_periods=BAL, bold=True, top=True)
+    row("d_tx", "Custo nominal da dívida", "% a.a.", proj=lambda y, c, p: f"=(1+{c}{R['ipca']})*(1+{D('spread')})-1", fmt=PCT2)
+    row("d_jur", "Despesa de juros e correção", proj=lambda y, c, p: f"={c}{R['d_tx']}*({c}{R['d_ini']}+0.5*({c}{R['d_capt']}-{c}{R['d_amort']}))")
+    row("d_pag", "Juros pagos (caixa)", proj=lambda y, c, p: f"={c}{R['d_jur']}*{D('pct_cx')}")
+    gap()
+
+    # =========================================================================================== 7. FCFF
+    sec("7. FCFF e fluxo de caixa")
+    row("f_ebitda", "EBITDA ex-margem de construção", hist=lambda p: f"={HC[p]}{R['ebitda_x']}",
+        proj=lambda y, c, p: f"={c}{R['ebitda_x']}", hist_periods=DFCP)
+    row("f_ir", "(−) IR/CS corrente", proj=lambda y, c, p: f"={c}{R['ir_c']}")
+    row("ar", "Contas a receber (CP + LP)", hist=lambda p: f"={f(STOCK[p], bp['ar_cp'])}+{f(STOCK[p], bp['ar_lp'])}",
+        proj=lambda y, c, p: f"={D('ar_d')}*{c}{R['rec_dir']}/365", hist_periods=BAL, fmt=NUM)
+    row("forn", "Fornecedores (CP + LP)", hist=lambda p: f"={f(STOCK[p], bp['forn_cp'])}+{f(STOCK[p], bp['forn_lp'])}",
+        proj=lambda y, c, p: f"={D('forn_d')}*(-({c}{R['custos']}-{c}{R['c_pecld']})+{c}{R['capex']})/365", hist_periods=BAL)
+    row("f_nwc", "(−) Variação do capital de giro",
+        proj=lambda y, c, p: f"=-({c}{R['ar']}-{p}{R['ar']})+({c}{R['forn']}-{p}{R['forn']})")
+    row("f_capex", "(−) Capex", hist=lambda p: f"=-{HC[p]}{R['capex']}", proj=lambda y, c, p: f"=-{c}{R['capex']}", hist_periods=DFCP)
+    row("f_arr", "(−) Arrendamentos (principal + juros)",
+        proj=lambda y, c, p: f"=-({D('dep_imob')}+{D('j_arr')})", note="Projeção: depreciação do direito de uso + juros.")
+    row("fcff", "FCFF (pós-arrendamentos)", proj=lambda y, c, p: f"={c}{R['f_ebitda']}+{c}{R['f_ir']}+{c}{R['f_nwc']}+{c}{R['f_capex']}+{c}{R['f_arr']}",
+        bold=True, top=True)
+    row("f_recfin", "(+) Receitas financeiras", proj=lambda y, c, p: f"={c}{R['rec_fin']}")
+    row("f_jur", "(−) Juros pagos", proj=lambda y, c, p: f"=-{c}{R['d_pag']}")
+    row("f_outfin", "(−) Outras despesas financeiras", proj=lambda y, c, p: f"={c}{R['out_fin_r']}")
+    row("f_capt", "(+) Captações", proj=lambda y, c, p: f"={c}{R['d_capt']}")
+    row("f_amort", "(−) Amortizações", proj=lambda y, c, p: f"=-{c}{R['d_amort']}")
+    row("f_antes", "Fluxo de caixa antes de aportes",
+        proj=lambda y, c, p: f"={c}{R['fcff']}+SUM({c}{R['f_recfin']}:{c}{R['f_amort']})", bold=True, top=True)
+    row("f_aporte", "(+) Aportes de capital / AFAC", proj=lambda y, c, p: (f"={f('L', dfc['afac'])}" if y == 2026 else "=0"), kind="input",
+        note="2026: AFAC do 9M26.")
+    row("f_fund", "(+) Necessidade de funding para o caixa mínimo",
+        proj=lambda y, c, p: f"=MAX(0,{D('cx_min')}-({p}{R['cx']}+{c}{R['f_antes']}+{c}{R['f_aporte']}))",
+        note="Aporte (ou dívida nova) necessário para manter o caixa mínimo contratual.")
+    row("cx", "Caixa e aplicações (fim do ano)",
+        hist=lambda p: f"={f(STOCK[p], bp['caixa'])}+{f(STOCK[p], bp['aplic_cp'])}+{f(STOCK[p], bp['aplic_lp'])}",
+        proj=lambda y, c, p: f"={p}{R['cx']}+{c}{R['f_antes']}+{c}{R['f_aporte']}+{c}{R['f_fund']}", hist_periods=BAL, bold=True)
+    sub("Memo: DFC histórico (como reportado)")
+    row("h_fco", "Caixa operacional (antes de juros)", hist=lambda p: f"={f(STOCK[p], dfc['fco'])}", hist_periods=DFCP)
+    row("h_jur", "Juros pagos (dívida + arrendamentos)",
+        hist=lambda p: f"={f(STOCK[p], dfc['juros_pagos'])}+{f(STOCK[p], dfc['juros_pagos'] - 1)}", hist_periods=DFCP)
+    gap()
+
+    # =========================================================================================== 8. BP
+    sec("8. Balanço patrimonial")
+    row("b_cx", "Caixa e aplicações (CP + LP)", hist=lambda p: f"={HC[p]}{R['cx']}", proj=lambda y, c, p: f"={c}{R['cx']}", hist_periods=BAL)
+    row("b_ar", "Contas a receber (CP + LP)", hist=lambda p: f"={HC[p]}{R['ar']}", proj=lambda y, c, p: f"={c}{R['ar']}", hist_periods=BAL)
+    row("b_trib", "Tributos a recuperar (CP + LP)", hist=lambda p: f"={f(STOCK[p], bp['trib_cp'])}+N({f(STOCK[p], bp['trib_lp'])})",
+        proj=lambda y, c, p: f"={p}{R['b_trib']}", hist_periods=BAL)
+    row("b_dta", "IR/CS diferido líquido", hist=lambda p: f"=N({f(STOCK[p], bp['dta'])})-N({f(STOCK[p], bp['dtl'])})",
+        proj=lambda y, c, p: f"={p}{R['b_dta']}+{c}{R['ir_d']}", hist_periods=BAL)
+    row("b_int", "Intangível + ativo de contrato", hist=lambda p: f"={HC[p]}{R['intang']}", proj=lambda y, c, p: f"={c}{R['intang']}", hist_periods=BAL)
+    row("b_imob", "Imobilizado", hist=lambda p: f"={HC[p]}{R['imob']}", proj=lambda y, c, p: f"={c}{R['imob']}", hist_periods=BAL)
+    row("b_oat", "Outros ativos", hist=lambda p: (f"={f(STOCK[p], bp['at'])}-N({f(STOCK[p], bp['dtl'])})-SUM({HC[p]}{R['b_cx']}:{HC[p]}{R['b_imob']})"),
+        proj=lambda y, c, p: f"={p}{R['b_oat']}", hist_periods=BAL)
+    row("b_at", "Ativo total", hist=lambda p: f"=SUM({HC[p]}{R['b_cx']}:{HC[p]}{R['b_oat']})",
+        proj=lambda y, c, p: f"=SUM({c}{R['b_cx']}:{c}{R['b_oat']})", hist_periods=BAL, bold=True, top=True)
+    row("b_forn", "Fornecedores (CP + LP)", hist=lambda p: f"={HC[p]}{R['forn']}", proj=lambda y, c, p: f"={c}{R['forn']}", hist_periods=BAL)
+    row("b_div", "Empréstimos, financiamentos e debêntures", hist=lambda p: f"={HC[p]}{R['d_fim']}", proj=lambda y, c, p: f"={c}{R['d_fim']}",
+        hist_periods=BAL)
+    row("b_opa", "Outros passivos", hist=lambda p: (f"={f(STOCK[p], bp['pt'])}-{f(STOCK[p], bp['pl'])}-N({f(STOCK[p], bp['dtl'])})"
+                                                   f"-{HC[p]}{R['b_forn']}-{HC[p]}{R['b_div']}"),
+        proj=lambda y, c, p: f"={p}{R['b_opa']}", hist_periods=BAL)
+    row("b_pl", "Patrimônio líquido", hist=st(bp["pl"]),
+        proj=lambda y, c, p: f"={p}{R['b_pl']}+{c}{R['ll']}+{c}{R['f_aporte']}+{c}{R['f_fund']}", hist_periods=BAL)
+    row("b_pt", "Passivo total + PL", hist=lambda p: f"=SUM({HC[p]}{R['b_forn']}:{HC[p]}{R['b_pl']})",
+        proj=lambda y, c, p: f"=SUM({c}{R['b_forn']}:{c}{R['b_pl']})", hist_periods=BAL, bold=True, top=True)
+    row("b_chk", "Checagem (ativo − passivo)", hist=lambda p: f"=ROUND({HC[p]}{R['b_at']}-{HC[p]}{R['b_pt']},0)",
+        proj=lambda y, c, p: f"=ROUND({c}{R['b_at']}-{c}{R['b_pt']},0)", hist_periods=BAL)
+    gap()
+
+    # =========================================================================================== 9. indicadores
+    sec("9. Indicadores de crédito")
+    row("dl", "Dívida líquida", hist=lambda p: f"={HC[p]}{R['d_fim']}-{HC[p]}{R['cx']}", proj=lambda y, c, p: f"={c}{R['d_fim']}-{c}{R['cx']}",
+        hist_periods=BAL, bold=True)
+    row("dl_e", "Dívida líquida / EBITDA ex-margem", "x",
+        hist=lambda p: f"={HC[p]}{R['dl']}/{HC[p]}{R['ebitda_x']}" if p != "9M26" else f"={HC[p]}{R['dl']}/({HC[p]}{R['ebitda_x']}*4/3)",
+        proj=lambda y, c, p: f"={c}{R['dl']}/{c}{R['ebitda_x']}", fmt=MULT, hist_periods=BAL, note="9M26: EBITDA anualizado.")
+    row("icsd", "ICSD: (FCFF + receitas financeiras) / (juros pagos + amortizações)", "x",
+        proj=lambda y, c, p: f"=({c}{R['fcff']}+{c}{R['f_recfin']})/({c}{R['d_pag']}+{c}{R['d_amort']})", fmt=MULT)
+    row("jur_cov", "EBITDA ex-margem / juros pagos", "x", proj=lambda y, c, p: f"={c}{R['ebitda_x']}/{c}{R['d_pag']}", fmt=MULT)
+    row("fcff_div", "FCFF / dívida bruta", "%", proj=lambda y, c, p: f"={c}{R['fcff']}/{c}{R['d_fim']}", fmt=PCT)
+    row("fund_acc", "Necessidade de funding acumulada", proj=lambda y, c, p: (f"={c}{R['f_fund']}" if y == 2026 else f"={p}{R['fund_acc']}+{c}{R['f_fund']}"))
+
+    # ------------------------------------------------------------------------------------------- escrita
+    ws["B1"] = f"Águas do Rio {name[-1]} SPE S.A. | Modelo de três demonstrações e FCFF"
+    ws["B1"].font = FTITLE
+    ws["B2"] = "R$ mil, exceto quando indicado. Amarelo = premissa; azul = número das notas explicativas/release; verde = vínculo com outra aba."
+    ws["B2"].font = FNOTE
+    hdr = 4
+    ws.cell(hdr, 2, "R$ mil").font = FB
+    ws.cell(hdr, 3, "Unidade").font = FB
+    ws.cell(hdr, 4, "Base").font = FB
+    for p in HP:
+        style(ws[f"{HC[p]}{hdr}"], FB, align="right")
+        ws[f"{HC[p]}{hdr}"] = HLAB[p]
+    for y in PY:
+        ws[f"{PC[y]}{hdr}"] = f"{y}E"
+        style(ws[f"{PC[y]}{hdr}"], FB, align="right")
+    ws[f"{NOTE_COL}{hdr}"] = "Notas"
+    ws[f"{NOTE_COL}{hdr}"].font = FB
+    for col in ["B", "C", "D", NOTE_COL] + list(HC.values()) + list(PC.values()):
+        ws[f"{col}{hdr}"].border = Border(bottom=thin)
+    S.layout(hdr + 2)
+    for kind, key, kw in S.items:
+        if kind == "gap":
+            continue
+        r = kw["_row"]
+        if kind == "sec":
+            for col in range(2, 27):
+                ws.cell(r, col).fill = FILL_SEC
+            ws.cell(r, 2, kw["title"]).font = FSEC
+            continue
+        if kind == "sub":
+            for col in range(2, 27):
+                ws.cell(r, col).fill = FILL_SUB
+            ws.cell(r, 2, kw["title"]).font = FB
+            continue
+        ws.cell(r, 2, kw["label"]).font = FB if kw["bold"] else F
+        ws.cell(r, 3, kw["unit"]).font = FG
+        rk = kw["rkind"]
+        if kw["base"] is not None:
+            c = ws.cell(r, 4, rs(kw["base"]))
+            c.number_format = kw["fmt"]
+            c.font = FBLUE if rk == "input" else F
+            if rk == "input":
+                c.fill = FILL_IN
+        if kw["hist"]:
+            for p in kw["hist_periods"]:
+                v = rs(kw["hist"](p))
+                if v is None:
+                    continue
+                c = ws[f"{HC[p]}{r}"]
+                c.value = v
+                c.number_format = kw["fmt"]
+                c.font = FB if kw["bold"] else F
+                c.fill = FILL_KEY
+        if kw["proj"]:
+            for y in PY:
+                c = ws[f"{PC[y]}{r}"]
+                c.value = rs(kw["proj"](y, PC[y], prevc(y)))
+                c.number_format = kw["fmt"]
+                if rk == "input":
+                    c.font, c.fill = FBLUE, FILL_IN
+                elif rk == "link":
+                    c.font = FGREEN
+                else:
+                    c.font = FB if kw["bold"] else F
+        if kw["top"]:
+            for col in list(HC.values()) + list(PC.values()):
+                ws[f"{col}{r}"].border = TOP
+        if kw["note"]:
+            ws[f"{NOTE_COL}{r}"] = kw["note"]
+            ws[f"{NOTE_COL}{r}"].font = FNOTE
+    ws.column_dimensions["A"].width = 2
+    ws.column_dimensions["B"].width = 62
+    ws.column_dimensions["C"].width = 13
+    ws.column_dimensions["D"].width = 12
+    for col in list(HC.values()) + list(PC.values()):
+        ws.column_dimensions[col].width = 11.5
+    ws.column_dimensions["L"].width = 2
+    ws.column_dimensions["Y"].width = 2
+    ws.column_dimensions[NOTE_COL].width = 90
+    ws.freeze_panes = "E5"
+    ws.sheet_view.showGridLines = False
+    ws.cell(S.layout(hdr + 2) + 1, 2,
+            "¹ 2021: início da operação em nov/21 (2 meses). Balanço histórico mostrado de 2024 em diante (antes disso há inconsistências na fonte).").font = FNOTE
+    return S.R
+
+
+def copy_source(wb, src_ws, name):
+    ws = wb.create_sheet(name)
+    for row in src_ws.iter_rows():
+        for c in row:
+            if c.value is not None:
+                ws.cell(c.row, c.column, c.value)
+    ws.sheet_view.showGridLines = False
+    ws.column_dimensions["D"].width = 50
+    ws.sheet_state = "visible"
+    return ws
+
+
+def build_macro(wb):
+    ws = wb.create_sheet("Macro", 1)
+    ws["B1"] = "Premissas macroeconômicas"
+    ws["B1"].font = FTITLE
+    ws["B2"] = "Premissas de trabalho: atualizar com o Focus/curva DI antes do comitê."
+    ws["B2"].font = FNOTE
+    hdr = 4
+    years = {2024: "H", 2025: "I"}
+    ws.cell(hdr, 2, "% a.a.").font = FB
+    for y, c in years.items():
+        ws[f"{c}{hdr}"] = f"{y}A"
+        style(ws[f"{c}{hdr}"], FB, align="right")
+    for y in PY:
+        ws[f"{PC[y]}{hdr}"] = f"{y}E"
+        style(ws[f"{PC[y]}{hdr}"], FB, align="right")
+    ipca = {2024: 0.0483, 2025: 0.0426, 2026: 0.045, 2027: 0.040}
+    cdi = {2024: 0.1088, 2025: 0.1425, 2026: 0.146, 2027: 0.125, 2028: 0.110}
+    rows = {"ipca": 5, "cdi": 6}
+    ws.cell(5, 2, "IPCA").font = F
+    ws.cell(6, 2, "CDI (média do ano)").font = F
+    for y, c in list(years.items()) + list(PC.items()):
+        v1 = ipca.get(y, 0.035)
+        v2 = cdi.get(y, 0.10)
+        for r, v in ((5, v1), (6, v2)):
+            cell = ws[f"{c}{r}"]
+            cell.value = v
+            cell.number_format = PCT2
+            cell.font, cell.fill = FBLUE, FILL_IN
+    ws["Z5"] = "2024: 4,83% (IBGE). 2025 em diante: premissa (verificar o realizado de 2025)."
+    ws["Z6"] = "Premissa."
+    for c in ("Z5", "Z6"):
+        ws[c].font = FNOTE
+    ws.column_dimensions["B"].width = 30
+    for c in list(years.values()) + list(PC.values()):
+        ws.column_dimensions[c].width = 10
+    ws.column_dimensions["Z"].width = 70
+    ws.sheet_view.showGridLines = False
+    return rows
+
+
+def build_consol(wb, R1, R4):
+    ws = wb.create_sheet("Rio 1+4", 4)
+    ws["B1"] = "Águas do Rio 1 + Águas do Rio 4 | consolidação simples e covenants"
+    ws["B1"].font = FTITLE
+    ws["B2"] = "Soma das SPEs (sem eliminações). Covenant das debêntures (2ª a 4ª emissões), BNDES e BID: DFL/EBITDA (Rio 1 + Rio 4) <= 4,0x, semestral."
+    ws["B2"].font = FNOTE
+    hdr = 4
+    cols = {2025: "I", "9M26": "K"}
+    for p, c in cols.items():
+        ws[f"{c}{hdr}"] = HLAB[p]
+        style(ws[f"{c}{hdr}"], FB, align="right")
+    for y in PY:
+        ws[f"{PC[y]}{hdr}"] = f"{y}E"
+        style(ws[f"{PC[y]}{hdr}"], FB, align="right")
+    lines = [("rol_x", "ROL ex-construção", NUM, True), ("ebitda_x", "EBITDA ex-margem de construção", NUM, True),
+             ("capex", "Capex", NUM, True), ("fcff", "FCFF (pós-arrendamentos)", NUM, False), ("d_pag", "Juros pagos", NUM, False),
+             ("d_amort", "Amortizações", NUM, False), ("f_fund", "Necessidade de funding", NUM, False),
+             ("d_fim", "Dívida bruta", NUM, True), ("cx", "Caixa e aplicações", NUM, True)]
+    r = hdr + 2
+    pos = {}
+    for key, lab, fmt, hist in lines:
+        ws.cell(r, 2, lab).font = F
+        if hist:
+            for p, c in cols.items():
+                if key in ("d_fim", "cx") or p == 2025 or key in ("rol_x", "ebitda_x", "capex"):
+                    ws[f"{c}{r}"] = f"='Rio 1'!{c}{R1[key]}+'Rio 4'!{c}{R4[key]}"
+                    ws[f"{c}{r}"].number_format = fmt
+                    ws[f"{c}{r}"].fill = FILL_KEY
+        for y in PY:
+            c = PC[y]
+            ws[f"{c}{r}"] = f"='Rio 1'!{c}{R1[key]}+'Rio 4'!{c}{R4[key]}"
+            ws[f"{c}{r}"].number_format = fmt
+        pos[key] = r
+        r += 1
+    ws.cell(r, 2, "Dívida líquida").font = FB
+    for c in list(cols.values()) + list(PC.values()):
+        ws[f"{c}{r}"] = f"={c}{pos['d_fim']}-{c}{pos['cx']}"
+        ws[f"{c}{r}"].number_format = NUM
+        ws[f"{c}{r}"].font = FB
+    pos["dl"] = r
+    r += 1
+    ws.cell(r, 2, "Dívida líquida / EBITDA ex-margem").font = FB
+    for c in list(cols.values()) + list(PC.values()):
+        mult = "*4/3" if c == "K" else ""
+        ws[f"{c}{r}"] = f"={c}{pos['dl']}/({c}{pos['ebitda_x']}{mult})"
+        ws[f"{c}{r}"].number_format = MULT
+        ws[f"{c}{r}"].font = FB
+    pos["lev"] = r
+    r += 1
+    ws.cell(r, 2, "Covenant (máximo)").font = F
+    ws["D" + str(r)] = 4.0
+    ws["D" + str(r)].number_format = MULT
+    ws["D" + str(r)].font, ws["D" + str(r)].fill = FBLUE, FILL_IN
+    for c in list(cols.values()) + list(PC.values()):
+        ws[f"{c}{r}"] = f'=IF({c}{pos["lev"]}<=$D${r},"ok","acima")'
+        ws[f"{c}{r}"].alignment = Alignment(horizontal="right")
+    r += 1
+    ws.cell(r, 2, "ICSD consolidado").font = F
+    for y in PY:
+        c = PC[y]
+        ws[f"{c}{r}"] = f"=('Rio 1'!{c}{R1['fcff']}+'Rio 4'!{c}{R4['fcff']}+'Rio 1'!{c}{R1['f_recfin']}+'Rio 4'!{c}{R4['f_recfin']})/({c}{pos['d_pag']}+{c}{pos['d_amort']})"
+        ws[f"{c}{r}"].number_format = MULT
+    r += 2
+    ws.cell(r, 2, "A definição de EBITDA e de dívida financeira líquida do covenant está na escritura (pode diferir da usada aqui). "
+                  "ICSD >= 1,05x é covenant da Rio Investimentos (holding).").font = FNOTE
+    ws.column_dimensions["B"].width = 40
+    ws.column_dimensions["D"].width = 9
+    for c in list(cols.values()) + list(PC.values()):
+        ws.column_dimensions[c].width = 11.5
+    for c in "EFGHJL":
+        ws.column_dimensions[c].width = 2
+    ws.freeze_panes = "E5"
+    ws.sheet_view.showGridLines = False
+
+
+def build_tests(wb, macro):
+    ws = wb.create_sheet("Testes de custo")
+    ws["B1"] = "Testes de custo | variável ou fixo?"
+    ws["B1"].font = FTITLE
+    ws["B2"] = ("Teste 1: correlação trimestral (1T25-3T26, 7 observações) com ROL ex-construção, volume faturado e economias. "
+                "Teste 2: correlação anual (2022-2025, 4 observações). Teste 3: estabilidade do índice (coeficiente de variação em "
+                "2024, 2025 e 9M26) como % da ROL, R$/m³ e R$/economia (reais, deflacionados pelo IPCA) e valor fixo real. Menor CV = melhor driver.")
+    ws["B2"].font = FNOTE
+    ws["B2"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells("B2:R2")
+    ws.row_dimensions[2].height = 42
+    lines = [("Pessoal", "pes"), ("Serviços de terceiros ex-água", "ter"), ("Materiais", "mat"), ("Custo de concessão", "conc"),
+             ("Energia elétrica", "ene"), ("PECLD", "pecld"), ("Locação", "loc"), ("Outros", "out")]
+    choice = {"pes": ("Fixo × IPCA", "Programa de eficiência; corr. negativa com receita."),
+              "ter": ("% da ROL", "Índice mais estável nas duas SPEs; a compra de água CEDAE é modelada à parte (volume produzido × R$/m³)."),
+              "mat": ("% da ROL", "Linha pequena; % da ROL estável."),
+              "conc": ("% da ROL", "Taxa regulatória/fundo: proporcional à receita por contrato."),
+              "ene": ("R$/m³ produzido × IPCA", "Pedido: manter o histórico; consumo e custo unitário ligados ao volume tratado."),
+              "pecld": ("% da receita direta", "Inadimplência histórica (9M26); série distorcida por baixas de 2025."),
+              "loc": ("Fixo × IPCA", "Contratos de locação; não acompanha receita."),
+              "out": ("Fixo × IPCA", "Valor fixo real é o índice mais estável (Rio 4) ou empatado (Rio 1).")}
+    r = 4
+    for spe, cfg in SPE.items():
+        fn = cfg["fonte"]
+        f = lambda col, row: f"'{fn}'!{col}{row}"
+        ws.cell(r, 2, spe).font = FB
+        for col in range(2, 20):
+            ws.cell(r, col).fill = FILL_SUB
+        r += 1
+        heads = ["Linha", "Trim: ROL", "Trim: volume", "Trim: econ.", "Anual: ROL", "Anual: volume", "Anual: econ.",
+                 "CV % ROL", "CV R$/m³", "CV R$/econ.", "CV fixo real", "Menor CV", "Escolha", "Racional"]
+        for i, h in enumerate(heads):
+            c = ws.cell(r, 2 + i, h)
+            c.font = FB
+            c.alignment = Alignment(horizontal="center", wrap_text=True)
+        ws.row_dimensions[r].height = 28
+        r += 1
+        d24 = f"(1+Macro!$I${macro['ipca']})*(1+Macro!$M${macro['ipca']})"
+        d25 = f"(1+Macro!$M${macro['ipca']})"
+        agua = {"Q": f"{cfg['agua_share_2024']}*{f('Q', cfg['ter'])}", "R": f"{cfg['agua_2025']}", "U": f"{cfg['agua_9m26']}"}
+        for lab, key in lines:
+            row = cfg[key]
+            ws.cell(r, 2, lab).font = F
+            cor = [f"=CORREL({f('F', row)}:{f('L', row)},{f('F', cfg[d])}:{f('L', cfg[d])})" for d in ("rol_x", "vol_t", "eco_t")]
+            cor += [f"=CORREL({f('O', row)}:{f('R', row)},{f('O', cfg[d])}:{f('R', cfg[d])})" for d in ("rol_x", "vol_t", "eco_t")]
+
+            def v(col):
+                base = f"{f(col, row)}"
+                return f"({base}-{agua[col]})" if key == "ter" else base
+
+            ann = {"Q": "", "R": "", "U": "*4/3"}
+            dfl = {"Q": d24, "R": d25, "U": "1"}
+            rol = {c: f"{f(c, cfg['rol_x'])}" for c in "QRU"}
+            vol = {c: f"{f(c, cfg['vol_t'])}" for c in "QRU"}
+            eco = {c: f"{f(c, cfg['eco_t'])}" for c in "QRU"}
+            series = {
+                "rol": [f"{v(c)}/{rol[c]}" for c in "QRU"],
+                "m3": [f"{v(c)}/{vol[c]}*{dfl[c]}" for c in "QRU"],
+                "eco": [f"{v(c)}{ann[c]}/{eco[c]}*{dfl[c]}" for c in "QRU"],
+                "fix": [f"{v(c)}{ann[c]}*{dfl[c]}" for c in "QRU"],
+            }
+            cvs = [f"=ABS(STDEVP({','.join(s)})/AVERAGE({','.join(s)}))" for s in series.values()]
+            for i, fm in enumerate(cor + cvs):
+                c = ws.cell(r, 3 + i, fm)
+                c.number_format = "0.00"
+            c0, c1 = CL(9), CL(12)
+            ws.cell(r, 13, f'=INDEX({{"% ROL","R$/m³","R$/econ.","Fixo real"}},MATCH(MIN({c0}{r}:{c1}{r}),{c0}{r}:{c1}{r},0))')
+            ws.cell(r, 14, choice[key][0]).font = FB
+            ws.cell(r, 15, choice[key][1]).font = FNOTE
+            r += 1
+        r += 1
+    ws.cell(r, 2, "Leitura: as amostras são curtas e têm efeitos não recorrentes (desconto CEDAE set/25-abr/26, baixas de PECLD em 2025, "
+                  "reversões no 4T25); as economias quase não variam no período, então a correlação com economias não discrimina. "
+                  "A classificação combina o teste de estabilidade com a natureza econômica de cada linha.").font = FNOTE
+    ws.cell(r + 1, 2, "Compra de água CEDAE (74% a 81% dos serviços de terceiros) fica fora do teste: é contratual (R$/m³ × IPCA, take or pay até 2027) "
+                      "e entra no modelo como volume produzido × custo por m³; o índice de perdas define o volume produzido.").font = FNOTE
+    ws.column_dimensions["B"].width = 30
+    for i in range(3, 14):
+        ws.column_dimensions[CL(i)].width = 10
+    ws.column_dimensions["N"].width = 22
+    ws.column_dimensions["O"].width = 95
+    ws.sheet_view.showGridLines = False
+
+
+def build_readme(wb):
+    ws = wb.active
+    ws.title = "Leia-me"
+    lines = [
+        ("Águas do Rio 1 e Águas do Rio 4 | Modelo de três demonstrações e FCFF (v1)", FTITLE),
+        ("", F),
+        ("Estrutura", FB),
+        ("Abas Rio 1 e Rio 4: premissas → operacional → DRE → IR/CS → capex e intangível → dívida → FCFF e caixa → balanço → indicadores. "
+         "Histórico 2021-9M26 vinculado às abas Fonte; projeção 2026E-2037E.", F),
+        ("Rio 1+4: soma das SPEs e covenant DFL/EBITDA <= 4,0x. Testes de custo: base da classificação variável/fixo.", F),
+        ("", F),
+        ("Lógica de projeção", FB),
+        ("Receita: economias faturadas (água e esgoto) crescem a uma taxa por ano; volume = economias × volume por economia (LTM 3T26); "
+         "receita = volume × tarifa média (9M26), corrigida pelo reajuste tarifário (2027: 14,24% Rio 1 / 12,97% Rio 4; depois IPCA).", F),
+        ("Deduções e tributos sobre a receita: % da receita direta (2025 + 9M26). Perdas e inadimplência (PECLD): mantidas no histórico. "
+         "Energia: R$/m³ produzido × IPCA.", F),
+        ("Compra de água CEDAE: volume produzido (= faturado ÷ (1 − perdas)) × custo por m³ calibrado em 2025 sem desconto × IPCA. "
+         "2026 credita o desconto de jan-abr/26.", F),
+        ("Receita de construção (ICPC 01): capex ÷ (1 − margem de construção). O custo de construção é igual ao capex, então o efeito no resultado é "
+         "só a margem (~2%), que não é caixa e fica fora do EBITDA usado no FCFF. No balanço, o intangível cresce pela receita de construção "
+         "e é amortizado linearmente até o fim da concessão (2056).", F),
+        ("Custos: classificação em variável (% da ROL ou R$/m³) ou fixo (9M26 anualizado × IPCA), conforme a aba Testes de custo.", F),
+        ("Capex: % da ROL (média 2024-9M26) até 2033 (universalização); depois, só manutenção. Manutenção = amortização da infraestrutura "
+         "(proxy, a Aegea não divulga a quebra).", F),
+        ("IR/CS: 34% sobre o resultado; prejuízo fiscal compensado até 30% do lucro do ano, saldo inicial pela nota de tributos (dez/25).", F),
+        ("Dívida: saldo de dez/25, captações de 2026 realizadas, cronograma proforma de amortização; custo = IPCA + juro real implícito "
+         "do 9M26; a parte não paga em caixa (correção) é incorporada ao saldo.", F),
+        ("Caixa: se o fluxo levar o caixa abaixo do mínimo contratual (Rio 1: R$ 120 mi; Rio 4: R$ 180 mi), a linha 'necessidade de funding' "
+         "mostra o aporte ou a dívida nova necessária.", F),
+        ("", F),
+        ("Fontes", FB),
+        ("Planilha de fundamentos 3T26 da Aegea (abas Rio 1, Rio 4, Amortizações, Endividamento, Visão Geral dos Ativos, Reequilíbrios). "
+         "ITR 3T26 e DFP 2025 das SPEs (CVM): notas de intangível, tributos diferidos, compra de água e reajuste.", F),
+        ("", F),
+        ("Pendências / próximos passos", FB),
+        ("1. Atualizar IPCA e CDI (aba Macro). 2. Cenário de universalização (crescimento de economias de esgoto e capex do contrato). "
+         "3. Saques futuros do BNDES (Rio 1: R$ 3,3 bi; Rio 4: R$ 4,8 bi contratados e não sacados). "
+         "4. Definição contratual do covenant. 5. Revisão ordinária (5 anos, nov/26) e fim do take or pay em 2027.", F),
+    ]
+    for i, (t, ft) in enumerate(lines, start=1):
+        c = ws.cell(i, 2, t)
+        c.font = ft
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+    ws.column_dimensions["B"].width = 150
+    ws.sheet_view.showGridLines = False
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
+    src = load_workbook(SRC, data_only=True)
+    wb = Workbook()
+    build_readme(wb)
+    macro = build_macro(wb)
+    R = {}
+    for name, cfg in SPE.items():
+        R[name] = build_spe(wb, name, cfg, macro)
+    build_consol(wb, R["Rio 1"], R["Rio 4"])
+    build_tests(wb, macro)
+    copy_source(wb, src["Rio 1 "], "Fonte Rio 1")
+    copy_source(wb, src["Rio 4 "], "Fonte Rio 4")
+    copy_source(wb, src["Amortizações"], "Fonte Amortizações")
+    wb.calculation.fullCalcOnLoad = True
+    wb.save(a.out)
+    print("ok", a.out)
+
+
+if __name__ == "__main__":
+    main()
