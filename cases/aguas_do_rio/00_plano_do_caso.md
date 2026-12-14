@@ -22,6 +22,7 @@ Modelo de três demonstrações com FCFF, separado para cada SPE (Águas do Rio 
   - o covenant.
 
 ## Metodologia (resumo)
+- **Macro.** IPCA de 2026 = realizado jan–nov (BCB) × dez implícito; 2027 em diante = inflação implícita da curva B3 (TaxaSwap, curva IAS, 14/12/2026). CDI segue como premissa.
 - **Volume.**
   - Economias faturadas (água e esgoto) crescem pelo CAGR de dez/24 a set/26.
   - Volume por economia fica constante no nível LTM 3T26.
@@ -49,22 +50,23 @@ Modelo de três demonstrações com FCFF, separado para cada SPE (Águas do Rio 
 - **Dívida.**
   - Amortizações seguem o cronograma da Aegea.
   - Custo = IPCA + juro real implícito do 9M26.
-  - Uma parte dos encargos é paga em caixa; o resto incorpora ao saldo (correção pelo IPCA).
+  - Juros em caixa = % pago em caixa no 9M26 × custo nominal calibrado com o IPCA 12m de set/26. A correção monetária acima disso incorpora ao saldo.
 - **Funding.** Sem novas captações projetadas. O déficit para manter o caixa mínimo aparece em "Necessidade de funding".
 - **IR/CS.** 34%, com compensação de prejuízo fiscal limitada a 30% do lucro tributável.
 
-## Principais resultados (v1)
+## Principais resultados (v1, IPCA da curva B3 de 14/12/2026)
 | | 2026E | 2027E | 2030E | 2033E |
 |---|---|---|---|---|
-| DL/EBITDA Rio 1 | 8,5x | 7,3x | 5,7x | 3,8x |
-| DL/EBITDA Rio 4 | 5,9x | 5,5x | 5,4x | 4,5x |
-| DL/EBITDA Rio 1+4 (covenant 4,0x) | 6,9x | 6,2x | 5,5x | 4,2x |
-| ICSD Rio 1+4 | 0,59x | 0,70x | 0,51x | 0,51x |
-| Funding acumulado Rio 1 (R$ mi) | 0 | 82 | 1.593 | 3.473 |
-| Funding acumulado Rio 4 (R$ mi) | 0 | 0 | 848 | 3.370 |
+| DL/EBITDA Rio 1 | 8,6x | 7,3x | 5,9x | 4,1x |
+| DL/EBITDA Rio 4 | 6,0x | 5,5x | 5,7x | 4,9x |
+| DL/EBITDA Rio 1+4 (covenant 4,0x) | 7,0x | 6,2x | 5,8x | 4,5x |
+| ICSD Rio 1+4 | 0,59x | 0,66x | 0,46x | 0,51x |
+| Funding acumulado Rio 1 (R$ mi) | 0 | 124 | 1.921 | 3.923 |
+| Funding acumulado Rio 4 (R$ mi) | 0 | 0 | 1.402 | 4.389 |
 
 ## Pendências
-- [ ] Validar IPCA e CDI.
+- [x] IPCA: realizado até nov/26 (BCB) e inflação implícita da curva B3 (índice IPCA sintético, arquivo TaxaSwap de 14/12/2026).
+- [ ] Validar o CDI (premissa; o DI futuro da B3 implica 13,5% a 14,5% a.a.).
 - [ ] Validar o crescimento das economias contra as metas contratuais de universalização.
 - [ ] Incluir os desembolsos das linhas BNDES ainda não sacadas (Rio 1 R$ 3,3 bi; Rio 4 R$ 4,8 bi), que devem cobrir boa parte do funding.
 - [ ] Modelar o fim do desconto/take-or-pay com a CEDAE e a revisão tarifária ordinária.

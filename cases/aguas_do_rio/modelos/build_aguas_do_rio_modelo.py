@@ -274,7 +274,7 @@ def build_spe(wb, name, cfg, macro):
         f"=({f('R', bp['forn_cp'])}+{f('R', bp['forn_lp'])})/({f('R', cfg['sub'])}-{f('R', cfg['pecld'])}+{f('R', cfg['capex'])})*365", NUM1)
     par("taxa_div", "Custo nominal da dívida (encargos 9M26 anualizados ÷ saldo médio)", "% a.a.",
         f"={f('L', dfc['encargos'])}*4/3/AVERAGE({f('R', cfg['divb'])},{f('J', cfg['divb'])},{f('K', cfg['divb'])},{f('L', cfg['divb'])})", PCT2)
-    par("spread", "Juro real implícito da dívida (sobre o IPCA)", "% a.a.", f"=(1+{D('taxa_div')})/(1+Macro!$M${macro['ipca']})-1", PCT2,
+    par("spread", "Juro real implícito da dívida (sobre o IPCA)", "% a.a.", f"=(1+{D('taxa_div')})/(1+Macro!$M${macro['ipca12']})-1", PCT2,
         note="Debêntures IPCA + 6,71% a 7,69%; BNDES IPCA + 7,97%; BID CDI + 3,5%; BTG TR + 8,2%.")
     par("pct_cx", "Juros pagos em caixa (% dos encargos, 9M26)", "%", f"=-{f('L', dfc['juros_pagos'])}/{f('L', dfc['encargos'])}", PCT,
         note="O restante (correção monetária do IPCA) é incorporado ao saldo.")
@@ -443,12 +443,14 @@ def build_spe(wb, name, cfg, macro):
         proj=lambda y, c, p: (f"={am('C')}*3/12" if y == 2026 else f"={am('C')}*9/12+{am('D')}" if y == 2027 else f"={am(CL(5 + y - 2028))}"),
         kind="input", note="Cronograma proforma (planilha Aegea). 2026: out-dez do CP; 2027: jan-set do CP + out-dez/27.")
     row("d_acr", "(+) Juros e correção incorporados ao saldo",
-        proj=lambda y, c, p: f"={c}{R['d_jur']}*(1-{D('pct_cx')})+{D('amort_custo')}")
+        proj=lambda y, c, p: f"={c}{R['d_jur']}-{c}{R['d_pag']}+{D('amort_custo')}")
     row("d_fim", "Saldo final (dívida bruta)", hist=lambda p: f"={f(STOCK[p], bp['div_cp'])}+{f(STOCK[p], bp['div_lp'])}",
         proj=lambda y, c, p: f"={c}{R['d_ini']}+{c}{R['d_capt']}-{c}{R['d_amort']}+{c}{R['d_acr']}", hist_periods=BAL, bold=True, top=True)
     row("d_tx", "Custo nominal da dívida", "% a.a.", proj=lambda y, c, p: f"=(1+{c}{R['ipca']})*(1+{D('spread')})-1", fmt=PCT2)
     row("d_jur", "Despesa de juros e correção", proj=lambda y, c, p: f"={c}{R['d_tx']}*({c}{R['d_ini']}+0.5*({c}{R['d_capt']}-{c}{R['d_amort']}))")
-    row("d_pag", "Juros pagos (caixa)", proj=lambda y, c, p: f"={c}{R['d_jur']}*{D('pct_cx')}")
+    row("d_pag", "Juros pagos (caixa)",
+        proj=lambda y, c, p: f"=MIN({c}{R['d_jur']},{D('pct_cx')}*{D('taxa_div')}*({c}{R['d_ini']}+0.5*({c}{R['d_capt']}-{c}{R['d_amort']})))",
+        note="% pago em caixa (9M26) × custo nominal calibrado (IPCA 12m set/26). IPCA acima disso é correção monetária e incorpora ao saldo.")
     gap()
 
     # =========================================================================================== 7. FCFF
@@ -631,7 +633,7 @@ def build_macro(wb):
     ws = wb.create_sheet("Macro", 1)
     ws["B1"] = "Premissas macroeconômicas"
     ws["B1"].font = FTITLE
-    ws["B2"] = "Premissas de trabalho: atualizar com o Focus/curva DI antes do comitê."
+    ws["B2"] = "IPCA: realizado até nov/26 e curva de inflação implícita da B3 depois. CDI: premissa de trabalho."
     ws["B2"].font = FNOTE
     hdr = 4
     years = {2024: "H", 2025: "I"}
@@ -642,22 +644,45 @@ def build_macro(wb):
     for y in PY:
         ws[f"{PC[y]}{hdr}"] = f"{y}E"
         style(ws[f"{PC[y]}{hdr}"], FB, align="right")
-    ipca = {2024: 0.0483, 2025: 0.0426, 2026: 0.045, 2027: 0.040}
+    ipca = {2024: 0.0483, 2025: 0.0426}
     cdi = {2024: 0.1088, 2025: 0.1425, 2026: 0.146, 2027: 0.125, 2028: 0.110}
-    rows = {"ipca": 5, "cdi": 6}
+    # Curva B3: índice IPCA sintético (curva IAS do arquivo TaxaSwap, pregão de 14/12/2026), interpolado em 31/12.
+    ias = {2026: 7734.33, 2027: 7990.34, 2028: 8657.15, 2029: 9216.61, 2030: 9791.52, 2031: 10427.29,
+           2032: 11132.93, 2033: 11909.13, 2034: 12707.42, 2035: 13566.40, 2036: 14500.82, 2037: 15464.24}
+    rows = {"ipca": 5, "cdi": 6, "ias": 9, "ipca12": 12}
     ws.cell(5, 2, "IPCA").font = F
     ws.cell(6, 2, "CDI (média do ano)").font = F
     for y, c in list(years.items()) + list(PC.items()):
-        v1 = ipca.get(y, 0.035)
-        v2 = cdi.get(y, 0.10)
-        for r, v in ((5, v1), (6, v2)):
-            cell = ws[f"{c}{r}"]
-            cell.value = v
-            cell.number_format = PCT2
-            cell.font, cell.fill = FBLUE, FILL_IN
-    ws["Z5"] = "2024: 4,83% (IBGE). 2025 em diante: premissa (verificar o realizado de 2025)."
-    ws["Z6"] = "Premissa."
-    for c in ("Z5", "Z6"):
+        cell = ws[f"{c}5"]
+        if y in ipca:
+            cell.value, cell.font, cell.fill = ipca[y], FBLUE, FILL_IN
+        elif y == 2026:
+            cell.value, cell.font = f"=(1+{c}10)*(1+{c}11)-1", F
+        else:
+            cell.value, cell.font = f"={c}9/{PC[y - 1]}9-1", F
+        cell.number_format = PCT2
+        cell = ws[f"{c}6"]
+        cell.value, cell.number_format = cdi.get(y, 0.10), PCT2
+        cell.font, cell.fill = FBLUE, FILL_IN
+    ws.cell(8, 2, "Curva de inflação implícita B3 (pregão de 14/12/2026)").font = FB
+    ws.cell(9, 2, "Índice IPCA sintético B3 em 31/12 (curva IAS)").font = F
+    for y in PY:
+        cell = ws[f"{PC[y]}9"]
+        cell.value, cell.number_format, cell.font, cell.fill = ias[y], NUM1, FBLUE, FILL_IN
+    m = PC[2026]
+    for r, lab, val, fmt in ((10, "IPCA jan-nov/26 realizado (IBGE, via BCB SGS 433)", 0.044716, PCT2),
+                             (11, "IPCA dez/26 implícito na curva B3", "=7796.2/7734.33-1", PCT2),
+                             (12, "IPCA 12 meses até set/26 (BCB SGS 13522), calibra o juro real da dívida", 0.0458, PCT2)):
+        ws.cell(r, 2, lab).font = F
+        cell = ws[f"{m}{r}"]
+        cell.value, cell.number_format, cell.font, cell.fill = val, fmt, FBLUE, FILL_IN
+    ws["Z5"] = ("2024 e 2025: IBGE (realizado). 2026: realizado jan-nov × dez implícito na curva B3. "
+                "2027 em diante: inflação implícita da curva B3 (variação do índice IPCA sintético entre 31/12 de cada ano).")
+    ws["Z6"] = "Premissa (não atualizada para a curva B3: o DI futuro implica CDI de 13,5% a 14,5% a.a. no período)."
+    ws["Z9"] = ("B3, arquivo TaxaSwap (Pesquisa por pregão, TS261214), curva IAS = IPCA projetado a partir das taxas DI x IPCA (DAP) e DI x pré. "
+                "Interpolação exponencial em dias úteis entre vértices.")
+    ws["Z11"] = "Índice IAS em 15/01/2027 (7.796,20) ÷ índice em 14/12/2026 (7.734,33)."
+    for c in ("Z5", "Z6", "Z9", "Z11"):
         ws[c].font = FNOTE
     ws.column_dimensions["B"].width = 30
     for c in list(years.values()) + list(PC.values()):
@@ -861,7 +886,7 @@ def build_readme(wb):
          "ITR 3T26 e DFP 2025 das SPEs (CVM): notas de intangível, tributos diferidos, compra de água e reajuste.", F),
         ("", F),
         ("Pendências / próximos passos", FB),
-        ("1. Atualizar IPCA e CDI (aba Macro). 2. Cenário de universalização (crescimento de economias de esgoto e capex do contrato). "
+        ("1. Atualizar CDI (aba Macro; IPCA já segue a curva B3 de 14/12/2026). 2. Cenário de universalização (crescimento de economias de esgoto e capex do contrato). "
          "3. Saques futuros do BNDES (Rio 1: R$ 3,3 bi; Rio 4: R$ 4,8 bi contratados e não sacados). "
          "4. Definição contratual do covenant. 5. Revisão ordinária (5 anos, nov/26) e fim do take or pay em 2027.", F),
     ]
