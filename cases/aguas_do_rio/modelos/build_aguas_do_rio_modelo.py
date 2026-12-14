@@ -404,7 +404,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 4. IR/CS
-    sec("4. IR/CS e prejuízo fiscal")
+    sub("Cronograma de IR/CS e prejuízo fiscal")
     row("comp", "Compensação de prejuízo fiscal",
         proj=lambda y, c, p: f"=MIN({D('nol0') if y == 2026 else p + str(R['nol'])},{D('lim')}*MAX(0,{c}{R['lair']}))")
     row("nol", "Saldo de prejuízo fiscal (fim do ano)",
@@ -414,7 +414,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 5. capex
-    sec("5. Capex e intangível")
+    sub("Cronograma de capex e intangível")
     row("capex", "Capex total", hist=lambda p: f"={f(FLOW[p], cfg['capex'])}", proj=lambda y, c, p: f"={c}{R['capex_pct']}*{c}{R['rol_x']}",
         bold=True, note="Histórico: capex gerencial (planilha Aegea), sem outorga.")
     row("capex_m", "  Manutenção", proj=lambda y, c, p: f"=MIN({c}{R['capex']},{D('maint_pct')}*{c}{R['rol_x']})")
@@ -434,7 +434,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 6. dívida
-    sec("6. Dívida")
+    sub("Cronograma da dívida")
     row("d_ini", "Saldo inicial", proj=lambda y, c, p: f"={p}{R['d_fim']}")
     row("d_capt", "(+) Captações", proj=lambda y, c, p: (f"={f('L', dfc['capt'])}" if y == 2026 else "=0"), kind="input",
         note="2026: captado no 9M26. Linhas BNDES ainda não sacadas não entram.")
@@ -454,7 +454,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 7. FCFF
-    sec("7. FCFF e fluxo de caixa")
+    sec("4. FCFF e fluxo de caixa")
     row("f_ebitda", "EBITDA ex-margem de construção", hist=lambda p: f"={HC[p]}{R['ebitda_x']}",
         proj=lambda y, c, p: f"={c}{R['ebitda_x']}", hist_periods=DFCP)
     row("f_ir", "(−) IR/CS corrente", proj=lambda y, c, p: f"={c}{R['ir_c']}")
@@ -491,7 +491,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 8. BP
-    sec("8. Balanço patrimonial")
+    sec("5. Balanço patrimonial")
     row("b_cx", "Caixa e aplicações (CP + LP)", hist=lambda p: f"={HC[p]}{R['cx']}", proj=lambda y, c, p: f"={c}{R['cx']}", hist_periods=BAL)
     row("b_ar", "Contas a receber (CP + LP)", hist=lambda p: f"={HC[p]}{R['ar']}", proj=lambda y, c, p: f"={c}{R['ar']}", hist_periods=BAL)
     row("b_trib", "Tributos a recuperar (CP + LP)", hist=lambda p: f"={f(STOCK[p], bp['trib_cp'])}+N({f(STOCK[p], bp['trib_lp'])})",
@@ -519,7 +519,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 9. indicadores
-    sec("9. Indicadores de crédito")
+    sec("6. Indicadores de crédito")
     row("dl", "Dívida líquida", hist=lambda p: f"={HC[p]}{R['d_fim']}-{HC[p]}{R['cx']}", proj=lambda y, c, p: f"={c}{R['d_fim']}-{c}{R['cx']}",
         hist_periods=BAL, bold=True)
     row("dl_e", "Dívida líquida / EBITDA ex-margem", "x",
@@ -536,6 +536,14 @@ def build_spe(wb, name, cfg, macro):
     ws["B1"].font = FTITLE
     ws["B2"] = "R$ mil, exceto quando indicado. Amarelo = premissa; azul = número das notas explicativas/release; verde = vínculo com outra aba."
     ws["B2"].font = FNOTE
+    # Cronogramas de IR, capex e dívida ficam no bloco de premissas (logo antes de "2. Operacional").
+    it = S.items
+    a = next(k for k, x in enumerate(it) if x[0] == "sub" and x[2]["title"] == "Cronograma de IR/CS e prejuízo fiscal")
+    b = next(k for k, x in enumerate(it) if x[0] == "sec" and x[2]["title"].startswith("4. FCFF"))
+    blk = it[a:b]
+    del it[a:b]
+    op = next(k for k, x in enumerate(it) if x[0] == "sec" and x[2]["title"] == "2. Operacional")
+    it[op:op] = blk
     hdr = 4
     ws.cell(hdr, 2, "R$ mil").font = FB
     ws.cell(hdr, 3, "Unidade").font = FB
