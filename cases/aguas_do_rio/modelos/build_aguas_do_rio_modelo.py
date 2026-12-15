@@ -8,7 +8,7 @@ Abas:
                           dívida e caixa (+ cronograma), IR/CS (+ cronograma)
                        2. Premissas de custos e despesas: compra de água CEDAE, parâmetros e projeção (índice × direcionador)
                        3. Operacional · 4. DRE (custos vêm da seção 2) · 5. FCFF e fluxo de caixa · 6. Balanço · 7. Indicadores
-  Rio 1+4            consolidação simples e covenant (DFL/EBITDA Rio 1 + Rio 4 <= 4,0x)
+  Rio 1+4            consolidação simples e covenants (ICSD consolidado >= 1,05x; DFL/EBITDA <= 4,5x medido na Aegea)
   Plano x Modelo     Plano de Negócios Referencial do Estado (Blocos 1 e 4) × realizado e modelo (só referência)
   Testes de custo    correlação e estabilidade dos índices para classificar custos em variáveis ou fixos
   Fonte Rio 1/Rio 4  cópia, nas mesmas coordenadas, das abas "Rio 1" e "Rio 4" da planilha de fundamentos 3T26 (Aegea)
@@ -360,7 +360,7 @@ def build_spe(wb, name, cfg, macro):
     par("quit", "Quitação do saldo remanescente da dívida (2038+)", "ano", "=2046", YR, kind="input",
         note="Cronograma da Aegea agrupa 2038+ (Rio 1: R$ 4,0 bi; Rio 4: R$ 5,6 bi). Premissa: saldo amortizado linearmente até este ano.")
     par("lev_div", "Alavancagem máxima para distribuir dividendos (DL/EBITDA do ano anterior)", "x", "=3.5", MULT, kind="input",
-        note="Premissa: abaixo deste nível a SPE distribui o caixa acima do mínimo (covenant de 4,0x com folga). Em 2056 distribui todo o caixa.")
+        note="Premissa: abaixo deste nível a SPE distribui o caixa acima do mínimo (referência: covenant de alavancagem de 4,5x é medido na Aegea; distribuições dependem das condições das escrituras). Em 2056 distribui todo o caixa.")
     par("cx_min", "Caixa mínimo contratual", "R$ mil", f"={cfg['caixa_min']}", NUM, kind="input",
         note="Visão geral dos ativos (planilha Aegea).")
     gap()
@@ -815,7 +815,8 @@ def build_consol(wb, R1, R4):
     ws = wb.create_sheet("Rio 1+4", 4)
     ws["B1"] = "Águas do Rio 1 + Águas do Rio 4 | consolidação simples e covenants"
     ws["B1"].font = FTITLE
-    ws["B2"] = "Soma das SPEs (sem eliminações). Covenant das debêntures (2ª a 4ª emissões), BNDES e BID: DFL/EBITDA (Rio 1 + Rio 4) <= 4,0x, semestral."
+    ws["B2"] = ("Soma das SPEs (sem eliminações). Covenants (FRE 2026 da Rio 1): ICSD >= 1,05x semestral, LTM, consolidado Rio Investimentos + Rio 1 + Rio 4 "
+                "(comum a todas as dívidas; 1,12x em dez/25); DFL/EBITDA <= 4,5x medido na Aegea consolidada (3,78x em dez/25).")
     ws["B2"].font = FNOTE
     hdr = 4
     cols = {2025: "I", "9M26": "K"}
@@ -860,8 +861,8 @@ def build_consol(wb, R1, R4):
         ws[f"{c}{r}"].font = FB
     pos["lev"] = r
     r += 1
-    ws.cell(r, 2, "Covenant (máximo)").font = F
-    ws["D" + str(r)] = 4.0
+    ws.cell(r, 2, "Referência DFL/EBITDA 4,5x (covenant medido na Aegea consolidada)").font = F
+    ws["D" + str(r)] = 4.5
     ws["D" + str(r)].number_format = MULT
     ws["D" + str(r)].font, ws["D" + str(r)].fill = FBLUE, FILL_IN
     for c in list(cols.values()) + list(PC.values()):
@@ -873,9 +874,20 @@ def build_consol(wb, R1, R4):
         c = PC[y]
         ws[f"{c}{r}"] = f"=IFERROR(('Rio 1'!{c}{R1['fcff']}+'Rio 4'!{c}{R4['fcff']}+'Rio 1'!{c}{R1['f_recfin']}+'Rio 4'!{c}{R4['f_recfin']})/({c}{pos['d_pag']}+{c}{pos['d_amort']}),\"n.a.\")"
         ws[f"{c}{r}"].number_format = MULT
+    icsd_r = r
+    r += 1
+    ws.cell(r, 2, "Covenant ICSD (mínimo)").font = F
+    ws["D" + str(r)] = 1.05
+    ws["D" + str(r)].number_format = MULT
+    ws["D" + str(r)].font, ws["D" + str(r)].fill = FBLUE, FILL_IN
+    for y in PY:
+        c = PC[y]
+        ws[f"{c}{r}"] = f'=IF(ISNUMBER({c}{icsd_r}),IF({c}{icsd_r}>=$D${r},"ok","abaixo"),"n.a.")'
+        ws[f"{c}{r}"].alignment = Alignment(horizontal="right")
     r += 2
     ws.cell(r, 2, "A definição de EBITDA e de dívida financeira líquida do covenant está na escritura (pode diferir da usada aqui). "
-                  "ICSD >= 1,05x é covenant da Rio Investimentos (holding).").font = FNOTE
+                  "ICSD do covenant: consolidado Rio Investimentos + Rio 1 + Rio 4, LTM semestral; cura por depósito na Conta Complementação ICSD "
+                  "(aporte da Aegea ou recursos da holding). Abaixo de 1,05x = descumprimento sem cura.").font = FNOTE
     ws.column_dimensions["B"].width = 40
     ws.column_dimensions["D"].width = 9
     for c in list(cols.values()) + list(PC.values()):
@@ -1155,7 +1167,7 @@ def build_readme(wb):
         ("Estrutura", FB),
         ("Abas Rio 1 e Rio 4: 1. premissas (com cronogramas de capex, dívida e IR) → 2. premissas de custos e despesas → 3. operacional → 4. DRE → 5. FCFF e caixa → 6. balanço → 7. indicadores. "
          "Histórico 2021-9M26 vinculado às abas Fonte; projeção 2026E-2056E (até o fim da concessão, sem perpetuidade).", F),
-        ("Rio 1+4: soma das SPEs e covenant DFL/EBITDA <= 4,0x. Testes de custo: base da classificação variável/fixo.", F),
+        ("Rio 1+4: soma das SPEs; ICSD consolidado >= 1,05x (covenant das SPEs) e DFL/EBITDA das SPEs contra 4,5x (covenant medido na Aegea). Testes de custo: base da classificação variável/fixo.", F),
         ("Plano x Modelo: Plano de Negócios Referencial do Estado (Blocos 1 e 4, R$ de dez/2018, levado a R$ correntes pelo IPCA) "
          "× realizado e modelo. Só referência para entender os desvios; não é premissa.", F),
         ("", F),
