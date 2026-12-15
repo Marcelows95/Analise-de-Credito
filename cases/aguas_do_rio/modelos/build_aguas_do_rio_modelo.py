@@ -9,7 +9,10 @@ Abas:
                        2. Premissas de custos e despesas: compra de água CEDAE, parâmetros e projeção (índice × direcionador)
                        3. Operacional · 4. DRE (custos vêm da seção 2) · 5. FCFF e fluxo de caixa · 6. Balanço · 7. Indicadores
   Rio 1+4            consolidação simples e covenants (ICSD consolidado >= 1,05x; DFL/EBITDA <= 4,5x medido na Aegea)
+  Valuation          FCFF desalavancado por SPE (2027-56, sem perpetuidade), EV, equity, múltiplos implícitos e sensibilidades
+  WACC / Comps       custo de capital (estrutura do modelo Rumo) e múltiplos de Sabesp, Copasa e Sanepar (abas em valuation_abas.py)
   Plano x Modelo     Plano de Negócios Referencial do Estado (Blocos 1 e 4) × realizado e modelo (só referência)
+  Suporte WACC       preços semanais (B3), Treasury 20 anos, debêntures das SPEs e NTN-B (ANBIMA); dados em valuation_dados.py
   Testes de custo    correlação e estabilidade dos índices para classificar custos em variáveis ou fixos
   Fonte Rio 1/Rio 4  cópia, nas mesmas coordenadas, das abas "Rio 1" e "Rio 4" da planilha de fundamentos 3T26 (Aegea)
   Fonte Amortizações cronograma de amortização (principal) proforma, R$ milhões
@@ -1223,6 +1226,11 @@ def build_readme(wb):
         ("Abas Rio 1 e Rio 4: 1. premissas (com cronogramas de capex, dívida e IR) → 2. premissas de custos e despesas → 3. operacional → 4. DRE → 5. FCFF e caixa → 6. balanço → 7. indicadores. "
          "Histórico 2021-9M26 vinculado às abas Fonte; projeção 2026E-2056E (até o fim da concessão, sem perpetuidade).", F),
         ("Rio 1+4: soma das SPEs; ICSD consolidado >= 1,05x (covenant das SPEs) e DFL/EBITDA das SPEs contra 4,5x (covenant medido na Aegea). Testes de custo: base da classificação variável/fixo.", F),
+        ("Valuation (estrutura das abas Controle-Output, WACC e Comps do modelo Rumo): FCFF desalavancado de cada SPE (EBITDA ex-margem − IR/CS de 34% "
+         "sobre o EBIT + D&A − capital de giro − capex − arrendamentos), 2027-56 descontado ao WACC até 31/12/2026, sem perpetuidade; equity = EV − dívida "
+         "líquida de dez/26E. WACC: CAPM em US$ (Treasury 20 anos, prêmio de mercado e spread soberano do Damodaran, beta das comps relevered) convertido "
+         "para R$ pelo diferencial de inflação (curva B3 × inflação implícita americana). Comps: Sabesp, Copasa e Sanepar (CVM e B3). "
+         "Sensibilidades por fórmula direta (sem tabela de dados).", F),
         ("Plano x Modelo: Plano de Negócios Referencial do Estado (Blocos 1 e 4, R$ de dez/2018, levado a R$ correntes pelo IPCA) "
          "× realizado e modelo. Só referência para entender os desvios; não é premissa.", F),
         ("", F),
@@ -1251,6 +1259,8 @@ def build_readme(wb):
         ("Fontes", FB),
         ("Planilha de fundamentos 3T26 da Aegea (abas Rio 1, Rio 4, Amortizações, Endividamento, Visão Geral dos Ativos, Reequilíbrios). "
          "ITR 3T26 e DFP 2025 das SPEs (CVM): notas de intangível, tributos diferidos, compra de água e reajuste.", F),
+        ("Valuation: B3 (COTAHIST, 14/12/2026), CVM dados abertos (DFP 2025 e ITR 3T26 das comps), U.S. Treasury (curvas nominal e real), "
+         "Damodaran (jan/26), ANBIMA (debêntures e NTN-B, 14/12/2026). Atualização: prep_valuation_dados.py.", F),
         ("", F),
         ("Pendências / próximos passos", FB),
         ("1. Atualizar CDI (aba Macro; IPCA já segue a curva B3 de 14/12/2026). 2. Cenário de universalização (crescimento de economias de esgoto e capex do contrato). "
@@ -1441,6 +1451,14 @@ def rumo_style(wb):
     _band(ws, 2, MODEL_TITLE, 16, LAST_IDX)
     _band(ws, 3, "Plano de Negócios Referencial do Estado × realizado e modelo (R$ mil, exceto quando indicado)", 14, LAST_IDX, years)
     ws.sheet_view.zoomScale = 80
+    for name, sub_t, last_c, yrs in (("Valuation", "Valuation: FCFF desalavancado por SPE, sem perpetuidade (R$ mil, exceto quando indicado)", LAST_IDX,
+                                      {PC[y]: f"{y}e" for y in PY}),
+                                     ("WACC", "Custo de capital médio ponderado (WACC)", 12, None),
+                                     ("Comps", "Análise de múltiplos de empresas comparáveis (R$ milhões, exceto quando indicado)", 16, None),
+                                     ("Suporte WACC", "Suporte WACC: séries de mercado (B3, US Treasury, ANBIMA)", 26, None)):
+        ws = wb[name]
+        _band(ws, 2, MODEL_TITLE, 16, last_c)
+        _band(ws, 3, sub_t, 14, last_c, yrs)
     for name, sub_t, last_c in (("Testes de custo", "Testes de custo: variável ou fixo?", 15),
                                 ("Leia-me", "Leia-me: estrutura, lógica de projeção, fontes e pendências", 2)):
         ws = wb[name]
@@ -1499,6 +1517,11 @@ def main():
     build_consol(wb, R["Rio 1"], R["Rio 4"])
     build_plano(wb, R, macro)
     build_tests(wb, macro)
+    from valuation_abas import build_all
+    build_all(wb, R["Rio 1"], R["Rio 4"], macro, PC, PY, LAST_IDX)
+    order = ["Leia-me", "Macro", "Rio 1", "Rio 4", "Rio 1+4", "Valuation", "WACC", "Comps", "Plano x Modelo", "Testes de custo",
+             "Suporte WACC"]
+    wb._sheets = [wb[n] for n in order] + [s for s in wb._sheets if s.title not in order]
     copy_source(wb, src["Rio 1 "], "Fonte Rio 1")
     copy_source(wb, src["Rio 4 "], "Fonte Rio 4")
     copy_source(wb, src["Amortizações"], "Fonte Amortizações")
