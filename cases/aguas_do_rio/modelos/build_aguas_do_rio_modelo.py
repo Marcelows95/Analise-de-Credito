@@ -101,7 +101,7 @@ SPE = {
         dfc=dict(fco=198, encargos=172, amort_custo=173, juros_arr=179, juros_pagos=200, capt=214, amort=216, afac=221),
         # notas explicativas e release (ITR 3T26 e DFP 2025, CVM)
         agua_2025=427600, agua_9m25=356600, agua_9m26=317600, agua_share_2024=0.73,
-        amort_out_9m=166664, amort_intang_9m=226589, nol_dta=1048028, caixa_min=120000, reaj_2027=0.1424,
+        amort_out_9m=166664, amort_intang_9m=226589, nol_dta=1048028, caixa_min=120000, reaj_2027=0.1424, pecld_lp=0.06,
     ),
     "Rio 4": dict(
         src="Rio 4 ", fonte="Fonte Rio 4", amort_row=12, **COMMON,
@@ -111,7 +111,7 @@ SPE = {
                 pl=155),
         dfc=dict(fco=201, encargos=177, amort_custo=183, juros_arr=180, juros_pagos=204, capt=218, amort=220, afac=223),
         agua_2025=1353700, agua_9m25=1164000, agua_9m26=1072000, agua_share_2024=0.79,
-        amort_out_9m=152310, amort_intang_9m=270474, nol_dta=900629, caixa_min=180000, reaj_2027=0.1297,
+        amort_out_9m=152310, amort_intang_9m=270474, nol_dta=900629, caixa_min=180000, reaj_2027=0.1297, pecld_lp=0.08,
     ),
 }
 
@@ -202,10 +202,12 @@ def build_spe(wb, name, cfg, macro):
     row("ipca", "IPCA", "% a.a.", proj=lambda y, c, p: f"={mac('ipca', c)}", fmt=PCT, kind="link")
     row("cdi", "CDI", "% a.a.", proj=lambda y, c, p: f"={mac('cdi', c)}", fmt=PCT, kind="link")
     row("reaj", "Reajuste tarifário aplicado no ano", "%",
-        proj=lambda y, c, p: ("=0" if y == 2026 else f"={cfg['reaj_2027']}" if y == 2027 else f"={p}{R['ipca']}"),
+        proj=lambda y, c, p: ("=0" if y == 2026 else f"={cfg['reaj_2027']}*(1-{D('corte_reaj')})" if y == 2027 else f"={p}{R['ipca']}"),
         fmt=PCT2, kind="input",
         note="2026: tarifa média do 9M26 (já com +2,40% de dez/25). 2027: reajuste publicado em 01/11/2026 (ITR 3T26), "
              "inclui reequilíbrio pelo fim do desconto CEDAE, pendente de deliberação da AGENERSA. 2028+: cesta ≈ IPCA do ano anterior.")
+    par("corte_reaj", "Corte no reajuste de 2027 (sensibilidade; 0% = reajuste publicado)", "%", "=0", PCT, kind="input",
+        note="Reajuste de 01/11/2026 ainda pende de deliberação da AGENERSA. 10% = aplica 90% do publicado.")
     par("tar_a0", "Tarifa média de água (9M26)", "R$/m³", f"={f('U', cfg['serv_a'])}/{f('U', cfg['vol_a'])}", NUM2)
     par("tar_e0", "Tarifa média de esgoto (9M26)", "R$/m³", f"={f('U', cfg['serv_e'])}/{f('U', cfg['vol_e'])}", NUM2)
     par("out_pct", "Outros serviços indiretos (% da receita de serviços, 9M26)", "%",
@@ -230,8 +232,13 @@ def build_spe(wb, name, cfg, macro):
     row("g_e", "Crescimento das economias faturadas de esgoto", "% a.a.", base=f"=({f('L', cfg['eco_e'])}/{f('Q', cfg['eco_e'])})^(1/1.75)-1",
         proj=conv("g_e"), fmt=PCT2, kind="input",
         note="Base: CAGR dez/24-set/26 até 2033 (universalização), depois converge para o longo prazo.")
+    par("alvo", "Ano-alvo de convergência de perdas e PECLD", "ano", "=2032", YR, kind="input",
+        note="Perdas e PECLD partem do nível de 2025 e convergem linearmente até este ano.")
+    par("perdas25", "Índice de perdas na distribuição em 2025 (ponto de partida)", "%", f"={f('R', cfg['perdas'])}", PCT)
     row("perdas_p", "Índice de perdas na distribuição", "%", base=f"={f('L', cfg['perdas'])}",
-        proj=lambda y, c, p: f"={D('perdas_p')}", fmt=PCT, kind="input", note="Mantido no último dado (3T26).")
+        proj=lambda y, c, p: f"={D('perdas25')}+({D('perdas_p')}-{D('perdas25')})*MIN(1,({y}-2025)/({D('alvo')}-2025))",
+        fmt=PCT, kind="input",
+        note="Base (col. D) = meta: último dado (3T26). Parte de 2025 e converge linearmente até o ano-alvo.")
     par("vpe_a", "Volume faturado por economia de água (LTM 3T26)", "m³/econ./ano",
         f"=SUM({f('I', cfg['vol_a'])}:{f('L', cfg['vol_a'])})*1000/{f('L', cfg['eco_a'])}", NUM1)
     par("vpe_e", "Volume faturado por economia de esgoto (LTM 3T26)", "m³/econ./ano",
@@ -261,11 +268,17 @@ def build_spe(wb, name, cfg, macro):
         f"=({f('R', cfg['conc'])}+{f('U', cfg['conc'])})/({f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})", PCT2)
     par("ene_m3", "Energia por m³ produzido (9M26)", "R$/m³",
         f"={f('U', cfg['ene'])}/({f('U', cfg['vol_a'])}/(1-AVERAGE({f('J', cfg['perdas'])}:{f('L', cfg['perdas'])})))", NUM4)
-    par("pecld_pct", "PECLD (% da receita direta, 9M26)", "%", f"={f('U', cfg['pecld'])}/{f('U', cfg['rec_dir'])}", PCT,
-        note="9M26: já depois da revisão da política de baixas de 2025.")
-    par("pes0", "Pessoal (9M26 anualizado)", "R$ mil", f"={f('U', cfg['pes'])}*4/3", NUM)
-    par("loc0", "Locação (9M26 anualizado)", "R$ mil", f"={f('U', cfg['loc'])}*4/3", NUM)
-    par("out0", "Outros custos e despesas (9M26 anualizado)", "R$ mil", f"={f('U', cfg['out'])}*4/3", NUM)
+    par("pecld_pct", "PECLD (% da receita direta, 2025+9M26: ponto de partida)", "%",
+        f"=({f('R', cfg['pecld'])}+{f('U', cfg['pecld'])})/({f('R', cfg['rec_dir'])}+{f('U', cfg['rec_dir'])})", PCT,
+        note="2025 e 9M26 já depois da revisão da política de receita e baixas. 9M26 isolado é o melhor período da série.")
+    par("pecld_lp", "PECLD de longo prazo (% da receita direta, atingido no ano-alvo)", "%", f"={cfg['pecld_lp']}", PCT,
+        kind="input", note="Premissa: Rio 1 no nível do 9M26 (6%); Rio 4 em 8% (9M26: 11%; inadimplência estrutural maior na Baixada).")
+    for k, lab in (("pes", "Pessoal"), ("loc", "Locação"), ("out", "Outros custos e despesas")):
+        par(k + "0", f"{lab} (média de 2025 × IPCA 2026 e 9M26 anualizado; R$ de 2026)", "R$ mil",
+            f"=({f('R', cfg[k])}*(1+{mac('ipca', PC[2026])})+{f('U', cfg[k])}*4/3)/2", NUM,
+            note="9M26 isolado veio ~20% abaixo do 9M25 em pessoal; a média evita ancorar no melhor período." if k == "pes" else None)
+    par("elast_fix", "Elasticidade dos custos fixos ao nº de economias", "x", "=0.5", NUM2, kind="input",
+        note="Custo fixo real cresce 0,5 × o crescimento das economias totais (estrutura acompanha a base atendida).")
     sub("Projeção de custos e despesas (índice × direcionador)")
     C4 = [2024, 2025, "9M25", "9M26"]
     row("idx", "Índice de inflação (2026 = 1,00)", "x",
@@ -291,8 +304,14 @@ def build_spe(wb, name, cfg, macro):
                                        ("conc", "Custo de concessão", "c_conc", "conc_pct", "rol_x", HP),
                                        ("pecld", "PECLD (perdas + baixas)", "c_pecld", "pecld_pct", "rec_dir", HP)):
         dl = "da ROL ex-construção" if den == "rol_x" else "da receita direta"
+        if k == "pecld":
+            prj = lambda y, c, p: f"={D('pecld_pct')}+({D('pecld_lp')}-{D('pecld_pct')})*MIN(1,({y}-2025)/({D('alvo')}-2025))"
+            nt = "Parte de 2025+9M26 e converge linearmente ao longo prazo até o ano-alvo."
+        else:
+            prj = lambda y, c, p, base=base: f"={D(base)}"
+            nt = "Base (col. D) da linha de parâmetros acima. Ajustar por ano se quiser."
         row("i_" + k, f"{lab}: % {dl}", "%", hist=ratio(dk, den), hist_periods=hp,
-            proj=lambda y, c, p, base=base: f"={D(base)}", fmt=PCT2, kind="input", note=f"Base (col. D) da linha de parâmetros acima. Ajustar por ano se quiser.")
+            proj=prj, fmt=PCT2, kind="input", note=nt)
         row("pc_" + k, lab, hist=link(dk), hist_periods=hp,
             proj=lambda y, c, p, k=k, den=den: f"=-{c}{R['i_' + k]}*{c}{R[den]}", bold=True)
     # energia
@@ -302,8 +321,10 @@ def build_spe(wb, name, cfg, macro):
         note="Volume produzido × R$/m³ × IPCA.")
     # fixos
     for k, lab, dk, base in (("pes", "Pessoal", "c_pes", "pes0"), ("loc", "Locação", "c_loc", "loc0"), ("out", "Outros", "c_out", "out0")):
-        row("i_" + k, f"{lab}: valor real (R$ mil de 2026)", "R$ mil", proj=lambda y, c, p, base=base: f"={D(base)}", kind="input",
-            note="Fixo em termos reais: 9M26 anualizado. Ajustar por ano para refletir eficiência ou expansão.")
+        row("i_" + k, f"{lab}: valor real (R$ mil de 2026)", "R$ mil",
+            proj=lambda y, c, p, base=base, k=k: ((f"={D(base)}*(1+{D('elast_fix')}*({c}{R['eco_t']}/{p}{R['eco_t']}-1))") if y == 2026
+                                                  else f"={p}{R['i_' + k]}*(1+{D('elast_fix')}*({c}{R['eco_t']}/{p}{R['eco_t']}-1))"),
+            kind="input", note="Real: base (col. D) × (1 + elasticidade × crescimento das economias totais).")
         row("pc_" + k, lab, hist=link(dk), proj=lambda y, c, p, k=k: f"=-{c}{R['i_' + k]}*{c}{R['idx']}", bold=True, note="Valor real × IPCA.")
     row("pc_tot", "Total de custos e despesas operacionais", hist=link("custos"),
         proj=lambda y, c, p: "=" + "+".join(f"{c}{R['pc_' + k]}" for k in ("agua", "desc", "terx", "mat", "conc", "pecld", "ene", "pes", "loc", "out")),
