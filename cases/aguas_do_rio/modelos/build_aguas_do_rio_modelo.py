@@ -53,6 +53,7 @@ FILL_SEC = PatternFill("solid", fgColor="FF0C2842")
 FILL_SUB = PatternFill("solid", fgColor="FFDCEBF7")
 FILL_IN = PatternFill("solid", fgColor="FFFFFCCB")
 FILL_KEY = PatternFill("solid", fgColor="FFF2F2F2")
+FILL_SUB2 = PatternFill("solid", fgColor="FFEEF4FA")
 NUM = '#,##0;\\(#,##0\\);\\-'
 NUM1 = '#,##0.0;\\(#,##0.0\\);\\-'
 NUM2 = '#,##0.00;\\(#,##0.00\\);\\-'
@@ -177,6 +178,7 @@ def build_spe(wb, name, cfg, macro):
 
     sec = lambda t: S.add("sec", title=t)
     sub = lambda t: S.add("sub", title=t)
+    sub2 = lambda t: S.add("sub2", title=t)
     gap = lambda: S.add("gap")
 
     def row(key, label, unit="R$ mil", hist=None, proj=None, base=None, fmt=NUM, kind="calc", note=None, bold=False,
@@ -193,7 +195,7 @@ def build_spe(wb, name, cfg, macro):
 
     # =========================================================================================== 1. premissas
     sec("1. Premissas de projeção")
-    sub("Macro e tarifa")
+    sub("Macro, tarifa e deduções da receita")
     row("ipca", "IPCA", "% a.a.", proj=lambda y, c, p: f"={mac('ipca', c)}", fmt=PCT, kind="link")
     row("cdi", "CDI", "% a.a.", proj=lambda y, c, p: f"={mac('cdi', c)}", fmt=PCT, kind="link")
     row("reaj", "Reajuste tarifário aplicado no ano", "%",
@@ -201,6 +203,15 @@ def build_spe(wb, name, cfg, macro):
         fmt=PCT2, kind="input",
         note="2026: tarifa média do 9M26 (já com +2,40% de dez/25). 2027: reajuste publicado em 01/11/2026 (ITR 3T26), "
              "inclui reequilíbrio pelo fim do desconto CEDAE, pendente de deliberação da AGENERSA. 2028+: cesta ≈ IPCA do ano anterior.")
+    par("tar_a0", "Tarifa média de água (9M26)", "R$/m³", f"={f('U', cfg['serv_a'])}/{f('U', cfg['vol_a'])}", NUM2)
+    par("tar_e0", "Tarifa média de esgoto (9M26)", "R$/m³", f"={f('U', cfg['serv_e'])}/{f('U', cfg['vol_e'])}", NUM2)
+    par("out_pct", "Outros serviços indiretos (% da receita de serviços, 9M26)", "%",
+        f"=({f('U', cfg['out_a'])}+{f('U', cfg['out_e'])})/({f('U', cfg['serv_a'])}+{f('U', cfg['serv_e'])})", PCT)
+    par("cancel_pct", "Cancelamentos e abatimentos (% da receita direta, 2025+9M26)", "%",
+        f"=-({f('R', cfg['cancel'])}+{f('U', cfg['cancel'])})/({f('R', cfg['rec_dir'])}+{f('U', cfg['rec_dir'])})", PCT)
+    par("trib_pct", "Tributos sobre serviços (% da receita direta, 2025+9M26)", "%",
+        f"=-({f('R', cfg['trib'])}+{f('U', cfg['trib'])})/({f('R', cfg['rec_dir'])}+{f('U', cfg['rec_dir'])})", PCT)
+    gap()
     sub("Volume")
     row("g_a", "Crescimento das economias faturadas de água", "% a.a.", base=f"=({f('L', cfg['eco_a'])}/{f('Q', cfg['eco_a'])})^(1/1.75)-1",
         proj=lambda y, c, p: f"={D('g_a')}", fmt=PCT2, kind="input",
@@ -210,30 +221,12 @@ def build_spe(wb, name, cfg, macro):
         note="Base: CAGR dez/24-set/26. A universalização contratual (90% de esgoto em 2033) exigiria crescimento bem maior.")
     row("perdas_p", "Índice de perdas na distribuição", "%", base=f"={f('L', cfg['perdas'])}",
         proj=lambda y, c, p: f"={D('perdas_p')}", fmt=PCT, kind="input", note="Mantido no último dado (3T26).")
-    sub("Capex")
-    row("capex_pct", "Capex total (% da ROL ex-construção)", "%",
-        base=f"=({f('Q', cfg['capex'])}+{f('R', cfg['capex'])}+{f('U', cfg['capex'])})/({f('Q', cfg['rol_x'])}+{f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})",
-        proj=lambda y, c, p: f"={D('capex_pct')}" if y <= 2033 else f"={D('maint_pct')}", fmt=PCT, kind="input",
-        note="Base: média 2024-9M26 (capex ÷ ROL). Até 2033 (universalização) mantém o histórico; depois, só manutenção.")
-    row("maint_pct", "Capex de manutenção (% da ROL ex-construção)", "%",
-        base=f"={D('amort_infra')}/({f('U', cfg['rol_x'])}*4/3)", fmt=PCT, kind="input",
-        note="Proxy: amortização anual da infraestrutura (ex-outorga) ÷ ROL. A companhia não divulga a quebra manutenção × expansão.")
-    row("margem_c", "Margem de construção (% da receita de construção)", "%",
-        base=f"={f('U', cfg['margem'])}/{f('U', cfg['rec_constr'])}", fmt=PCT2, kind="input", note="9M26 (ICPC 01).")
-
-    sub("Parâmetros calibrados no histórico (coluna D)")
     par("vpe_a", "Volume faturado por economia de água (LTM 3T26)", "m³/econ./ano",
         f"=SUM({f('I', cfg['vol_a'])}:{f('L', cfg['vol_a'])})*1000/{f('L', cfg['eco_a'])}", NUM1)
     par("vpe_e", "Volume faturado por economia de esgoto (LTM 3T26)", "m³/econ./ano",
         f"=SUM({f('I', cfg['vol_e'])}:{f('L', cfg['vol_e'])})*1000/{f('L', cfg['eco_e'])}", NUM1)
-    par("tar_a0", "Tarifa média de água (9M26)", "R$/m³", f"={f('U', cfg['serv_a'])}/{f('U', cfg['vol_a'])}", NUM2)
-    par("tar_e0", "Tarifa média de esgoto (9M26)", "R$/m³", f"={f('U', cfg['serv_e'])}/{f('U', cfg['vol_e'])}", NUM2)
-    par("out_pct", "Outros serviços indiretos (% da receita de serviços, 9M26)", "%",
-        f"=({f('U', cfg['out_a'])}+{f('U', cfg['out_e'])})/({f('U', cfg['serv_a'])}+{f('U', cfg['serv_e'])})", PCT)
-    par("cancel_pct", "Cancelamentos e abatimentos (% da receita direta, 2025+9M26)", "%",
-        f"=-({f('R', cfg['cancel'])}+{f('U', cfg['cancel'])})/({f('R', cfg['rec_dir'])}+{f('U', cfg['rec_dir'])})", PCT)
-    par("trib_pct", "Tributos sobre serviços (% da receita direta, 2025+9M26)", "%",
-        f"=-({f('R', cfg['trib'])}+{f('U', cfg['trib'])})/({f('R', cfg['rec_dir'])}+{f('U', cfg['rec_dir'])})", PCT)
+    gap()
+    sub("Compra de água CEDAE")
     par("agua25", "Compra de água CEDAE em 2025 (release DFP 2025)", "R$ mil", f"={cfg['agua_2025']}", NUM, kind="input",
         note="Release 4T25/DFP 2025.")
     par("agua9m25", "Compra de água CEDAE no 9M25 (release ITR 3T26)", "R$ mil", f"={cfg['agua_9m25']}", NUM, kind="input")
@@ -247,6 +240,8 @@ def build_spe(wb, name, cfg, macro):
     par("vprod25", "Volume produzido de água em 2025", "mil m³", f"={f('R', cfg['vol_a'])}/(1-{f('R', cfg['perdas'])})", NUM)
     par("p_agua25", "Custo da água CEDAE por m³ produzido (2025, sem desconto)", "R$/m³", f"={D('agua25b')}/{D('vprod25')}", NUM4,
         note="Contrato: R$ 2,26/m³ × IPCA, take or pay até 2027. Aqui é um coeficiente calibrado sobre o volume produzido.")
+    gap()
+    sub("Custos e despesas operacionais")
     par("terx_pct", "Serviços de terceiros ex-água (% da ROL, 2025+9M26)", "%",
         f"=(({f('R', cfg['ter'])}-{D('agua25')})+({f('U', cfg['ter'])}-{D('agua9m26')}))/({f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})", PCT)
     par("mat_pct", "Materiais (% da ROL, 2025+9M26)", "%",
@@ -260,6 +255,23 @@ def build_spe(wb, name, cfg, macro):
     par("pes0", "Pessoal (9M26 anualizado)", "R$ mil", f"={f('U', cfg['pes'])}*4/3", NUM)
     par("loc0", "Locação (9M26 anualizado)", "R$ mil", f"={f('U', cfg['loc'])}*4/3", NUM)
     par("out0", "Outros custos e despesas (9M26 anualizado)", "R$ mil", f"={f('U', cfg['out'])}*4/3", NUM)
+    gap()
+    sub("Capital de giro")
+    par("ar_d", "Contas a receber (dias de receita direta, dez/25)", "dias",
+        f"=({f('R', bp['ar_cp'])}+{f('R', bp['ar_lp'])})/{f('R', cfg['rec_dir'])}*365", NUM1)
+    par("forn_d", "Fornecedores (dias de custos caixa ex-PECLD + capex, dez/25)", "dias",
+        f"=({f('R', bp['forn_cp'])}+{f('R', bp['forn_lp'])})/({f('R', cfg['sub'])}-{f('R', cfg['pecld'])}+{f('R', cfg['capex'])})*365", NUM1)
+    gap()
+    sub("Capex, intangível e depreciação")
+    row("capex_pct", "Capex total (% da ROL ex-construção)", "%",
+        base=f"=({f('Q', cfg['capex'])}+{f('R', cfg['capex'])}+{f('U', cfg['capex'])})/({f('Q', cfg['rol_x'])}+{f('R', cfg['rol_x'])}+{f('U', cfg['rol_x'])})",
+        proj=lambda y, c, p: f"={D('capex_pct')}" if y <= 2033 else f"={D('maint_pct')}", fmt=PCT, kind="input",
+        note="Base: média 2024-9M26 (capex ÷ ROL). Até 2033 (universalização) mantém o histórico; depois, só manutenção.")
+    row("maint_pct", "Capex de manutenção (% da ROL ex-construção)", "%",
+        base=f"={D('amort_infra')}/({f('U', cfg['rol_x'])}*4/3)", fmt=PCT, kind="input",
+        note="Proxy: amortização anual da infraestrutura (ex-outorga) ÷ ROL. A companhia não divulga a quebra manutenção × expansão.")
+    row("margem_c", "Margem de construção (% da receita de construção)", "%",
+        base=f"={f('U', cfg['margem'])}/{f('U', cfg['rec_constr'])}", fmt=PCT2, kind="input", note="9M26 (ICPC 01).")
     par("amort_out", "Amortização da outorga (anual)", "R$ mil", f"={cfg['amort_out_9m']}*4/3", NUM, kind="input",
         note="Nota 10 do ITR 3T26: 9M26 anualizado; linear em 35 anos até 2056.")
     par("amort_infra", "Amortização da infraestrutura existente (anual)", "R$ mil",
@@ -268,10 +280,8 @@ def build_spe(wb, name, cfg, macro):
         f"=({f('U', cfg['da'])}-{cfg['amort_intang_9m']})*4/3", NUM, note="D&A total do 9M26 menos amortização do intangível.")
     par("fim", "Fim da concessão", "ano", "=2056", YR, kind="input")
     par("j_arr", "Juros de arrendamento (anual)", "R$ mil", f"={f('L', dfc['juros_arr'])}*4/3", NUM)
-    par("ar_d", "Contas a receber (dias de receita direta, dez/25)", "dias",
-        f"=({f('R', bp['ar_cp'])}+{f('R', bp['ar_lp'])})/{f('R', cfg['rec_dir'])}*365", NUM1)
-    par("forn_d", "Fornecedores (dias de custos caixa ex-PECLD + capex, dez/25)", "dias",
-        f"=({f('R', bp['forn_cp'])}+{f('R', bp['forn_lp'])})/({f('R', cfg['sub'])}-{f('R', cfg['pecld'])}+{f('R', cfg['capex'])})*365", NUM1)
+    gap()
+    sub("Dívida, caixa e resultado financeiro")
     par("taxa_div", "Custo nominal da dívida (encargos 9M26 anualizados ÷ saldo médio)", "% a.a.",
         f"={f('L', dfc['encargos'])}*4/3/AVERAGE({f('R', cfg['divb'])},{f('J', cfg['divb'])},{f('K', cfg['divb'])},{f('L', cfg['divb'])})", PCT2)
     par("spread", "Juro real implícito da dívida (sobre o IPCA)", "% a.a.", f"=(1+{D('taxa_div')})/(1+Macro!$M${macro['ipca12']})-1", PCT2,
@@ -288,6 +298,8 @@ def build_spe(wb, name, cfg, macro):
         f"={f('U', cfg['rec_fin'])}*4/3-{D('cx_med')}*Macro!$M${macro['cdi']}", NUM)
     par("cx_min", "Caixa mínimo contratual", "R$ mil", f"={cfg['caixa_min']}", NUM, kind="input",
         note="Visão geral dos ativos (planilha Aegea).")
+    gap()
+    sub("IR/CS")
     par("nol_dta", "IR/CS diferido sobre prejuízo fiscal (dez/25)", "R$ mil", f"={cfg['nol_dta']}", NUM, kind="input",
         note="Nota de tributos do ITR 3T26.")
     par("nol0", "Prejuízo fiscal e base negativa (dez/25)", "R$ mil", f"={D('nol_dta')}/0.34", NUM)
@@ -404,7 +416,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 4. IR/CS
-    sub("Cronograma de IR/CS e prejuízo fiscal")
+    sub2("Cronograma de IR/CS e prejuízo fiscal")
     row("comp", "Compensação de prejuízo fiscal",
         proj=lambda y, c, p: f"=MIN({D('nol0') if y == 2026 else p + str(R['nol'])},{D('lim')}*MAX(0,{c}{R['lair']}))")
     row("nol", "Saldo de prejuízo fiscal (fim do ano)",
@@ -414,7 +426,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 5. capex
-    sub("Cronograma de capex e intangível")
+    sub2("Cronograma de capex e intangível")
     row("capex", "Capex total", hist=lambda p: f"={f(FLOW[p], cfg['capex'])}", proj=lambda y, c, p: f"={c}{R['capex_pct']}*{c}{R['rol_x']}",
         bold=True, note="Histórico: capex gerencial (planilha Aegea), sem outorga.")
     row("capex_m", "  Manutenção", proj=lambda y, c, p: f"=MIN({c}{R['capex']},{D('maint_pct')}*{c}{R['rol_x']})")
@@ -434,7 +446,7 @@ def build_spe(wb, name, cfg, macro):
     gap()
 
     # =========================================================================================== 6. dívida
-    sub("Cronograma da dívida")
+    sub2("Cronograma da dívida")
     row("d_ini", "Saldo inicial", proj=lambda y, c, p: f"={p}{R['d_fim']}")
     row("d_capt", "(+) Captações", proj=lambda y, c, p: (f"={f('L', dfc['capt'])}" if y == 2026 else "=0"), kind="input",
         note="2026: captado no 9M26. Linhas BNDES ainda não sacadas não entram.")
@@ -536,14 +548,23 @@ def build_spe(wb, name, cfg, macro):
     ws["B1"].font = FTITLE
     ws["B2"] = "R$ mil, exceto quando indicado. Amarelo = premissa; azul = número das notas explicativas/release; verde = vínculo com outra aba."
     ws["B2"].font = FNOTE
-    # Cronogramas de IR, capex e dívida ficam no bloco de premissas (logo antes de "2. Operacional").
+    # Cada cronograma (IR, capex, dívida) fica logo abaixo dos parâmetros do item no bloco de premissas.
     it = S.items
-    a = next(k for k, x in enumerate(it) if x[0] == "sub" and x[2]["title"] == "Cronograma de IR/CS e prejuízo fiscal")
-    b = next(k for k, x in enumerate(it) if x[0] == "sec" and x[2]["title"].startswith("4. FCFF"))
-    blk = it[a:b]
-    del it[a:b]
-    op = next(k for k, x in enumerate(it) if x[0] == "sec" and x[2]["title"] == "2. Operacional")
-    it[op:op] = blk
+
+    def _cut(title):
+        a = next(k for k, x in enumerate(it) if x[0] == "sub2" and x[2]["title"] == title)
+        b = next(k for k in range(a + 1, len(it)) if it[k][0] in ("sub2", "sec"))
+        blk = it[a:b]
+        del it[a:b]
+        while blk and blk[-1][0] == "gap":
+            blk.pop()
+        return blk
+
+    for title, after in (("Cronograma de IR/CS e prejuízo fiscal", "lim"), ("Cronograma de capex e intangível", "j_arr"),
+                         ("Cronograma da dívida", "cx_min")):
+        blk = _cut(title)
+        k = next(i for i, x in enumerate(it) if x[1] == after)
+        it[k + 1:k + 1] = blk
     hdr = 4
     ws.cell(hdr, 2, "R$ mil").font = FB
     ws.cell(hdr, 3, "Unidade").font = FB
@@ -571,6 +592,11 @@ def build_spe(wb, name, cfg, macro):
         if kind == "sub":
             for col in range(2, 27):
                 ws.cell(r, col).fill = FILL_SUB
+            ws.cell(r, 2, kw["title"]).font = FB
+            continue
+        if kind == "sub2":
+            for col in range(2, 27):
+                ws.cell(r, col).fill = FILL_SUB2
             ws.cell(r, 2, kw["title"]).font = FB
             continue
         ws.cell(r, 2, kw["label"]).font = FB if kw["bold"] else F
@@ -961,6 +987,10 @@ def _restyle_cells(ws, first_body_row, italic_from=None):
             if fill == "FFDCEBF7":  # subseção
                 c.fill = PatternFill("solid", fgColor=GRAY1)
                 c.font = Font(name=RF, size=12, bold=True, color="FF000000")
+                continue
+            if fill == "FFEEF4FA":  # cronograma (nível 3)
+                c.fill = PatternFill("solid", fgColor=GRAY2)
+                c.font = Font(name=RF, size=11, bold=True, color="FF000000")
                 continue
             if fill == "FFF2F2F2":  # sombreamento do histórico: o padrão Rumo não usa
                 c.fill = PatternFill(fill_type=None)
