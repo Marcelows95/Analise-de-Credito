@@ -777,15 +777,13 @@ def build_consol(wb, R1, R4):
 
 def build_tests(wb, macro):
     ws = wb.create_sheet("Testes de custo")
-    ws["B1"] = "Testes de custo | variável ou fixo?"
-    ws["B1"].font = FTITLE
-    ws["B2"] = ("Teste 1: correlação trimestral (1T25-3T26, 7 observações) com ROL ex-construção, volume faturado e economias. "
+    ws["B4"] = ("Teste 1: correlação trimestral (1T25-3T26, 7 observações) com ROL ex-construção, volume faturado e economias. "
                 "Teste 2: correlação anual (2022-2025, 4 observações). Teste 3: estabilidade do índice (coeficiente de variação em "
                 "2024, 2025 e 9M26) como % da ROL, R$/m³ e R$/economia (reais, deflacionados pelo IPCA) e valor fixo real. Menor CV = melhor driver.")
-    ws["B2"].font = FNOTE
-    ws["B2"].alignment = Alignment(wrap_text=True, vertical="top")
-    ws.merge_cells("B2:R2")
-    ws.row_dimensions[2].height = 42
+    ws["B4"].font = FNOTE
+    ws["B4"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.merge_cells("B4:O4")
+    ws.row_dimensions[4].height = 45
     lines = [("Pessoal", "pes"), ("Serviços de terceiros ex-água", "ter"), ("Materiais", "mat"), ("Custo de concessão", "conc"),
              ("Energia elétrica", "ene"), ("PECLD", "pecld"), ("Locação", "loc"), ("Outros", "out")]
     choice = {"pes": ("Fixo × IPCA", "Programa de eficiência; corr. negativa com receita."),
@@ -796,7 +794,7 @@ def build_tests(wb, macro):
               "pecld": ("% da receita direta", "Inadimplência histórica (9M26); série distorcida por baixas de 2025."),
               "loc": ("Fixo × IPCA", "Contratos de locação; não acompanha receita."),
               "out": ("Fixo × IPCA", "Valor fixo real é o índice mais estável (Rio 4) ou empatado (Rio 1).")}
-    r = 4
+    r = 6
     for spe, cfg in SPE.items():
         fn = cfg["fonte"]
         f = lambda col, row: f"'{fn}'!{col}{row}"
@@ -898,12 +896,177 @@ def build_readme(wb):
          "3. Saques futuros do BNDES (Rio 1: R$ 3,3 bi; Rio 4: R$ 4,8 bi contratados e não sacados). "
          "4. Definição contratual do covenant. 5. Revisão ordinária (5 anos, nov/26) e fim do take or pay em 2027.", F),
     ]
-    for i, (t, ft) in enumerate(lines, start=1):
+    lines = lines[2:]
+    for i, (t, ft) in enumerate(lines, start=5):
         c = ws.cell(i, 2, t)
         c.font = ft
         c.alignment = Alignment(wrap_text=True, vertical="top")
     ws.column_dimensions["B"].width = 150
     ws.sheet_view.showGridLines = False
+
+
+# ----------------------------------------------------------------------------------------------- padrão de formatação (modelo Rumo, fonte Calibri)
+RF = "Calibri"
+NAVY, GRAY1, GRAY2, INFILL = "FF0F243E", "FFD9D9D9", "FFF2F2F2", "FFFFFFCC"
+BLUE, GREEN = "FF0066FF", "FF00B050"
+MODEL_TITLE = "Águas do Rio 1 e 4 - modelo de crédito (três demonstrações e FCFF)"
+SUBTITLE = {"Rio 1": "Águas do Rio 1 (R$ mil, exceto quando indicado)", "Rio 4": "Águas do Rio 4 (R$ mil, exceto quando indicado)",
+            "Macro": "Premissas macroeconômicas (% a.a.)", "Rio 1+4": "Águas do Rio 1 + Águas do Rio 4 (R$ mil, consolidação simples)"}
+PERIOD_END = {2021: (2021, 12, 31), 2022: (2022, 12, 31), 2023: (2023, 12, 31), 2024: (2024, 12, 31), 2025: (2025, 12, 31),
+              "9M25": (2025, 9, 30), "9M26": (2026, 9, 30)}
+HLAB_R = {2021: "2021¹", 2022: "2022", 2023: "2023", 2024: "2024", 2025: "2025", "9M25": "9M25", "9M26": "9M26"}
+BOX = Border(*(Side(style="thin", color="FF000000"),) * 4)
+
+
+def _rgb(color):
+    return color.rgb if color is not None and color.type == "rgb" else None
+
+
+def _fill(c):
+    return c.fill.fgColor.rgb if c.fill is not None and c.fill.fill_type == "solid" else None
+
+
+def _band(ws, r, text, size, last_col, years=None):
+    for col in range(2, last_col + 1):
+        c = ws.cell(r, col)
+        c.fill = PatternFill("solid", fgColor=NAVY)
+        c.font = Font(name=RF, size=11, color="FFFFFFFF")
+    c = ws.cell(r, 2, text)
+    c.font = Font(name=RF, size=size, bold=True, color="FFFFFFFF")
+    for col, v in (years or {}).items():
+        c = ws[f"{col}{r}"]
+        c.value = v
+        c.font = Font(name=RF, size=12, bold=True, color="FFFFFFFF")
+        c.alignment = Alignment(horizontal="center")
+    ws.row_dimensions[r].height = 20 if size >= 16 else 18
+
+
+def _restyle_cells(ws, first_body_row, italic_from=None):
+    """Troca o padrão Vision pelo padrão Rumo célula a célula, sem mexer em fórmulas."""
+    pct_rows = set()
+    for row in ws.iter_rows(min_row=first_body_row):
+        for c in row:
+            if c.column >= 4 and isinstance(c.number_format, str) and "%" in c.number_format and c.value is not None:
+                pct_rows.add(c.row)
+    for row in ws.iter_rows(min_row=first_body_row):
+        for c in row:
+            f = c.font
+            fill = _fill(c)
+            col = _rgb(f.color)
+            if fill == "FF0C2842":  # seção
+                c.fill = PatternFill("solid", fgColor=NAVY)
+                c.font = Font(name=RF, size=14, bold=True, color="FFFFFFFF")
+                ws.row_dimensions[c.row].height = 18
+                continue
+            if fill == "FFDCEBF7":  # subseção
+                c.fill = PatternFill("solid", fgColor=GRAY1)
+                c.font = Font(name=RF, size=12, bold=True, color="FF000000")
+                continue
+            if fill == "FFF2F2F2":  # sombreamento do histórico: o padrão Rumo não usa
+                c.fill = PatternFill(fill_type=None)
+            italic = bool(f.i)
+            if c.row in pct_rows and (italic_from is None or c.row >= italic_from):
+                italic = True
+            size = 10 if (f.sz and f.sz < 10) else 11
+            if fill == "FFFFFCCB":  # input
+                c.fill = PatternFill("solid", fgColor=INFILL)
+                c.font = Font(name=RF, size=11, italic=True, bold=bool(f.b), color=BLUE)
+                c.border = BOX
+            elif col == "FF0000FF":  # número digitado
+                c.font = Font(name=RF, size=11, italic=italic, bold=bool(f.b), color=BLUE)
+            elif col == "FF008000":  # vínculo com outra aba
+                c.font = Font(name=RF, size=11, italic=italic, bold=bool(f.b), color=GREEN)
+            elif col == "FF7F7F7F":  # unidade
+                c.font = Font(name=RF, size=11, italic=True, color="FF000000")
+                c.alignment = Alignment(horizontal="center")
+            elif col in ("FF404040",) or (f.sz and f.sz < 10):  # notas
+                c.font = Font(name=RF, size=10, italic=True, color="FF404040")
+            else:
+                c.font = Font(name=RF, size=size, italic=italic, bold=bool(f.b), color=col or "FF000000")
+            if c.border is not None and c.border.top is not None and c.border.top.style and fill != "FFFFFCCB":
+                c.border = Border()
+            if (c.column >= 4 and c.column <= 24 and c.value is not None and not (c.alignment and c.alignment.wrap_text)
+                    and not (isinstance(c.value, str) and not c.value.startswith("=") and len(c.value) > 25)):
+                c.alignment = Alignment(horizontal="center")
+        lab = ws.cell(row[0].row, 2)
+        if lab.row in pct_rows and lab.value and (italic_from is None or lab.row >= italic_from) and _fill(lab) is None:
+            lab.font = Font(name=RF, size=11, italic=True, color="FF000000")
+            lab.alignment = Alignment(indent=1)
+
+
+def rumo_style(wb):
+    import datetime as _dt
+    last = 24  # coluna X
+    for name in ("Rio 1", "Rio 4"):
+        ws = wb[name]
+        op_row = next(r for r in range(1, ws.max_row + 1) if ws.cell(r, 2).value == "2. Operacional")
+        _restyle_cells(ws, 5, italic_from=op_row)
+        legend = ws["B2"].value
+        ws["B1"] = None
+        ws[f"{NOTE_COL}4"].value = None
+        for col in ["B", "C", "D", NOTE_COL] + list(HC.values()) + list(PC.values()):
+            ws[f"{col}4"].value = None
+            ws[f"{col}4"].border = Border()
+        years = {HC[p]: HLAB_R[p] for p in HP}
+        years.update({PC[y]: f"{y}e" for y in PY})
+        _band(ws, 2, MODEL_TITLE, 16, last)
+        _band(ws, 3, SUBTITLE[name], 14, last, years)
+        for col, v in (("C", "Unidade"), ("D", "Base")):
+            ws[f"{col}3"] = v
+            ws[f"{col}3"].font = Font(name=RF, size=11, bold=True, color="FFFFFFFF")
+            ws[f"{col}3"].alignment = Alignment(horizontal="center")
+        ws[f"{NOTE_COL}3"] = "Notas"
+        ws[f"{NOTE_COL}3"].font = Font(name=RF, size=12, bold=True, color="FF000000")
+        ws[f"{NOTE_COL}4"] = legend.replace("Amarelo", "Amarelo com borda").replace("azul =", "azul =").replace("verde =", "verde =")
+        ws[f"{NOTE_COL}4"].font = Font(name=RF, size=10, italic=True, color="FF404040")
+        ws["B4"] = "Fim do período"
+        ws["B4"].font = Font(name=RF, size=11, italic=True)
+        for p in HP:
+            c = ws[f"{HC[p]}4"]
+            c.value = _dt.date(*PERIOD_END[p])
+        for y in PY:
+            ws[f"{PC[y]}4"].value = _dt.date(y, 12, 31)
+        for col in list(HC.values()) + list(PC.values()):
+            c = ws[f"{col}4"]
+            c.number_format = "[$-416]mmm-yy;@"
+            c.font = Font(name=RF, size=11, italic=True)
+            c.alignment = Alignment(horizontal="center")
+        ws.column_dimensions["A"].width = 3
+        ws.column_dimensions["B"].width = 63
+        ws.sheet_view.zoomScale = 80
+    for name in ("Macro", "Rio 1+4"):
+        ws = wb[name]
+        note = ws["B2"].value
+        _restyle_cells(ws, 5)
+        years = {}
+        for col in range(5, last + 1):
+            v = ws.cell(4, col).value
+            if v:
+                v = str(v)
+                years[CL(col)] = v[:-1] + "e" if v.endswith("E") else v.rstrip("A").replace("A¹", "¹")
+            ws.cell(4, col).value = None
+        ws["B1"] = None
+        ws["B4"] = note
+        ws["B4"].font = Font(name=RF, size=10, italic=True, color="FF404040")
+        ws["B2"] = None
+        _band(ws, 2, MODEL_TITLE, 16, last)
+        _band(ws, 3, SUBTITLE[name], 14, last, years)
+        ws.sheet_view.zoomScale = 80
+    for name, sub_t, last_c in (("Testes de custo", "Testes de custo: variável ou fixo?", 15),
+                                ("Leia-me", "Leia-me: estrutura, lógica de projeção, fontes e pendências", 2)):
+        ws = wb[name]
+        _restyle_cells(ws, 4)
+        _band(ws, 2, MODEL_TITLE, 16, last_c)
+        _band(ws, 3, sub_t, 14, last_c)
+        ws.sheet_view.zoomScale = 80
+    for name in ("Fonte Rio 1", "Fonte Rio 4", "Fonte Amortizações"):
+        for row in wb[name].iter_rows():
+            for c in row:
+                if c.value is not None:
+                    f = c.font
+                    c.font = Font(name=RF, size=f.sz or 11, bold=f.b, italic=f.i, color=f.color)
+    for ws in wb.worksheets:
+        ws.sheet_properties.tabColor = None
 
 
 def main():
@@ -922,6 +1085,7 @@ def main():
     copy_source(wb, src["Rio 1 "], "Fonte Rio 1")
     copy_source(wb, src["Rio 4 "], "Fonte Rio 4")
     copy_source(wb, src["Amortizações"], "Fonte Amortizações")
+    rumo_style(wb)
     wb.calculation.fullCalcOnLoad = True
     wb.save(a.out)
     print("ok", a.out)
