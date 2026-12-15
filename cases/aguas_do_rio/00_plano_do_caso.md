@@ -1,7 +1,7 @@
 # Águas do Rio 1 e Águas do Rio 4: plano do caso
 
 ## Objetivo
-Modelo de três demonstrações com FCFF, separado para cada SPE (Águas do Rio 1 e Águas do Rio 4), com histórico desde 2021 e projeção de 2026 a 2037. O objetivo é avaliar a capacidade de pagamento das debêntures e a alavancagem contra o covenant.
+Modelo de três demonstrações com FCFF, separado para cada SPE (Águas do Rio 1 e Águas do Rio 4), com histórico desde 2021 e projeção de 2026 até o fim da concessão (2056), sem perpetuidade. O objetivo é avaliar a capacidade de pagamento das debêntures e a alavancagem contra o covenant.
 
 ## Arquivos
 | Arquivo | Conteúdo |
@@ -54,20 +54,29 @@ Modelo de três demonstrações com FCFF, separado para cada SPE (Águas do Rio 
 - **Funding.** Sem novas captações projetadas. O déficit para manter o caixa mínimo aparece em "Necessidade de funding".
 - **IR/CS.** 34%, com compensação de prejuízo fiscal limitada a 30% do lucro tributável.
 
+## Horizonte e estabilização (v1)
+- Projeção até 2056 (fim da concessão), sem valor terminal. Em 2056: intangível remanescente amortizado (reversão sem indenização), capital de giro liberado e todo o caixa distribuído.
+- Crescimento das economias: CAGR histórico até 2033; converge linearmente para 0,5% a.a. até 2038.
+- Capex: média 2024–9M26 (% da ROL) até 2033; converge para a manutenção (~4% da ROL) até 2038.
+- Dívida: cronograma da Aegea até 2037; saldo 2038+ amortizado linearmente até 2046 (premissa).
+- Dividendos: caixa acima do mínimo quando a DL/EBITDA do ano anterior é ≤ 3,5x.
+- Custos e despesas: seção própria nas abas Rio 1 e Rio 4 (2. Premissas de custos e despesas), com índice e direcionador por linha; a DRE só puxa o resultado.
+
 ## Principais resultados (v1, IPCA da curva B3 de 14/12/2026)
-| | 2026E | 2027E | 2030E | 2033E |
-|---|---|---|---|---|
-| DL/EBITDA Rio 1 | 8,6x | 7,3x | 5,9x | 4,1x |
-| DL/EBITDA Rio 4 | 6,0x | 5,5x | 5,7x | 4,9x |
-| DL/EBITDA Rio 1+4 (covenant 4,0x) | 7,0x | 6,2x | 5,8x | 4,5x |
-| ICSD Rio 1+4 | 0,59x | 0,66x | 0,46x | 0,51x |
-| Funding acumulado Rio 1 (R$ mi) | 0 | 124 | 1.921 | 3.923 |
-| Funding acumulado Rio 4 (R$ mi) | 0 | 0 | 1.402 | 4.389 |
+| | 2026E | 2030E | 2033E | 2036E | 2040E |
+|---|---|---|---|---|---|
+| DL/EBITDA Rio 1 | 8,6x | 5,3x | 4,1x | 3,0x | 1,7x |
+| DL/EBITDA Rio 4 | 6,0x | 5,5x | 4,9x | 4,2x | 2,6x |
+| DL/EBITDA Rio 1+4 (covenant 4,0x) | 7,0x | 5,4x | 4,5x | 3,9x | 2,2x |
+| ICSD Rio 1+4 | 0,59x | 0,47x | 0,51x | 1,07x | 1,33x |
+
+Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R$ 4,3 bi e Rio 4 R$ 5,2 bi, concentrado em 2027–2035. Covenant consolidado atendido a partir de 2036. Dívida quitada em 2046.
 
 ## Pendências
 - [x] IPCA: realizado até nov/26 (BCB) e inflação implícita da curva B3 (índice IPCA sintético, arquivo TaxaSwap de 14/12/2026).
 - [ ] Validar o CDI (premissa; o DI futuro da B3 implica 13,5% a 14,5% a.a.).
-- [ ] Validar o crescimento das economias contra as metas contratuais de universalização.
+- [ ] Validar o crescimento das economias contra as metas contratuais de universalização e a taxa de longo prazo (0,5% a.a.).
+- [ ] Validar o prazo do saldo 2038+ da dívida (premissa: quitação linear até 2046) e a política de dividendos.
 - [ ] Incluir os desembolsos das linhas BNDES ainda não sacadas (Rio 1 R$ 3,3 bi; Rio 4 R$ 4,8 bi), que devem cobrir boa parte do funding.
 - [ ] Modelar o fim do desconto/take-or-pay com a CEDAE e a revisão tarifária ordinária.
 - [ ] Usar a definição contratual de EBITDA e de dívida líquida do covenant (escritura).
