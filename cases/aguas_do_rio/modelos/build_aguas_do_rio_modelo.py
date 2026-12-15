@@ -698,7 +698,11 @@ def build_spe(wb, name, cfg, macro):
                 c = ws[f"{HC[p]}{r}"]
                 c.value = v
                 c.number_format = kw["fmt"]
-                c.font = FB if kw["bold"] else F
+                raw = not isinstance(v, str) or "Fonte" in v or re.fullmatch(r"=[-+\d.,*/() ]+", v)
+                if raw:  # dado histórico (fonte ou digitado): azul, fundo branco
+                    c.font = Font(name=A, size=10, bold=kw["bold"], color="FF0000FF")
+                else:
+                    c.font = FB if kw["bold"] else F
                 c.fill = FILL_KEY
         if kw["proj"]:
             for y in PY:
@@ -945,7 +949,7 @@ def build_plano(wb, R, macro):
             cell.value = v
             cell.number_format = fmt
             if font is FBLUE:
-                cell.font, cell.fill = FBLUE, FILL_IN
+                cell.font = FBLUE
             else:
                 cell.font = FB if bold and font is F else font
         if total is not None:
@@ -977,7 +981,7 @@ def build_plano(wb, R, macro):
          fmt=PCT2, txt="2022-23: IBGE. 2024 em diante: aba Macro (realizado e curva B3).")
     for y in ipca_hist:
         cell = ws[f"{ycol(y)}{rows['ipca']}"]
-        cell.font, cell.fill = FBLUE, FILL_IN
+        cell.font = FBLUE
     for y in PLAN_YEARS:
         if y not in ipca_hist:
             ws[f"{ycol(y)}{rows['ipca']}"].font = FGREEN
@@ -1222,6 +1226,7 @@ PERIOD_END = {2021: (2021, 12, 31), 2022: (2022, 12, 31), 2023: (2023, 12, 31), 
               "9M25": (2025, 9, 30), "9M26": (2026, 9, 30)}
 HLAB_R = {2021: "2021¹", 2022: "2022", 2023: "2023", 2024: "2024", 2025: "2025", "9M25": "9M25", "9M26": "9M26"}
 BOX = Border(*(Side(style="thin", color="FF000000"),) * 4)
+HIST_IDX = range(5, 12)  # colunas E..K (histórico)
 
 
 def _rgb(color):
@@ -1250,6 +1255,11 @@ def _band(ws, r, text, size, last_col, years=None):
 def _restyle_cells(ws, first_body_row, italic_from=None):
     """Troca o padrão Vision pelo padrão Rumo célula a célula, sem mexer em fórmulas."""
     pct_rows = set()
+    n_in = {}  # nº de inputs (amarelo) por linha nas colunas de ano: 1 = premissa única (com borda)
+    for row in ws.iter_rows(min_row=first_body_row):
+        for c in row:
+            if _fill(c) == "FFFFFCCB" and c.column >= 5:
+                n_in[c.row] = n_in.get(c.row, 0) + 1
     for row in ws.iter_rows(min_row=first_body_row):
         for c in row:
             if c.column >= 4 and isinstance(c.number_format, str) and "%" in c.number_format and c.value is not None:
@@ -1278,10 +1288,15 @@ def _restyle_cells(ws, first_body_row, italic_from=None):
             if c.row in pct_rows and (italic_from is None or c.row >= italic_from):
                 italic = True
             size = 10 if (f.sz and f.sz < 10) else 11
-            if fill == "FFFFFCCB":  # input
+            if fill == "FFFFFCCB" and c.column in HIST_IDX:  # valor histórico digitado: azul, fundo branco
+                c.fill = PatternFill(fill_type=None)
+                c.font = Font(name=RF, size=11, italic=italic, bold=bool(f.b), color=BLUE)
+                c.border = Border()
+            elif fill == "FFFFFCCB":  # premissa: amarelo e azul; borda só na premissa única/chave
                 c.fill = PatternFill("solid", fgColor=INFILL)
                 c.font = Font(name=RF, size=11, italic=True, bold=bool(f.b), color=BLUE)
-                c.border = BOX
+                single = c.column < 5 or n_in.get(c.row, 0) == 1
+                c.border = BOX if single else Border()
             elif col == "FF0000FF":  # número digitado
                 c.font = Font(name=RF, size=11, italic=italic, bold=bool(f.b), color=BLUE)
             elif col == "FF008000":  # vínculo com outra aba
@@ -1327,7 +1342,8 @@ def rumo_style(wb):
             ws[f"{col}3"].alignment = Alignment(horizontal="center")
         ws[f"{NOTE_COL}3"] = "Notas"
         ws[f"{NOTE_COL}3"].font = Font(name=RF, size=12, bold=True, color="FF000000")
-        ws[f"{NOTE_COL}4"] = legend.replace("Amarelo", "Amarelo com borda").replace("azul =", "azul =").replace("verde =", "verde =")
+        ws[f"{NOTE_COL}4"] = ("R$ mil, exceto quando indicado. Amarelo = premissa projetada ano a ano (com borda: premissa única/chave); "
+                                "azul em fundo branco = valor histórico ou número digitado; verde = vínculo com outra aba.")
         ws[f"{NOTE_COL}4"].font = Font(name=RF, size=10, italic=True, color="FF404040")
         ws["B4"] = "Fim do período"
         ws["B4"].font = Font(name=RF, size=11, italic=True)
