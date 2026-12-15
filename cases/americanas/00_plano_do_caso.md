@@ -352,3 +352,35 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
 - Na v6, D49 = 24 meses nas abas Model AMERE2 e Model AMERF2 (recovery em jul/29), em linha com o prazo da própria RJ da Americanas (pedido em jan/23, entrega dos novos títulos ~18-24 meses depois). As tabelas de dados foram preservadas.
 - A 40% do PU PAR: TIR no default (1,9%); TIR esperada com PD 50% de 60,0% (AMERE2) e 47,6% (AMERF2); AMERE2 com PD 80%: 20,7%. O MOIC não muda com a defasagem.
 - Deck v5 (`deck/VisionBrazil_Americanas_v5.pptx`): é a versão editada pelo usuário, com só as tabelas dos slides 13 a 15 atualizadas. Gráfico, subtítulos e notas de fonte continuam com os números da v5.
+
+## Precificação v7 (saída pela venda da dívida reestruturada) e deck v6 (antes × depois da RJ)
+
+- **Nova lógica de saída no default** (pedido do usuário): no cenário base a companhia reestrutura a dívida com 30% de recovery, a IPCA + 20%, com duration de 7 anos (juros capitalizados, bullet). No dia seguinte à reestruturação a dívida nova é negociada a IPCA + 30%, e esse preço define a saída.
+  - Preço da dívida nova = ((1 + 20%) ÷ (1 + 30%))^7 = 57,1% da face (o IPCA se cancela).
+  - Recovery de saída = 30% × 57,1% = 17,1% do crédito no default, recebido na reestruturação (default em 26/07/2027 + 24 meses = 26/07/2029).
+  - AMERE2: crédito de R$ 108,80/deb. e saída de R$ 18,64. AMERF2: R$ 142,26 e R$ 24,37.
+- **Planilha** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v7.xlsx`, gerada por `modelos/build_americanas_pricing_v7.py` a partir da v6 ajustada, com openpyxl:
+  - data tables, imagem da capa e fórmula matricial preservadas; fullCalcOnLoad ligado;
+  - Model D56:D58 com as premissas novas (cupom, duration, taxa de saída); D59 = preço, D60 = recovery de saída, D61 = valor por debênture;
+  - linha 29 do fluxo de default passa a usar D60 em vez de D48;
+  - Resumo, linhas 45 a 49, com as premissas novas;
+  - D46 da AMERE2 voltou a 50% (estava em 80%, sobra de teste na v6).
+- **Resultados a 40% do PU PAR** (recalculados no LibreOffice numa cópia):
+
+  | | AMERE2 | AMERF2 |
+  |---|---|---|
+  | TIR adimplente | 127,2% | 85,7% |
+  | TIR no default | (20,1%) | (20,1%) |
+  | TIR esperada (PD 50%) | 54,6% | 43,1% |
+  | MOIC esperado | 1,90x | 2,10x |
+  | Preço-teto esperado para 20% a.a. | 57,6% | 56,9% |
+
+  - A linha H59:N59 continua dando #VALUE! no LibreOffice; no Excel recalcula normalmente. Ela não muda, porque a TIR adimplente não depende do recovery.
+- **Deck v6** `deck/VisionBrazil_Americanas_v6.pptx`, gerado por `deck/build_americanas_deck_v6.py` a partir do v5 editado pelo usuário:
+  - slides 6 a 8 novos, de antes × depois da RJ:
+    - a nova Americanas (tabela 2022 × 2025 × set/26 e o que ficou, o que saiu, o que ainda pesa);
+    - tamanho (receita, EBITDA ajustado e GMV por canal);
+    - passivo (dívida, risco sacado e fornecedores de R$ 45,4 bi para R$ 5,1 bi; PL; juros);
+  - slide 16 novo: cenário de saída (cascata por R$ 100 de crédito, premissas por série e sensibilidade taxa de venda × duration);
+  - slides 17 a 19 de precificação e sensibilidades atualizados com a v7 (gráfico, tabela, subtítulo e notas de fonte);
+  - páginas renumeradas.
