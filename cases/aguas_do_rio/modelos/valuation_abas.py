@@ -411,15 +411,27 @@ def build_wacc(wb, sup, comps, macro):
     put(ws, f"B{r}", "Custo de capital próprio Ke (US$)", bold=True)
     put(ws, f"C{r}", f"={P['rf']}+{P['erp']}*{beta}+{P['crp']}", fmt=PCT2, bold=True)
     P["ke_usd"] = f"C{r}"
-    put(ws, f"B{r + 1}", "Custo de capital próprio Ke (R$)", bold=True)
-    put(ws, f"C{r + 1}", f"=(1+{P['ke_usd']})*((1+{P['pibr']})/(1+{P['pius']}))-1", fmt=PCT2, bold=True)
-    P["ke"] = f"C{r + 1}"
-    put(ws, f"B{r + 2}", "Memo: Ke pela curva local (NTN-B 2045 + beta × prêmio de mercado, R$ nominal)", italic=True)
-    put(ws, f"C{r + 2}", f"=(1+{sup['ntnb45']}+{beta}*{P['erp']})*(1+{P['pibr']})-1", fmt=PCT2, italic=True)
-    note(ws, f"D{r + 2}", "Juro real local de 7,2% (NTN-B 2045) contra 3,0% da TIPS de 20 anos: a abordagem em US$ (modelo Rumo) captura só parte do "
-                          "risco Brasil via spread soberano. Na base local o Ke seria maior e o valuation menor.")
+    put(ws, f"B{r + 1}", "Custo de capital próprio Ke (R$): CAPM em US$ convertido pela inflação")
+    put(ws, f"C{r + 1}", f"=(1+{P['ke_usd']})*((1+{P['pibr']})/(1+{P['pius']}))-1", fmt=PCT2)
+    note(ws, f"D{r + 1}", "Abordagem do modelo Rumo. Captura o risco Brasil só pelo spread soberano (2,13%): juro real implícito em R$ bem abaixo da NTN-B.")
+    P["ke_us"] = f"C{r + 1}"
+    put(ws, f"B{r + 3}", "Juro real local (NTN-B 2045, ANBIMA 14/12/2026)")
+    put(ws, f"C{r + 3}", f"={sup['ntnb45']}", "link", PCT2)
+    note(ws, f"D{r + 3}", "Vértice próximo da duration dos fluxos (82% do EV após 2036). Já embute o risco país: sem prêmio adicional.")
+    put(ws, f"B{r + 4}", "Custo de capital próprio Ke (R$): curva local")
+    put(ws, f"C{r + 4}", f"=(1+C{r + 3}+{beta}*{P['erp']})*(1+{P['pibr']})-1", fmt=PCT2)
+    note(ws, f"D{r + 4}", "(1 + NTN-B 2045 + beta × prêmio de mercado) × (1 + inflação brasileira) − 1.")
+    P["ke_loc"] = f"C{r + 4}"
+    put(ws, f"B{r + 5}", "Base do Ke (1 = curva local; 2 = CAPM em US$)")
+    put(ws, f"C{r + 5}", 1, "input", "0")
+    note(ws, f"D{r + 5}", "Caso base: curva local.")
+    P["ke_sel"] = f"C{r + 5}"
+    put(ws, f"B{r + 6}", "Custo de capital próprio Ke (R$, nominal)", bold=True)
+    put(ws, f"C{r + 6}", f"=IF({P['ke_sel']}=2,{P['ke_us']},{P['ke_loc']})", fmt=PCT2, bold=True)
+    P["ke"] = f"C{r + 6}"
+    ws[f"C{r + 6}"].border = TOPB
 
-    k0 = r + 4
+    k0 = r + 8
     sec(ws, k0, "Custo da dívida (Kd)", 12)
     note(ws, f"B{k0 + 1}", "As debêntures das SPEs (2ª e 4ª emissões, IPCA + 6,90% a 7,69%) são a maior parte da dívida. A taxa de mercado (ANBIMA) "
                            "reflete o estresse de crédito atual (PU de 56-74% do par) e não o custo de longo prazo de uma estrutura de capital alvo.")

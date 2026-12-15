@@ -1228,8 +1228,8 @@ def build_readme(wb):
         ("Rio 1+4: soma das SPEs; ICSD consolidado >= 1,05x (covenant das SPEs) e DFL/EBITDA das SPEs contra 4,5x (covenant medido na Aegea). Testes de custo: base da classificação variável/fixo.", F),
         ("Valuation (estrutura das abas Controle-Output, WACC e Comps do modelo Rumo): FCFF desalavancado de cada SPE (EBITDA ex-margem − IR/CS de 34% "
          "sobre o EBIT + D&A − capital de giro − capex − arrendamentos), 2027-56 descontado ao WACC até 31/12/2026, sem perpetuidade; equity = EV − dívida "
-         "líquida de dez/26E. WACC: CAPM em US$ (Treasury 20 anos, prêmio de mercado e spread soberano do Damodaran, beta das comps relevered) convertido "
-         "para R$ pelo diferencial de inflação (curva B3 × inflação implícita americana). Comps: Sabesp, Copasa e Sanepar (CVM e B3). "
+         "líquida de dez/26E. WACC: Ke pela curva local no caso base (NTN-B 2045 + beta das comps realavancado × prêmio de mercado do Damodaran, "
+         "× inflação da curva B3); alternativa do modelo Rumo (CAPM em US$ com spread soberano, convertido pelo diferencial de inflação) por seletor. Comps: Sabesp, Copasa e Sanepar (CVM e B3). "
          "Sensibilidades por fórmula direta (sem tabela de dados).", F),
         ("Plano x Modelo: Plano de Negócios Referencial do Estado (Blocos 1 e 4, R$ de dez/2018, levado a R$ correntes pelo IPCA) "
          "× realizado e modelo. Só referência para entender os desvios; não é premissa.", F),
