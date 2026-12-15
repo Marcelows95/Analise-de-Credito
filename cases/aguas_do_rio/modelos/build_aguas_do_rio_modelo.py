@@ -556,30 +556,55 @@ def build_spe(wb, name, cfg, macro):
 
     # =========================================================================================== 7. FCFF
     sec("5. FCFF e fluxo de caixa")
+    DFH = [2022, 2023, 2024, 2025, "9M25", "9M26"]  # DFC histórica (fonte: planilha de fundamentos, colunas anuais e YTD)
+    dm = cfg["dfcm"]
+
+    def dv(key, sign=""):  # soma das linhas da DFC (fonte) para a chave
+        rows_ = dm.get(key, [])
+        return lambda p: ("=" + sign + "(" + "+".join(f"N({f(STOCK[p], r_)})" for r_ in rows_) + ")") if rows_ else "=0"
+
+    def hsum(*keys):
+        return lambda p: "=" + "+".join(f"{HC[p]}{R[k]}" for k in keys)
+
     row("f_ebitda", "EBITDA ex-margem de construção", hist=lambda p: f"={HC[p]}{R['ebitda_x']}",
-        proj=lambda y, c, p: f"={c}{R['ebitda_x']}", hist_periods=DFCP)
-    row("f_ir", "(−) IR/CS corrente", proj=lambda y, c, p: f"={c}{R['ir_c']}")
+        proj=lambda y, c, p: f"={c}{R['ebitda_x']}", hist_periods=DFH)
+    row("f_ir", "(−) IR/CS corrente", hist=dv("ir"), proj=lambda y, c, p: f"={c}{R['ir_c']}", hist_periods=DFH,
+        note="Histórico: IR/CS pagos (DFC).")
     row("ar", "Contas a receber (CP + LP)", hist=lambda p: f"={f(STOCK[p], bp['ar_cp'])}+{f(STOCK[p], bp['ar_lp'])}",
         proj=lambda y, c, p: (f"={D('ar_d')}*{c}{R['rec_dir']}/365" if y < PY[-1] else "=0"), hist_periods=BAL, fmt=NUM,
         note="2056 (fim da concessão): recebíveis realizados e fornecedores pagos, o capital de giro é liberado.")
     row("forn", "Fornecedores (CP + LP)", hist=lambda p: f"={f(STOCK[p], bp['forn_cp'])}+{f(STOCK[p], bp['forn_lp'])}",
         proj=lambda y, c, p: (f"={D('forn_d')}*(-({c}{R['custos']}-{c}{R['c_pecld']})+{c}{R['capex']})/365" if y < PY[-1] else "=0"), hist_periods=BAL)
-    row("f_nwc", "(−) Variação do capital de giro",
-        proj=lambda y, c, p: f"=-({c}{R['ar']}-{p}{R['ar']})+({c}{R['forn']}-{p}{R['forn']})")
-    row("f_capex", "(−) Capex", hist=lambda p: f"=-{HC[p]}{R['capex']}", proj=lambda y, c, p: f"=-{c}{R['capex']}", hist_periods=DFCP)
-    row("f_arr", "(−) Arrendamentos (principal + juros)",
+    row("f_nwc", "(−) Variação do capital de giro", hist=dv("wc"), hist_periods=DFH,
+        proj=lambda y, c, p: f"=-({c}{R['ar']}-{p}{R['ar']})+({c}{R['forn']}-{p}{R['forn']})",
+        note="Histórico: variações nos ativos e passivos da DFC (inclui pagamento de demandas judiciais).")
+    row("f_nc", "(+/−) Itens não caixa e outros", hist=lambda p: (f"=N({f(STOCK[p], dm['fco'][0])})-{HC[p]}{R['f_ebitda']}"
+                                                                 f"-{HC[p]}{R['f_nwc']}-{HC[p]}{R['f_ir']}"),
+        proj=lambda y, c, p: "=0", hist_periods=DFH,
+        note="Histórico: caixa operacional da DFC (antes de juros) − EBITDA − capital de giro − IR. Inclui PECLD e baixas de recebíveis "
+             "(despesa no EBITDA sem saída de caixa, que aparece no contas a receber), provisões, AVP e despesas bancárias de captação.")
+    row("f_capex", "(−) Capex", hist=dv("capex"), proj=lambda y, c, p: f"=-{c}{R['capex']}", hist_periods=DFH,
+        note="Histórico: aquisição de ativo de contrato e imobilizado (DFC, caixa). Difere do capex gerencial da seção 1.")
+    row("f_outorga", "(−) Outorga e aquisição de intangível", hist=dv("intg"), proj=lambda y, c, p: "=0", hist_periods=DFH,
+        note="2024: segunda parcela da outorga fixa. Sem desembolsos de outorga fixa projetados.")
+    row("f_arr", "(−) Arrendamentos (principal + juros)", hist=dv("arr"), hist_periods=DFH,
         proj=lambda y, c, p: f"=-({D('dep_imob')}+{D('j_arr')})", note="Projeção: depreciação do direito de uso + juros.")
-    row("fcff", "FCFF (pós-arrendamentos)", proj=lambda y, c, p: f"={c}{R['f_ebitda']}+{c}{R['f_ir']}+{c}{R['f_nwc']}+{c}{R['f_capex']}+{c}{R['f_arr']}",
-        bold=True, top=True)
-    row("f_recfin", "(+) Receitas financeiras", proj=lambda y, c, p: f"={c}{R['rec_fin']}")
-    row("f_jur", "(−) Juros pagos", proj=lambda y, c, p: f"=-{c}{R['d_pag']}")
-    row("f_outfin", "(−) Outras despesas financeiras", proj=lambda y, c, p: f"={c}{R['out_fin_r']}")
-    row("f_capt", "(+) Captações", proj=lambda y, c, p: f"={c}{R['d_capt']}")
-    row("f_amort", "(−) Amortizações", proj=lambda y, c, p: f"=-{c}{R['d_amort']}")
-    row("f_antes", "Fluxo de caixa antes de aportes",
-        proj=lambda y, c, p: f"={c}{R['fcff']}+SUM({c}{R['f_recfin']}:{c}{R['f_amort']})", bold=True, top=True)
-    row("f_aporte", "(+) Aportes de capital / AFAC", proj=lambda y, c, p: (f"={f('L', dfc['afac'])}" if y == 2026 else "=0"), kind="input",
-        note="2026: AFAC do 9M26.")
+    FC = ("f_ebitda", "f_ir", "f_nwc", "f_nc", "f_capex", "f_outorga", "f_arr")
+    row("fcff", "FCFF (pós-arrendamentos)", hist=hsum(*FC), hist_periods=DFH,
+        proj=lambda y, c, p: "=" + "+".join(f"{c}{R[k]}" for k in FC), bold=True, top=True)
+    row("f_recfin", "(+) Receitas financeiras", hist=dv("jrec"), hist_periods=DFH, proj=lambda y, c, p: f"={c}{R['rec_fin']}",
+        note="Histórico: juros recebidos sobre aplicações.")
+    row("f_jur", "(−) Juros pagos", hist=dv("jur"), hist_periods=DFH, proj=lambda y, c, p: f"=-{c}{R['d_pag']}")
+    row("f_outfin", "(−) Outras despesas financeiras", hist=dv("custo"), hist_periods=DFH, proj=lambda y, c, p: f"={c}{R['out_fin_r']}",
+        note="Histórico: custos de captação pagos.")
+    row("f_capt", "(+) Captações", hist=dv("capt"), hist_periods=DFH, proj=lambda y, c, p: f"={c}{R['d_capt']}")
+    row("f_amort", "(−) Amortizações", hist=dv("pagas"), hist_periods=DFH, proj=lambda y, c, p: f"=-{c}{R['d_amort']}",
+        note="2023: refinanciamento do empréstimo-ponte da outorga com as debêntures.")
+    row("f_antes", "Fluxo de caixa antes de aportes", hist=lambda p: f"={HC[p]}{R['fcff']}+SUM({HC[p]}{R['f_recfin']}:{HC[p]}{R['f_amort']})",
+        hist_periods=DFH, proj=lambda y, c, p: f"={c}{R['fcff']}+SUM({c}{R['f_recfin']}:{c}{R['f_amort']})", bold=True, top=True)
+    row("f_aporte", "(+) Aportes de capital / AFAC", hist=dv("aporte"), hist_periods=DFH,
+        proj=lambda y, c, p: (f"={f('L', dfc['afac'])}" if y == 2026 else "=0"), kind="input",
+        note="Histórico: aumento e integralização de capital, reserva de capital e AFAC. 2026: AFAC do 9M26.")
     row("f_fund", "(+) Necessidade de funding para o caixa mínimo",
         proj=lambda y, c, p: f"=MAX(0,{D('cx_min')}-({p}{R['cx']}+{c}{R['f_antes']}+{c}{R['f_aporte']}))",
         note="Aporte (ou dívida nova) necessário para manter o caixa mínimo contratual.")
@@ -590,10 +615,15 @@ def build_spe(wb, name, cfg, macro):
     row("cx", "Caixa e aplicações (fim do ano)",
         hist=lambda p: f"={f(STOCK[p], bp['caixa'])}+{f(STOCK[p], bp['aplic_cp'])}+{f(STOCK[p], bp['aplic_lp'])}",
         proj=lambda y, c, p: f"={p}{R['cx']}+{c}{R['f_antes']}+{c}{R['f_aporte']}+{c}{R['f_fund']}+{c}{R['f_div']}", hist_periods=BAL, bold=True)
-    sub("Memo: DFC histórico (como reportado)")
-    row("h_fco", "Caixa operacional (antes de juros)", hist=lambda p: f"={f(STOCK[p], dfc['fco'])}", hist_periods=DFCP)
-    row("h_jur", "Juros pagos (dívida + arrendamentos)",
-        hist=lambda p: f"={f(STOCK[p], dfc['juros_pagos'])}+{f(STOCK[p], dfc['juros_pagos'] - 1)}", hist_periods=DFCP)
+    sub("Memo: conciliação com a DFC reportada")
+    row("h_aplic", "(−) Aplicações financeiras, líquidas (DFC)", hist=dv("aplic"), hist_periods=DFH,
+        note="Movimento entre caixa e aplicações: no modelo, caixa e aplicações formam um único saldo.")
+    row("h_dcx", "Variação de caixa e equivalentes (DFC)", hist=dv("dcx"), hist_periods=DFH)
+    row("h_chk", "Checagem: fluxo acima + aplicações − variação de caixa (DFC)", hist_periods=DFH,
+        hist=lambda p: f"=ROUND({HC[p]}{R['f_antes']}+{HC[p]}{R['f_aporte']}+{HC[p]}{R['h_aplic']}-{HC[p]}{R['h_dcx']},0)")
+    row("h_icsd", "ICSD histórico: (FCFF + receitas financeiras) / (juros pagos + amortizações)", "x", fmt=MULT, hist_periods=DFH,
+        hist=lambda p: (f"=IFERROR(({HC[p]}{R['fcff']}+{HC[p]}{R['f_recfin']})/-({HC[p]}{R['f_jur']}+{HC[p]}{R['f_amort']}),\"n.a.\")"),
+        note="Mesma definição da seção 7. 2023: amortização do empréstimo-ponte distorce o índice.")
     gap()
 
     # =========================================================================================== 8. BP
@@ -1428,6 +1458,32 @@ def rumo_style(wb):
         ws.sheet_properties.tabColor = None
 
 
+def dfc_map(ws):
+    """Linhas da DFC na aba da fonte, localizadas pelo rótulo (coluna D); Rio 1 e Rio 4 têm posições diferentes."""
+    lab = {r: str(ws.cell(r, 4).value).strip().lower() for r in range(1, ws.max_row + 1) if isinstance(ws.cell(r, 4).value, str)}
+    start = next(r for r, t in lab.items() if t.startswith("demonstração de fluxo de caixa"))
+    L = {r: t for r, t in lab.items() if r > start}
+
+    def find(prefix, all_=False):
+        rs_ = [r for r, t in L.items() if t.startswith(prefix)]
+        return rs_ if all_ else rs_[:1]
+    fco = find("fluxo de caixa operacional")
+    a0 = find("(aumento) / diminuição dos ativos")[0]
+    skip = ("aumento / (diminuição) dos passivos", "imposto de renda")
+    wc = [r for r, t in L.items() if a0 < r < fco[0] and not t.startswith(skip)]
+    m = dict(fco=fco, wc=wc, ir=find("imposto de renda e contribuição social pagos"),
+             jur=find("juros pagos sobre empréstimos"), aplic=find("aplicações financeiras, líquidas"),
+             jrec=find("juros recebidos"), capex=find("aquisição de imobilizado") + find("aquisição de ativo de contrato"),
+             intg=find("aquisição de intangível"), capt=find("empréstimos, financiamentos e debêntures captadas"),
+             custo=find("custos relacionados"), pagas=find("empréstimos, financiamentos e debêntures pagas"),
+             arr=find("juros pagos sobre arrendamentos") + find("pagamentos de arrendamentos"),
+             aporte=find("aumento de capital social") + find("integralização de capital") + find("reserva de capital")
+             + find("adiantamento para futuro aumento"),
+             dcx=find("aumento (redução) líquido em caixa"))
+    assert all(m[k] for k in ("fco", "wc", "jur", "capex", "capt", "dcx")), m
+    return m
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=OUT)
@@ -1438,6 +1494,7 @@ def main():
     macro = build_macro(wb)
     R = {}
     for name, cfg in SPE.items():
+        cfg["dfcm"] = dfc_map(src[cfg["src"]])
         R[name] = build_spe(wb, name, cfg, macro)
     build_consol(wb, R["Rio 1"], R["Rio 4"])
     build_plano(wb, R, macro)
