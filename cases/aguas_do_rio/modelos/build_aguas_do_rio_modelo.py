@@ -9,6 +9,7 @@ Abas:
                        2. Premissas de custos e despesas: compra de água CEDAE, parâmetros e projeção (índice × direcionador)
                        3. Operacional · 4. DRE (custos vêm da seção 2) · 5. FCFF e fluxo de caixa · 6. Balanço · 7. Indicadores
   Rio 1+4            consolidação simples e covenant (DFL/EBITDA Rio 1 + Rio 4 <= 4,0x)
+  Plano x Modelo     Plano de Negócios Referencial do Estado (Blocos 1 e 4) × realizado e modelo (só referência)
   Testes de custo    correlação e estabilidade dos índices para classificar custos em variáveis ou fixos
   Fonte Rio 1/Rio 4  cópia, nas mesmas coordenadas, das abas "Rio 1" e "Rio 4" da planilha de fundamentos 3T26 (Aegea)
   Fonte Amortizações cronograma de amortização (principal) proforma, R$ milhões
@@ -27,6 +28,10 @@ import warnings
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as CL
+
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from plano_referencial_dados import PLANO  # noqa: E402
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -881,6 +886,184 @@ def build_consol(wb, R1, R4):
     ws.sheet_view.showGridLines = False
 
 
+# ----------------------------------------------------------------------------------------------- plano do Estado × modelo
+PLAN_YEARS = list(range(2022, 2057))  # ano 1 do plano = 2022 (operação desde nov/21); ano 35 = 2056
+
+
+def ycol(y):
+    return HC[y] if y in HC else PC[y]
+
+
+def build_plano(wb, R, macro):
+    """Comparação com o Plano de Negócios Referencial (estudo do Estado, R$ de dez/2018). Só referência."""
+    ws = wb.create_sheet("Plano x Modelo", 5)
+    ws["B2"] = ("Plano de Negócios Referencial da licitação (Estado do RJ/BNDES, base CEDAE 2018, R$ mil de dez/2018) × realizado "
+                "(2022-25) e modelo (2026-56). Só referência: o plano é estudo do Estado, não premissa. Ano 1 do plano = 2022.")
+    ws["B2"].font = FNOTE
+    cols = [ycol(y) for y in PLAN_YEARS]
+    first_r, last_r = HC[2022], PC[2056]
+    note = {}
+    r = 6
+    rows = {}
+
+    def sec(text):
+        nonlocal r
+        for col in range(2, LAST_IDX + 1):
+            ws.cell(r, col).fill = FILL_SEC
+        ws.cell(r, 2, text).font = FSEC
+        r += 1
+
+    def sub(text):
+        nonlocal r
+        for col in range(2, LAST_IDX + 1):
+            ws.cell(r, col).fill = FILL_SUB
+        ws.cell(r, 2, text).font = FB
+        r += 1
+
+    def line(key, label, unit, fn, fmt=NUM, total=None, font=F, bold=False, txt=None):
+        nonlocal r
+        ws.cell(r, 2, label).font = FB if bold else F
+        c = ws.cell(r, 3, unit)
+        c.font = FG
+        for y in PLAN_YEARS:
+            v = fn(y, ycol(y))
+            if v is None:
+                continue
+            cell = ws[f"{ycol(y)}{r}"]
+            cell.value = v
+            cell.number_format = fmt
+            if font is FBLUE:
+                cell.font, cell.fill = FBLUE, FILL_IN
+            else:
+                cell.font = FB if bold and font is F else font
+        if total is not None:
+            cell = ws[f"D{r}"]
+            cell.value = total(r) if callable(total) else total
+            cell.number_format = fmt
+            cell.font = FB
+        if txt:
+            note[r] = txt
+        rows[key] = r
+        r += 1
+        return r - 1
+
+    tot_sum = lambda rr: f"=SUM({first_r}{rr}:{last_r}{rr})"
+    ws["D4"] = "Total 2022-56"
+    ws["D4"].font = FB
+
+    sec("Deflator: R$ de dez/2018 (plano) → R$ correntes")
+    ws.cell(r, 2, "Índice IPCA em dez/2021 (dez/2018 = 1): IPCA 2019 × 2020 × 2021").font = F
+    ws.cell(r, 3, "índice").font = FG
+    ws[f"D{r}"] = "=(1+4.31%)*(1+4.52%)*(1+10.06%)"
+    ws[f"D{r}"].font, ws[f"D{r}"].fill, ws[f"D{r}"].number_format = FBLUE, FILL_IN, NUM4
+    base = r
+    note[r] = "IBGE: IPCA de 2019 (4,31%), 2020 (4,52%) e 2021 (10,06%)."
+    r += 1
+    ipca_hist = {2022: 0.0579, 2023: 0.0462}
+    line("ipca", "IPCA", "% a.a.",
+         lambda y, c: ipca_hist[y] if y in ipca_hist else f"=Macro!{c}{macro['ipca']}",
+         fmt=PCT2, txt="2022-23: IBGE. 2024 em diante: aba Macro (realizado e curva B3).")
+    for y in ipca_hist:
+        cell = ws[f"{ycol(y)}{rows['ipca']}"]
+        cell.font, cell.fill = FBLUE, FILL_IN
+    for y in PLAN_YEARS:
+        if y not in ipca_hist:
+            ws[f"{ycol(y)}{rows['ipca']}"].font = FGREEN
+    line("idx", "Índice IPCA no fim do ano (dez/2018 = 1)", "índice",
+         lambda y, c: f"=$D${base}*(1+{c}{rows['ipca']})" if y == 2022 else f"={ycol(y - 1)}{r}*(1+{c}{rows['ipca']})",
+         fmt=NUM4, txt="Converte o plano (R$ de dez/2018) em R$ correntes. Fluxos do ano usam o índice de dezembro (leve superestimação).")
+    idx = rows["idx"]
+    r += 1
+
+    for name in ("Rio 1", "Rio 4"):
+        P, Rs = PLANO[name], R[name]
+        k = "1" if name == "Rio 1" else "4"
+        sh = f"'{name}'!"
+        sec(f"Águas do {name} × Plano de Negócios Referencial do Bloco {P['bloco']}")
+        sub("Plano do Estado (R$ mil de dez/2018; economias ativas)")
+        line(f"pea{k}", "Economias de água", "economias", lambda y, c: P["eco_a"][y - 2022], font=FBLUE,
+             txt="Anexo 4.1 do plano (linha Total).")
+        line(f"pee{k}", "Economias de esgoto", "economias", lambda y, c: P["eco_e"][y - 2022], font=FBLUE, txt="Anexo 4.2.")
+        line(f"pra{k}", "Receita de água", "R$ mil 2018", lambda y, c: P["rec_a"][y - 2022], font=FBLUE, total=tot_sum,
+             txt="Anexo 4.3 (receita considerando a inadimplência projetada no anexo 4.5).")
+        line(f"pre{k}", "Receita de esgoto", "R$ mil 2018", lambda y, c: P["rec_e"][y - 2022], font=FBLUE, total=tot_sum,
+             txt="Anexo 4.4.")
+        line(f"prt{k}", "Receita de água e esgoto", "R$ mil 2018",
+             lambda y, c: f"={c}{rows['pra' + k]}+{c}{rows['pre' + k]}", total=tot_sum, bold=True,
+             txt=f"Tabela 6 do plano: R$ {P['receita'] / 1e6:,.1f} bi em 35 anos (confere com a soma dos anexos).".replace(",", "X").replace(".", ",").replace("X", "."))
+        line(f"pcx{k}", "Investimentos", "R$ mil 2018", lambda y, c: P["capex"][y - 2022], font=FBLUE, total=tot_sum, bold=True,
+             txt=f"Quadro de investimentos (linha Total). Tabela 6: R$ {P['invest'] / 1e6:,.2f} bi (inclui itens fora do quadro anual).".replace(",", "X").replace(".", ",").replace("X", "."))
+        sub("Plano em R$ correntes (× índice IPCA)")
+        line(f"prn{k}", "Receita de água e esgoto (plano)", "R$ mil",
+             lambda y, c: f"={c}{rows['prt' + k]}*{c}${idx}", total=tot_sum)
+        line(f"pcn{k}", "Investimentos (plano)", "R$ mil", lambda y, c: f"={c}{rows['pcx' + k]}*{c}${idx}", total=tot_sum)
+        sub("Realizado (2022-25) e modelo (2026-56)")
+        line(f"mea{k}", "Economias faturadas de água", "economias", lambda y, c: f"={sh}{c}{Rs['eco_a']}", font=FGREEN,
+             txt="2022-23 antes da reapresentação (DFP 2025: receita de inadimplentes > 6 meses e de cadastro incompleto passou a ser "
+                 "reconhecida no pagamento; economias e volume revistos a partir de 2024).")
+        line(f"mee{k}", "Economias faturadas de esgoto", "economias", lambda y, c: f"={sh}{c}{Rs['eco_e']}", font=FGREEN)
+        line(f"mrt{k}", "Receita de água e esgoto", "R$ mil",
+             lambda y, c: f"={sh}{c}{Rs['rec_a']}+{sh}{c}{Rs['rec_e']}", font=FGREEN, total=tot_sum,
+             txt="Receita bruta de serviços de água e esgoto (sem outros serviços indiretos), antes de PECLD.")
+        line(f"mcx{k}", "Capex", "R$ mil", lambda y, c: f"={sh}{c}{Rs['capex']}", font=FGREEN, total=tot_sum)
+        line(f"meb{k}", "EBITDA ex-margem de construção", "R$ mil", lambda y, c: f"={sh}{c}{Rs['ebitda_x']}", font=FGREEN,
+             total=tot_sum)
+        line(f"mpd{k}", "Índice de perdas na distribuição", "%", lambda y, c: f"={sh}{c}{Rs['perdas']}", fmt=PCT, font=FGREEN,
+             txt="Plano: perdas iniciais de ~35% no município do Rio (25-71% nos demais), caindo linearmente para 25% em 10 anos. "
+                 "Medido pela concessionária (IN049): 65-70% em 2021-22.")
+        sub("Realizado e modelo ÷ plano")
+        line(f"xea{k}", "Economias de água", "%", lambda y, c: f"={c}{rows['mea' + k]}/{c}{rows['pea' + k]}", fmt=PCT)
+        line(f"xee{k}", "Economias de esgoto", "%", lambda y, c: f"={c}{rows['mee' + k]}/{c}{rows['pee' + k]}", fmt=PCT,
+             txt="Critérios podem diferir (plano: economias atendidas por esgoto; Aegea: economias faturadas de esgoto).")
+        line(f"xrt{k}", "Receita de água e esgoto", "%", lambda y, c: f"={c}{rows['mrt' + k]}/{c}{rows['prn' + k]}", fmt=PCT,
+             total=lambda rr: f"=D{rows['mrt' + k]}/D{rows['prn' + k]}", bold=True)
+        line(f"xcx{k}", "Capex", "%", lambda y, c: f"={c}{rows['mcx' + k]}/{c}{rows['pcn' + k]}", fmt=PCT,
+             total=lambda rr: f"=D{rows['mcx' + k]}/D{rows['pcn' + k]}", bold=True)
+        line(f"acp{k}", "Capex acumulado desde 2022: plano", "R$ mil",
+             lambda y, c: f"={c}{rows['pcn' + k]}" if y == 2022 else f"={ycol(y - 1)}{r}+{c}{rows['pcn' + k]}")
+        line(f"acm{k}", "Capex acumulado desde 2022: realizado e modelo", "R$ mil",
+             lambda y, c: f"={c}{rows['mcx' + k]}" if y == 2022 else f"={ycol(y - 1)}{r}+{c}{rows['mcx' + k]}")
+        line(f"xac{k}", "Capex acumulado: modelo ÷ plano", "%", lambda y, c: f"={c}{rows['acm' + k]}/{c}{rows['acp' + k]}", fmt=PCT,
+             bold=True)
+        sub("Totais da concessão em R$ de dez/2018 (plano: tabela 6; modelo: deflacionado pelo índice IPCA)")
+        line(f"rrt{k}", "Receita de água e esgoto do modelo", "R$ mil 2018",
+             lambda y, c: f"={c}{rows['mrt' + k]}/{c}${idx}", total=tot_sum)
+        line(f"rcx{k}", "Capex do modelo", "R$ mil 2018", lambda y, c: f"={c}{rows['mcx' + k]}/{c}${idx}", total=tot_sum)
+        line(f"reb{k}", "EBITDA ex-margem do modelo", "R$ mil 2018", lambda y, c: f"={c}{rows['meb' + k]}/{c}${idx}", total=tot_sum)
+        line(f"peb{k}", "EBITDA do plano (tabela 6, 35 anos)", "R$ mil 2018", lambda y, c: None, total=P["ebitda"],
+             txt="O plano só publica o EBITDA total dos 35 anos.")
+        ws[f"D{rows['peb' + k]}"].font, ws[f"D{rows['peb' + k]}"].fill = FBLUE, FILL_IN
+        line(f"pmg{k}", "Margem EBITDA / receita de água e esgoto: plano", "%", lambda y, c: None,
+             total=lambda rr: f"=D{rows['peb' + k]}/D{rows['prt' + k]}", fmt=PCT)
+        line(f"mmg{k}", "Margem EBITDA / receita de água e esgoto: realizado e modelo", "%", lambda y, c: None,
+             total=lambda rr: f"=D{rows['reb' + k]}/D{rows['rrt' + k]}", fmt=PCT,
+             txt="Modelo: EBITDA ex-margem de construção, inclui outros serviços e é líquido de tributos sobre a receita e de PECLD.")
+        line(f"xrr{k}", "Modelo ÷ plano: receita", "%", lambda y, c: None,
+             total=lambda rr: f"=D{rows['rrt' + k]}/D{rows['prt' + k]}", fmt=PCT, bold=True)
+        line(f"xrc{k}", "Modelo ÷ plano: capex", "%", lambda y, c: None,
+             total=lambda rr: f"=D{rows['rcx' + k]}/D{rows['pcx' + k]}", fmt=PCT, bold=True)
+        line(f"xre{k}", "Modelo ÷ plano: EBITDA", "%", lambda y, c: None,
+             total=lambda rr: f"=D{rows['reb' + k]}/D{rows['peb' + k]}", fmt=PCT, bold=True)
+        r += 1
+
+    ws.cell(r, 2, "Leitura: o plano partia da base cadastral da CEDAE (perdas e inadimplência subestimadas). "
+                  "Ver cases/aguas_do_rio/notas/plano_referencial_vs_realizado.md.").font = FNOTE
+    for rr, t in note.items():
+        ws[f"{NOTE_COL}{rr}"] = t
+        ws[f"{NOTE_COL}{rr}"].font = FNOTE
+    ws.column_dimensions["A"].width = 2
+    ws.column_dimensions["B"].width = 58
+    ws.column_dimensions["C"].width = 12
+    ws.column_dimensions["D"].width = 13
+    for c in cols:
+        ws.column_dimensions[c].width = 11.5
+    for c in ("E", "J", "K", "L", SPACER):
+        ws.column_dimensions[c].width = 2
+    ws.column_dimensions[NOTE_COL].width = 90
+    ws.freeze_panes = "E5"
+    ws.sheet_view.showGridLines = False
+
+
 def build_tests(wb, macro):
     ws = wb.create_sheet("Testes de custo")
     ws["B4"] = ("Teste 1: correlação trimestral (1T25-3T26, 7 observações) com ROL ex-construção, volume faturado e economias. "
@@ -973,6 +1156,8 @@ def build_readme(wb):
         ("Abas Rio 1 e Rio 4: 1. premissas (com cronogramas de capex, dívida e IR) → 2. premissas de custos e despesas → 3. operacional → 4. DRE → 5. FCFF e caixa → 6. balanço → 7. indicadores. "
          "Histórico 2021-9M26 vinculado às abas Fonte; projeção 2026E-2056E (até o fim da concessão, sem perpetuidade).", F),
         ("Rio 1+4: soma das SPEs e covenant DFL/EBITDA <= 4,0x. Testes de custo: base da classificação variável/fixo.", F),
+        ("Plano x Modelo: Plano de Negócios Referencial do Estado (Blocos 1 e 4, R$ de dez/2018, levado a R$ correntes pelo IPCA) "
+         "× realizado e modelo. Só referência para entender os desvios; não é premissa.", F),
         ("", F),
         ("Lógica de projeção", FB),
         ("Receita: economias faturadas (água e esgoto) crescem a uma taxa por ano; volume = economias × volume por economia (LTM 3T26); "
@@ -1165,6 +1350,18 @@ def rumo_style(wb):
         _band(ws, 2, MODEL_TITLE, 16, last)
         _band(ws, 3, SUBTITLE[name], 14, last, years)
         ws.sheet_view.zoomScale = 80
+    ws = wb["Plano x Modelo"]
+    note = ws["B2"].value
+    _restyle_cells(ws, 5)
+    years = {ycol(y): str(y) for y in PLAN_YEARS}
+    years["D"] = "Total 2022-56"
+    ws["D4"] = None
+    ws["B2"] = None
+    ws["B4"] = note
+    ws["B4"].font = Font(name=RF, size=10, italic=True, color="FF404040")
+    _band(ws, 2, MODEL_TITLE, 16, LAST_IDX)
+    _band(ws, 3, "Plano de Negócios Referencial do Estado × realizado e modelo (R$ mil, exceto quando indicado)", 14, LAST_IDX, years)
+    ws.sheet_view.zoomScale = 80
     for name, sub_t, last_c in (("Testes de custo", "Testes de custo: variável ou fixo?", 15),
                                 ("Leia-me", "Leia-me: estrutura, lógica de projeção, fontes e pendências", 2)):
         ws = wb[name]
@@ -1194,6 +1391,7 @@ def main():
     for name, cfg in SPE.items():
         R[name] = build_spe(wb, name, cfg, macro)
     build_consol(wb, R["Rio 1"], R["Rio 4"])
+    build_plano(wb, R, macro)
     build_tests(wb, macro)
     copy_source(wb, src["Rio 1 "], "Fonte Rio 1")
     copy_source(wb, src["Rio 4 "], "Fonte Rio 4")
