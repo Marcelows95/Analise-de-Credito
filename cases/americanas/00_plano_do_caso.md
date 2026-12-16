@@ -455,3 +455,9 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
     - dinheiro: R$ 0,043;
   - ponte da AMERE2: R$ 1,000 − deságio de R$ 0,325 − queda da ação de R$ 0,409 + bônus de R$ 0,045 − desconto da debênture de R$ 0,017 = R$ 0,294.
   - Números iguais aos do v5 (aba Recovery RJ da precificação v5).
+- **Slide 15 passou a usar preço de mercado** (pedido do usuário), com os números da memória de cálculo da RJ (`modelos/Vision_Brazil_-_Americanas_memoria_recovery_RJ_2023.xlsx`):
+  - debênture pelo 1º negócio da AMERF2 (39,1% do PU em 24/01/25): R$ 0,41 por R$ 1 de face, ou R$ 0,034 por R$ 1,00 de crédito;
+  - recovery a mercado de 26,1% (R$ 0,261), igual para as duas séries, porque a AMERE2 não teve negócio representativo e usa o preço da AMERF2;
+  - preço do plano (ação a R$ 1,30 e debênture ao par) ao lado: 67,5%;
+  - ponte: R$ 1,000 − deságio de R$ 0,325 − queda da ação de R$ 0,409 + bônus de R$ 0,045 − desconto da debênture de R$ 0,050 = R$ 0,261.
+  - O desconto a IPCA + 20% saiu do slide.

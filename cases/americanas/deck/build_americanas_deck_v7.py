@@ -410,74 +410,71 @@ def upd_sens_pd(s, P):
 
 
 # ---------------------------------------------------------------------------------------------- recovery pré-RJ (refeito)
-PX5 = os.path.join(CASE, "modelos", "base", "Vision_Brazil_-_Americanas_precificacao_22a_emissao_v5_ajustado.xlsx")
+MEMO = os.path.join(CASE, "modelos", "Vision_Brazil_-_Americanas_memoria_recovery_RJ_2023.xlsx")
 
 
 def slide_recovery(dk, s):
-    """Recovery do credor pré-RJ na Opção II: memória de cálculo componente a componente e ponte de R$ 1,00 até o recovery."""
-    ws = openpyxl.load_workbook(PX5, data_only=True)["Recovery RJ"]
-    RC = lambda r, c=3: ws.cell(r, c).value
-    f_sh, f_db, f_ca, f_ds = RC(61), RC(62), RC(63), RC(64)
-    p_em, p_lk, p_ex, bon = RC(55, 4) / 100, RC(58, 4) / 100, RC(57, 4) / 100, RC(56, 4)
-    n_sh = f_sh / p_em
+    """Recovery do credor pré-RJ na Opção II a preços de mercado na entrega (memória de cálculo da RJ de 2023),
+    com o preço do plano ao lado: tabela componente a componente e ponte de R$ 1,00 até o recovery."""
+    ws = openpyxl.load_workbook(MEMO, data_only=True).worksheets[0]
+    D = lambda r, c=4: ws.cell(r, c).value
+    f_sh, f_db, f_ca, f_ds = D(22), D(23), D(24), D(25)
+    p_em, p_lk, bon, p_ex = D(29), D(30), D(31), D(32)
+    pct_pu, deb_mkt = D(35), D(36)
+    n_sh = D(40)
+    v_sh, v_bn, v_db, v_ca, rec = D(41, 5), D(42, 5), D(43, 5), D(44, 5), D(45, 5)
+    rec_plano = D(45)
     n_bn = n_sh * bon
-    dbE, dbF = RC(22, 3), RC(22, 4)
-    v_sh, v_bn, v_dE, v_dF, v_ca = RC(66), RC(67), RC(68, 3), RC(68, 4), RC(69)
-    recE, recF = RC(70, 3), RC(70, 4)
-    assert abs(n_sh * p_lk - v_sh) < 1e-6 and abs(n_bn * (p_lk - p_ex) - v_bn) < 1e-6 and abs(f_db * dbE - v_dE) < 1e-6
+    assert abs(n_sh * p_lk - v_sh) < 1e-6 and abs(n_bn * (p_lk - p_ex) - v_bn) < 1e-6 and abs(f_db * deb_mkt - v_db) < 1e-6
+    assert abs(v_sh + v_bn + v_db + v_ca - rec) < 1e-9
+    rv = lambda v: "R$ " + n(v, 3)
     r2 = lambda v: "R$ " + n(v, 2)
-    rv = lambda v: "R$ " + n(v, 3)          # valores por R$ 1,00 de crédito com três casas (diferença entre as séries)
-    r3 = lambda v: n(v, 3)
     clear(s)
     dk.prep(s, "Recovery do credor pré-RJ | pacote da Opção II",
-            f"Cada R$ 1,00 de crédito virou ações, bônus, debêntures e dinheiro que valiam {r2(recE)} na entrega: perdeu {r2(f_ds)} no deságio "
-            f"e {r2(f_sh - v_sh)} na queda da ação",
-            "Fontes | Plano de RJ (cl. 5.1.2 e 6.2.6.1 a 6.2.6.4); DFP 2024, nota 1.1; B3 (AMER3, 14/08/2024); Precificação v5, aba Recovery RJ. "
-            f"Créditos da Opção II estimados em R$ {n(RC(54, 4) / 1000, 1)} bi pela movimentação da dívida (leilão reverso a 70% de desconto). "
-            "Preços da ação antes do grupamento de 100:1.")
-    rows = [["Por R$ 1,00 de crédito", "Face recebida", "Quantidade recebida", "× Preço na entrega", "= Banco (AMERE2)", "= Debenturista (AMERF2)"],
-            ["Ações", rv(f_sh), f"{r3(n_sh)} ação ({rv(f_sh)} ÷ R$ 1,30)", f"R$ 0,33 (1º pregão pós lock-up)", rv(v_sh), rv(v_sh)],
-            ["Bônus de subscrição", "–", f"{r3(n_bn)} bônus (1 por 3 ações)", f"R$ 0,32 (R$ 0,33 − exercício R$ 0,01)", rv(v_bn), rv(v_bn)],
-            ["Debêntures (22ª emissão)", rv(f_db), f"{rv(f_db)} de VN (1 para 1)", f"{r2(dbE)} / {r2(dbF)} por R$ 1 de VN (IPCA + 20%)", rv(v_dE), rv(v_dF)],
-            ["Dinheiro (recompra pro rata)", rv(f_ca), rv(f_ca), "R$ 1,00", rv(v_ca), rv(v_ca)],
-            ["Deságio", rv(f_ds), "–", "zero", "–", "–"],
-            ["Total = recovery na entrega", "R$ 1,000", "", "", f"{rv(recE)} ({p(recE)})", f"{rv(recF)} ({p(recF)})"]]
-    dk.table(s, rows, 0.53, 1.5, [2.45, 1.15, 2.45, 3.0, 1.5, 1.7], rowh=0.34, size=9.5,
-             styles=["h", "n", "n", "n", "n", "g", "t"], aligns=[L, C, C, C, C, C])
-    # ponte (banco)
-    lev = [1.0, 1 - f_ds]
-    lev.append(lev[-1] - (f_sh - v_sh))
-    lev.append(lev[-1] + v_bn)
-    lev.append(lev[-1] - (f_db - v_dE))
-    small = [False, False, False, True, True, False]
+            f"O plano anunciava {p(rec_plano)} de recovery, mas a mercado cada R$ 1,00 de crédito valia {rv(rec)} na entrega: "
+            f"{rv(f_ds)} de deságio e {rv(f_sh - v_sh)} na queda da ação",
+            "Fontes | Plano de RJ (cl. 5.1.2 e 6.2.6); DFP 2024, nota 1.1; B3 (AMER3 em 14/08/24; AMERF2 no balcão em 24/01/25); memória de cálculo do recovery "
+            f"da RJ. Opção II estimada em R$ {n(D(18) / 1000, 1)} bi de créditos. Ação antes do grupamento de 100:1. AMERE2 sem negócio no início: preço da AMERF2.")
+    rows = [["Por R$ 1,00 de crédito", "Face recebida", "Quantidade recebida", "Preço do plano", "× Preço de mercado na entrega", "= Valor a mercado"],
+            ["Ações", rv(f_sh), f"{n(n_sh, 3)} ação ({rv(f_sh)} ÷ R$ 1,30)", "R$ 1,30", "R$ 0,33 (1º pregão após o lock-up, 14/08/24)", rv(v_sh)],
+            ["Bônus de subscrição", "–", f"{n(n_bn, 3)} bônus (1 por 3 ações)", "–", "R$ 0,32 (R$ 0,33 − exercício de R$ 0,01)", rv(v_bn)],
+            ["Debêntures (22ª emissão)", rv(f_db), f"{rv(f_db)} de VN (1 para 1)", "ao par",
+             f"{r2(deb_mkt)} por R$ 1 de VN ({p(pct_pu)} do PU, 1º negócio, 24/01/25)", rv(v_db)],
+            ["Dinheiro (recompra pro rata)", rv(f_ca), rv(f_ca), "R$ 1,00", "R$ 1,00", rv(v_ca)],
+            ["Deságio", rv(f_ds), "–", "zero", "zero", "–"],
+            ["Total = recovery", "R$ 1,000", "", f"{rv(rec_plano)} ({p(rec_plano)})", "", f"{rv(rec)} ({p(rec)})"]]
+    dk.table(s, rows, 0.53, 1.5, [2.3, 1.1, 2.4, 1.45, 3.55, 1.45], rowh=0.34, size=9.5,
+             styles=["h", "n", "n", "n", "n", "g", "t"], aligns=[L, C, C, C, C, C], hl={(6, 5): "DCEBF7"})
+    # ponte
+    vals = [1.0, f_ds, f_sh - v_sh, v_bn, f_db - v_db, rec]
     sign = ["", "−", "−", "+", "−", ""]
-    vals = [1.0, f_ds, f_sh - v_sh, v_bn, f_db - v_dE, recE]
-    cats = ["Crédito", "Deságio", "Ação: R$ 1,30\n→ R$ 0,33", "Bônus de\nsubscrição", "Debênture a\nIPCA + 20%", "Recovery\n(banco)"]
-    cats = [c + (f"\n{sign[i]}R$ {n(vals[i], 3)}" if small[i] else "") for i, c in enumerate(cats)]
-    base_ = [0, lev[1], lev[2], lev[2], lev[4], 0]
-    vis = [1.0, f_ds, f_sh - v_sh, v_bn, f_db - v_dE, recE]
-    gf = dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, cats, [("base", base_), ("valor", vis)], 0.53, 4.05, 7.5, 2.95,
-                  title=f"De R$ 1,00 de crédito a {rv(recE)} de valor | banco (AMERE2)", colors=[WHITE, NAVY], fmt="0.00",
+    small = [False, False, False, True, True, False]
+    lev2 = 1 - f_ds - (f_sh - v_sh)
+    base_ = [0, 1 - f_ds, lev2, lev2, rec, 0]
+    cats = ["Crédito", "Deságio", "Ação: R$ 1,30\n→ R$ 0,33", "Bônus de\nsubscrição", "Debênture:\npar → R$ 0,41", "Recovery\na mercado"]
+    cats = [c + (f"\n{sign[k]}R$ {n(vals[k], 3)}" if small[k] else "") for k, c in enumerate(cats)]
+    gf = dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, cats, [("base", base_), ("valor", vals)], 0.53, 4.05, 7.5, 2.95,
+                  title=f"De R$ 1,00 de crédito a {rv(rec)} de valor a mercado", colors=[WHITE, NAVY], fmt="0.00",
                   label_pos=XL_LABEL_POSITION.CENTER, gap=40, overlap=100, legend=False)
     sb, sv = gf.chart.plots[0].series
     sb.format.fill.background()
-    color_labels(gf, [WHITE, WHITE], fmt='"R$ "0.00', size=10, bold=True)
+    color_labels(gf, [WHITE, WHITE], fmt='0.00', size=10, bold=True)
     sb.data_labels.number_format = ";;;"
-    for i, col in enumerate([NAVY, RED, RED, GREEN, RED, MID]):
-        pt = sv.points[i]
+    for k, col in enumerate([NAVY, RED, RED, GREEN, RED, MID]):
+        pt = sv.points[k]
         pt.format.fill.solid()
         pt.format.fill.fore_color.rgb = col
         tf = pt.data_label.text_frame              # rótulo em texto: formato brasileiro e vazio nas barras pequenas
-        tf.text = " " if small[i] else f"{sign[i]}R$ {n(vals[i], 3)}"
+        tf.text = " " if small[k] else f"{sign[k]}R$ {n(vals[k], 3)}"
         for para in tf.paragraphs:
             for r in para.runs:
                 r.font.size, r.font.bold, r.font.color.rgb = Pt(10), True, WHITE
         pt.data_label.position = XL_LABEL_POSITION.CENTER
     dk.card(s, 8.25, 4.15, 4.5, 2.85, "Como o valor foi calculado", [
         f"Pro rata da Opção II: {p(f_sh)} do crédito em ações, {p(f_db)} em debêntures e {p(f_ca)} em dinheiro; {p(f_ds)} de deságio",
-        f"Ação subscrita a R$ 1,30 e vendável a R$ 0,33 após o lock-up: perda de {r2(f_sh - v_sh)}",
-        f"Debênture: fluxo contratual (128% do CDI) a IPCA + 20%; R$ 1 vale {r2(dbE)} na prioritária e {r2(dbF)} na simples",
-        "Única diferença entre as colunas: bancos receberam a AMERE2; debenturistas e bondholders, a AMERF2"], size=9.5)
+        f"Ação subscrita a R$ 1,30 e vendável a R$ 0,33 após o lock-up: perda de {rv(f_sh - v_sh)}",
+        f"Debênture pelo 1º negócio no secundário: {p(pct_pu)} do PU × PU ÷ VN inicial = {r2(deb_mkt)} por R$ 1 de face",
+        f"Preço do plano (ação a R$ 1,30 e debênture ao par) = {p(rec_plano)}: é o recovery 'de face' que o plano anunciava"], size=9.5)
 
 
 # ---------------------------------------------------------------------------------------------- main
