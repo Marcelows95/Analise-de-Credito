@@ -384,3 +384,32 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   - slide 16 novo: cenário de saída (cascata por R$ 100 de crédito, premissas por série e sensibilidade taxa de venda × duration);
   - slides 17 a 19 de precificação e sensibilidades atualizados com a v7 (gráfico, tabela, subtítulo e notas de fonte);
   - páginas renumeradas.
+
+## Notícia 15/12/2026: acordo com a Receita Federal (Broadcast)
+
+- **Acordo:** cobre R$ 7,5 bi de débitos tributários federais que ainda estavam na esfera administrativa (Carf), de um passivo federal estimado em R$ 10 bi (75%). A divisão:
+
+  | Parcela | R$ bi |
+  |---|---|
+  | Desconto de multas, juros e encargos | 3,5 |
+  | Créditos de prejuízo fiscal | 2,8 |
+  | Pagamento em caixa | 1,2 |
+
+  - O pagamento em caixa é em 10 anos, com parcelas progressivas corrigidas por Selic + 1%: ~R$ 2,6 mi/mês (~R$ 31 mi/ano) nos 3 primeiros anos, com degraus nos anos 4-6 e 7-10.
+  - A primeira parcela é em dez/26.
+- **Resultado e saldos:**
+  - Impacto negativo de ~R$ 1,2 bi no resultado do 4T26, porque quase não havia provisão; o PL de set/26, de R$ 3,8 bi, cairia para ~R$ 2,6 bi antes do resultado operacional do 4T.
+  - Ficam fora do acordo ~R$ 2,5 bi de contingências federais: aduaneiras e processos com boa chance no Carf, segundo o CFO.
+- **Dados operacionais da matéria:**
+  - 1.445 lojas em set/26, ante 1.880 no início de 2023;
+  - 9M26: receita bruta de R$ 11,2 bi (+8,3%), SSS de +8,7%, prejuízo de R$ 955 mi (R$ 227 mi no 9M25);
+  - 3T26: receita líquida de R$ 2.966 mi (+10,3%);
+  - consumo de caixa de ~R$ 200 mi nos 12 meses até set/26, ante ~R$ 500 mi um ano antes;
+  - RJ encerrada por decisão judicial em out/26.
+- **Leitura para as debêntures da 22ª:**
+  1. **Cauda reduzida:** o acordo tira a maior contingência não provisionada, que poderia forçar um novo pedido. Leve positivo para a PD.
+  2. **Caixa:** o desembolso de 2027-2029 (~R$ 30 mi/ano) é pequeno perto dos ~R$ 340 mi/ano de juros das debêntures. A tese de liquidez não muda: caixa de R$ 454 mi em set/26 e geração ainda negativa.
+  3. **Num novo default:** o parcelamento tributário fica fora de uma RJ e pesa mais de 2030 em diante (~R$ 1,1 bi + Selic em 7 anos, ou ~R$ 150-250 mi/ano). Isso coincide com a vida da dívida reestruturada da nossa saída (7 anos a partir de jul/29) e é mais um motivo para o mercado precificar essa dívida a taxa alta (IPCA + 30%).
+  4. **Escudo fiscal menor:** o uso de R$ 2,8 bi em créditos consome parte do prejuízo fiscal acumulado (R$ 6 bi segundo o CFO).
+  5. **Covenants:** verificar na escritura da 22ª se há algum covenant de PL ou de alavancagem afetado pela perda de R$ 1,2 bi no 4T26.
+- **Precificação v7:** sem alteração de premissas (PD de 50%, recovery de 30% a IPCA + 20% e saída a IPCA + 30%).
