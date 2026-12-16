@@ -485,3 +485,30 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   - slide 16 com a decomposição de R$ 100 de crédito (valor de saída, desconto a IPCA + 30% e haircut) por cenário, premissas do caso base e tabela de cenários;
   - slides 17 a 19 no caso base sem haircut;
   - a tabela de default do slide 18 passou a variar o haircut, com o destaque na linha de 0%.
+
+## Precificação v10 e deck v9: duration de 5 anos e sensibilidade da taxa de saída
+
+- **Mudanças (pedido do usuário):**
+  - a duration da dívida nova passa de 7 para 5 anos;
+  - nova sensibilidade da taxa de venda (IPCA + 20% a 40%) cruzada com o haircut (0% a 30%).
+- **Caso base:** sem haircut, 128% do CDI por 5 anos, vendida a IPCA + 30% em jul/29.
+  - Curvas forward de jul/29 a jul/34: CDI de 13,0% e inflação implícita de 5,8%; cupom efetivo de 16,9% (≈ IPCA + 10,5%).
+  - Preço de 44,4% da face (era 32,0% com 7 anos), que é também o recovery de saída: R$ 48,28 por debênture na AMERE2 e R$ 63,13 na AMERF2.
+  - A 40% do PU PAR: TIR no default de 13,2%; TIR esperada de 65,6% (AMERE2) e 52,4% (AMERF2).
+- **Planilha** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v10.xlsx`, gerada por `modelos/build_americanas_pricing_v10.py` a partir da v9. Blocos novos nas abas Model, com taxa de saída × haircut:
+  - Q61: recovery de saída, por fórmula;
+  - Q68: TIR no default (tabela de dados, r1 = D58, r2 = D48);
+  - Q75: TIR esperada (tabela de dados).
+
+  O LibreOffice calcula as tabelas novas. Quatro pontos foram conferidos rodando o modelo direto (haircut de 10%, 20% e 30% a IPCA + 30%; haircut de 20% a IPCA + 25%) e bateram.
+- **Recovery de saída por taxa de venda, sem haircut:**
+
+  | Taxa de venda | IPCA + 20% | IPCA + 30% | IPCA + 40% |
+  |---|---|---|---|
+  | Recovery | 66,2% | 44,4% | 30,6% |
+
+  Com haircut de 30%: 46,4%, 31,1% e 21,4%. A TIR esperada fica acima de 44,6% (AMERF2) em todos os cenários da grade.
+- **Deck v9** `deck/VisionBrazil_Americanas_v9.pptx`, gerado por `deck/build_americanas_deck_v9.py`:
+  - slide 16 de cenários de haircut com duration de 5 anos;
+  - slide 17 novo: quatro grades de taxa de venda × haircut (recovery, TIR no default, TIR esperada AMERE2 e AMERF2);
+  - slides 18 a 20 de precificação e sensibilidades no novo caso base.
