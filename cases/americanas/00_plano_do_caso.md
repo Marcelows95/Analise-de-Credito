@@ -529,3 +529,30 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
 - **Deck v10** `deck/VisionBrazil_Americanas_v10.pptx`, gerado por `deck/build_americanas_deck_v10.py`:
   - slide 18 novo: TIR esperada E2 e F2 e TIR no default por preço × taxa de venda, mais o preço-teto por taxa de venda;
   - slides 20 e 21 de sensibilidade com preços de 10% a 40%, com o destaque movido para a coluna de 40%.
+
+## Precificação v12 e deck v11 (16/12/2026): decisão pelo retorno no default
+
+Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidir preço e investimento.
+
+- **Precificação v12** (`modelos/build_americanas_pricing_v12.py`, a partir da v11). Novas tabelas de dados nas abas Model:
+  - Y79: preço-teto (TIR no default = TIR-alvo de 20%), taxa de saída × haircut (canto J49);
+  - Y88: preço-teto por TIR-alvo (15% a 30%) × haircut, a IPCA + 30%;
+  - Y96: MOIC no default, taxa × preço.
+  - Y70 (TIR no default, preço × taxa) passa a usar o haircut de D48; as grades com haircut de 10%, 20% e 30% vêm de rodadas com `--haircut`.
+- **Deck v11** (`deck/build_americanas_deck_v11.py`, reaproveita o v10):
+  - sai a TIR esperada dos slides 16 a 19;
+  - sai o slide de TIR esperada × PD;
+  - slide 18: quatro grades de TIR no default, preço × taxa, uma por haircut, com verde onde a TIR é ≥ 20%;
+  - slide 19: TIR no default, MOIC e preço-teto, mais o gráfico da TIR no default por preço;
+  - a nota de premissas do anexo foi atualizada.
+- **Números** (default jul/27, reestruturação e venda em jul/29, 128% do CDI, 5 anos; AMERE2 = AMERF2 no default):
+
+| Haircut | Recovery | TIR default a 40% | MOIC | Preço-teto 20% a.a. (IPCA + 30%) |
+|---|---|---|---|---|
+| 0% | 44,4% | 13,2% | 1,32x | 35,3% |
+| 10% | 39,9% | 8,9% | 1,21x | 32,5% |
+| 20% | 35,5% | 4,3% | 1,10x | 29,8% |
+| 30% | 31,1% | −0,7% | 0,99x | 27,0% |
+
+  - Preço-teto por taxa de saída, sem haircut (IPCA + 20/25/30/35/40): 48,8 / 41,2 / 35,3 / 30,5 / 26,7%.
+  - No pior canto da grade (IPCA + 40% e haircut de 30%), o preço-teto é 21,0%.
