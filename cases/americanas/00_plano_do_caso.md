@@ -461,3 +461,27 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   - preço do plano (ação a R$ 1,30 e debênture ao par) ao lado: 67,5%;
   - ponte: R$ 1,000 − deságio de R$ 0,325 − queda da ação de R$ 0,409 + bônus de R$ 0,045 − desconto da debênture de R$ 0,050 = R$ 0,261.
   - O desconto a IPCA + 20% saiu do slide.
+
+## Precificação v9 e deck v8: nova RJ só alonga a dívida; cenários de haircut
+
+- **Mudança (pedido do usuário):** o recovery de 30% de face na nova reestruturação era agressivo demais. No caso base, a Americanas só alonga a dívida para 7 anos mantendo 128% do CDI, sem haircut. Cenários de haircut de face de 10%, 20% e 30%. A saída continua sendo a venda da dívida nova no dia seguinte a IPCA + 30%.
+- **Planilha** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v9.xlsx`, gerada por `modelos/build_americanas_pricing_v9.py` a partir da v8:
+  - D48 passou a ser o haircut de face (base 0%);
+  - D60 = (1 − D48) × D59;
+  - a data table I63:O70 varia o haircut de 0% a 35%;
+  - o argumento `--haircut` gera as cópias dos cenários.
+- **Preço da dívida nova:** 32,0% da face, sem mudança (curvas forward ANBIMA, 128% do CDI ≈ IPCA + 10,5%, vendida a IPCA + 30%).
+- **Resultados a 40% do PU PAR** (cada cenário rodado no modelo e recalculado no LibreOffice):
+
+  | Haircut | Recovery de saída | TIR no default | TIR esperada AMERE2 | TIR esperada AMERF2 | Preço-teto esperado E2 / F2 |
+  |---|---|---|---|---|---|
+  | 0% (base) | 32,0% | 0,4% | 60,8% | 48,3% | 62,2% / 61,5% |
+  | 10% | 28,8% | (3,4%) | 59,6% | 47,2% | 61,2% / 60,5% |
+  | 20% | 25,6% | (7,5%) | 58,2% | 46,1% | 60,2% / 59,5% |
+  | 30% | 22,4% | (11,9%) | 56,9% | 45,0% | 59,2% / 58,5% |
+
+  O cenário de 30% de haircut equivale a um recovery de 70% de face.
+- **Deck v8** `deck/VisionBrazil_Americanas_v8.pptx`, gerado por `deck/build_americanas_deck_v8.py`:
+  - slide 16 com a decomposição de R$ 100 de crédito (valor de saída, desconto a IPCA + 30% e haircut) por cenário, premissas do caso base e tabela de cenários;
+  - slides 17 a 19 no caso base sem haircut;
+  - a tabela de default do slide 18 passou a variar o haircut, com o destaque na linha de 0%.
