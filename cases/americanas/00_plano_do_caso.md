@@ -413,3 +413,37 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   4. **Escudo fiscal menor:** o uso de R$ 2,8 bi em créditos consome parte do prejuízo fiscal acumulado (R$ 6 bi segundo o CFO).
   5. **Covenants:** verificar na escritura da 22ª se há algum covenant de PL ou de alavancagem afetado pela perda de R$ 1,2 bi no 4T26.
 - **Precificação v7:** sem alteração de premissas (PD de 50%, recovery de 30% a IPCA + 20% e saída a IPCA + 30%).
+
+## Precificação v8 e deck v7: dívida reestruturada a 128% do CDI
+
+- **Mudança (pedido do usuário):** a dívida nova da reestruturação passa a pagar 128% do CDI, a mesma remuneração das debêntures da 22ª, em vez de IPCA + 20%. Continua com face de 30% do crédito, 7 anos, juros capitalizados e bullet, vendida a IPCA + 30% no dia seguinte.
+- **Preço:** como cupom e desconto estão em indexadores diferentes, o preço usa as curvas forward da ANBIMA (aba IPCA, ETTJ pré e IPCA) de jul/29 a jul/36:
+
+  | Item | Valor |
+  |---|---|
+  | CDI forward | 12,9% a.a. |
+  | Juro real forward | 6,8% a.a. |
+  | Inflação implícita | 5,7% a.a. |
+  | Cupom efetivo de 128% do CDI | 16,8% a.a. (≈ IPCA + 10,5%) |
+  | Preço = (1,168 ÷ (1,057 × 1,30))^7 | 32,0% da face (era 57,1%) |
+  | Recovery de saída | 9,6% do crédito (era 17,1%) |
+  | Saída por debênture | R$ 10,44 (AMERE2) e R$ 13,65 (AMERF2) |
+
+- **Planilha** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v8.xlsx`, gerada por `modelos/build_americanas_pricing_v8.py` a partir da v7, com openpyxl:
+  - data tables preservadas; fullCalcOnLoad ligado;
+  - D56 = 128% do CDI; D59 com a nova fórmula de preço; D62:D66 com CDI forward, juro real forward, cupom efetivo, inflação forward e cupom equivalente em IPCA +;
+  - Resumo, linhas 50 a 52, com esses valores.
+- **Resultados a 40% do PU PAR:**
+
+  | | AMERE2 | AMERF2 |
+  |---|---|---|
+  | TIR adimplente | 127,2% | 85,7% |
+  | TIR no default | (35,4%) | (35,4%) |
+  | TIR esperada | 51,2% | 40,3% |
+  | MOIC | 1,80x | 2,01x |
+  | Preço-teto esperado | 55,2% | 54,5% |
+
+  Na v7, as TIRs no default e esperadas eram de (20,1%), 54,6% e 43,1%.
+- **Deck v7** `deck/VisionBrazil_Americanas_v7.pptx`, gerado por `deck/build_americanas_deck_v7.py`:
+  - slide 16 com a cascata (100 → 30 → 9,6), as premissas forward e a sensibilidade de taxa de venda × % do CDI;
+  - slides 17 a 19 atualizados com a v8.
