@@ -512,3 +512,20 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
   - slide 16 de cenários de haircut com duration de 5 anos;
   - slide 17 novo: quatro grades de taxa de venda × haircut (recovery, TIR no default, TIR esperada AMERE2 e AMERF2);
   - slides 18 a 20 de precificação e sensibilidades no novo caso base.
+
+## Precificação v11 e deck v10: sensibilidade ao preço de entrada (até 40% do PU PAR)
+
+- **Mudança (pedido do usuário):** sensibilizar o preço de entrada, pagando no máximo 40% do PAR.
+- **Planilha** `modelos/Vision_Brazil_-_Americanas_precificacao_22a_emissao_v11.xlsx`, gerada por `modelos/build_americanas_pricing_v11.py` a partir da v10:
+  - as tabelas de dados existentes (adimplente, default × haircut e esperada × PD) passam a ir de 10% a 40% do PAR;
+  - blocos novos com preço × taxa de saída, sem haircut: Y61 com a TIR esperada e Y70 com a TIR no default (tabelas de dados, r1 = D35, r2 = D58);
+  - argumentos `--preco`, `--taxa` e `--haircut` para rodar cenários.
+
+  A TIR adimplente a cada preço vem de rodar o modelo, porque a linha H59 dá #VALUE! no LibreOffice: 727,0% a 10% e 429,5% a 15%. O ponto de 25% / IPCA + 35% foi conferido rodando o modelo direto e bateu.
+- **Resultados (sem haircut):**
+  - TIR esperada a 40% do PAR: 60%-73% (AMERE2) e 48%-59% (AMERF2) entre IPCA + 20% e IPCA + 40%.
+  - TIR no default a 40%: de 31% (IPCA + 20%) a (1%) (IPCA + 40%).
+  - Preço-teto para TIR esperada de 20%: 61,8%-72,8% (E2) e 61,1%-72,1% (F2). Pelo default: 26,7%-48,8%, e 35,3% no caso base.
+- **Deck v10** `deck/VisionBrazil_Americanas_v10.pptx`, gerado por `deck/build_americanas_deck_v10.py`:
+  - slide 18 novo: TIR esperada E2 e F2 e TIR no default por preço × taxa de venda, mais o preço-teto por taxa de venda;
+  - slides 20 e 21 de sensibilidade com preços de 10% a 40%, com o destaque movido para a coluna de 40%.
