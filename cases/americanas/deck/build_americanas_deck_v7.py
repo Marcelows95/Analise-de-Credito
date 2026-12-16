@@ -409,6 +409,77 @@ def upd_sens_pd(s, P):
             set_text_cell(t.cell(2 + i, 2 + j), fmt1(v))
 
 
+# ---------------------------------------------------------------------------------------------- recovery pré-RJ (refeito)
+PX5 = os.path.join(CASE, "modelos", "base", "Vision_Brazil_-_Americanas_precificacao_22a_emissao_v5_ajustado.xlsx")
+
+
+def slide_recovery(dk, s):
+    """Recovery do credor pré-RJ na Opção II: memória de cálculo componente a componente e ponte de R$ 1,00 até o recovery."""
+    ws = openpyxl.load_workbook(PX5, data_only=True)["Recovery RJ"]
+    RC = lambda r, c=3: ws.cell(r, c).value
+    f_sh, f_db, f_ca, f_ds = RC(61), RC(62), RC(63), RC(64)
+    p_em, p_lk, p_ex, bon = RC(55, 4) / 100, RC(58, 4) / 100, RC(57, 4) / 100, RC(56, 4)
+    n_sh = f_sh / p_em
+    n_bn = n_sh * bon
+    dbE, dbF = RC(22, 3), RC(22, 4)
+    v_sh, v_bn, v_dE, v_dF, v_ca = RC(66), RC(67), RC(68, 3), RC(68, 4), RC(69)
+    recE, recF = RC(70, 3), RC(70, 4)
+    assert abs(n_sh * p_lk - v_sh) < 1e-6 and abs(n_bn * (p_lk - p_ex) - v_bn) < 1e-6 and abs(f_db * dbE - v_dE) < 1e-6
+    r2 = lambda v: "R$ " + n(v, 2)
+    rv = lambda v: "R$ " + n(v, 3)          # valores por R$ 1,00 de crédito com três casas (diferença entre as séries)
+    r3 = lambda v: n(v, 3)
+    clear(s)
+    dk.prep(s, "Recovery do credor pré-RJ | pacote da Opção II",
+            f"Cada R$ 1,00 de crédito virou ações, bônus, debêntures e dinheiro que valiam {r2(recE)} na entrega: perdeu {r2(f_ds)} no deságio "
+            f"e {r2(f_sh - v_sh)} na queda da ação",
+            "Fontes | Plano de RJ (cl. 5.1.2 e 6.2.6.1 a 6.2.6.4); DFP 2024, nota 1.1; B3 (AMER3, 14/08/2024); Precificação v5, aba Recovery RJ. "
+            f"Créditos da Opção II estimados em R$ {n(RC(54, 4) / 1000, 1)} bi pela movimentação da dívida (leilão reverso a 70% de desconto). "
+            "Preços da ação antes do grupamento de 100:1.")
+    rows = [["Por R$ 1,00 de crédito", "Face recebida", "Quantidade recebida", "× Preço na entrega", "= Banco (AMERE2)", "= Debenturista (AMERF2)"],
+            ["Ações", rv(f_sh), f"{r3(n_sh)} ação ({rv(f_sh)} ÷ R$ 1,30)", f"R$ 0,33 (1º pregão pós lock-up)", rv(v_sh), rv(v_sh)],
+            ["Bônus de subscrição", "–", f"{r3(n_bn)} bônus (1 por 3 ações)", f"R$ 0,32 (R$ 0,33 − exercício R$ 0,01)", rv(v_bn), rv(v_bn)],
+            ["Debêntures (22ª emissão)", rv(f_db), f"{rv(f_db)} de VN (1 para 1)", f"{r2(dbE)} / {r2(dbF)} por R$ 1 de VN (IPCA + 20%)", rv(v_dE), rv(v_dF)],
+            ["Dinheiro (recompra pro rata)", rv(f_ca), rv(f_ca), "R$ 1,00", rv(v_ca), rv(v_ca)],
+            ["Deságio", rv(f_ds), "–", "zero", "–", "–"],
+            ["Total = recovery na entrega", "R$ 1,000", "", "", f"{rv(recE)} ({p(recE)})", f"{rv(recF)} ({p(recF)})"]]
+    dk.table(s, rows, 0.53, 1.5, [2.45, 1.15, 2.45, 3.0, 1.5, 1.7], rowh=0.34, size=9.5,
+             styles=["h", "n", "n", "n", "n", "g", "t"], aligns=[L, C, C, C, C, C])
+    # ponte (banco)
+    lev = [1.0, 1 - f_ds]
+    lev.append(lev[-1] - (f_sh - v_sh))
+    lev.append(lev[-1] + v_bn)
+    lev.append(lev[-1] - (f_db - v_dE))
+    small = [False, False, False, True, True, False]
+    sign = ["", "−", "−", "+", "−", ""]
+    vals = [1.0, f_ds, f_sh - v_sh, v_bn, f_db - v_dE, recE]
+    cats = ["Crédito", "Deságio", "Ação: R$ 1,30\n→ R$ 0,33", "Bônus de\nsubscrição", "Debênture a\nIPCA + 20%", "Recovery\n(banco)"]
+    cats = [c + (f"\n{sign[i]}R$ {n(vals[i], 3)}" if small[i] else "") for i, c in enumerate(cats)]
+    base_ = [0, lev[1], lev[2], lev[2], lev[4], 0]
+    vis = [1.0, f_ds, f_sh - v_sh, v_bn, f_db - v_dE, recE]
+    gf = dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, cats, [("base", base_), ("valor", vis)], 0.53, 4.05, 7.5, 2.95,
+                  title=f"De R$ 1,00 de crédito a {rv(recE)} de valor | banco (AMERE2)", colors=[WHITE, NAVY], fmt="0.00",
+                  label_pos=XL_LABEL_POSITION.CENTER, gap=40, overlap=100, legend=False)
+    sb, sv = gf.chart.plots[0].series
+    sb.format.fill.background()
+    color_labels(gf, [WHITE, WHITE], fmt='"R$ "0.00', size=10, bold=True)
+    sb.data_labels.number_format = ";;;"
+    for i, col in enumerate([NAVY, RED, RED, GREEN, RED, MID]):
+        pt = sv.points[i]
+        pt.format.fill.solid()
+        pt.format.fill.fore_color.rgb = col
+        tf = pt.data_label.text_frame              # rótulo em texto: formato brasileiro e vazio nas barras pequenas
+        tf.text = " " if small[i] else f"{sign[i]}R$ {n(vals[i], 3)}"
+        for para in tf.paragraphs:
+            for r in para.runs:
+                r.font.size, r.font.bold, r.font.color.rgb = Pt(10), True, WHITE
+        pt.data_label.position = XL_LABEL_POSITION.CENTER
+    dk.card(s, 8.25, 4.15, 4.5, 2.85, "Como o valor foi calculado", [
+        f"Pro rata da Opção II: {p(f_sh)} do crédito em ações, {p(f_db)} em debêntures e {p(f_ca)} em dinheiro; {p(f_ds)} de deságio",
+        f"Ação subscrita a R$ 1,30 e vendável a R$ 0,33 após o lock-up: perda de {r2(f_sh - v_sh)}",
+        f"Debênture: fluxo contratual (128% do CDI) a IPCA + 20%; R$ 1 vale {r2(dbE)} na prioritária e {r2(dbF)} na simples",
+        "Única diferença entre as colunas: bancos receberam a AMERE2; debenturistas e bondholders, a AMERF2"], size=9.5)
+
+
 # ---------------------------------------------------------------------------------------------- main
 def build(src, calc_path, out):
     P = calc(calc_path)
@@ -425,6 +496,7 @@ def build(src, calc_path, out):
     slide_tamanho(dk, new[1], H, R)
     slide_passivo(dk, new[2], H)
     slide_saida(dk, new[3], P)
+    slide_recovery(dk, parts["slide12.xml"])
     upd_preco(parts["slide13.xml"], P)
     upd_sens_rec(parts["slide14.xml"], P)
     upd_sens_pd(parts["slide15.xml"], P)

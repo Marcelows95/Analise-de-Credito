@@ -447,3 +447,11 @@ Os detalhes 🔶 serão conferidos nos documentos primários; nenhum número de 
 - **Deck v7** `deck/VisionBrazil_Americanas_v7.pptx`, gerado por `deck/build_americanas_deck_v7.py`:
   - slide 16 com a cascata (100 → 30 → 9,6), as premissas forward e a sensibilidade de taxa de venda × % do CDI;
   - slides 17 a 19 atualizados com a v8.
+- **Slide 15 (recovery pré-RJ) refeito no deck v7** (`slide_recovery` em `deck/build_americanas_deck_v7.py`), com a memória de cálculo explícita:
+  - tabela por R$ 1,00 de crédito com face recebida × quantidade × preço na entrega = valor:
+    - ações: 0,422 ação × R$ 0,33 = R$ 0,139;
+    - bônus: 0,141 × R$ 0,32 = R$ 0,045;
+    - debêntures: R$ 0,084 × 0,80 / 0,77 = R$ 0,067 / R$ 0,064;
+    - dinheiro: R$ 0,043;
+  - ponte da AMERE2: R$ 1,000 − deságio de R$ 0,325 − queda da ação de R$ 0,409 + bônus de R$ 0,045 − desconto da debênture de R$ 0,017 = R$ 0,294.
+  - Números iguais aos do v5 (aba Recovery RJ da precificação v5).
