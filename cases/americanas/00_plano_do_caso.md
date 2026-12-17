@@ -556,3 +556,26 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
 
   - Preço-teto por taxa de saída, sem haircut (IPCA + 20/25/30/35/40): 48,8 / 41,2 / 35,3 / 30,5 / 26,7%.
   - No pior canto da grade (IPCA + 40% e haircut de 30%), o preço-teto é 21,0%.
+
+## Deck v12 (17/12/2026): geração de caixa trimestral no bloco antes e depois
+
+- **Novo slide 9**, "Antes e depois da RJ | geração de caixa": FCO ex-risco sacado e FCFF por trimestre, de 1T22 a 3T26, com a ponte anual do FCO ao FCFF.
+- **Dados:**
+  - `dados/americanas_cvm_dfc_itr_dfp.csv`: DFC consolidada da CVM, com os ITRs de 2023 a 2026 (os de 2023 e 2024 foram baixados agora) e as DFPs de 2021 a 2025.
+  - `dados/extrair_fco_fcff_trimestral.py` gera `dados/americanas_fco_fcff_trimestral.csv`.
+- **Regras:**
+  - versão mais recente de cada documento;
+  - trimestre = acumulado do ano − acumulado até o trimestre anterior, no mesmo ano de referência;
+  - 4T25 = DFP 2025 − 9M25 original;
+  - o risco sacado sai do FCO (é dívida bancária);
+  - FCFF = FCO ex-risco sacado + juros pagos de dívida − capex − arrendamentos (principal).
+- **Conferência:** as somas anuais do FCO reportado batem com as DFPs (2022 −6.075, 2023 −233, 2024 −3.582). A soma de 2025, 619, difere da DFP (561) porque o 1T-3T25 foi reapresentado no ITR 2026.
+- **Números (FCFF, R$ milhões):**
+
+| 2022 | 2023 | 2024 | 2025 | 9M26 | 12 meses até 3T26 |
+|---|---|---|---|---|---|
+| −7.777 | −945 | −4.061 | −210 | −809 | −297 |
+
+  - Desde 2025, só o 4T25 teve FCFF positivo.
+- **Diferença com o slide 13 (anual):** o slide 13 inclui o risco sacado no FCO. Por isso, em 2025, ele mostra −9 e o slide 9 mostra −210.
+- `deck/build_americanas_deck_v12.py` reaproveita o v11.
