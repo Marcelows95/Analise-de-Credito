@@ -1,4 +1,5 @@
-"""Deck v12 da Americanas: deck v11 + slide de geração de caixa trimestral (FCO e FCFF, 1T22 a 3T26) no bloco antes e depois da RJ.
+"""Deck v12 da Americanas: deck v11 + slide de geração de caixa trimestral (FCO e FCFF, 1T22 a 3T26) no bloco antes e depois da RJ;
+o slide anual de geração de caixa (Momento atual) passa a usar a mesma definição (caixa operacional sem risco sacado).
 
 Dados: dados/americanas_fco_fcff_trimestral.csv (gerado por dados/extrair_fco_fcff_trimestral.py a partir da DFC da CVM).
 
@@ -118,6 +119,43 @@ def slide_caixa(dk, s):
         "2025-26: FCO perto de zero; arrendamentos de ~R$ 0,8 bi/ano (principal + juros) e capex levam o FCFF ao negativo"], size=9)
 
 
+def upd_caixa_anual(s):
+    """Slide 'Momento atual | geração de caixa': caixa operacional sem risco sacado e FCFF na mesma definição do slide trimestral."""
+    from pptx.chart.data import CategoryChartData
+    Q = {r["trimestre"]: r for r in load_fcf()}
+    cols = {"2022": ["1T22", "2T22", "3T22", "4T22"], "2023": ["1T23", "2T23", "3T23", "4T23"], "2024": ["1T24", "2T24", "3T24", "4T24"],
+            "2025": ["1T25", "2T25", "3T25", "4T25"], "1T26": ["1T26"], "2T26": ["2T26"], "3T26": ["3T26"], "9M26": ["1T26", "2T26", "3T26"]}
+    sm = lambda per, k: sum(Q[q][k] for q in cols[per])
+    t = v11.by_name(s, "Table 73").table
+    head = [c.text for c in t.rows[0].cells]
+    labs = {t.cell(r, 0).text.strip(): r for r in range(len(t.rows))}
+    chk = {"(+) Juros de dívida pagos": ("jur_emp", -1), "(−) Capex": ("capex", 1), "(−) Arrendamentos pagos (principal)": ("arr", 1)}
+    for lab, (k, sg) in chk.items():                      # as demais linhas da ponte já batem com a série trimestral
+        for j, per in enumerate(head[1:], start=1):
+            assert t.cell(labs[lab], j).text == n(sg * sm(per, k)), (lab, per, t.cell(labs[lab], j).text, sg * sm(per, k))
+    r_fco, r_ff = labs["Caixa operacional"], labs["FCFF"]
+    v11.set_text_cell(t.cell(r_fco, 0), "Caixa operacional ex-risco sacado")
+    for j, per in enumerate(head[1:], start=1):
+        v11.set_text_cell(t.cell(r_fco, j), n(sm(per, "fco_ex_rs")))
+        v11.set_text_cell(t.cell(r_ff, j), n(sm(per, "fcff")))
+    tb = v11.by_name(s, "TextBox 72")
+    txt = tb.text_frame.text
+    old = "FCFF = caixa operacional + juros de dívida pagos − capex − arrendamentos pagos."
+    assert old in txt
+    txt = txt.replace("; base histórica em três demonstrações.", ".")
+    v11.set_text(tb, txt.replace(old, "FCFF = caixa operacional sem risco sacado + juros de dívida pagos − capex − arrendamentos pagos; "
+                                      "2025 = soma dos trimestres (1T-3T25 reapresentados)."))
+    gf = v11.by_name(s, "Chart 74")
+    plot = gf.chart.plots[0]
+    cats, vals = list(plot.categories), list(plot.series[0].values)
+    new = [sm(c, "fcff") if c in cols else v for c, v in zip(cats, vals)]
+    cd = CategoryChartData()
+    cd.categories = cats
+    cd.add_series(plot.series[0].name, new)
+    gf.chart.replace_data(cd)
+    return new
+
+
 def build(src, calc_path, cen_paths, adi_paths, out):
     P = v11.calc(calc_path)
     CEN = [P] + [v11.calc(c) for c in cen_paths]
@@ -147,6 +185,8 @@ def build(src, calc_path, cen_paths, adi_paths, out):
     v11.set_text(s14, s14.text_frame.text.replace("Precificação v11", v11.FONTE))
     s5 = [sh for sh in new[2].shapes if sh.has_text_frame and sh.text_frame.text.startswith("Fontes")][0]
     v11.set_text(s5, s5.text_frame.text.replace("precificação v11", "precificação v12"))
+    upd_caixa_anual([x for x in prs.slides if any(sh.has_text_frame and sh.text_frame.text.startswith("Momento atual | geração de caixa")
+                                                  for sh in x.shapes)][0])
     v11.drop_slide(prs, parts["slide15.xml"])
     v11.upd_anexo([s for s in prs.slides if any(sh.has_text_frame and "Metodologia e fontes" in sh.text_frame.text for sh in s.shapes)][0])
     for i, s in enumerate(prs.slides, start=1):

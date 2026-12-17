@@ -577,5 +577,5 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
 | −7.777 | −945 | −4.061 | −210 | −809 | −297 |
 
   - Desde 2025, só o 4T25 teve FCFF positivo.
-- **Diferença com o slide 13 (anual):** o slide 13 inclui o risco sacado no FCO. Por isso, em 2025, ele mostra −9 e o slide 9 mostra −210.
+- **Slide 13 (anual) alinhado:** a linha passou a "Caixa operacional ex-risco sacado", e o FCFF e o gráfico seguem a série trimestral. Mudam 2024 (−4.012 → −4.061), 2025 (−9 → −210), 1T26 (−543 → −465), 2T26 (−112 → −113), 3T26 (−92 → −231) e 9M26 (−747 → −809). O builder confere juros, capex e arrendamentos contra a série.
 - `deck/build_americanas_deck_v12.py` reaproveita o v11.
