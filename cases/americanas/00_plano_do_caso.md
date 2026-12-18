@@ -599,3 +599,13 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - depois, como referência, o adimplente, a saída no secundário e a TIR esperada.
 - **Rótulos:** atualizados no bloco do default, nos retornos e na nota da sensibilidade de haircut.
 - **Sem mudança:** as tabelas de dados da v12 e os números do default.
+
+## Deck v13 (18/12/2026): linha do tempo e premissas da precificação
+
+- **Base:** o v12 editado pelo usuário (`deck/VisionBrazil_Americanas_v12_usuario.pptx`, 24 slides, sem os slides de precificação e sensibilidade do template).
+- **Builder:** `deck/build_americanas_deck_v13.py` insere, depois do slide 17 (Cenário de Saída | Taxa de Venda e Haircut), o slide 18 "Precificação | Linha do Tempo e Premissas", com:
+  - linha do tempo: aquisição 03/12/26 → cupons de jan/27 e abr/27 → default em jul/27 → vencimento original da AMERE2 em jul/28 → reestruturação e venda em jul/29 → vencimento da dívida nova em jul/34;
+  - fluxo por debênture no default (AMERE2: −43,12; +4,59; +4,12; +48,28), com MOIC de 1,32x e TIR de 13,2%;
+  - tabela de premissas com caso base e sensibilidades.
+- **Outros ajustes:** o título do slide 8 foi corrigido ("Fepois" → "Depois") e as páginas foram renumeradas.
+- **Valores:** precificação v13.
