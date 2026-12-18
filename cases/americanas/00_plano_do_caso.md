@@ -609,3 +609,23 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - tabela de premissas com caso base e sensibilidades.
 - **Outros ajustes:** o título do slide 8 foi corrigido ("Fepois" → "Depois") e as páginas foram renumeradas.
 - **Valores:** precificação v13.
+
+## Precificação v14 e deck v14 (18/12/2026): TIR-alvo em IPCA + 20%
+
+- **Pedido:** a TIR-alvo passa a ser real, IPCA + 20% a.a., em vez de 20% nominal.
+- **Modelo** (`modelos/build_americanas_pricing_v14.py`):
+  - D51 = TIR-alvo real (0,20);
+  - D68 = inflação implícita da ETTJ ANBIMA até jul/29 (5,4% a.a.);
+  - D69 = TIR-alvo nominal (26,5%), usada no XNPV dos preços máximos;
+  - a tabela de dados Y88 passa a mostrar a TIR-alvo de IPCA + 15% a 30%;
+  - o Resumo ganha a TIR no default deflacionada (IPCA + 7,4%).
+- **Preço-teto no default** (venda a IPCA + 30%):
+
+| Haircut | 0% | 10% | 20% | 30% |
+|---|---|---|---|---|
+| v13 (20% nominal) | 35,3% | 32,5% | 29,8% | 27,0% |
+| v14 (IPCA + 20%) | 31,6% | 29,2% | 26,8% | 24,4% |
+
+  - Na grade inteira, vai de 43,4% (venda a IPCA + 20%, sem haircut) a 19,2% (IPCA + 40%, haircut de 30%).
+- **Deck v14** (`deck/build_americanas_deck_v14.py`, sobre o v13): atualiza os preços-teto e rótulos dos slides 16 a 19 e as fontes.
+- **Email:** `email_resumo_operacao.md` atualizado, com proposta de preço até ~32% do PU PAR, ou de 24% a 27% com proteção contra haircut.
