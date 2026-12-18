@@ -579,3 +579,23 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - Desde 2025, só o 4T25 teve FCFF positivo.
 - **Slide 13 (anual) alinhado:** a linha passou a "Caixa operacional ex-risco sacado", e o FCFF e o gráfico seguem a série trimestral. Mudam 2024 (−4.012 → −4.061), 2025 (−9 → −210), 1T26 (−543 → −465), 2T26 (−112 → −113), 3T26 (−92 → −231) e 9M26 (−747 → −809). O builder confere juros, capex e arrendamentos contra a série.
 - `deck/build_americanas_deck_v12.py` reaproveita o v11.
+
+## Precificação v13 (18/12/2026): modelo inteiro na lógica de saída
+
+`modelos/build_americanas_pricing_v13.py`, a partir da v12.
+
+- **Saída no secundário** (abas Model, linhas 34 a 41 e 52 a 55):
+  - sai o comprador a CDI + 10%;
+  - o fluxo adimplente restante passa a ser vendido como a dívida nova do default, a IPCA + taxa de saída (D40 = D58 = 30%);
+  - usa a inflação implícita forward da ETTJ ANBIMA entre a saída e o vencimento (D54);
+  - taxa nominal D41 = (1 + D54) × (1 + D40) − 1.
+- **Caso de referência:** venda em jul/27, antes do default (D37, com D39 = 1).
+  - Valor de saída: 87,1% do crédito (AMERE2) e 77,2% (AMERF2).
+  - TIR com saída: 331% e 265%.
+  - Preço-teto para 20% a.a.: 87% e 79% do PU PAR.
+  - Nova célula H49: preço máximo para a TIR-alvo com essa saída.
+- **Resumo reorganizado:**
+  - primeiro, o retorno no default (TIR 13,2%, MOIC 1,32x, preço-teto 35,3%) e as premissas da saída no default;
+  - depois, como referência, o adimplente, a saída no secundário e a TIR esperada.
+- **Rótulos:** atualizados no bloco do default, nos retornos e na nota da sensibilidade de haircut.
+- **Sem mudança:** as tabelas de dados da v12 e os números do default.
