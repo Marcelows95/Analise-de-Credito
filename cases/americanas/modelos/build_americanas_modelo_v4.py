@@ -425,6 +425,20 @@ ws["B74"].value = ("Juros de empréstimos, debêntures, risco sacado e antecipa�
                    "variação cambial da AMERG2 e custo do caixa negativo)")
 ws["B76"].value = "Encargos de arrendamento (zero na projeção, gerencial pré-IFRS 16)"
 
+# -- recalibração das premissas operacionais para a visão gerencial pré-IFRS 16
+#    (alvo: margem EBITDA gerencial de volta à faixa de 2024A, 6,6%, até o fim da projeção)
+GM = dict(zip(YRS, [0.270, 0.280, 0.290, 0.300, 0.300, 0.300, 0.300, 0.300]))
+PES = dict(zip(YRS, [-0.03, -0.02, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]))
+COM = dict(zip(YRS, [0.0800, 0.0775, 0.0750, 0.0750, 0.0750, 0.0750, 0.0750, 0.0750]))
+for c in YRS:
+    put(f"{c}34", GM[c], PCT, inp=True, italic=True)
+    put(f"{c}40", PES[c], PCT, inp=True, italic=True)
+    put(f"{c}46", COM[c], PCT, inp=True, italic=True)
+ws["B34"].value = ("   Margem bruta (projeção: de 26,1% em 2026E a 30,0% em 2030E; 2024A: 32,1%; 2025A: 27,0%)")
+ws["B40"].value = ("   variação nominal (histórico) | 4T26E contra 3T26 | crescimento real (projeção: −3% em 2027E "
+                   "e −2% em 2028E, ganho de eficiência)")
+ws["B46"].value = "   % da receita líquida (projeção: de 8,2% a 7,5% em 2029E, nível do 2T26)"
+
 # ---------------------------------------------------------------------------
 # 4. Balanço projetado (P = 4T26E; Q = P; R:Y anual)
 # ---------------------------------------------------------------------------
