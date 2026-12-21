@@ -723,10 +723,11 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - a companhia não paga a AMERE2 sem refinanciamento ou novo aporte, o que é coerente com o cenário de default em jul/27 da precificação.
   - As margens do v3 foram calibradas no EBITDA IFRS 16 e precisam de revisão na visão gerencial.
 - **Recalibração das margens (pré-IFRS 16):**
-  - margem bruta de 26,1% (2026E) para 27,0% em 2027E, 28,0% em 2028E, 29,0% em 2029E e 30,0% de 2030E em diante (2024A: 32,1%; 2025A: 27,0%);
+  - margem bruta de 26,5% em 2027E e 27,0% a partir de 2028E, no nível de 2025A (27,0%) e do 9M26 (26,8%). O usuário vetou 30%: a companhia nunca sustentou esse nível; o 32,1% de 2024A no histórico é pontual;
   - pessoal com crescimento real de −3% em 2027E e −2% em 2028E;
   - despesas comerciais de 8,2% para 7,5% da receita em 2029E (nível do 2T26).
   - **EBITDA gerencial e caixa:**
-    - EBITDA gerencial de −R$ 277 mm em 2027E; ~0 em 2028E; R$ 566 mm (3,3%) em 2030E; R$ 1.143 mm (5,2%) em 2034E.
-    - Caixa mínimo de −R$ 3,7 bi em 2030E-2031E, ainda sem pagar a AMERE2 e a AMERF2 com recursos próprios.
-    - FCFF positivo a partir de 2029E. DL/EBITDA de 6,4x em 2030E e 2,6x em 2034E.
+    - EBITDA gerencial de −R$ 348 mm em 2027E; positivo só em 2030E (R$ 53 mm); R$ 489 mm (2,2%) em 2034E.
+    - Prejuízo em todos os anos. Caixa de −R$ 7,5 bi em 2034E.
+    - FCFF positivo só a partir de 2032E. DL/EBITDA de 15x em 2034E.
+    - Sem margem bruta maior, a geração de caixa não paga a dívida no horizonte.
