@@ -674,3 +674,28 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - páginas renumeradas (23 slides);
   - premissas a validar do slide de metodologia atualizadas para a lógica nova.
 - **Builder:** `deck/build_americanas_deck_v16.py`.
+
+## Precificação v16 (21/12/2026): só a modelagem da dívida reestruturada
+
+- **Pedido:** deixar no modelo somente a modelagem nova, com os Cenários I e II.
+- **Builder:** `modelos/build_americanas_pricing_v16.py`, a partir da v15.
+- **Abas Model:**
+
+| Linhas | Conteúdo |
+|---|---|
+| 1 a 31 | Termos da 22ª e timeline mensal (cupons até o default e crédito); cash sweep |
+| 33 a 38 | Aquisição |
+| 45 a 74 | Premissas do default e da dívida nova (agora inputs próprios: D46 default, D47 meses até a reestruturação, D50 haircut, D52 % do CDI, D53 prazo, D55 carência); Cenário I (D60 a D62); Cenário II (D65 saída, D66 taxa, D69 a D74 resultados) |
+| 45 a 70, colunas G a AV | Fluxo trimestral |
+| 77 a 138 | Tabelas de dados |
+| 142 a 166 | Eventos SND/B3; o VNU (D22) aponta para esse bloco |
+
+- **O que saiu:**
+  - cenário adimplente;
+  - saída no secundário antes do default;
+  - venda da dívida nova a IPCA + 30% na reestruturação;
+  - retorno esperado;
+  - tabelas de dados antigas;
+  - abas Recovery RJ (a memória está em `memoria_recovery_RJ_2023.xlsx`), Hist BCB, TR e Suporte.
+- **Resumo:** termos, eventos, aquisição, default e dívida nova, Cenário I e Cenário II.
+- **Conferência:** resultados e tabelas idênticos aos da v15. O recálculo não mostra nenhum erro de fórmula; os erros antigos de G59 saíram junto com o bloco removido.
