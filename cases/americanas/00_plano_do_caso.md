@@ -699,3 +699,26 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - abas Recovery RJ (a memória está em `memoria_recovery_RJ_2023.xlsx`), Hist BCB, TR e Suporte.
 - **Resumo:** termos, eventos, aquisição, default e dívida nova, Cenário I e Cenário II.
 - **Conferência:** resultados e tabelas idênticos aos da v15. O recálculo não mostra nenhum erro de fórmula; os erros antigos de G59 saíram junto com o bloco removido.
+
+## Modelo v4: three-statement model até 2034E (gerencial pré-IFRS 16)
+
+- **Arquivo:** `modelos/Vision_Brazil_-_Americanas_modelo_v4.xlsx`, gerado por `modelos/build_americanas_modelo_v4.py` a partir do v3.
+- **Estrutura:** DRE, balanço e DFC projetados em 4T26E, 2026E (9M26 + 4T26E) e 2027E-2034E (colunas W:Y novas, com as premissas de 2031E).
+  - Nova seção 4 (linhas 258-362):
+    - datas e CDI do período;
+    - capital de giro em dias de 2025A: clientes 43,5; estoques 75,2; fornecedores 110,5; risco sacado 12,5;
+    - imobilizado e intangível: capex de 1,5% da receita (30% intangível), D&A de 22% a.a. do saldo inicial (implícito no 9M26);
+    - arrendamentos;
+    - cronograma da dívida por série: AMERE2 R$ 1.363 mm bullet jul/28; AMERF2 R$ 689 mm jul/29; AMERG2 por diferença, PTAX + 8,35% com câmbio pelo diferencial de inflação; empréstimos rolados; refinanciamento de 0% do vencimento como input;
+    - EBITDA gerencial, FCFF e indicadores.
+  - Demais contas do balanço constantes em 3T26. Prejuízos acumulados = saldo anterior + lucro. Caixa = resultado da DFC, sem revolver; o caixa negativo custa CDI × 128%.
+- **Pré-IFRS 16:**
+  - aluguel no SG&A: 4T26E = pagamentos do 3T26 (R$ 200 mm), corrigido pelo IPCA;
+  - sem depreciação do direito de uso e sem encargos de arrendamento;
+  - direito de uso e passivo de arrendamento constantes.
+- **Check do balanço:** zero em todos os períodos projetados. Sem erros no recálculo.
+- **Leitura com as premissas operacionais do v3:**
+  - EBITDA gerencial de −R$ 497 mm em 2027E, que só fica positivo em 2034E;
+  - caixa de −R$ 748 mm já em 2027E e de −R$ 3,1 bi em 2028E, após o bullet da AMERE2;
+  - a companhia não paga a AMERE2 sem refinanciamento ou novo aporte, o que é coerente com o cenário de default em jul/27 da precificação.
+  - As margens do v3 foram calibradas no EBITDA IFRS 16 e precisam de revisão na visão gerencial.
