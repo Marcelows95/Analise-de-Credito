@@ -629,3 +629,35 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - Na grade inteira, vai de 43,4% (venda a IPCA + 20%, sem haircut) a 19,2% (IPCA + 40%, haircut de 30%).
 - **Deck v14** (`deck/build_americanas_deck_v14.py`, sobre o v13): atualiza os preços-teto e rótulos dos slides 16 a 19 e as fontes.
 - **Email:** `email_resumo_operacao.md` atualizado, com proposta de preço até ~32% do PU PAR, ou de 24% a 27% com proteção contra haircut.
+
+## Precificação v15 e deck v15 (21/12/2026): fluxo da dívida reestruturada e cenários I e II
+
+- **Pedido:** refazer o modelo com uma seção do fluxo da nova dívida da reestruturação. Cenário base: comprar a x% (40%) e receber nos moldes reestruturados. Cenário II: sair a mercado em 2 a 3 anos a IPCA + 20%. Slides no formato exato da Oncoclínicas.
+- **Modelo** (`modelos/build_americanas_pricing_v15.py`; abas Model, linhas 107 em diante):
+  - **Premissas.** Crédito no default (D52), congelado até a reestruturação (jul/29). Dívida nova com face = crédito × (1 − haircut), 128% do CDI, 5 anos e juros capitalizados na carência (D116 = 60 meses, ou seja, bullet). A carência pode ser alterada para simular cupons.
+  - **Fluxo trimestral** (dia 26 de jan, abr, jul e out, até out/36):
+    - cupons da 22ª até o default;
+    - CDI forward e índice de inflação implícita pela ETTJ ANBIMA;
+    - saldo, juros, amortização e saldo do crédito.
+  - **Cenário I:** carrega até o vencimento.
+  - **Cenário II:** vende na data D126 a IPCA + D127. O valor presente do fluxo restante é calculado pela inflação implícita entre a saída e cada pagamento e pela taxa real, com dias úteis/252.
+  - **Tabelas de dados** (linhas 141 em diante): TIR do cenário I por preço × haircut, nominal e em IPCA +. TIR nominal, TIR em IPCA + e PU de saída do cenário II por taxa de saída × data de saída (jul/28 a jul/30).
+  - **Resumo:** cenários I e II no topo; a saída no default da v14 fica como referência.
+- **Resultados a 40% do PU PAR** (iguais nas duas séries):
+
+| Cenário | TIR nominal | TIR em IPCA + | MOIC |
+|---|---|---|---|
+| I: carrega até jul/34 | 28,5% | IPCA + 21,6% | 5,71x |
+| II: venda em jul/29 a IPCA + 20% | 31,4% | IPCA + 24,6% | 1,87x |
+
+  - **Cenário I:** a dívida nova da AMERF2 tem face de R$ 142,26 e paga R$ 310,76 em jul/34.
+  - **Cenário II:** o valor de saída é R$ 94,27, ou 66,3% do saldo.
+  - **Sensibilidade do cenário I:** TIR de 34,7% a 30% do PU PAR e de 24,1% a 50%. A 40% com haircut de 30%, 22,7%.
+  - **Sensibilidade do cenário II:** venda a IPCA + 20% dá TIR de 34,5% em jul/28 e de 30,1% em jul/30.
+  - **Checagem de consistência:** a IPCA + 30% em jul/29, o cenário II dá 13,3%, em linha com os 13,2% da saída no default da v14.
+- **Deck v15** (`deck/build_americanas_deck_v15.py`):
+  - Copia os slides 19 e 20 da Oncoclínicas v6 (`referencias/privado/templates`, fora do git), com o mesmo layout, gráfico e tabelas.
+  - Os dois slides novos entram como 20 e 21, depois de "Preço de entrada". A numeração das páginas foi refeita.
+  - Slide 20: gráfico de bolhas com a TIR por preço de 10% a 100%; as bolhas até o caso base mostram também a TIR em IPCA +, e o caso base fica em destaque.
+  - Slide 21: as duas sensibilidades da Oncoclínicas, com o caso base (jul/29, IPCA + 20%) na mesma posição destacada.
+  - Os rótulos do gráfico são texto fixo, e o gráfico tem planilha embutida.
