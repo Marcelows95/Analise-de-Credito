@@ -661,3 +661,16 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
   - Slide 20: gráfico de bolhas com a TIR por preço de 10% a 100%; as bolhas até o caso base mostram também a TIR em IPCA +, e o caso base fica em destaque.
   - Slide 21: as duas sensibilidades da Oncoclínicas, com o caso base (jul/29, IPCA + 20%) na mesma posição destacada.
   - Os rótulos do gráfico são texto fixo, e o gráfico tem planilha embutida.
+
+## Deck v16 (21/12/2026): sem os slides da lógica anterior
+
+- **Removidos** (eram os slides 16 a 19 do v15), todos baseados na venda da dívida nova a IPCA + 30% na reestruturação:
+  - "Cenário de Saída | Reestruturação da Dívida";
+  - "Cenário de Saída | Taxa de Venda e Haircut";
+  - "Precificação | Linha do Tempo e Premissas";
+  - "Preço de entrada | TIR no default".
+- **Precificação no deck:** fica só nos slides 16 e 17, "Aquisição de Debêntures | Cenário I" e "Cenário II".
+- **Outros ajustes:**
+  - páginas renumeradas (23 slides);
+  - premissas a validar do slide de metodologia atualizadas para a lógica nova.
+- **Builder:** `deck/build_americanas_deck_v16.py`.
