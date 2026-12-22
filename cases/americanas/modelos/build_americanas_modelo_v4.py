@@ -1,4 +1,7 @@
-"""Modelo v4 da Americanas: three-statement model (DRE, balanço e DFC) até 2034E.
+"""ATENÇÃO: o xlsx v4 commitado é a versão revisada pelo usuário (22/12/2026). Este script gera
+a versão anterior, sem os ajustes dele; não rode por cima do v4. Novas versões partem do xlsx revisado.
+
+Modelo v4 da Americanas: three-statement model (DRE, balanço e DFC) até 2034E.
 
 Parte do modelo v3 (premissas e DRE projetada) e acrescenta:
 - colunas 2032E-2034E (W:Y), com as fórmulas e premissas de 2031E;
@@ -21,7 +24,7 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter as L, column_index_from_string as CI
 
 SRC = "Vision_Brazil_-_Americanas_modelo_v3.xlsx"
-OUT = "Vision_Brazil_-_Americanas_modelo_v4.xlsx"
+OUT = "Vision_Brazil_-_Americanas_modelo_v4_gerado.xlsx"  # não sobrescreve o v4 revisado
 
 wb = openpyxl.load_workbook(SRC)
 ws = wb["3 Demonstrações"]

@@ -731,3 +731,19 @@ Pedido: desconsiderar o retorno esperado e usar o retorno no default para decidi
     - Prejuízo em todos os anos. Caixa de −R$ 7,5 bi em 2034E.
     - FCFF positivo só a partir de 2032E. DL/EBITDA de 15x em 2034E.
     - Sem margem bruta maior, a geração de caixa não paga a dívida no horizonte.
+- **Versão final do v4 = revisão do usuário (22/12/2026), commitada como `modelos/Vision_Brazil_-_Americanas_modelo_v4.xlsx`.** O builder agora grava em `_v4_gerado.xlsx` e não sobrescreve essa versão. As próximas versões partem do xlsx revisado.
+  - Linha 6 removida: as linhas abaixo dela subiram uma; a seção 4 começa na linha 257.
+  - **Ajustes do usuário:**
+    - IPCA de 4,5% a.a. em todos os anos;
+    - crescimento real do O2O de 5% (era 10%);
+    - margem bruta de 27,0% no 4T26E, 28,0% em 2027E e 27,0% a partir de 2028E;
+    - outras despesas com −50% real em 2027E;
+    - outras despesas financeiras de 1,0% da receita a partir de 2027E;
+    - estoques em 70 dias e fornecedores em 120 dias.
+  - **Resultado:**
+    - EBITDA gerencial de R$ 70 mm (0,5%) em 2027E e R$ 701 mm (3,1%) em 2034E;
+    - lucro positivo a partir de 2030E;
+    - FCFF positivo desde 2027E;
+    - caixa mínimo de −R$ 1,7 bi em 2029E e −R$ 0,4 bi em 2034E;
+    - DL/EBITDA de 0,4x em 2034E;
+    - check do balanço zerado.
