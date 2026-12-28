@@ -1104,12 +1104,12 @@ def build(template, out):
     msgs = [
         ("Ativo essencial, contrato longo", "Água e esgoto de ~9 mi de pessoas no Rio até 2056, com reajuste anual pelo IRC, revisão a cada 5 anos e reequilíbrio "
          "já usado (Termo de Conciliação de jan/26)."),
-        ("A operação ficou abaixo do plano", f"A base pagante é um terço menor que a do edital ({br(D['adr_eco_a'][-1], 2)} mi de economias de água), as perdas estão em "
-         f"{br(D['adr_perdas'][-1], 0)}% e a receita roda a 67-75% do Plano Referencial."),
+        ("A operação ficou abaixo do plano", f"Base pagante de {br(D['adr_eco_a'][-1], 2)} mi de economias de água: um terço abaixo do cadastro herdado e ~40% abaixo do edital. "
+         f"Perdas em {br(D['adr_perdas'][-1], 0)}% e receita a ~70% do Plano Referencial."),
         ("O EBITDA não paga os juros", f"EBITDA LTM de R$ {br(H['ebitda']['LTM'], 1)} bi, inflado pelo desconto CEDAE; no 3T26, sem ele, ritmo de R$ 1,7 bi. "
          f"A despesa financeira (R$ {br(-H['despfin']['9M26'], 1)} bi no 9M26) já supera o EBITDA; DL de R$ {br(H['dl']['9M26'], 1)} bi."),
-        ("Projeção depende de aporte", f"No caso base Vision, R$ {br(sum(MODELO['funding']) / 1e3, 1)} bi de dinheiro novo em 2027-35 e ICSD de 0,4-0,7x até 2034. "
-         f"A XP vê R$ {br(sum(XP_BASE['aporte']) / 1e3, 1)} bi porque supõe a base de clientes quase dobrando."),
+        ("Projeção depende de aporte", f"Caso base Vision: R$ {br(sum(MODELO['funding']) / 1e3, 1)} bi de dinheiro novo em 2027-35 e ICSD de 0,4-0,7x até 2034; o covenant de 1,05x "
+         f"só se cumpre com aporte da Aegea. A XP vê R$ {br(sum(XP_BASE['aporte']) / 1e3, 1)} bi porque supõe a base quase dobrando."),
         ("Debêntures precificam recuperação", f"R$ {br(tot_saldo / 1e3, 1)} bi de VNA a {br(min(d['pct'] for d in pr), 0)}-{br(max(d['pct'] for d in pr), 0)}% do par, "
          "no mesmo preço entre séries curtas e longas: taxa implícita de IPCA + 16-25%."),
         ("Recuperação entre 34% e 82%", f"DCF Vision {br(VAL['ev'] / 1e3 / db * 100, 0)}%, venda a 6x EBITDA {br(6 * VAL['ebitda27'] / 1e3 / db * 100, 0)}%, "
@@ -1134,7 +1134,7 @@ def build(template, out):
                                 ("R$ " + br(sum(MODELO["funding"]) / 1e3, 1) + " bi", "Funding 2027-35 (Vision)"),
                                 (br(VAL["ev"] / 1e3 / db * 100, 0) + "%", "Recuperação pelo DCF"),
                                 (br(6 * VAL["ebitda27"] / 1e3 / db * 100, 0) + "%", "Recup. a 6x EBITDA"),
-                                (br(ind_l / db * 100, 0) + "%", "Recup. na caducidade")]):
+                                (br(ind_l / db * 0.8 * 100, 0) + "-" + br(ind_l / db * 100, 0) + "%", "Recup. na caducidade")]):
         dk.kpi(s, 0.53 + i * 2.07, 1.45, 1.92, v, l, h=0.9, vsize=17)
     rows = [["Cenário", "Recuperação", "Retorno real a.a."]]
     for (n_, rec, t) in sc:
