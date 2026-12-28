@@ -100,4 +100,5 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
 - `deck/build_aguas_do_rio_deck.py` gera `deck/VisionBrazil_AguasDoRio_v1.pptx` no padrão Vision (template Alliança v5 fora do git, classes do deck Raízen).
 - v1: seções 1-4 montadas (setor, marco regulatório, leilão da CEDAE, Aegea). Números da Aegea lidos da planilha de fundamentos 3T26.
 - [ ] Validar com fonte primária: indicadores SNIS 2022 (84,9% / 56,0% / 52,2% / 37,8%), necessidade de investimento ABCON/KPMG, valores das desestatizações e o aumento de capital da Aegea de 2026 (até R$ 2,1 bi; Equipav 50,3%, GIC 35,7%, Itaúsa 14,0%).
-- [ ] Seções 5-8: Águas do Rio, análise financeira, debêntures e cenários.
+- Seção 5 (Águas do Rio) montada: visão geral por bloco, metas, cadastro e inadimplência, regulação e reequilíbrio, edital × realizado.
+- [ ] Seções 6-8: análise financeira, debêntures e cenários.
