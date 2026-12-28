@@ -102,4 +102,6 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
 - [ ] Validar com fonte primária: indicadores SNIS 2022 (84,9% / 56,0% / 52,2% / 37,8%), necessidade de investimento ABCON/KPMG, valores das desestatizações e o aumento de capital da Aegea de 2026 (até R$ 2,1 bi; Equipav 50,3%, GIC 35,7%, Itaúsa 14,0%).
 - Seção 5 (Águas do Rio) montada: visão geral por bloco, metas, cadastro e inadimplência, regulação e reequilíbrio, edital × realizado.
 - Seção 6 (análise financeira) montada: histórico, trimestral, dívida e amortização, projeção Vision, Vision × XP × edital.
-- [ ] Seções 7-8: debêntures e cenários.
+- Seção 7 (debêntures) montada: emissões (SND), estrutura e garantias, covenants, preço ANBIMA de 24/12/2026 com taxa implícita.
+- [ ] Seção 8: cenários e recuperação.
+- [ ] Confirmar: reajuste de nov/26 aprovado pela Agenersa (imprensa diz abaixo do pedido); decisão de ago/26 sobre o desconto CEDAE; queda do gatilho de alavancagem da Aegea (Itaú BBA).

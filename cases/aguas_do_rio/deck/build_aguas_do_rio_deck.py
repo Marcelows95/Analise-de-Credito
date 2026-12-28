@@ -19,6 +19,7 @@ import sys
 import tempfile
 import warnings
 import zipfile
+from datetime import date
 
 import openpyxl
 from lxml import etree
@@ -51,7 +52,7 @@ L, C = PP_ALIGN.LEFT, PP_ALIGN.CENTER
 
 SECOES = ["Setor de saneamento", "Marco regulatório", "Leilão da CEDAE", "Aegea (holding)",
           "Águas do Rio", "Análise financeira", "Debêntures", "Cenários"]
-PRONTAS = 6  # seções já montadas nesta versão
+PRONTAS = 7  # seções já montadas nesta versão
 
 
 # ------------------------------------------------------------------------------------------------ estrutura
@@ -146,6 +147,53 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from xp_dados import XP_BASE, YEARS as XP_YEARS  # noqa: E402
 
 
+# Debêntures em circulação: SND/debentures.com.br (características, VNA em 28/12/2026) e ANBIMA
+# (arquivo db261224.txt, PU e % do PU par; taxa indicativa não divulgada para as séries da Águas do Rio).
+# (ticker, SPE, emissão/série, emissão, qtd emitida (mi), VNA unitário, taxa IPCA+, 1ª amort., nº parcelas, vencimento, último juros, % PU par)
+DEBS = [
+    ("RISP12", "Rio 1", "2ª / 1ª", "jul/23", 166.991706, 11.636983, 6.90, date(2027, 7, 15), 14, "jan/34", date(2026, 7, 15), 63.8917),
+    ("RISP22", "Rio 1", "2ª / 2ª", "jul/23", 182.217294, 11.636983, 7.20, date(2034, 7, 15), 16, "jan/42", date(2026, 7, 15), 56.4270),
+    ("RISP13", "Rio 1", "3ª / única", "set/23", 0.795, 1157.98598, 6.71, None, 47, "out/51", None, None),
+    ("RISP14", "Rio 1", "4ª / 1ª", "mar/24", 615.440144, 1.130013, 7.3591, date(2028, 3, 15), 14, "set/34", date(2026, 9, 15), 65.1692),
+    ("RISP24", "Rio 1", "4ª / 2ª", "mar/24", 671.5546, 1.130013, 7.692, date(2035, 3, 15), 16, "set/42", date(2026, 9, 15), 56.6831),
+    ("RIS412", "Rio 4", "2ª / 1ª", "jul/23", 98.074494, 11.636983, 6.90, date(2027, 7, 15), 14, "jan/34", date(2026, 7, 15), 63.5756),
+    ("RIS422", "Rio 4", "2ª / 2ª", "jul/23", 107.016506, 11.636983, 7.20, date(2034, 7, 15), 16, "jan/42", date(2026, 7, 15), 55.5641),
+    ("RIS413", "Rio 4", "3ª / única", "set/23", 1.27, 1157.98598, 6.71, None, 47, "out/51", None, None),
+    ("RIS414", "Rio 4", "4ª / 1ª", "mar/24", 1022.239856, 1.130013, 7.3591, date(2028, 3, 15), 14, "set/34", date(2026, 9, 15), 66.4997),
+    ("RIS424", "Rio 4", "4ª / 2ª", "mar/24", 1115.4454, 1.130013, 7.692, date(2035, 3, 15), 16, "set/42", date(2026, 9, 15), 56.1516),
+]
+D_PRECO = date(2026, 12, 24)
+NTNB = {2031: 7.15, 2033: 7.31, 2035: 7.33, 2037: 7.33}  # ANBIMA ms261224, taxa indicativa (% a.a. real)
+
+
+def implied(c, first_amort, n, last_coupon, pct):
+    """Taxa real implícita no % do PU par, supondo amortização linear (1/n do VNA) e juros semestrais."""
+    ds, y, m = [], last_coupon.year, last_coupon.month
+    while len(ds) < 80:
+        m += 6
+        if m > 12:
+            m, y = m - 12, y + 1
+        ds.append(date(y, m, 15))
+    out, k, cf = 1.0, 0, []
+    for d in ds:
+        a = 0.0
+        if d >= first_amort and k < n:
+            a, k = 1.0 / n, k + 1
+        cf.append(((d - D_PRECO).days / 365.25, out * ((1 + c) ** 0.5 - 1) + a))
+        out -= a
+        if out <= 1e-9:
+            break
+    price = pct * (1 + c) ** ((D_PRECO - last_coupon).days / 365.25)
+    f = lambda r: sum(v / (1 + r) ** t for t, v in cf) - price
+    lo, hi = -0.5, 2.0
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if f(lo) * f(mid) <= 0 else (mid, hi)
+    r = (lo + hi) / 2
+    pv = [v / (1 + r) ** t for t, v in cf]
+    return r, sum(t * x for (t, _), x in zip(cf, pv)) / sum(pv)
+
+
 def load():
     wb = openpyxl.load_workbook(FUND, data_only=True)
     D = {}
@@ -234,6 +282,8 @@ def load():
     D["H"] = H
     am = wb["Amortizações"]
     D["amort_lab"] = ["out/26-set/27", "out-dez/27"] + [str(y) for y in range(2028, 2038)] + ["2038+"]
+    D["cap"] = {n: [(en.cell(r, 2).value, en.cell(r, 5).value / 1e3, en.cell(r, 6).value / 1e3, en.cell(r, 7).value / 1e3)
+                    for r in rows] for n, rows in (("Rio 1", range(25, 29)), ("Rio 4", range(33, 37)))}
     D["amort"] = [(am.cell(11, c).value + am.cell(12, c).value) / 1e3 for c in range(3, 16)]
     return D
 
@@ -249,6 +299,7 @@ def build(template, out):
     plano += [("d", SECOES[3]), "c", "c", "c", "c"]  # Aegea
     plano += [("d", SECOES[4]), "c", "c", "c", "c", "c"]  # Águas do Rio
     plano += [("d", SECOES[5]), "c", "c", "c", "c", "c"]  # Análise financeira
+    plano += [("d", SECOES[6]), "c", "c", "c", "c"]  # Debêntures
     kinds = ["c" if k == "c" else "d" for k in plano]
     work = tempfile.mkdtemp()
     prs = Presentation(structure(template, kinds, work))
@@ -280,7 +331,7 @@ def build(template, out):
 
     # ------------------------------------------------------------------ agenda
     s = dk.prep(nxt(), "Agenda", "Análise top-down: do setor e da regulação ao crédito das SPEs",
-                "Nota | Seções 7 e 8 entram nas próximas versões do deck.")
+                "Nota | A seção 8 entra na próxima versão do deck.")
     for i, sec in enumerate(SECOES):
         col, row = i // 4, i % 4
         x, y = 0.9 + col * 6.1, 1.75 + row * 1.2
@@ -800,6 +851,117 @@ def build(template, out):
     dk.card(s, 7.65, 4.6, 5.15, 2.0, "Por que a diferença", [
         "XP: +1,8 mi de economias de água até 2031 (recadastro e regularização) e margem de 45% já em 2026; aporte de R$ 2,3 bi.",
         "Vision: base estável (+0,4% a.a.), margem de 32-38% e R$ 10,9 bi de funding. A receita da XP em 2033 supera a do próprio edital.",
+    ], size=10)
+
+    # ------------------------------------------------------------------ 7. emissões
+    deb = []
+    for t, spe, ser, em, q, vna, c, fa, n, ven, lc, pct in DEBS:
+        y = dur = None
+        if pct:
+            y, dur = implied(c / 100, fa, n, lc, pct / 100)
+        deb.append(dict(t=t, spe=spe, ser=ser, em=em, vol=q * (10 if vna > 5 and vna < 100 else (1000 if vna > 100 else 1)), saldo=q * vna,
+                        c=c, ven=ven, n=n, fa=fa, pct=pct, y=y, dur=dur))
+    tot_vol, tot_saldo = sum(d["vol"] for d in deb), sum(d["saldo"] for d in deb)
+    pr = [d for d in deb if d["pct"]]
+    pmed = sum(d["pct"] * d["saldo"] for d in pr) / sum(d["saldo"] for d in pr)
+    s = dk.prep(nxt(), "Debêntures | Emissões em circulação",
+                "R$ 11,0 bi emitidos em três emissões incentivadas (Lei 12.431) com garantia real; o saldo atualizado é de R$ 12,7 bi e a primeira amortização é em jul/27",
+                "Fontes | SND (debentures.com.br): características e VNA em 28/12/2026; ANBIMA, mercado secundário de debêntures de 24/12/2026 (% do PU par). "
+                "A 3ª emissão não tem preço ANBIMA. Amortizações semestrais em percentuais variáveis do VNA.")
+    for i, (v, l) in enumerate([("R$ " + br(tot_vol / 1e3, 1) + " bi", "Volume emitido"), ("R$ " + br(tot_saldo / 1e3, 1) + " bi", "VNA atualizado (dez/26)"),
+                                ("IPCA+6,7-7,7%", "Taxa de emissão"), ("2034-2051", "Vencimentos"),
+                                (br(pmed, 0) + "% do par", "Preço médio ANBIMA"), ("Real + fiança", "Garantia")]):
+        dk.kpi(s, 0.53 + i * 2.07, 1.45, 1.92, v, l, h=0.9, vsize=17)
+    rows = [["Ticker", "SPE", "Emissão / série", "Data", "Emitido (R$ mi)", "VNA (R$ mi)", "Taxa", "Amortização", "Venc.", "% do par"]]
+    for d in deb:
+        am = f"{d['n']} parc. semestrais desde {d['fa'].strftime('%m/%y')}" if d["fa"] else "47 parc. semestrais desde out/28"
+        rows.append([d["t"], d["spe"], d["ser"], d["em"], br(d["vol"], 0), br(d["saldo"], 0), "IPCA + " + br(d["c"], 2) + "%", am, d["ven"],
+                     br(d["pct"], 1) + "%" if d["pct"] else "n.d."])
+    rows.append(["Total", "", "", "", br(tot_vol, 0), br(tot_saldo, 0), "", "", "", br(pmed, 1) + "%"])
+    dk.table(s, rows, 0.53, 2.55, [0.95, 0.7, 1.2, 0.75, 1.25, 1.1, 1.35, 2.9, 0.8, 1.27], rowh=0.3, size=9.5,
+             styles=["h"] + ["n"] * 5 + ["s"] * 5 + ["t"], aligns=[L, C, C, C, C, C, C, L, C, C])
+
+    # ------------------------------------------------------------------ 7. estrutura de capital e garantias
+    cap = D["cap"]
+    labs = ["Debêntures", "BNDES", "IDB Invest", "Saneamento para Todos"]
+    order = {"Debêntures": 0, "Projeto BNDES": 1, "Empréstimo IDB": 2}
+    def bym(n):
+        v = [0.0] * 4
+        for mod, contr, capt, sal in cap[n]:
+            v[order.get(mod, 3)] += sal
+        return v
+    v1, v4 = bym("Rio 1"), bym("Rio 4")
+    bnd_nd = sum(contr - capt for n in cap for mod, contr, capt, sal in cap[n] if mod == "Projeto BNDES")
+    s = dk.prep(nxt(), "Debêntures | Estrutura de dívida e garantias",
+                "Toda a dívida é sênior e pari passu, com o mesmo pacote de garantias; o BNDES tem R$ " + br(bnd_nd / 1e3, 1) +
+                " bi contratados e não desembolsados",
+                "Fontes | Aegea, planilha de fundamentos 3T26 (aba Endividamento, saldo contábil em 30/09/2026); FRE 2026 da Águas do Rio 1, itens 2.1, 12.3 e 12.9 "
+                "(a Rio 4 tem estrutura espelhada).")
+    dk.chart(s, XL_CHART_TYPE.BAR_CLUSTERED, labs, [("Rio 1", [x / 1e3 for x in v1]), ("Rio 4", [x / 1e3 for x in v4])],
+             0.53, 1.45, 5.6, 3.2, title="Dívida bruta por instrumento (3T26) | R$ bi", colors=[PALE, NAVY], fmt='0.0', gap=40)
+    rows = [["Instrumento", "Custo", "Saldo 3T26 (R$ bi)"],
+            ["Debêntures (2ª, 3ª e 4ª)", "IPCA + 6,7-7,7%", br((v1[0] + v4[0]) / 1e3, 1)],
+            ["BNDES (contr. R$ 11,5 bi)", "IPCA + 7,97%", br((v1[1] + v4[1]) / 1e3, 1)],
+            ["IDB Invest", "CDI + 3,5%", br((v1[2] + v4[2]) / 1e3, 1)],
+            ["Saneamento para Todos", "TR + 8,2%", br((v1[3] + v4[3]) / 1e3, 1)],
+            ["Total", "", br((sum(v1) + sum(v4)) / 1e3, 1)]]
+    dk.table(s, rows, 0.53, 4.85, [2.6, 1.6, 1.4], rowh=0.29, size=9.5, styles=["h", "n", "n", "n", "n", "t"], aligns=[L, C, C])
+    dk.card(s, 6.4, 1.45, 3.1, 5.15, "Garantias (compartilhadas)", [
+        "Alienação fiduciária de 100% das ações das SPEs e da Rio Investimentos.",
+        "Cessão fiduciária da receita da concessão, dos direitos do contrato e das contas.",
+        "Cessão dos mútuos subordinados da Aegea (contrato de aporte sob condição suspensiva).",
+        "Fiança corporativa da Aegea e fiança bancária (R$ 441 mi na 2ª emissão da Rio 1).",
+        "Conta reserva na 4ª emissão.",
+    ], size=10)
+    dk.card(s, 9.7, 1.45, 3.1, 5.15, "Suporte do acionista", [
+        "Equity Support Agreement de Aegea e Rio Investimentos em todas as debêntures, IDB e SpT: aporte para manter o ICSD consolidado em 1,05x até a universalização.",
+        "Na extinção da concessão, a indenização dos bens reversíveis pode ser paga direto aos financiadores (cl. 42.8).",
+        "O valor do suporte depende da Aegea: holding a DI + 7,3-7,4% e 84-85% do par nas séries longas (AEGPB3, AEGPB5).",
+    ], size=10)
+
+    # ------------------------------------------------------------------ 7. covenants
+    s = dk.prep(nxt(), "Debêntures | Covenants e gatilhos",
+                "O único covenant que acelera a dívida das SPEs é o ICSD consolidado de 1,05x, e ele é curável com aporte; os demais travam dividendos",
+                "Fontes | FRE 2026 da Águas do Rio 1 (itens 2.1 e 12.9); relatório XP (31/07/2026, p. 19); Itaú BBA via Seu Dinheiro (2026) sobre a alavancagem da Aegea. "
+                "Definições de ICSD e de Distribuições Permitidas a confirmar nas escrituras.")
+    rows = [["Nível", "Indicador", "Limite", "Último", "Consequência do descumprimento"],
+            ["Aegea consolidada", "DFL / EBITDA", "≤ 4,5x", "3,78x (dez/25)", "Vencimento antecipado (FRE); Itaú BBA diz que o gatilho caiu: a confirmar"],
+            ["Rio Investimentos + Rio 1 + Rio 4", "ICSD (LTM, semestral)", "≥ 1,05x", "1,12x (dez/25)", "Vencimento antecipado, curável com depósito na Conta Complementação ICSD"],
+            ["Rio Investimentos", "DL / EBITDA", "4,0x (2025-26) → 3,0x (2030)", "~6x", "Só restringe distribuição aos acionistas"],
+            ["Águas do Rio 1", "ICSD", "≥ 1,4x", "n.d.", "Só restringe dividendos"],
+            ["Águas do Rio 4", "ICSD", "≥ 1,8x", "n.d.", "Só restringe dividendos"]]
+    dk.table(s, rows, 0.53, 1.5, [2.6, 1.7, 2.1, 1.4, 4.47], rowh=0.42, size=10, styles=["h", "n", "b", "n", "n", "n"], aligns=[L, L, C, C, L])
+    dk.card(s, 0.53, 4.3, 6.05, 2.3, "Eventos de vencimento antecipado não automático", [
+        "Cross default e cross acceleration com dívidas da emissora e da controladora.",
+        "Pedido de recuperação judicial ou extrajudicial da SPE, da Rio Investimentos ou da Aegea.",
+        "Atraso na divulgação das demonstrações financeiras (relevante após a reapresentação de 2025).",
+        "Nova dívida, troca de controle e venda de ativos acima de R$ 15 mi sem anuência.",
+    ], size=10)
+    dk.card(s, 6.75, 4.3, 6.05, 2.3, "Leitura", [
+        "Na nossa definição, o ICSD fica em 0,4-0,7x até 2034: a cura exige aportes de R$ 1-2 bi por ano. O 1,12x reportado sugere definição mais favorável na escritura.",
+        "O risco de aceleração é, na prática, o risco de a Aegea parar de aportar; o RJ/RE da holding também acelera as SPEs.",
+    ], size=10)
+
+    # ------------------------------------------------------------------ 7. preço de mercado
+    s = dk.prep(nxt(), "Debêntures | Preço no mercado secundário",
+                "Séries curtas e longas negociam no mesmo preço (55-66% do par): o mercado precifica recuperação, não fluxo; a taxa implícita vai de IPCA + 16% a 25%",
+                f"Fontes | ANBIMA, mercado secundário de debêntures e de títulos públicos de 24/12/2026 (taxa indicativa das séries da Águas do Rio não divulgada); SND. "
+                "Taxa e duration implícitas calculadas pela Vision supondo amortização linear. XP: spread de 378 bps sobre NTN-B em 31/07/2026.")
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [d["t"] for d in pr], [("% do par", [d["pct"] for d in pr])], 0.53, 1.45, 7.0, 3.3,
+             title="Preço ANBIMA | % do PU par (24/12/2026)", colors=[NAVY], fmt='0.0"%"', gap=50)
+    nt = lambda dur: NTNB[2031] if dur < 3.5 else (NTNB[2033] if dur < 5 else NTNB[2035])
+    rows = [["Série", "% do par", "Taxa implícita", "Duration (anos)", "Spread s/ NTN-B"]]
+    for t in ("RISP12", "RISP14", "RISP22", "RISP24", "RIS412", "RIS414", "RIS422", "RIS424"):
+        d = next(x for x in pr if x["t"] == t)
+        rows.append([t, br(d["pct"], 1) + "%", "IPCA + " + br(d["y"] * 100, 1) + "%", br(d["dur"], 1), br((d["y"] * 100 - nt(d["dur"])) * 100, 0) + " bps"])
+    dk.table(s, rows, 7.75, 1.5, [1.0, 0.9, 1.35, 0.95, 0.85], rowh=0.33, size=9.5, aligns=[L, C, C, C, C])
+    dk.card(s, 0.53, 4.95, 6.05, 1.65, "O que o preço diz", [
+        "Em jul/26 a XP via spread de 378 bps; desde então a Justiça derrubou o desconto da CEDAE (ago/26) e o reajuste de nov/26 saiu abaixo do pedido (imprensa).",
+        "Preço igual entre séries de prazos diferentes é sinal de crédito tratado como distressed.",
+    ], size=10)
+    dk.card(s, 6.75, 4.95, 6.05, 1.65, "Pergunta de investimento", [
+        "A ~60% do par, a tese depende do valor recuperado: indenização de bens reversíveis, venda da concessão ou reestruturação. É o tema da seção 8.",
+        "Comprar a 60% e receber o par em fluxo pleno equivale a IPCA + 16-25%; o risco é a perda além disso.",
     ], size=10)
 
     prs.save(out)
