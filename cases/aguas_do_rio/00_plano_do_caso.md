@@ -93,4 +93,5 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
   - Só a falência decretada extingue a concessão (cl. 39.1.6 e 45; indenização à massa).
   - Mecanismos contratuais: caducidade por perda das condições econômicas (42.2.1), com indenização do saldo de financiamentos paga direto aos financiadores (42.8); intervenção (38); step-in dos financiadores para reestruturação financeira (15.4, 20.5, 20.10).
   - Nas dívidas (FRE), pedido de RJ/RE da SPE, da Rio Investimentos ou da Aegea é evento de vencimento antecipado (debêntures e BNDES).
+- Aba `XP x Modelo` no modelo v1 (dados da XP em `modelos/xp_dados.py`; modelo e edital vinculados por fórmula).
 - [ ] Obter a escritura completa: definição de ICSD (a XP mostra 1,42x em 2025 contra 1,12x no FRE), gatilhos de RJ/RE e prazos de cura.

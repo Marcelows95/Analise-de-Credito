@@ -12,6 +12,7 @@ Abas:
   Valuation          FCFF desalavancado por SPE (2027-56, sem perpetuidade), EV, equity, múltiplos implícitos e sensibilidades
   WACC / Comps       custo de capital (estrutura do modelo Rumo) e múltiplos de Sabesp, Copasa e Sanepar (abas em valuation_abas.py)
   Plano x Modelo     Plano de Negócios Referencial do Estado (Blocos 1 e 4) × realizado e modelo (só referência)
+  XP x Modelo        Início de cobertura da XP (31/07/2026, base e stress) × modelo × edital (só referência)
   Suporte WACC       preços semanais (B3), Treasury 20 anos, debêntures das SPEs e NTN-B (ANBIMA); dados em valuation_dados.py
   Testes de custo    correlação e estabilidade dos índices para classificar custos em variáveis ou fixos
   Fonte Rio 1/Rio 4  cópia, nas mesmas coordenadas, das abas "Rio 1" e "Rio 4" da planilha de fundamentos 3T26 (Aegea)
@@ -30,11 +31,12 @@ import warnings
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-from openpyxl.utils import get_column_letter as CL
+from openpyxl.utils import get_column_letter as CL, column_index_from_string as CI
 
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plano_referencial_dados import PLANO  # noqa: E402
+from xp_dados import XP_BASE, XP_STRESS, YEARS as XP_YEARS  # noqa: E402
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1132,6 +1134,158 @@ def build_plano(wb, R, macro):
     ws.column_dimensions[NOTE_COL].width = 90
     ws.freeze_panes = "E5"
     ws.sheet_view.showGridLines = False
+    return rows
+
+
+# ----------------------------------------------------------------------------------------------- XP × modelo × edital
+def build_xp(wb, R, prow):
+    """Início de cobertura da XP (31/07/2026), cenários base e stress, × modelo e Plano Referencial. Só referência."""
+    ws = wb.create_sheet("XP x Modelo", 6)
+    ws["B2"] = ("XP Credit Research, início de cobertura de 31/07/2026 (Rio 1 + Rio 4, R$ milhões) × modelo Vision (abas Rio 1 e Rio 4, "
+                "R$ mil ÷ 1.000) × Plano de Negócios Referencial do edital (aba Plano x Modelo, R$ correntes). Só referência.")
+    ws["B2"].font = FNOTE
+    R1, R4 = R["Rio 1"], R["Rio 4"]
+    cols = [ycol(y) for y in XP_YEARS]
+    proj = [y for y in XP_YEARS if y >= 2026]
+    t0, t1 = PC[2026], PC[2033]
+    note, rows = {}, {}
+    r = 6
+
+    def band(text, fill, font):
+        nonlocal r
+        for col in range(2, CI(t1) + 1):
+            ws.cell(r, col).fill = fill
+        ws.cell(r, 2, text).font = font
+        r += 1
+
+    def line(key, label, unit, fn, fmt=NUM1, font=F, bold=False, total=False, txt=None, years=XP_YEARS):
+        nonlocal r
+        ws.cell(r, 2, label).font = FB if bold else F
+        ws.cell(r, 3, unit).font = FG
+        for y in years:
+            v = fn(y, ycol(y))
+            if v is None:
+                continue
+            c = ws[f"{ycol(y)}{r}"]
+            c.value = v
+            c.number_format = fmt
+            c.font = font if font is not F else (FB if bold else F)
+        if total:
+            ws[f"D{r}"] = f"=SUM({t0}{r}:{t1}{r})"
+            ws[f"D{r}"].number_format = fmt
+            ws[f"D{r}"].font = FB
+        if txt:
+            note[r] = txt
+        rows[key] = r
+        r += 1
+
+    def xp(d, k, fmt=NUM, **kw):
+        return dict(fn=lambda y, c: d[k][XP_YEARS.index(y)], fmt=fmt, font=FBLUE, **kw)
+
+    def mdl(key):
+        return lambda y, c: f"=('Rio 1'!{c}{R1[key]}+'Rio 4'!{c}{R4[key]})/1000"
+
+    def pl(k1, k4, scale=1000):
+        return lambda y, c: f"=('Plano x Modelo'!{c}{prow[k1]}+'Plano x Modelo'!{c}{prow[k4]})/{scale}"
+
+    ws["D4"] = "Total 2026-33"
+    ws["D4"].font = FB
+    band("XP: cenário base (metas de universalização cumpridas no prazo e no orçamento)", FILL_SEC, FSEC)
+    line("xa", "Economias ativas de água", "mil", **xp(XP_BASE, "eco_a"),
+         txt="2031-33: 3,815 mi, igual ao Plano Referencial do edital em 2031. 2025 já na base reapresentada (adimplentes e com cadastro).")
+    line("xe", "Economias ativas de esgoto", "mil", **xp(XP_BASE, "eco_e"))
+    line("xr", "Receita líquida", "R$ mm", **xp(XP_BASE, "rol"), total=True,
+         txt="Não comparável com a ROL ex-construção do modelo: 2022-25 parecem incluir a receita de construção.")
+    line("xb", "EBITDA ajustado", "R$ mm", **xp(XP_BASE, "ebitda"), bold=True, total=True,
+         txt="2025 = EBITDA ex-margem de construção do modelo (mesma base).")
+    line("xm", "Margem EBITDA ajustada", "%", lambda y, c: f"={c}{rows['xb']}/{c}{rows['xr']}", fmt=PCT)
+    line("xj", "Juros pagos", "R$ mm", **xp(XP_BASE, "juros"), total=True)
+    line("xo", "Fluxo de caixa operacional (CFO)", "R$ mm", **xp(XP_BASE, "cfo"), total=True)
+    line("xc", "Capex (imobilizado e intangível)", "R$ mm", **xp(XP_BASE, "capex"), bold=True, total=True,
+         txt="2024 inclui a última parcela da outorga (R$ 3,8 bi).")
+    line("xf", "Fluxo de caixa livre (pré-captações)", "R$ mm", **xp(XP_BASE, "fcl"), total=True)
+    line("xd", "Dívida líquida", "R$ mm", **xp(XP_BASE, "dl"), bold=True, txt="Gráficos 22 e 31 (Rio 1 + Rio 4).")
+    line("xl", "Dívida líquida / EBITDA", "x", **xp(XP_BASE, "lev", fmt=MULT), bold=True)
+    line("xi", "ICSD pré-aporte", "x", **xp(XP_BASE, "icsd", fmt=MULT),
+         txt="Definição da XP: 1,4x em 2025 (FRE da Rio 1: 1,12x em dez/25).")
+    line("xp", "Aportes dos acionistas", "R$ mm", **xp(XP_BASE, "aporte"), total=True)
+    r += 1
+    band("XP: cenário stress (sem desconto da CEDAE e custo da água em IPCA + 2%; capex +40%; meta de perdas de 33%)", FILL_SEC, FSEC)
+    line("sb", "EBITDA ajustado", "R$ mm", **xp(XP_STRESS, "ebitda"), bold=True, total=True,
+         txt="Economias, volume e receita idênticos aos do cenário base.")
+    line("sm", "Margem EBITDA ajustada", "%", lambda y, c: f"={c}{rows['sb']}/{c}{rows['xr']}", fmt=PCT)
+    line("sc", "Capex (imobilizado e intangível)", "R$ mm", **xp(XP_STRESS, "capex"), total=True)
+    line("sf", "Fluxo de caixa livre (pré-captações)", "R$ mm", **xp(XP_STRESS, "fcl"), total=True)
+    line("sd", "Dívida líquida", "R$ mm", **xp(XP_STRESS, "dl"), txt="Gráfico 37.")
+    line("sl", "Dívida líquida / EBITDA", "x", **xp(XP_STRESS, "lev", fmt=MULT), bold=True)
+    line("si", "ICSD pré-aporte", "x", **xp(XP_STRESS, "icsd", fmt=MULT))
+    line("sp", "Aportes dos acionistas", "R$ mm", **xp(XP_STRESS, "aporte"), total=True)
+    r += 1
+    band("Modelo Vision (Rio 1 + Rio 4)", FILL_SEC, FSEC)
+    line("ma", "Economias faturadas de água", "mil", mdl("eco_a"), fmt=NUM, font=FGREEN)
+    line("me", "Economias faturadas de esgoto", "mil", mdl("eco_e"), fmt=NUM, font=FGREEN)
+    line("mr", "ROL ex-construção", "R$ mm", mdl("rol_x"), fmt=NUM, font=FGREEN, total=True)
+    line("mb", "EBITDA ex-margem de construção", "R$ mm", mdl("ebitda_x"), fmt=NUM, font=FGREEN, bold=True, total=True)
+    line("mm", "Margem EBITDA ex-margem / ROL ex-construção", "%", lambda y, c: f"={c}{rows['mb']}/{c}{rows['mr']}", fmt=PCT)
+    line("mc", "Capex", "R$ mm", mdl("capex"), fmt=NUM, font=FGREEN, bold=True, total=True)
+    line("mj", "Juros pagos", "R$ mm", lambda y, c: f"=-('Rio 1'!{c}{R1['d_pag']}+'Rio 4'!{c}{R4['d_pag']})/1000", fmt=NUM,
+         font=FGREEN, total=True, years=proj)
+    line("md", "Dívida líquida", "R$ mm",
+         lambda y, c: f"=('Rio 1'!{c}{R1['d_fim']}+'Rio 4'!{c}{R4['d_fim']}-'Rio 1'!{c}{R1['cx']}-'Rio 4'!{c}{R4['cx']})/1000",
+         fmt=NUM, font=FGREEN, bold=True, years=[2025] + proj)
+    line("ml", "Dívida líquida / EBITDA ex-margem", "x", lambda y, c: f"={c}{rows['md']}/{c}{rows['mb']}", fmt=MULT, bold=True,
+         years=[2025] + proj)
+    line("mi", "ICSD (definição do modelo)", "x",
+         lambda y, c: (f"=('Rio 1'!{c}{R1['fcff']}+'Rio 4'!{c}{R4['fcff']}+'Rio 1'!{c}{R1['f_recfin']}+'Rio 4'!{c}{R4['f_recfin']})"
+                       f"/('Rio 1'!{c}{R1['d_pag']}+'Rio 4'!{c}{R4['d_pag']}+'Rio 1'!{c}{R1['d_amort']}+'Rio 4'!{c}{R4['d_amort']})"),
+         fmt=MULT, font=FGREEN, years=proj, txt="(FCFF + receitas financeiras) ÷ (juros pagos + amortizações). A escritura deve usar outra definição.")
+    line("mf", "Necessidade de funding (aportes ou dívida nova)", "R$ mm", mdl("f_fund"), fmt=NUM, font=FGREEN, total=True, years=proj)
+    r += 1
+    band("Plano de Negócios Referencial do edital (Blocos 1 + 4, R$ correntes)", FILL_SEC, FSEC)
+    line("pa", "Economias de água", "mil", pl("pea1", "pea4"), fmt=NUM, font=FGREEN)
+    line("pe", "Economias de esgoto", "mil", pl("pee1", "pee4"), fmt=NUM, font=FGREEN)
+    line("pr", "Receita de água e esgoto", "R$ mm", pl("prn1", "prn4"), fmt=NUM, font=FGREEN, total=True,
+         txt="O plano não traz EBITDA anual. Margem média de 35 anos: 45% (Bloco 1) e 37% (Bloco 4).")
+    line("pc", "Investimentos", "R$ mm", pl("pcn1", "pcn4"), fmt=NUM, font=FGREEN, total=True)
+    r += 1
+    band("Comparações", FILL_SEC, FSEC)
+    line("c1", "EBITDA: modelo ÷ XP base", "%", lambda y, c: f"=IFERROR({c}{rows['mb']}/{c}{rows['xb']},\"\")", fmt=PCT, bold=True)
+    line("c1s", "EBITDA: modelo ÷ XP stress", "%", lambda y, c: f"=IFERROR({c}{rows['mb']}/{c}{rows['sb']},\"\")", fmt=PCT)
+    ws[f"D{rows['c1']}"] = f"=D{rows['mb']}/D{rows['xb']}"
+    ws[f"D{rows['c1s']}"] = f"=D{rows['mb']}/D{rows['sb']}"
+    for k in ("c1", "c1s"):
+        ws[f"D{rows[k]}"].number_format, ws[f"D{rows[k]}"].font = PCT, FB
+    line("c2", "Capex: modelo ÷ XP base", "%", lambda y, c: f"=IFERROR({c}{rows['mc']}/{c}{rows['xc']},\"\")", fmt=PCT, years=proj)
+    line("c3", "Capex: XP base ÷ edital", "%", lambda y, c: f"=IFERROR({c}{rows['xc']}/{c}{rows['pc']},\"\")", fmt=PCT, years=proj)
+    line("c4", "Capex: modelo ÷ edital", "%", lambda y, c: f"=IFERROR({c}{rows['mc']}/{c}{rows['pc']},\"\")", fmt=PCT, years=proj)
+    for k, a, b in (("c2", "mc", "xc"), ("c3", "xc", "pc"), ("c4", "mc", "pc")):
+        ws[f"D{rows[k]}"] = f"=D{rows[a]}/D{rows[b]}"
+        ws[f"D{rows[k]}"].number_format, ws[f"D{rows[k]}"].font = PCT, FB
+    line("c5", "Economias de água: XP ÷ edital", "%", lambda y, c: f"={c}{rows['xa']}/{c}{rows['pa']}", fmt=PCT, bold=True)
+    line("c6", "Economias de água: modelo ÷ edital", "%", lambda y, c: f"={c}{rows['ma']}/{c}{rows['pa']}", fmt=PCT)
+    line("c7", "Economias de esgoto: XP ÷ edital", "%", lambda y, c: f"={c}{rows['xe']}/{c}{rows['pe']}", fmt=PCT,
+         txt="Critérios podem diferir (plano: economias atendidas; Aegea/XP: economias ativas faturadas).")
+    line("c8", "DL/EBITDA: modelo − XP base", "x", lambda y, c: f"={c}{rows['ml']}-{c}{rows['xl']}", fmt=MULT, bold=True, years=[2025] + proj)
+    line("c9", "Aportes/funding acumulados: modelo − XP base", "R$ mm",
+         lambda y, c: (f"={c}{rows['mf']}-{c}{rows['xp']}" if y == 2026 else f"={ycol(y - 1)}{r}+{c}{rows['mf']}-{c}{rows['xp']}"),
+         fmt=NUM, years=proj)
+    r += 1
+    ws.cell(r, 2, "Leitura: ver cases/aguas_do_rio/notas/xp_vs_modelo_vs_edital.md. A XP converge para a base de clientes do edital "
+                  "(partindo de 61% dela) com margem acima da margem média do próprio edital e capex abaixo dele.").font = FNOTE
+    for rr, t in note.items():
+        ws[f"{NOTE_COL}{rr}"] = t
+        ws[f"{NOTE_COL}{rr}"].font = FNOTE
+    ws.column_dimensions["A"].width = 2
+    ws.column_dimensions["B"].width = 52
+    ws.column_dimensions["C"].width = 9
+    ws.column_dimensions["D"].width = 13
+    for c in cols:
+        ws.column_dimensions[c].width = 11.5
+    for c in ("E", "J", "K", "L"):
+        ws.column_dimensions[c].width = 2
+    ws.column_dimensions[NOTE_COL].width = 90
+    ws.freeze_panes = "E5"
+    ws.sheet_view.showGridLines = False
 
 
 def build_tests(wb, macro):
@@ -1233,6 +1387,8 @@ def build_readme(wb):
          "Sensibilidades por fórmula direta (sem tabela de dados).", F),
         ("Plano x Modelo: Plano de Negócios Referencial do Estado (Blocos 1 e 4, R$ de dez/2018, levado a R$ correntes pelo IPCA) "
          "× realizado e modelo. Só referência para entender os desvios; não é premissa.", F),
+        ("XP x Modelo: projeções do início de cobertura da XP (31/07/2026, cenários base e stress, Rio 1 + Rio 4, R$ milhões) "
+         "× modelo e Plano Referencial do edital, com razões de EBITDA, capex, economias e alavancagem. Só referência.", F),
         ("", F),
         ("Lógica de projeção", FB),
         ("Receita: economias faturadas (água e esgoto) crescem a uma taxa por ano; volume = economias × volume por economia (LTM 3T26); "
@@ -1451,6 +1607,19 @@ def rumo_style(wb):
     _band(ws, 2, MODEL_TITLE, 16, LAST_IDX)
     _band(ws, 3, "Plano de Negócios Referencial do Estado × realizado e modelo (R$ mil, exceto quando indicado)", 14, LAST_IDX, years)
     ws.sheet_view.zoomScale = 80
+    ws = wb["XP x Modelo"]
+    note = ws["B2"].value
+    _restyle_cells(ws, 5)
+    years = {ycol(y): str(y) for y in XP_YEARS}
+    years["D"] = "Total 2026-33"
+    ws["D4"] = None
+    ws["B2"] = None
+    ws["B4"] = note
+    ws["B4"].font = Font(name=RF, size=10, italic=True, color="FF404040")
+    _band(ws, 2, MODEL_TITLE, 16, CI(PC[2033]))
+    _band(ws, 3, "XP (início de cobertura, 31/07/2026) × modelo × edital (Rio 1 + Rio 4, R$ milhões, exceto quando indicado)", 14,
+          CI(PC[2033]), years)
+    ws.sheet_view.zoomScale = 80
     for name, sub_t, last_c, yrs in (("Valuation", "Valuation: FCFF desalavancado por SPE, sem perpetuidade (R$ mil, exceto quando indicado)", LAST_IDX,
                                       {PC[y]: f"{y}e" for y in PY}),
                                      ("WACC", "Custo de capital médio ponderado (WACC)", 12, None),
@@ -1515,12 +1684,13 @@ def main():
         cfg["dfcm"] = dfc_map(src[cfg["src"]])
         R[name] = build_spe(wb, name, cfg, macro)
     build_consol(wb, R["Rio 1"], R["Rio 4"])
-    build_plano(wb, R, macro)
+    prow = build_plano(wb, R, macro)
+    build_xp(wb, R, prow)
     build_tests(wb, macro)
     from valuation_abas import build_all
     build_all(wb, R["Rio 1"], R["Rio 4"], macro, PC, PY, LAST_IDX)
-    order = ["Leia-me", "Macro", "Rio 1", "Rio 4", "Rio 1+4", "Valuation", "WACC", "Comps", "Plano x Modelo", "Testes de custo",
-             "Suporte WACC"]
+    order = ["Leia-me", "Macro", "Rio 1", "Rio 4", "Rio 1+4", "Valuation", "WACC", "Comps", "Plano x Modelo", "XP x Modelo",
+             "Testes de custo", "Suporte WACC"]
     wb._sheets = [wb[n] for n in order] + [s for s in wb._sheets if s.title not in order]
     copy_source(wb, src["Rio 1 "], "Fonte Rio 1")
     copy_source(wb, src["Rio 4 "], "Fonte Rio 4")
