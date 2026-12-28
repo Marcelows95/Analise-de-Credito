@@ -52,7 +52,7 @@ L, C = PP_ALIGN.LEFT, PP_ALIGN.CENTER
 
 SECOES = ["Setor de saneamento", "Marco regulatório", "Leilão da CEDAE", "Aegea (holding)",
           "Águas do Rio", "Análise financeira", "Debêntures", "Cenários"]
-PRONTAS = 7  # seções já montadas nesta versão
+PRONTAS = 8  # seções já montadas nesta versão
 
 
 # ------------------------------------------------------------------------------------------------ estrutura
@@ -141,10 +141,13 @@ MODELO = dict(
     lev=[8.23, 7.07, 7.57, 6.73, 6.11, 5.55, 5.01, 4.60, 4.22, 3.98, 3.72, 3.37, 2.92, 2.69, 2.27],
     icsd=[0.42, 0.48, 0.36, 0.37, 0.39, 0.43, 0.47, 0.50, 0.69, 1.04, 1.30, 1.56, 1.19, 1.28, 1.31],
 )
+# Valuation do modelo v1 (aba Valuation, R$ mi): EV do FCFF 2027-56 a WACC nominal de 16,2%, sem perpetuidade
+VAL = dict(ev=8505, db=17843, cx=1610, dl=16233, ebitda27=2435, ebitda_ltm=2555, wacc=16.2, comps_med=8.2)
+IPCA = {2021: 10.06, 2022: 5.78, 2023: 4.62, 2024: 4.83, 2025: 4.26, 2026: 5.25}  # IBGE até 2025; 2026E da XP
 # Plano de Negócios Referencial: receita de água e esgoto, Blocos 1 + 4, R$ mi correntes, 2026-2033 (aba Plano x Modelo)
 EDITAL_REC = [9995, 10753, 11570, 12202, 12802, 13428, 14397, 15710]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modelos"))
-from xp_dados import XP_BASE, YEARS as XP_YEARS  # noqa: E402
+from xp_dados import XP_BASE, XP_STRESS, YEARS as XP_YEARS  # noqa: E402
 
 
 # Debêntures em circulação: SND/debentures.com.br (características, VNA em 28/12/2026) e ANBIMA
@@ -280,6 +283,7 @@ def load():
     for k, row in (("qrol", 78), ("qebitda", 92), ("qpecld", 68)):
         H[k] = [rv(row, 4, q) / 1e6 for q in H["q"]]
     D["H"] = H
+    D["capex_hist"] = {y: rv(124, 77, y) / 1e6 for y in (2021, 2022, 2023, 2024, 2025)}
     am = wb["Amortizações"]
     D["amort_lab"] = ["out/26-set/27", "out-dez/27"] + [str(y) for y in range(2028, 2038)] + ["2038+"]
     D["cap"] = {n: [(en.cell(r, 2).value, en.cell(r, 5).value / 1e3, en.cell(r, 6).value / 1e3, en.cell(r, 7).value / 1e3)
@@ -300,6 +304,7 @@ def build(template, out):
     plano += [("d", SECOES[4]), "c", "c", "c", "c", "c"]  # Águas do Rio
     plano += [("d", SECOES[5]), "c", "c", "c", "c", "c"]  # Análise financeira
     plano += [("d", SECOES[6]), "c", "c", "c", "c"]  # Debêntures
+    plano += [("d", SECOES[7]), "c", "c", "c", "c", "c"]  # Cenários
     kinds = ["c" if k == "c" else "d" for k in plano]
     work = tempfile.mkdtemp()
     prs = Presentation(structure(template, kinds, work))
@@ -331,7 +336,7 @@ def build(template, out):
 
     # ------------------------------------------------------------------ agenda
     s = dk.prep(nxt(), "Agenda", "Análise top-down: do setor e da regulação ao crédito das SPEs",
-                "Nota | A seção 8 entra na próxima versão do deck.")
+                "Nota | Valores em R$ nominais; dados até o 3T26 e preços de mercado de 24/12/2026.")
     for i, sec in enumerate(SECOES):
         col, row = i // 4, i % 4
         x, y = 0.9 + col * 6.1, 1.75 + row * 1.2
@@ -962,6 +967,130 @@ def build(template, out):
     dk.card(s, 6.75, 4.95, 6.05, 1.65, "Pergunta de investimento", [
         "A ~60% do par, a tese depende do valor recuperado: indenização de bens reversíveis, venda da concessão ou reestruturação. É o tema da seção 8.",
         "Comprar a 60% e receber o par em fluxo pleno equivale a IPCA + 16-25%; o risco é a perda além disso.",
+    ], size=10)
+
+    # ------------------------------------------------------------------ 8. cenários
+    s = dk.prep(nxt(), "Cenários | Base Vision × XP base × XP stress",
+                "Os três cenários concordam que a SPE precisa de dinheiro novo; discordam no tamanho: R$ 2,3 bi (XP base), R$ 6,0 bi (XP stress) ou R$ 10,9 bi (Vision)",
+                "Fontes | Modelo Vision Brazil v1 (aba Rio 1+4); XP Credit Research, 31/07/2026 (cenários base e stress, pp. 22-28). "
+                "Funding Vision = aporte ou dívida nova para manter o caixa mínimo; XP = aportes dos acionistas antes de captações.")
+    i30, x30 = yy.index(2030), XP_YEARS.index(2030)
+    first = lambda lev, ys: next((str(y) for y, v in zip(ys, lev) if v <= 4.5), "após 2040")
+    rows = [["", "Base Vision", "XP base", "XP stress"],
+            ["Premissa central", "Base de clientes da reapresentação (+0,4% a.a.)", "Economias de água 2,0 → 3,8 mi até 2031", "Base XP sem desconto CEDAE e capex +39%"],
+            ["EBITDA 2030 (R$ bi)", br(MODELO["ebitda"][i30] / 1e3, 1), br(XP_BASE["ebitda"][x30] / 1e3, 1), br(XP_STRESS["ebitda"][x30] / 1e3, 1)],
+            ["Margem EBITDA 2030", br(MODELO["ebitda"][i30] / MODELO["rol"][i30] * 100, 0) + "%", br(XP_BASE["ebitda"][x30] / XP_BASE["rol"][x30] * 100, 0) + "%",
+             br(XP_STRESS["ebitda"][x30] / XP_BASE["rol"][x30] * 100, 0) + "%"],
+            ["DL / EBITDA 2030", br(MODELO["lev"][i30], 1) + "x", br(XP_BASE["lev"][x30], 1) + "x", br(XP_STRESS["lev"][x30], 1) + "x"],
+            ["ICSD 2030", br(MODELO["icsd"][i30], 2) + "x", br(XP_BASE["icsd"][x30], 1) + "x", br(XP_STRESS["icsd"][x30], 1) + "x"],
+            ["Ano com DL/EBITDA ≤ 4,5x", first(MODELO["lev"], yy), first(XP_BASE["lev"], XP_YEARS), first(XP_STRESS["lev"], XP_YEARS)],
+            ["Dinheiro novo acumulado (R$ bi)", br(sum(MODELO["funding"]) / 1e3, 1), br(sum(XP_BASE["aporte"]) / 1e3, 1), br(sum(XP_STRESS["aporte"]) / 1e3, 1)],
+            ["Leitura para o credor", "Depende de aporte por ~9 anos", "Crédito se paga sozinho a partir de 2029", "Aperto até 2029, depois desalavanca"]]
+    dk.table(s, rows, 0.53, 1.5, [3.0, 3.1, 3.1, 3.07], rowh=0.42, size=10, styles=["h", "n", "b", "n", "b", "n", "n", "b", "g"], aligns=[L, C, C, C])
+    dk.card(s, 0.53, 5.4, 12.27, 1.2, "A variável que decide", [
+        "Não é custo nem capex: é a base pagante. A XP assume que o recadastro devolve ~1,8 mi de economias de água em cinco anos; desde a reapresentação a base está parada em ~2,03 mi. "
+        "Cada 100 mil economias de água valem ~R$ 0,3 bi de receita por ano (água + esgoto).",
+    ], size=10.5)
+
+    # ------------------------------------------------------------------ 8. funding
+    fy = [y for y in yy if MODELO["funding"][yy.index(y)] > 0]
+    s = dk.prep(nxt(), "Cenários | De onde vem o dinheiro novo",
+                "O BNDES não desembolsado cobre o capex, mas não os juros; o que falta é equity, e o equity depende de uma Aegea que também negocia com desconto",
+                "Fontes | Modelo Vision Brazil v1; Aegea, planilha de fundamentos 3T26 (aba Endividamento: BNDES contratado × captado); FRE 2026 (condições precedentes do BNDES, ESA); "
+                "ANBIMA 24/12/2026 (AEGPB3, AEGPB5). Aumento de capital da Aegea de 2026 a validar.")
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [str(y) for y in fy], [("Funding necessário", [MODELO["funding"][yy.index(y)] / 1e3 for y in fy])],
+             0.53, 1.45, 6.6, 3.4, title="Necessidade de funding, caso base Vision | R$ bi", colors=[RED], fmt='0.0', gap=50)
+    rows = [["Fonte potencial", "R$ bi", "Restrição"],
+            ["BNDES contratado e não desembolsado", br(bnd_nd / 1e3, 1), "Só capex; condições precedentes; é dívida (piora DL/EBITDA)"],
+            ["Caixa e aplicações (3T26)", br(-H["cx"]["9M26"], 1), "Inclui caixa mínimo (R$ 0,3 bi) e contas reserva"],
+            ["Aporte da Aegea (ESA)", "?", "Holding a DI + 7,3% nas séries longas; disciplina de capital"],
+            ["Aumento de capital Aegea 2026", "até 2,1", "Equipav, GIC e Itaúsa; não é todo para o Rio"],
+            ["Necessidade 2027-35 (Vision)", br(sum(MODELO["funding"]) / 1e3, 1), "Juros e amortização acima do FCFF"]]
+    dk.table(s, rows, 7.35, 1.5, [2.5, 0.65, 2.3], rowh=0.5, size=9.5, styles=["h", "n", "n", "n", "n", "t"], aligns=[L, C, L])
+    dk.card(s, 0.53, 5.05, 12.27, 1.55, "Implicação", [
+        "Se a Aegea aporta, o debenturista recebe o fluxo contratado e o preço de 60% é uma oportunidade (IPCA + 16-25%).",
+        "Se não aporta, o ICSD consolidado rompe 1,05x sem cura: vencimento antecipado e negociação. A recuperação passa a depender do valor da concessão (próximos slides).",
+    ], size=10.5)
+
+    # ------------------------------------------------------------------ 8. valor da concessão
+    db = H["db"]["9M26"]
+    mults = [4.0, 5.0, 6.0, 7.0, VAL["comps_med"]]
+    evs = [("DCF Vision (WACC 16,2%)", VAL["ev"] / 1e3)] + [(br(m, 1) + "x EBITDA 2027E", m * VAL["ebitda27"] / 1e3) for m in mults]
+    s = dk.prep(nxt(), "Cenários | Quanto vale a concessão (going concern)",
+                "Pelo DCF a concessão vale R$ 8,5 bi, menos da metade da dívida; o preço de 60% equivale a ~4,4x o EBITDA 2027E (comparáveis: 8,2x)",
+                "Fontes | Modelo Vision Brazil v1 (abas Valuation e Comps: FCFF 2027-56 sem perpetuidade; Sabesp, Copasa e Sanepar, LTM set/26). "
+                "Recuperação = EV ÷ dívida bruta de 3T26 (R$ 17,8 bi), toda sênior e pari passu, antes de custos de reestruturação.")
+    dk.chart(s, XL_CHART_TYPE.BAR_CLUSTERED, [e[0] for e in evs][::-1], [("Recuperação", [min(e[1] / db * 100, 100) for e in evs][::-1])],
+             0.53, 1.45, 6.4, 3.9, title="Recuperação implícita da dívida sênior | % do saldo", colors=[NAVY], fmt='0"%"', gap=40)
+    mkt = pmed / 100 * db
+    rows = [["Referência", "EV (R$ bi)", "EV / EBITDA 27E", "Recuperação"]]
+    for n_, ev in evs:
+        rows.append([n_, br(ev, 1), br(ev / (VAL["ebitda27"] / 1e3), 1) + "x", br(min(ev / db, 1) * 100, 0) + "%"])
+    rows.append(["Preço das debêntures (" + br(pmed, 0) + "%)", br(mkt, 1), br(mkt / (VAL["ebitda27"] / 1e3), 1) + "x", br(pmed, 0) + "%"])
+    dk.table(s, rows, 7.15, 1.5, [2.45, 0.95, 1.15, 1.1], rowh=0.36, size=9.5, styles=["h", "b", "n", "n", "n", "n", "n", "t"], aligns=[L, C, C, C])
+    dk.card(s, 0.53, 5.5, 12.27, 1.1, "Leitura", [
+        "Um comprador estratégico pagaria pelo potencial de base e de esgoto, não pelo nosso caso base: a 6x (R$ " + br(6 * VAL["ebitda27"] / 1e3, 1) +
+        " bi) a recuperação é de ~" + br(6 * VAL["ebitda27"] / 1e3 / db * 100, 0) + "%; nosso DCF (sem perpetuidade e a WACC de 16%) é o piso de going concern.",
+    ], size=10.5)
+
+    # ------------------------------------------------------------------ 8. extinção
+    ind_b = ind_l = 0.0
+    capex_y = dict(D["capex_hist"]); capex_y[2026] = MODELO["capex"][0] / 1e3
+    for y, c in capex_y.items():
+        corr = 1.0
+        for z in range(y, 2027):
+            corr *= 1 + IPCA[z] / 100 * (0.5 if z == y else 1)
+        rem = (2056.85 - 2027.0) / (2056.85 - (y + 0.5))
+        ind_b += c * corr
+        ind_l += c * corr * rem
+    s = dk.prep(nxt(), "Cenários | Recuperação na extinção da concessão",
+                f"Na caducidade, o credor recebe a indenização dos investimentos não amortizados (~R$ {br(ind_l, 1)} bi), não a outorga: ~{br(ind_l / db * 100, 0)}% da dívida antes de multas",
+                "Fontes | Contrato de Concessão, cl. 40.3-40.5, 42.7-42.8, 45 e 15.4/20.5/20.10; notas/recuperacao_judicial_extrajudicial.md; Aegea, planilha de fundamentos 3T26 (capex 2021-9M26). "
+                "Estimativa Vision: capex 2021-26 corrigido pelo IPCA e amortizado linearmente até 2056; a outorga (R$ 15,4 bi) não é bem reversível.")
+    steps = [("Capex 2021-26 (nominal)", sum(capex_y.values())), ("+ correção IPCA", ind_b - sum(capex_y.values())), ("− amortização até 2026", ind_l - ind_b),
+             ("Indenização estimada", ind_l)]
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, [a for a, _ in steps], [("R$ bi", [v for _, v in steps])], 0.53, 1.45, 6.0, 3.2,
+             title="Indenização por bens reversíveis (estimativa) | R$ bi", colors=[NAVY], fmt='0.0', gap=60)
+    rows = [["Caminho", "Quem recebe", "Recuperação (% da dívida)"],
+            ["Caducidade (cl. 42)", "Financiadores direto (42.8), menos multas", br(ind_l / db * 0.8 * 100, 0) + "-" + br(ind_l / db * 100, 0) + "%"],
+            ["Falência (cl. 39.1.6 e 45)", "Massa falida (credores concorrem)", "< " + br(ind_l / db * 100, 0) + "%"],
+            ["Step-in dos financiadores", "Credores assumem e vendem", "Valor de venda: " + br(VAL["ev"] / 1e3 / db * 100, 0) + "-" + br(6 * VAL["ebitda27"] / 1e3 / db * 100, 0) + "%"],
+            ["RJ / RE (não regulada no contrato)", "Plano de credores; bens reversíveis impenhoráveis", "Reperfilamento + aporte"]]
+    dk.table(s, rows, 6.75, 1.5, [2.3, 2.6, 1.15], rowh=0.55, size=9.5, aligns=[L, L, C])
+    dk.card(s, 0.53, 4.85, 12.27, 1.75, "Leitura", [
+        "A extinção é o pior caminho para o credor: a maior parte da dívida financiou a outorga, que não volta. O Estado também não quer: teria de indenizar e reassumir a operação.",
+        "Por isso o desfecho provável de um rompimento é negociado (step-in, venda da concessão ou reperfilamento com aporte), com recuperação entre o DCF e o valor estratégico.",
+    ], size=10.5)
+
+    # ------------------------------------------------------------------ 8. retorno por cenário
+    p0 = pmed / 100
+    sc = [("Fluxo pleno (Aegea aporta)", None, None),
+          ("Venda / step-in a 6x EBITDA", min(6 * VAL["ebitda27"] / 1e3 / db, 1), 3),
+          ("Reestruturação a 5x EBITDA", min(5 * VAL["ebitda27"] / 1e3 / db, 1), 3),
+          ("Going concern pelo DCF Vision", VAL["ev"] / 1e3 / db, 3),
+          ("Caducidade (indenização − 20%)", ind_l / db * 0.8, 4)]
+    s = dk.prep(nxt(), "Cenários | Retorno do debenturista a " + br(pmed, 0) + "% do par",
+                "A assimetria depende do aporte da Aegea: com fluxo pleno o retorno é de IPCA + 16-25%; sem ele, só a venda da concessão a 5-6x devolve o preço pago",
+                "Fontes | Cálculos Vision a partir das seções 6-8. Retorno real anual = (recuperação ÷ preço)^(1/prazo) − 1, sem cupons no período de negociação; fluxo pleno: taxas implícitas da seção 7. "
+                "Prazos de resolução ilustrativos.")
+    rows = [["Cenário", "Recuperação (% do par)", "Prazo (anos)", "Retorno real a.a.", "O que precisa acontecer"]]
+    need = ["Aegea cura o ICSD até 2034 (R$ 1-2 bi por ano)", "Comprador estratégico; Estado aceita a transferência",
+            "Credores trocam dívida por ativo / alongam", "Valor sem crescimento de base", "Estado declara caducidade"]
+    for (n_, rec, t), nd in zip(sc, need):
+        if rec is None:
+            rows.append([n_, "100%", "7-15", "IPCA + 16-25%", nd])
+        else:
+            rows.append([n_, br(rec * 100, 0) + "%", str(t), br(((rec / p0) ** (1 / t) - 1) * 100, 1) + "%", nd])
+    dk.table(s, rows, 0.53, 1.5, [3.1, 1.9, 1.2, 1.7, 4.37], rowh=0.45, size=10.5, styles=["h", "b", "n", "n", "n", "n"], aligns=[L, C, C, C, L])
+    dk.card(s, 0.53, 4.4, 6.05, 2.2, "Conclusão preliminar", [
+        "O preço de " + br(pmed, 0) + "% embute recuperação perto do valor de venda a ~4,4x EBITDA: não é barato num cenário de extinção, é barato se a Aegea aportar.",
+        "A tese é, portanto, um crédito na Aegea com colateral da concessão: o próximo passo é a capacidade de aporte da holding (caixa, dividendos de Corsan/Prolagos, aumento de capital).",
+    ], size=10)
+    dk.card(s, 6.75, 4.4, 6.05, 2.2, "Pontos a validar antes do comitê", [
+        "Definição de ICSD e de Distribuições Permitidas nas escrituras (o 1,12x de dez/25 contra 0,4-0,7x no nosso modelo).",
+        "Reajuste de nov/26 aprovado pela Agenersa e situação judicial do desconto CEDAE.",
+        "Se o gatilho de alavancagem da Aegea foi retirado (Itaú BBA) e se houve AGD recente.",
+        "Valor do pleito de reequilíbrio (cobertura de esgoto e tarifa social) e seu efeito na indenização.",
     ], size=10)
 
     prs.save(out)

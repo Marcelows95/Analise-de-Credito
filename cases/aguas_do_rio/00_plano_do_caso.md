@@ -103,5 +103,5 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
 - Seção 5 (Águas do Rio) montada: visão geral por bloco, metas, cadastro e inadimplência, regulação e reequilíbrio, edital × realizado.
 - Seção 6 (análise financeira) montada: histórico, trimestral, dívida e amortização, projeção Vision, Vision × XP × edital.
 - Seção 7 (debêntures) montada: emissões (SND), estrutura e garantias, covenants, preço ANBIMA de 24/12/2026 com taxa implícita.
-- [ ] Seção 8: cenários e recuperação.
+- Seção 8 (cenários) montada: Vision × XP base × XP stress, fontes de funding, valor da concessão (DCF e múltiplos), recuperação na extinção (indenização estimada de bens reversíveis) e retorno por cenário a 60% do par.
 - [ ] Confirmar: reajuste de nov/26 aprovado pela Agenersa (imprensa diz abaixo do pedido); decisão de ago/26 sobre o desconto CEDAE; queda do gatilho de alavancagem da Aegea (Itaú BBA).
