@@ -8,12 +8,28 @@
 | **Modelo Vision** (`modelos/Vision_Brazil_-_Aguas_do_Rio_1_e_4_modelo_v1.xlsx`, aba Rio 1+4) | Valores recalculados. IPCA pela curva B3 de 14/12/2026. EBITDA ex-margem de construção. |
 | **Plano de Negócios Referencial** (Blocos 1 e 4, licitação de 2021) | Valores em R$ de dez/2018, levados a preços correntes pelo IPCA (aba Plano x Modelo). O plano só traz EBITDA total de 35 anos, sem série anual. |
 
-**Comparabilidade.**
+**Comparabilidade (receita de construção).**
 - O EBITDA ajustado da XP em 2025 (R$ 1.674 mm) é igual ao EBITDA ex-margem de construção do modelo. A base é a mesma.
-- A receita líquida da XP não é comparável:
-  - em 2025, R$ 7.427 mm parece incluir a receita de construção (a ROL ex-construção do modelo é R$ 5.829 mm);
-  - em 2026E, cai para R$ 6.551 mm.
-- Por isso, a comparação usa o EBITDA, as economias, o capex e a alavancagem.
+- A receita líquida histórica da XP é a ROL total das DFs, **com** receita de construção (ICPC 01): 2022, 2023 e 2025 batem exatamente (R$ 6.046 / 7.808 / 7.427 mm). 2024 (R$ 8.643 mm) parece pré-reapresentação.
+- A projeção da XP (2026-33) vem **sem** receita de construção: R$ 6,6 bi em 2026E não comporta R$ 1,8 bi de capex embutido, e a margem publicada salta de 23% para 45%.
+- O Plano Referencial também não tem receita de construção: é receita tarifária bruta de água e esgoto.
+- **Base comparável adotada (aba XP x Modelo):** ROL ex-construção para XP × modelo (histórico da XP menos a receita de construção das DFs) e receita bruta de água e esgoto para modelo × edital.
+
+| Receita (R$ mm) | 2025A | 2026E | 2027E | 2028E | 2030E | 2033E | Acum. 26-33 |
+|---|---|---|---|---|---|---|---|
+| XP: ROL ex-construção | 5.829 | 6.551 | 7.084 | 8.455 | 11.682 | 16.459 | 88,7 bi |
+| Modelo: ROL ex-construção | 5.829 | 6.195 | 7.089 | 7.392 | 8.690 | 10.810 | 67,6 bi |
+| Modelo ÷ XP | 100% | 95% | 100% | 87% | 74% | 66% | 76% |
+| Modelo: ROL total com construção | 7.427 | 7.707 | 8.820 | 9.197 | 10.814 | 13.455 | 84,1 bi |
+| Modelo: receita bruta água e esgoto | 6.256 | 6.723 | 7.693 | 8.022 | 9.432 | 11.735 | 73,4 bi |
+| Edital: receita bruta água e esgoto | 8.956 | 9.995 | 10.753 | 11.570 | 12.802 | 15.710 | 100,9 bi |
+| Margem EBITDA / ROL ex-construção: XP | 29% | 45% | 50% | 51% | 53% | 58% | |
+| Margem EBITDA / ROL ex-construção: modelo | 29% | 32% | 34% | 33% | 36% | 38% | |
+
+Leitura na base comparável:
+- **Até 2027 a receita é praticamente a mesma** (95-100%): a divergência não está no reajuste de 2027, e sim no volume de 2028 em diante.
+- **A diferença de 2026 está na margem:** a XP salta de 29% para 45% em um ano (EBITDA +76% com receita +12%), enquanto o modelo vai a 32%. O ganho de 2026 da XP vem de custo (água da CEDAE com desconto mantido e perdas), não de receita.
+- **Em 2033, a ROL líquida da XP (R$ 16,5 bi) supera a receita bruta do edital (R$ 15,7 bi)**, antes de deduções de ~8-10%: a XP fica acima do plano do Estado também em receita.
 
 ## Premissas lado a lado
 

@@ -1195,10 +1195,17 @@ def build_xp(wb, R, prow):
          txt="2031-33: 3,815 mi, igual ao Plano Referencial do edital em 2031. 2025 já na base reapresentada (adimplentes e com cadastro).")
     line("xe", "Economias ativas de esgoto", "mil", **xp(XP_BASE, "eco_e"))
     line("xr", "Receita líquida", "R$ mm", **xp(XP_BASE, "rol"), total=True,
-         txt="Não comparável com a ROL ex-construção do modelo: 2022-25 parecem incluir a receita de construção.")
+         txt="Como publicada pela XP: 2022-25 incluem a receita de construção; 2026-33 não.")
+    line("xrx", "ROL ex-construção (base comparável)", "R$ mm",
+         lambda y, c: (f"={c}{rows['xr']}-('Rio 1'!{c}{R1['rec_c']}+'Rio 4'!{c}{R4['rec_c']})/1000" if y <= 2025 else f"={c}{rows['xr']}"),
+         fmt=NUM, total=True,
+         txt="2022-25: receita da XP menos a receita de construção das DFs (2022, 2023 e 2025 batem exatamente com a ROL total das DFs; "
+             "2024 parece pré-reapresentação). 2026-33: a projeção da XP já vem sem receita de construção (2026E de R$ 6,6 bi não cabe "
+             "com capex de R$ 1,8 bi embutido e margem salta de 23% para 45%).")
     line("xb", "EBITDA ajustado", "R$ mm", **xp(XP_BASE, "ebitda"), bold=True, total=True,
          txt="2025 = EBITDA ex-margem de construção do modelo (mesma base).")
-    line("xm", "Margem EBITDA ajustada", "%", lambda y, c: f"={c}{rows['xb']}/{c}{rows['xr']}", fmt=PCT)
+    line("xm", "Margem EBITDA ajustada (sobre a receita publicada)", "%", lambda y, c: f"={c}{rows['xb']}/{c}{rows['xr']}", fmt=PCT)
+    line("xmx", "Margem EBITDA / ROL ex-construção (comparável)", "%", lambda y, c: f"={c}{rows['xb']}/{c}{rows['xrx']}", fmt=PCT, bold=True)
     line("xj", "Juros pagos", "R$ mm", **xp(XP_BASE, "juros"), total=True)
     line("xo", "Fluxo de caixa operacional (CFO)", "R$ mm", **xp(XP_BASE, "cfo"), total=True)
     line("xc", "Capex (imobilizado e intangível)", "R$ mm", **xp(XP_BASE, "capex"), bold=True, total=True,
@@ -1213,7 +1220,7 @@ def build_xp(wb, R, prow):
     band("XP: cenário stress (sem desconto da CEDAE e custo da água em IPCA + 2%; capex +40%; meta de perdas de 33%)", FILL_SEC, FSEC)
     line("sb", "EBITDA ajustado", "R$ mm", **xp(XP_STRESS, "ebitda"), bold=True, total=True,
          txt="Economias, volume e receita idênticos aos do cenário base.")
-    line("sm", "Margem EBITDA ajustada", "%", lambda y, c: f"={c}{rows['sb']}/{c}{rows['xr']}", fmt=PCT)
+    line("sm", "Margem EBITDA / ROL ex-construção (comparável)", "%", lambda y, c: f"={c}{rows['sb']}/{c}{rows['xrx']}", fmt=PCT)
     line("sc", "Capex (imobilizado e intangível)", "R$ mm", **xp(XP_STRESS, "capex"), total=True)
     line("sf", "Fluxo de caixa livre (pré-captações)", "R$ mm", **xp(XP_STRESS, "fcl"), total=True)
     line("sd", "Dívida líquida", "R$ mm", **xp(XP_STRESS, "dl"), txt="Gráfico 37.")
@@ -1224,9 +1231,16 @@ def build_xp(wb, R, prow):
     band("Modelo Vision (Rio 1 + Rio 4)", FILL_SEC, FSEC)
     line("ma", "Economias faturadas de água", "mil", mdl("eco_a"), fmt=NUM, font=FGREEN)
     line("me", "Economias faturadas de esgoto", "mil", mdl("eco_e"), fmt=NUM, font=FGREEN)
-    line("mr", "ROL ex-construção", "R$ mm", mdl("rol_x"), fmt=NUM, font=FGREEN, total=True)
+    line("mrt", "ROL total (com receita de construção, ICPC 01)", "R$ mm", mdl("rol"), fmt=NUM, font=FGREEN, total=True,
+         txt="Base das DFs e do histórico da XP. Receita de construção = capex ÷ (1 − margem de construção de ~2%).")
+    line("mrc", "Receita de construção (ICPC 01)", "R$ mm", mdl("rec_c"), fmt=NUM, font=FGREEN, total=True)
+    line("mr", "ROL ex-construção", "R$ mm", mdl("rol_x"), fmt=NUM, font=FGREEN, bold=True, total=True)
+    line("mw", "Receita bruta de água e esgoto (base do edital)", "R$ mm",
+         lambda y, c: f"=('Rio 1'!{c}{R1['rec_a']}+'Rio 1'!{c}{R1['rec_e']}+'Rio 4'!{c}{R4['rec_a']}+'Rio 4'!{c}{R4['rec_e']})/1000",
+         fmt=NUM, font=FGREEN, total=True, txt="Serviços de água e esgoto antes de deduções, PECLD e receita de construção: mesma base do Plano Referencial.")
     line("mb", "EBITDA ex-margem de construção", "R$ mm", mdl("ebitda_x"), fmt=NUM, font=FGREEN, bold=True, total=True)
-    line("mm", "Margem EBITDA ex-margem / ROL ex-construção", "%", lambda y, c: f"={c}{rows['mb']}/{c}{rows['mr']}", fmt=PCT)
+    line("mmt", "Margem EBITDA / ROL total (com construção)", "%", lambda y, c: f"={c}{rows['mb']}/{c}{rows['mrt']}", fmt=PCT)
+    line("mm", "Margem EBITDA ex-margem / ROL ex-construção", "%", lambda y, c: f"={c}{rows['mb']}/{c}{rows['mr']}", fmt=PCT, bold=True)
     line("mc", "Capex", "R$ mm", mdl("capex"), fmt=NUM, font=FGREEN, bold=True, total=True)
     line("mj", "Juros pagos", "R$ mm", lambda y, c: f"=-('Rio 1'!{c}{R1['d_pag']}+'Rio 4'!{c}{R4['d_pag']})/1000", fmt=NUM,
          font=FGREEN, total=True, years=proj)
@@ -1249,6 +1263,11 @@ def build_xp(wb, R, prow):
     line("pc", "Investimentos", "R$ mm", pl("pcn1", "pcn4"), fmt=NUM, font=FGREEN, total=True)
     r += 1
     band("Comparações", FILL_SEC, FSEC)
+    line("c0", "ROL ex-construção: modelo ÷ XP base", "%", lambda y, c: f"=IFERROR({c}{rows['mr']}/{c}{rows['xrx']},\"\")", fmt=PCT, bold=True)
+    line("c0e", "Receita de água e esgoto: modelo ÷ edital", "%", lambda y, c: f"=IFERROR({c}{rows['mw']}/{c}{rows['pr']},\"\")", fmt=PCT, bold=True)
+    line("c0x", "Receita: XP (ROL ex-construção) ÷ edital (receita bruta)", "%",
+         lambda y, c: f"=IFERROR({c}{rows['xrx']}/{c}{rows['pr']},\"\")", fmt=PCT,
+         txt="Bases diferentes (líquida × bruta): a razão comparável XP ÷ edital fica ~10 p.p. acima do mostrado.")
     line("c1", "EBITDA: modelo ÷ XP base", "%", lambda y, c: f"=IFERROR({c}{rows['mb']}/{c}{rows['xb']},\"\")", fmt=PCT, bold=True)
     line("c1s", "EBITDA: modelo ÷ XP stress", "%", lambda y, c: f"=IFERROR({c}{rows['mb']}/{c}{rows['sb']},\"\")", fmt=PCT)
     ws[f"D{rows['c1']}"] = f"=D{rows['mb']}/D{rows['xb']}"
@@ -1258,7 +1277,7 @@ def build_xp(wb, R, prow):
     line("c2", "Capex: modelo ÷ XP base", "%", lambda y, c: f"=IFERROR({c}{rows['mc']}/{c}{rows['xc']},\"\")", fmt=PCT, years=proj)
     line("c3", "Capex: XP base ÷ edital", "%", lambda y, c: f"=IFERROR({c}{rows['xc']}/{c}{rows['pc']},\"\")", fmt=PCT, years=proj)
     line("c4", "Capex: modelo ÷ edital", "%", lambda y, c: f"=IFERROR({c}{rows['mc']}/{c}{rows['pc']},\"\")", fmt=PCT, years=proj)
-    for k, a, b in (("c2", "mc", "xc"), ("c3", "xc", "pc"), ("c4", "mc", "pc")):
+    for k, a, b in (("c0", "mr", "xrx"), ("c0e", "mw", "pr"), ("c0x", "xrx", "pr"), ("c2", "mc", "xc"), ("c3", "xc", "pc"), ("c4", "mc", "pc")):
         ws[f"D{rows[k]}"] = f"=D{rows[a]}/D{rows[b]}"
         ws[f"D{rows[k]}"].number_format, ws[f"D{rows[k]}"].font = PCT, FB
     line("c5", "Economias de água: XP ÷ edital", "%", lambda y, c: f"={c}{rows['xa']}/{c}{rows['pa']}", fmt=PCT, bold=True)
