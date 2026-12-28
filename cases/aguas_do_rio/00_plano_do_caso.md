@@ -95,3 +95,9 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
   - Nas dívidas (FRE), pedido de RJ/RE da SPE, da Rio Investimentos ou da Aegea é evento de vencimento antecipado (debêntures e BNDES).
 - Aba `XP x Modelo` no modelo v1 (dados da XP em `modelos/xp_dados.py`; modelo e edital vinculados por fórmula).
 - [ ] Obter a escritura completa: definição de ICSD (a XP mostra 1,42x em 2025 contra 1,12x no FRE), gatilhos de RJ/RE e prazos de cura.
+
+## Deck de comitê (dez/2026)
+- `deck/build_aguas_do_rio_deck.py` gera `deck/VisionBrazil_AguasDoRio_v1.pptx` no padrão Vision (template Alliança v5 fora do git, classes do deck Raízen).
+- v1: seções 1-4 montadas (setor, marco regulatório, leilão da CEDAE, Aegea). Números da Aegea lidos da planilha de fundamentos 3T26.
+- [ ] Validar com fonte primária: indicadores SNIS 2022 (84,9% / 56,0% / 52,2% / 37,8%), necessidade de investimento ABCON/KPMG, valores das desestatizações e o aumento de capital da Aegea de 2026 (até R$ 2,1 bi; Equipav 50,3%, GIC 35,7%, Itaúsa 14,0%).
+- [ ] Seções 5-8: Águas do Rio, análise financeira, debêntures e cenários.
