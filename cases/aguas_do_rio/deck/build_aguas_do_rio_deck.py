@@ -148,6 +148,17 @@ IPCA = {2021: 10.06, 2022: 5.78, 2023: 4.62, 2024: 4.83, 2025: 4.26, 2026: 5.25}
 EDITAL_REC = [9995, 10753, 11570, 12202, 12802, 13428, 14397, 15710]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modelos"))
 from xp_dados import XP_BASE, XP_STRESS, YEARS as XP_YEARS  # noqa: E402
+from plano_referencial_dados import PLANO  # noqa: E402
+
+# Realizado 2022-25 por SPE (aba Plano x Modelo do modelo v1, a partir das abas Rio 1 e Rio 4 da planilha de fundamentos):
+# economias faturadas (mil), receita de água + esgoto, capex e EBITDA ex-margem de construção (R$ mi), perdas SNIS (%)
+REAL = {
+    "Rio 1": dict(eco_a=[840.8, 906.4, 664.7, 674.8], eco_e=[347.8, 362.2, 347.8, 357.9], rec=[1533.4, 1949.2, 1703.3, 1971.5],
+                  capex=[420.7, 495.7, 459.3, 454.3], ebitda=[508.3, 648.0, 668.9, 601.3], perdas=[65.3, 49.7, 48.0, 42.8]),
+    "Rio 4": dict(eco_a=[1941.0, 2190.4, 1355.9, 1362.4], eco_e=[1064.0, 1101.1, 941.5, 956.6], rec=[4133.2, 4792.2, 3791.8, 4284.6],
+                  capex=[702.3, 1075.7, 988.8, 877.0], ebitda=[907.9, 1306.8, 1300.2, 1073.0], perdas=[70.4, 53.2, 48.0, 47.9]),
+}
+IPCA_IDX = [1.2694, 1.3280, 1.3922, 1.4515]  # IPCA acumulado de dez/2018 ao fim de 2022-25 (plano em R$ de dez/2018)
 
 
 # Debêntures em circulação: SND/debentures.com.br (características, VNA em 28/12/2026) e ANBIMA
@@ -283,6 +294,7 @@ def load():
     for k, row in (("qrol", 78), ("qebitda", 92), ("qpecld", 68)):
         H[k] = [rv(row, 4, q) / 1e6 for q in H["q"]]
     D["H"] = H
+    D["inad"] = [rv(33, 32, y) * 100 for y in (2022, 2023, 2024, 2025)]
     D["capex_hist"] = {y: rv(124, 77, y) / 1e6 for y in (2021, 2022, 2023, 2024, 2025)}
     am = wb["Amortizações"]
     D["amort_lab"] = ["out/26-set/27", "out-dez/27"] + [str(y) for y in range(2028, 2038)] + ["2038+"]
@@ -302,8 +314,8 @@ def build(template, out):
     plano += [("d", SECOES[1]), "c", "c"]            # marco
     plano += [("d", SECOES[2]), "c", "c"]            # leilão
     plano += [("d", SECOES[3]), "c", "c", "c", "c"]  # Aegea
-    plano += [("d", SECOES[4]), "c", "c", "c", "c", "c"]  # Águas do Rio
-    plano += [("d", SECOES[5]), "c", "c", "c", "c", "c"]  # Análise financeira
+    plano += [("d", SECOES[4]), "c", "c", "c", "c"]  # Águas do Rio
+    plano += [("d", SECOES[5])] + ["c"] * 9 + ["c"] * 5  # Análise financeira: metas, 7 KPIs edital × realizado, síntese; histórico etc.
     plano += [("d", SECOES[6]), "c", "c", "c", "c"]  # Debêntures
     plano += [("d", SECOES[7]), "c", "c", "c", "c", "c"]  # Cenários
     kinds = ["c" if k == "c" else "d" for k in plano]
@@ -356,7 +368,7 @@ def build(template, out):
                 "Blocos, outorgas e o modelo CEDAE produtora × concessionárias",
                 "Portfólio, acionistas, alavancagem e capacidade de suporte",
                 "Blocos 1 e 4: área, metas, operação e regulação",
-                "Histórico 2021-9M26, modelo Vision, XP e edital",
+                "Metas, edital × realizado por KPI, histórico, modelo Vision e XP",
                 "Emissões, garantias, covenants e cross default",
                 "Base, stress e funding; recuperação em extinção ou RJ"][i]
         dk.text(s, desc, x + 0.8, y + 0.33, 4.9, 0.3, 10.5, GREY)
@@ -655,14 +667,14 @@ def build(template, out):
             ["Capex (9M26)", f"R$ {br(sp['Rio 1']['capex'], 2)} bi", f"R$ {br(sp['Rio 4']['capex'], 2)} bi"],
             ["Dívida bruta (3T26)", f"R$ {br(sp['Rio 1']['divb'], 1)} bi", f"R$ {br(sp['Rio 4']['divb'], 1)} bi"],
             ["Caixa mínimo contratual", "R$ 120 mi", "R$ 180 mi"],
-            ["Universalização (água / esgoto) e fim", "2031 / 2033; contrato até 2056", "2031 / 2033; contrato até 2056"]]
+            ["Metas de atendimento e fim", "Água 99% e esgoto 90% (prazo por município); até 2056", "Água 99% e esgoto 90% (prazo por município); até 2056"]]
     dk.table(s, rows, 0.53, 2.6, [3.3, 4.5, 4.47], rowh=0.33, size=10, aligns=[L, C, C])
     dk.text(s, "Operação desde nov/21 (assunção plena em fev/22). Regulador: Agenersa. Produção de água tratada fica com a CEDAE (Guandu, Imunana-Laranjal, Acari e Lajes); "
                "a Águas do Rio produz só onde esses sistemas não chegam (interior do Bloco 1).", 0.53, 6.3, 12.27, 0.4, 9.5, GREY, italic=True)
 
     # ------------------------------------------------------------------ 5. metas e desafio
     s = dk.prep(nxt(), "Águas do Rio | Metas contratuais",
-                "A água está perto da meta; o esgoto precisa quase dobrar a cobertura até 2033 e as perdas têm de cair de ~42% para 25%",
+                "A água está perto da meta; o esgoto precisa quase dobrar a cobertura e as perdas têm de cair de ~42% para 25%",
                 "Fontes | Contrato de Concessão (metas); Aegea, planilha de fundamentos 3T26 (perdas SNIS e cobertura de esgoto de 2025); relatório XP (31/07/2026) para a cobertura de água por bloco.")
     dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["Água B1", "Água B4", "Esgoto B1", "Esgoto B4"],
              [("Atual", (88, 92, sp["Rio 1"]["cob_e"] * 100, sp["Rio 4"]["cob_e"] * 100)), ("Meta", (99, 99, 90, 90))],
@@ -671,7 +683,7 @@ def build(template, out):
              [("Perdas", D["adr_perdas"] + [25.0])], 6.8, 1.45, 6.0, 3.6,
              title="Índice de perdas na distribuição (Rio 1 + 4) | %", colors=[NAVY], fmt='0.0"%"', gap=45)
     dk.card(s, 0.53, 5.25, 6.0, 1.4, "Esgoto é a expansão (e a receita nova)", [
-        "Paridade de 100%: cada economia ligada ao esgoto dobra a receita por cliente. Cobertura de 38% (B1) e 50% (B4) para 90% em 2033.",
+        "Paridade de 100%: cada economia ligada ao esgoto dobra a receita por cliente. Cobertura de 38% (B1) e 50% (B4) para 90%, com prazo por município (ver seção 6).",
     ], size=10.5)
     dk.card(s, 6.8, 5.25, 6.0, 1.4, "Perdas são a alavanca de margem", [
         "A SPE compra água pelo volume produzido: de 64% (2022) para ~42% (3T26) já cortou o custo por m³ faturado; a meta é 25%.",
@@ -724,8 +736,129 @@ def build(template, out):
         [("Modicidade: ", {"bold": True}), ("tarifa sobe ~2x o IPCA em base de baixa renda; limite político ao repasse.", {})],
     ], size=10.5)
 
+    # ------------------------------------------------------------------ 6. metas e obrigações
+    s = dk.prep(nxt(), "Análise financeira | Metas e obrigações da concessão",
+                "Metas físicas (cobertura, perdas, tempo seco, favelas) e garantias; atraso nas metas reduz a tarifa via IDG e, no limite, leva à caducidade",
+                "Fontes | Contrato de Concessão (cl. 11, 12, 13, 16, 17, 26, 29, 36 e 42); Planos de Negócios Referenciais dos Blocos 1 e 4 (tabelas 8, 11 e 12; anos contados do início "
+                "do contrato); Aegea, planilha de fundamentos 3T26; relatório XP (31/07/2026). Metas oficiais no Anexo III, não disponível: confirmar.")
+    rows = [["Obrigação", "Previsto", "Situação (3T26)"],
+            ["Cobertura de água", "99% em todos os municípios, até os anos 12-14 (evolução linear)", "~88% (B1) e ~92% (B4)"],
+            ["Cobertura de esgoto", "90%, até o ano 20 (Rio de Janeiro já em 90% no início); Lei 14.026: 2033, prorrogável até 2040",
+             f"{br(sp['Rio 1']['cob_e'] * 100, 0)}% (B1) e {br(sp['Rio 4']['cob_e'] * 100, 0)}% (B4)"],
+            ["Perdas na distribuição", "25% em 10 anos, com redução linear desde as perdas de 2018", f"{br(D['adr_perdas'][-1], 0)}% (Rio 1 + 4)"],
+            ["Coletores de tempo seco", "Nos 5 primeiros anos (Baía de Guanabara); teto de R$ 719 mi no B1; adia a rede de esgoto nesses municípios", "Cronograma por ciclo de 4 anos: n.d."],
+            ["Áreas irregulares (favelas)", "Plano de Ação por ciclo de 4 anos, priorizando esgoto; verificado pela Agenersa", "Plano de Ação em execução; sem métrica pública"],
+            ["Indicadores de desempenho", "IDG multiplica a tarifa a partir do ano 3 (redutor); IDG abaixo do mínimo permite caducidade (42.2.2)", "n.d. (verificador independente)"],
+            ["Outorga fixa e variável", "R$ 15,4 bi (B1 + B4) corrigidos pelo IPCA; variável mensal sobre a receita tarifária a municípios e fundo metropolitano", "Fixa paga (60% na assinatura, 40% no início da operação)"],
+            ["Capital social mínimo", "R$ 1,34 bi (B1) e R$ 1,92 bi (B4), integralizado por cronograma", "A confirmar"],
+            ["Garantia de execução", "R$ 267 mi (B1) e R$ 401 mi (B4) nos anos 1-5, decrescente", "Anos 6-10: R$ 169 mi (B1) e R$ 254 mi (B4)"]]
+    dk.table(s, rows, 0.53, 1.45, [2.6, 6.9, 2.77], rowh=0.48, size=9.5, styles=["h"] + ["n"] * 9, aligns=[L, L, L])
+
+    # ------------------------------------------------------------------ 6. edital × realizado por KPI
+    yrs4 = ["2022", "2023", "2024", "2025"]
+    def pl(spe, k, real=True):
+        ks = k if isinstance(k, tuple) else (k,)
+        return [sum(PLANO[spe][kk][i] for kk in ks) / 1e3 * (IPCA_IDX[i] if real else 1) for i in range(4)]
+    tot = lambda a, b: [x + y for x, y in zip(a, b)]
+    pct = lambda a, b: [br(x / y * 100, 0) + "%" for x, y in zip(a, b)]
+    SRC = ("Fontes | Plano de Negócios Referencial dos Blocos 1 e 4 (anexos 4.1-4.4, R$ de dez/2018 levados a preços correntes pelo IPCA; ano 1 = 2022); "
+           "Aegea, planilha de fundamentos 3T26 (abas Rio 1 e Rio 4). ")
+
+    def kpi_slide(title, sub, k_pl, k_re, unit, fmt, leitura, note="", real=True, d=0):
+        p1, p4 = pl("Rio 1", k_pl, real), pl("Rio 4", k_pl, real)
+        r1, r4 = REAL["Rio 1"][k_re], REAL["Rio 4"][k_re]
+        s = dk.prep(nxt(), "Edital × realizado | " + title, sub, SRC + note)
+        dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, yrs4, [("Plano (edital)", tot(p1, p4)), ("Realizado", tot(r1, r4))],
+                 0.53, 1.45, 6.3, 3.5, title=f"{title} (Rio 1 + 4) | {unit}", colors=[PALE, NAVY], fmt=fmt, gap=60)
+        f = lambda v: br(v, d)
+        rows = [[unit] + yrs4,
+                ["Bloco 1: plano"] + [f(v) for v in p1], ["Bloco 1: realizado"] + [f(v) for v in r1], ["Bloco 1: realizado ÷ plano"] + pct(r1, p1),
+                ["Bloco 4: plano"] + [f(v) for v in p4], ["Bloco 4: realizado"] + [f(v) for v in r4], ["Bloco 4: realizado ÷ plano"] + pct(r4, p4),
+                ["Total: realizado ÷ plano"] + pct(tot(r1, r4), tot(p1, p4))]
+        dk.table(s, rows, 7.05, 1.5, [2.35, 0.85, 0.85, 0.85, 0.85], rowh=0.37, size=9.5,
+                 styles=["h", "n", "n", "b", "n", "n", "b", "t"], aligns=[L, C, C, C, C])
+        dk.card(s, 0.53, 5.15, 12.27, 1.45, "Leitura", leitura, size=10.5)
+        return s
+
+    kpi_slide("Economias de água", "Até 2023 a base batia com o plano; a revisão cadastral de 2025 mostrou que só ~60% das economias previstas pagam",
+              "eco_a", "eco_a", "mil economias", '#,##0', [
+                  "O plano partia do cadastro da CEDAE de 2018 e crescia ~3% a.a.; o realizado de 2022-23 também vinha desse cadastro.",
+                  f"A série reapresentada (2024+) só conta economia com cadastro em dia e sem atraso acima de 6 meses: {br(D['adr_eco_a'][-1] * 1e3, 0)} mil no 3T26, contra 3.445 mil no plano de 2026.",
+              ], note="Realizado de 2024 em diante na série reapresentada (DFP 2025).", real=False)
+    kpi_slide("Economias de esgoto", "No esgoto o Bloco 1 fica perto do plano e o Bloco 4 acima: diferença de critério (economia atendida × coletada e tratada) e da base de 2018",
+              "eco_e", "eco_e", "mil economias", '#,##0', [
+                  "O plano previa ~1,1 mi de economias de esgoto em 2022-25, crescendo devagar até o fim dos coletores de tempo seco (ano 5) e acelerando depois.",
+                  "O realizado (1,3 mi) está acima, mas a cobertura medida é de 38% (B1) e 50% (B4): o Termo de Conciliação reconhece desvio de cobertura de esgoto entre edital e campo.",
+              ], real=False)
+    kpi_slide("Receita de água e esgoto", "A receita chegou a bater o plano em 2022-23; com a mudança de reconhecimento, roda a ~70% do previsto desde 2024",
+              ("rec_a", "rec_e"), "rec", "R$ mi nominais", '#,##0', [
+                  "O plano usava a base cadastral da CEDAE; o realizado de 2024+ exclui clientes com atraso acima de 6 meses ou cadastro incompleto, que só geram receita quando pagam.",
+                  "Mesmo ajustando o critério, a diferença é estrutural: base pagante menor e mais economias na tarifa social que o previsto (reconhecido no Termo de Conciliação de 2026).",
+              ], note="Plano: receita de água + esgoto (anexos 4.1-4.4).")
+    kpi_slide("Capex", "Investimento de 49% (B1) e 66% (B4) do previsto em 2022-25: R$ 5,5 bi contra R$ 9,2 bi; a universalização ficou para depois",
+              "capex", "capex", "R$ mi nominais", '#,##0', [
+                  "O plano subia para R$ 2,9-3,4 bi por ano em 2024-25 (os dois blocos, a preços correntes); o realizado ficou em R$ 1,1-1,6 bi por ano desde 2022.",
+                  "Com receita menor e outorga financiada com dívida, o caixa foi para juros. O atraso aumenta o capex futuro para cumprir as metas (ou exige novo reequilíbrio).",
+              ])
+
+    # perdas
+    s = dk.prep(nxt(), "Edital × realizado | Perdas na distribuição",
+                "O plano partia de 35% de perdas no Rio e chegaria a 25% no ano 10; a medição da concessionária começou em 65-70% e está em ~42%",
+                "Fontes | Planos de Negócios Referenciais (tabela 8: perdas de 2018 por município, redução linear até 25% em 10 anos); Aegea, planilha de fundamentos 3T26 (índice SNIS IN049).")
+    plp = [35 - 1.0 * (i + 1) for i in range(4)]
+    dk.chart(s, XL_CHART_TYPE.LINE_MARKERS, yrs4, [("Plano (Rio, 35% → 25%)", plp), ("Bloco 1 realizado", REAL["Rio 1"]["perdas"]), ("Bloco 4 realizado", REAL["Rio 4"]["perdas"])],
+             0.53, 1.45, 6.3, 3.5, title="Índice de perdas na distribuição | %", colors=[GREY, PALE, NAVY], fmt='0"%"')
+    rows = [["Ponto de partida do plano (2018)", "Perdas"],
+            ["Rio de Janeiro (Regiões 1 e 4)", "35%"], ["São Gonçalo / Itaboraí (B1)", "40% / 26%"], ["Interior do B1", "25-71%"],
+            ["Baixada (B4)", "35-53%"], ["Meta (todos, ano 10)", "25%"], ["Medido pela concessionária (2022)", "65% (B1) / 70% (B4)"]]
+    dk.table(s, rows, 7.05, 1.5, [3.4, 2.35], rowh=0.42, size=10, styles=["h", "n", "n", "n", "n", "b", "t"], aligns=[L, C])
+    dk.card(s, 0.53, 5.15, 12.27, 1.45, "Leitura", [
+        "A SPE paga a água da CEDAE pelo volume produzido: perda quase o dobro da prevista significa custo de água por m³ faturado muito acima do plano. É o principal fator da margem menor.",
+        "A queda de 65-70% para ~42% em quatro anos é o maior ganho operacional da concessão; os próximos pontos (até 25%) dependem de regularizar ligações em áreas irregulares.",
+    ], size=10.5)
+
+    # inadimplência
+    pecld_pct = [a / b * 100 for a, b in zip(D["adr_pecld"], D["adr_recdir"])][:4]
+    s = dk.prep(nxt(), "Edital × realizado | Inadimplência",
+                "O plano já previa inadimplência alta (23% no Rio, até 69% na Baixada, 10% no ano 15); o erro foi reconhecer receita de quem não pagava",
+                "Fontes | Planos de Negócios Referenciais (seção 3.1.1 e projeção 4.5 por município); Aegea, planilha de fundamentos 3T26 (inadimplência pela nova metodologia; PECLD).")
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, yrs4,
+             [("Plano: Rio (B1 e B4)", [23, 22, 21, 20]), ("Plano: Baixada (média simples)", [56, 53, 50, 46]),
+              ("Realizado: inadimplência", D["inad"]), ("Realizado: PECLD / receita direta", pecld_pct)],
+             0.53, 1.45, 7.6, 3.5, title="Inadimplência prevista × realizada | %", colors=[PALE, SKY, NAVY, RED], fmt='0"%"', gap=50, size=8.5)
+    dk.card(s, 8.35, 1.45, 4.45, 3.5, "Como comparar", [
+        "Plano: % da receita faturada que não é paga, por município.",
+        "Realizado até 2023: receita reconhecida e provisionada (PECLD de 9-16% da receita direta).",
+        "Realizado de 2024+: quem deve há mais de 6 meses sai da receita; a inadimplência passa a ser medida só sobre a receita reconhecida.",
+    ], size=10)
+    dk.card(s, 0.53, 5.15, 12.27, 1.45, "Leitura", [
+        "O plano não errou a direção (inadimplência alta), errou a base: o cadastro tinha economias que nunca pagaram. A meta de 10% no ano 15 segue como premissa do edital.",
+        "Para o credor, o que importa é a receita caixa: desde a reapresentação ela é a métrica reportada, e a PECLD residual ainda oscila entre 1% e 11% da receita direta.",
+    ], size=10.5)
+
+    # margem EBITDA
+    m1 = [e / r * 100 for e, r in zip(REAL["Rio 1"]["ebitda"], REAL["Rio 1"]["rec"])]
+    m4 = [e / r * 100 for e, r in zip(REAL["Rio 4"]["ebitda"], REAL["Rio 4"]["rec"])]
+    s = dk.prep(nxt(), "Edital × realizado | Margem EBITDA",
+                "O plano embutia margem média de 45% (B1) e 37% (B4) sobre a receita de água e esgoto em 35 anos; o realizado roda 10-12 pontos abaixo",
+                "Fontes | Planos de Negócios Referenciais (tabela 6: EBITDA e receita totais de 35 anos, R$ de dez/2018); Aegea, planilha de fundamentos 3T26. "
+                "EBITDA ex-margem de construção ÷ receita de água + esgoto. O plano só publica a margem média da concessão, não a anual.")
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, yrs4, [("Bloco 1", m1), ("Bloco 4", m4)], 0.53, 1.45, 6.3, 3.5,
+             title="Margem EBITDA realizada | % da receita de água + esgoto", colors=[PALE, NAVY], fmt='0"%"', gap=60)
+    rows = [["", "Plano (média 35 anos)", "Realizado 2022-25", "Diferença"],
+            ["Bloco 1", br(PLANO["Rio 1"]["ebitda"] / PLANO["Rio 1"]["receita"] * 100, 0) + "%", br(sum(REAL["Rio 1"]["ebitda"]) / sum(REAL["Rio 1"]["rec"]) * 100, 0) + "%",
+             br((sum(REAL["Rio 1"]["ebitda"]) / sum(REAL["Rio 1"]["rec"]) - PLANO["Rio 1"]["ebitda"] / PLANO["Rio 1"]["receita"]) * 100, 0) + " p.p."],
+            ["Bloco 4", br(PLANO["Rio 4"]["ebitda"] / PLANO["Rio 4"]["receita"] * 100, 0) + "%", br(sum(REAL["Rio 4"]["ebitda"]) / sum(REAL["Rio 4"]["rec"]) * 100, 0) + "%",
+             br((sum(REAL["Rio 4"]["ebitda"]) / sum(REAL["Rio 4"]["rec"]) - PLANO["Rio 4"]["ebitda"] / PLANO["Rio 4"]["receita"]) * 100, 0) + " p.p."],
+            ["Modelo Vision 2026-56", "", "41% (B1) / 32% (B4)", "−4 / −5 p.p."]]
+    dk.table(s, rows, 7.05, 1.5, [1.75, 1.45, 1.4, 1.15], rowh=0.45, size=10, styles=["h", "n", "n", "g"], aligns=[L, C, C, C])
+    dk.card(s, 0.53, 5.15, 12.27, 1.45, "Leitura", [
+        "A margem do plano é a média de 35 anos, com os ganhos de escala dos anos finais; mesmo assim, perdas quase dobradas e PECLD alta explicam a maior parte da diferença.",
+        "O Bloco 4 (Baixada) tem a margem mais fraca: mais perdas, mais inadimplência e mais tarifa social. O reequilíbrio de 2026 mira justamente essa diferença.",
+    ], size=10.5)
+
     # ------------------------------------------------------------------ 5. edital × realizado
-    s = dk.prep(nxt(), "Águas do Rio | Plano do edital × realizado (2022-25)",
+    s = dk.prep(nxt(), "Edital × realizado | Síntese (2022-25)",
                 "O plano do Estado partia de perdas de ~35% e da base cadastral da CEDAE; a realidade foi perda de ~65% e um terço menos clientes pagantes",
                 "Fontes | Plano de Negócios Referencial dos Blocos 1 e 4 (R$ de dez/2018, levados a preços correntes pelo IPCA); Aegea, planilha de fundamentos 3T26; notas/plano_referencial_vs_realizado.md. Ano 1 do plano = 2022.")
     rows = [["R$ mi (nominal)", "2022", "2023", "2024", "2025"],
@@ -738,7 +871,7 @@ def build(template, out):
     dk.table(s, rows, 0.53, 1.5, [4.6, 1.05, 1.05, 1.05, 1.05], rowh=0.36, size=10, styles=["h", "n", "n", "n", "s", "s", "s"],
              aligns=[L, C, C, C, C])
     dk.table(s, [["Perdas na distribuição", "Plano", "Medido"],
-                 ["Bloco 1 (2022)", "~35%", "65%"], ["Bloco 4 (2022)", "~35%", "70%"], ["Margem EBITDA", "37-45%", "27-33%"]],
+                 ["Bloco 1 (2022)", "~35%", "65%"], ["Bloco 4 (2022)", "~35%", "70%"], ["Margem EBITDA", "37-45%", "27-34%"]],
              9.6, 1.5, [1.7, 0.75, 0.75], rowh=0.36, size=9.5)
     dk.card(s, 0.53, 4.3, 12.27, 2.0, "Diagnóstico", [
         [("Perdas e base subestimadas: ", {"bold": True}), ("comprando água pelo volume produzido, perda quase dobrada derrubou a margem; e o cadastro da CEDAE incluía quem não pagava.", {})],
