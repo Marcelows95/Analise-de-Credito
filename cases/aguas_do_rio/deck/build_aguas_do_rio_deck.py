@@ -296,6 +296,7 @@ def load():
 def build(template, out):
     D = load()
     plano = []  # ordem dos slides
+    plano += ["c", "c"]                              # sumário executivo
     plano += ["c"]                                   # agenda
     plano += [("d", SECOES[0]), "c", "c"]            # setor
     plano += [("d", SECOES[1]), "c", "c"]            # marco
@@ -334,6 +335,8 @@ def build(template, out):
             k, s = next(seq)
         return s
 
+    s_sum1, s_sum2 = nxt(), nxt()  # preenchidos no fim, com os números das seções
+    dk.n = 3
     # ------------------------------------------------------------------ agenda
     s = dk.prep(nxt(), "Agenda", "Análise top-down: do setor e da regulação ao crédito das SPEs",
                 "Nota | Valores em R$ nominais; dados até o 3T26 e preços de mercado de 24/12/2026.")
@@ -1092,6 +1095,61 @@ def build(template, out):
         "Se o gatilho de alavancagem da Aegea foi retirado (Itaú BBA) e se houve AGD recente.",
         "Valor do pleito de reequilíbrio (cobertura de esgoto e tarifa social) e seu efeito na indenização.",
     ], size=10)
+
+    # ------------------------------------------------------------------ sumário executivo
+    dk.n = 1
+    s = dk.prep(s_sum1, "Sumário executivo",
+                f"A concessão é boa e o contrato protege o equilíbrio; a estrutura de capital não fecha sem a Aegea, e o mercado já precifica as debêntures a {br(pmed, 0)}% do par",
+                "Fontes | Seções 1 a 8 deste material.")
+    msgs = [
+        ("Ativo essencial, contrato longo", "Água e esgoto de ~9 mi de pessoas no Rio até 2056, com reajuste anual pelo IRC, revisão a cada 5 anos e reequilíbrio "
+         "já usado (Termo de Conciliação de jan/26)."),
+        ("A operação ficou abaixo do plano", f"A base pagante é um terço menor que a do edital ({br(D['adr_eco_a'][-1], 2)} mi de economias de água), as perdas estão em "
+         f"{br(D['adr_perdas'][-1], 0)}% e a receita roda a 67-75% do Plano Referencial."),
+        ("O EBITDA não paga os juros", f"EBITDA LTM de R$ {br(H['ebitda']['LTM'], 1)} bi, inflado pelo desconto CEDAE; no 3T26, sem ele, ritmo de R$ 1,7 bi. "
+         f"A despesa financeira (R$ {br(-H['despfin']['9M26'], 1)} bi no 9M26) já supera o EBITDA; DL de R$ {br(H['dl']['9M26'], 1)} bi."),
+        ("Projeção depende de aporte", f"No caso base Vision, R$ {br(sum(MODELO['funding']) / 1e3, 1)} bi de dinheiro novo em 2027-35 e ICSD de 0,4-0,7x até 2034. "
+         f"A XP vê R$ {br(sum(XP_BASE['aporte']) / 1e3, 1)} bi porque supõe a base de clientes quase dobrando."),
+        ("Debêntures precificam recuperação", f"R$ {br(tot_saldo / 1e3, 1)} bi de VNA a {br(min(d['pct'] for d in pr), 0)}-{br(max(d['pct'] for d in pr), 0)}% do par, "
+         "no mesmo preço entre séries curtas e longas: taxa implícita de IPCA + 16-25%."),
+        ("Recuperação entre 34% e 82%", f"DCF Vision {br(VAL['ev'] / 1e3 / db * 100, 0)}%, venda a 6x EBITDA {br(6 * VAL['ebitda27'] / 1e3 / db * 100, 0)}%, "
+         f"caducidade {br(ind_l / db * 0.8 * 100, 0)}-{br(ind_l / db * 100, 0)}% (a outorga não é indenizada)."),
+    ]
+    for i, (h, t) in enumerate(msgs):
+        col, row = i % 2, i // 2
+        x, y = 0.53 + col * 6.2, 1.55 + row * 1.68
+        dk.box(s, x, y, 6.05, 1.5)
+        c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.18), Inches(y + 0.2), Inches(0.5), Inches(0.5))
+        c.fill.solid(); c.fill.fore_color.rgb = NAVY; c.line.fill.background()
+        tf = c.text_frame; tf.text = str(i + 1)
+        tf.paragraphs[0].alignment = C
+        r_ = tf.paragraphs[0].runs[0]; r_.font.size = Pt(14); r_.font.bold = True; r_.font.color.rgb = WHITE
+        dk.text(s, h, x + 0.85, y + 0.17, 5.0, 0.3, 12.5, NAVY, bold=True)
+        dk.text(s, t, x + 0.85, y + 0.52, 5.05, 0.9, 10.5, TXT)
+
+    s = dk.prep(s_sum2, "Sumário executivo | Tese e próximos passos",
+                "A " + br(pmed, 0) + "% do par, a debênture é um crédito na Aegea com colateral da concessão: o retorno é alto se ela aportar e negativo se a saída for a extinção",
+                "Fontes | Seções 7 e 8. Retorno real anual = (recuperação ÷ preço)^(1/prazo) − 1; prazos ilustrativos. Fluxo pleno: taxas implícitas no preço ANBIMA de 24/12/2026.")
+    for i, (v, l) in enumerate([(br(pmed, 0) + "% do par", "Preço médio (ANBIMA)"), ("IPCA+16-25%", "Taxa implícita"),
+                                ("R$ " + br(sum(MODELO["funding"]) / 1e3, 1) + " bi", "Funding 2027-35 (Vision)"),
+                                (br(VAL["ev"] / 1e3 / db * 100, 0) + "%", "Recuperação pelo DCF"),
+                                (br(6 * VAL["ebitda27"] / 1e3 / db * 100, 0) + "%", "Recup. a 6x EBITDA"),
+                                (br(ind_l / db * 100, 0) + "%", "Recup. na caducidade")]):
+        dk.kpi(s, 0.53 + i * 2.07, 1.45, 1.92, v, l, h=0.9, vsize=17)
+    rows = [["Cenário", "Recuperação", "Retorno real a.a."]]
+    for (n_, rec, t) in sc:
+        rows.append([n_, "100%" if rec is None else br(rec * 100, 0) + "%",
+                     "IPCA + 16-25%" if rec is None else br(((rec / p0) ** (1 / t) - 1) * 100, 1) + "%"])
+    dk.table(s, rows, 0.53, 2.6, [3.3, 1.2, 1.5], rowh=0.42, size=10.5, styles=["h", "b", "n", "n", "n", "n"], aligns=[L, C, C])
+    dk.card(s, 6.75, 2.6, 6.05, 1.85, "Tese", [
+        "O preço remunera bem o cenário de suporte da Aegea e protege razoavelmente numa venda negociada (5-6x EBITDA).",
+        "Perde-se dinheiro só se o desfecho for o valor sem crescimento (DCF) ou a extinção, que também é ruim para o Estado.",
+    ], size=10.5)
+    dk.card(s, 6.75, 4.6, 6.05, 2.0, "Próximos passos", [
+        "Capacidade de aporte da Aegea: caixa, dividendos das outras SPEs, aumento de capital de 2026 e covenants da holding.",
+        "Escrituras: definição de ICSD, Distribuições Permitidas e eventuais AGDs recentes.",
+        "Agenersa e TJRJ: reajuste de nov/26, desconto CEDAE e pleito de reequilíbrio.",
+    ], size=10.5)
 
     prs.save(out)
     return out
