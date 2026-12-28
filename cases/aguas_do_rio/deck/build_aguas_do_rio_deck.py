@@ -50,7 +50,7 @@ SKY = RGBColor(0x5B, 0x9B, 0xD5)
 AMBER = RGBColor(0xC9, 0x8A, 0x10)
 L, C = PP_ALIGN.LEFT, PP_ALIGN.CENTER
 
-SECOES = ["Setor de saneamento", "Marco regulatório", "Leilão da CEDAE", "Aegea (holding)",
+SECOES = ["Setor de saneamento", "Marco regulatório", "Aegea (holding)", "Leilão da CEDAE",
           "Águas do Rio", "Análise financeira", "Debêntures", "Cenários"]
 PRONTAS = 8  # seções já montadas nesta versão
 
@@ -312,8 +312,8 @@ def build(template, out):
     plano += ["c"]                                   # agenda
     plano += [("d", SECOES[0]), "c", "c"]            # setor
     plano += [("d", SECOES[1]), "c", "c"]            # marco
-    plano += [("d", SECOES[2]), "c", "c"]            # leilão
-    plano += [("d", SECOES[3]), "c", "c", "c", "c"]  # Aegea
+    plano += [("d", SECOES[2]), "c", "c", "c", "c"]  # Aegea
+    plano += [("d", SECOES[3]), "c", "c"]            # leilão
     plano += [("d", SECOES[4]), "c", "c", "c", "c"]  # Águas do Rio
     plano += [("d", SECOES[5])] + ["c"] * 9 + ["c"] * 5  # Análise financeira: metas, 7 KPIs edital × realizado, síntese; histórico etc.
     plano += [("d", SECOES[6]), "c", "c", "c", "c"]  # Debêntures
@@ -365,8 +365,8 @@ def build(template, out):
         dk.text(s, sec, x + 0.8, y + 0.02, 4.8, 0.3, 15, NAVY, bold=True)
         desc = ["Cobertura, déficit, modelo de negócio e prestadores",
                 "Lei 14.026/2020: metas de 2033, licitação, regionalização e ANA",
-                "Blocos, outorgas e o modelo CEDAE produtora × concessionárias",
                 "Portfólio, acionistas, alavancagem e capacidade de suporte",
+                "Blocos, outorgas e o modelo CEDAE produtora × concessionárias",
                 "Blocos 1 e 4: área, metas, operação e regulação",
                 "Metas, edital × realizado por KPI, histórico, modelo Vision e XP",
                 "Emissões, garantias, covenants e cross default",
@@ -464,65 +464,7 @@ def build(template, out):
     rows = [["Ano", "Evento"]] + [[a, b] for a, b in ev]
     dk.table(s, rows, 0.53, 3.15, [1.1, 11.17], rowh=0.48, size=10.5, aligns=[C, L])
 
-    # ------------------------------------------------------------------ 3. leilão: resultado
-    pmin = {"1": 8.2 / 2.0313, "2": 7.286 / 2.2968, "3": 2.201 / 1.90, "4": 7.203 / 2.8775}
-    s = dk.prep(nxt(), "Leilão da CEDAE | Modelagem e resultado",
-                "R$ 22,7 bi em abr/21 (ágio de 114% sobre a outorga mínima de R$ 10,6 bi) e mais R$ 2,2 bi no Bloco 3 em dez/21; a Aegea levou os Blocos 1 e 4",
-                "Fontes | Edital de Concorrência Internacional (Estado do RJ/BNDES); resultado do leilão (B3, 30/04/2021 e 29/12/2021); Aegea, planilha de fundamentos 3T26; "
-                "Plano de Negócios Referencial dos Blocos 1 e 4. Outorga mínima implícita no ágio divulgado.")
-    rows = [["Bloco", "Área atendida", "Vencedor", "Outorga mínima", "Lance", "Ágio"],
-            ["1", "Zona Sul do Rio + 18 municípios (São Gonçalo, Itaboraí, Maricá, Magé...)", "Aegea", "R$ " + br(pmin["1"], 1) + " bi", "R$ 8,2 bi", "103%"],
-            ["2", "Barra e Jacarepaguá + Miguel Pereira e Paty do Alferes", "Iguá", "R$ " + br(pmin["2"], 1) + " bi", "R$ 7,3 bi", "130%"],
-            ["3", "Zona Oeste do Rio + municípios do interior (relicitado em dez/21)", "Águas do Brasil", "R$ " + br(pmin["3"], 1) + " bi", "R$ 2,2 bi", "90%"],
-            ["4", "Centro e Zona Norte do Rio + 8 municípios da Baixada Fluminense", "Aegea", "R$ " + br(pmin["4"], 1) + " bi", "R$ 7,2 bi", "188%"],
-            ["Total", "", "", "R$ " + br(sum(pmin.values()), 1) + " bi", "R$ 24,9 bi", br((24.89 / sum(pmin.values()) - 1) * 100, 0) + "%"]]
-    hl = {(r, c): "DCEBF7" for r in (1, 4) for c in range(6)}
-    dk.table(s, rows, 0.53, 1.5, [0.7, 5.6, 1.6, 1.55, 1.35, 1.0], rowh=0.42, size=10.5, styles=["h", "n", "n", "n", "n", "t"],
-             aligns=[C, L, L, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT], hl=hl)
-    for i, (v, l) in enumerate([("R$ 15,4 bi", "Outorga Aegea (Blocos 1 + 4)"), ("9,1 mi", "População atendida (27 municípios)"),
-                                ("R$ 26,7 bi", "Capex de referência B1+B4 (R$ 2018)"), ("2056", "Fim das concessões (35 anos)")]):
-        dk.kpi(s, 0.53 + i * 3.08, 4.25, 2.93, v, l, h=0.95, vsize=20)
-    dk.box(s, 0.53, 5.4, 12.27, 1.2, LIGHT)
-    dk.bullets(s, [
-        [("Ágio alto = premissas agressivas: ", {"bold": True}), ("o Bloco 4 saiu por 2,9x a outorga mínima. O plano do Estado partia do cadastro da CEDAE, "
-                                                                 "com perdas e inadimplência subestimadas (ver Análise financeira).", {})],
-        [("Outorga paga com dívida e capital: ", {"bold": True}), ("65% na assinatura (ago/21) e o restante até 2024; R$ 15,6 bi pagos no total, com correção.", {})],
-    ], 0.68, 5.5, 12.0, 1.05, 10.5, gap=4)
-
-    # ------------------------------------------------------------------ 3. leilão: modelo pós-leilão
-    s = dk.prep(nxt(), "Leilão da CEDAE | Modelo pós-leilão",
-                "A CEDAE continua produzindo e vende água tratada às concessionárias; a Águas do Rio distribui, coleta e trata esgoto e cobra do usuário",
-                "Fontes | Contrato de Concessão (minuta padrão Blocos 1-4); Contrato de Interdependência; Aegea, planilha de fundamentos 3T26 (Visão Geral dos Ativos); DFs 2025 e ITR 3T26 das SPEs.")
-    node(dk, s, 0.6, 1.65, 2.6, 0.95, "CEDAE (estatal)", "Captação e tratamento (Guandu, Imunana-Laranjal)", fill=MID)
-    node(dk, s, 4.3, 1.65, 3.0, 0.95, "Águas do Rio 1 e 4", "Distribuição de água, coleta e tratamento de esgoto", fill=NAVY)
-    node(dk, s, 8.4, 1.65, 2.4, 0.95, "Usuários", "~9,1 mi de pessoas em 27 municípios", fill=OGREEN)
-    node(dk, s, 4.3, 3.35, 3.0, 0.85, "Estado do RJ + municípios", "Poder concedente (Região Metropolitana)", fill=GREY)
-    node(dk, s, 8.4, 3.35, 2.4, 0.85, "Agenersa", "Agência reguladora estadual", fill=GREY)
-    arrow(s, 3.2, 2.0, 4.3, 2.0)
-    dk.text(s, "água tratada", 3.2, 1.72, 1.1, 0.25, 9, GREY, italic=True, align=C)
-    arrow(s, 4.3, 2.35, 3.2, 2.35, color=AMBER)
-    dk.text(s, "R$/m³", 3.2, 2.4, 1.1, 0.25, 9, AMBER, italic=True, align=C)
-    arrow(s, 7.3, 2.0, 8.4, 2.0)
-    dk.text(s, "serviço", 7.3, 1.72, 1.1, 0.25, 9, GREY, italic=True, align=C)
-    arrow(s, 8.4, 2.35, 7.3, 2.35, color=AMBER)
-    dk.text(s, "tarifa", 7.3, 2.4, 1.1, 0.25, 9, AMBER, italic=True, align=C)
-    arrow(s, 5.8, 3.35, 5.8, 2.6, color=GREY, dash=True)
-    dk.text(s, "contrato e metas", 5.85, 2.85, 1.5, 0.25, 9, GREY, italic=True)
-    arrow(s, 8.4, 3.78, 7.3, 3.78, color=GREY, dash=True)
-    dk.text(s, "regula", 7.4, 3.5, 0.9, 0.25, 9, GREY, italic=True, align=C)
-    dk.card(s, 11.0, 1.5, 1.8, 2.85, "Metas", ["Água 99%: 2031", "Esgoto 90%: 2033", "Perdas 25%: ~10 anos"], size=10)
-    rows = [["Termo", "Condição", "Por que importa"],
-            ["Compra de água", "Take-or-pay de ~1,0 bi m³/ano até 2027; R$ 2,26/m³ corrigido pelo IPCA",
-             "Maior custo da SPE; o take-or-pay acaba em 2027"],
-            ["Desconto CEDAE", "24,13% sobre o preço da água, aplicado até abr/26; contestado pela CEDAE no TJRJ",
-             "Sem ele, a margem cai vários pontos (ver cenários)"],
-            ["Tarifa", "Reajuste anual por cesta (IRC: mão de obra, energia, IPCA, água CEDAE e INCC); revisão a cada 5 anos (1ª em nov/26)",
-             "Repasse do custo da água à tarifa com defasagem"],
-            ["Esgoto", "Paridade de 100% com a tarifa de água onde há serviço", "Expansão de esgoto dobra a receita por economia"],
-            ["Caixa mínimo", "R$ 120 mi (Bloco 1) e R$ 180 mi (Bloco 4)", "Recurso preso na SPE"]]
-    dk.table(s, rows, 0.53, 4.5, [1.8, 6.6, 3.87], rowh=0.36, size=9.5, aligns=[L, L, L])
-
-    # ------------------------------------------------------------------ 4. Aegea: visão geral
+    # ------------------------------------------------------------------ 3. Aegea: visão geral
     at = D["ativos"]
     pop_tot = sum(a["pop"] for a in at)
     s = dk.prep(nxt(), "Aegea | Visão geral",
@@ -552,7 +494,7 @@ def build(template, out):
              [("População", [a["pop"] for a in srt][::-1])], 6.95, 1.45, 5.85, 5.2,
              title="População atendida por ativo | milhões", colors=[NAVY], fmt='0.0', gap=45)
 
-    # ------------------------------------------------------------------ 4. Aegea: estrutura societária
+    # ------------------------------------------------------------------ 3. Aegea: estrutura societária
     s = dk.prep(nxt(), "Aegea | Estrutura societária",
                 "A Aegea tem 74,9% da Águas do Rio, mas a registra por equivalência: a dívida das SPEs fica fora do balanço societário da holding",
                 "Fontes | Relatório XP (31/07/2026), tabela 03 e gráficos 10-11; FRE 2026 da Águas do Rio 1 (item 6.1); comunicados do aumento de capital de 2026 (participação pós-aumento a confirmar).")
@@ -591,7 +533,7 @@ def build(template, out):
         [("Duas visões: ", {"bold": True}), ("Aegea societária (consolida 100% de Corsan e demais) e Ecossistema (soma Águas do Rio e Parsan). O covenant da Aegea usa a societária.", {})],
     ], 0.68, 5.72, 12.0, 0.9, 10, gap=3)
 
-    # ------------------------------------------------------------------ 4. Aegea: endividamento
+    # ------------------------------------------------------------------ 3. Aegea: endividamento
     s = dk.prep(nxt(), "Aegea | Endividamento e alavancagem",
                 "Alavancagem de 4,3x no Ecossistema e dívida da holding multiplicada por 19x desde 2020; a resposta em 2026 foi corte de dividendos e aumento de capital",
                 "Fontes | Aegea, planilha de fundamentos 3T26 (abas Aegea Eco, Holding, Endividamento e Dividendos); FRE 2026 da Águas do Rio 1 (covenant da Aegea); comunicados de 2026.")
@@ -619,7 +561,7 @@ def build(template, out):
     ], size=10)
     dk.text(s, "Covenant e aumento de capital: FRE 2026 e comunicados ao mercado.", 0.53, 5.85, 5.8, 0.3, 8.5, GREY, italic=True)
 
-    # ------------------------------------------------------------------ 4. Aegea: implicações
+    # ------------------------------------------------------------------ 3. Aegea: implicações
     s = dk.prep(nxt(), "Aegea | O que a holding significa para a Águas do Rio",
                 "O crédito das SPEs depende do suporte da Aegea até a universalização, e um evento na Aegea contamina as debêntures da Águas do Rio",
                 "Fontes | FRE 2026 da Águas do Rio 1 (garantias, ESA e vencimento antecipado); relatório XP (31/07/2026); modelo Vision v1 (aba XP x Modelo); notas do caso.")
@@ -640,8 +582,66 @@ def build(template, out):
     for i, (h, col, b) in enumerate(cards):
         dk.card(s, 0.53 + i * 4.12, 1.5, 3.97, 4.0, h, b, size=12, head_fill=col)
     dk.box(s, 0.53, 5.7, 12.27, 0.9, LBLUE)
-    dk.text(s, "Próximo passo: entrar na Águas do Rio (seção 5) e medir, com o histórico e o modelo, quanto do serviço da dívida as SPEs pagam sozinhas "
+    dk.text(s, "Próximo passo: ver como a Aegea venceu o leilão da CEDAE (seção 4) e, na Águas do Rio (seção 5), medir, com o histórico e o modelo, quanto do serviço da dívida as SPEs pagam sozinhas "
                "e quanto depende da Aegea.", 0.7, 5.85, 11.9, 0.6, 11, NAVY, bold=True)
+
+    # ------------------------------------------------------------------ 4. leilão: resultado
+    pmin = {"1": 8.2 / 2.0313, "2": 7.286 / 2.2968, "3": 2.201 / 1.90, "4": 7.203 / 2.8775}
+    s = dk.prep(nxt(), "Leilão da CEDAE | Modelagem e resultado",
+                "R$ 22,7 bi em abr/21 (ágio de 114% sobre a outorga mínima de R$ 10,6 bi) e mais R$ 2,2 bi no Bloco 3 em dez/21; a Aegea levou os Blocos 1 e 4",
+                "Fontes | Edital de Concorrência Internacional (Estado do RJ/BNDES); resultado do leilão (B3, 30/04/2021 e 29/12/2021); Aegea, planilha de fundamentos 3T26; "
+                "Plano de Negócios Referencial dos Blocos 1 e 4. Outorga mínima implícita no ágio divulgado.")
+    rows = [["Bloco", "Área atendida", "Vencedor", "Outorga mínima", "Lance", "Ágio"],
+            ["1", "Zona Sul do Rio + 18 municípios (São Gonçalo, Itaboraí, Maricá, Magé...)", "Aegea", "R$ " + br(pmin["1"], 1) + " bi", "R$ 8,2 bi", "103%"],
+            ["2", "Barra e Jacarepaguá + Miguel Pereira e Paty do Alferes", "Iguá", "R$ " + br(pmin["2"], 1) + " bi", "R$ 7,3 bi", "130%"],
+            ["3", "Zona Oeste do Rio + municípios do interior (relicitado em dez/21)", "Águas do Brasil", "R$ " + br(pmin["3"], 1) + " bi", "R$ 2,2 bi", "90%"],
+            ["4", "Centro e Zona Norte do Rio + 8 municípios da Baixada Fluminense", "Aegea", "R$ " + br(pmin["4"], 1) + " bi", "R$ 7,2 bi", "188%"],
+            ["Total", "", "", "R$ " + br(sum(pmin.values()), 1) + " bi", "R$ 24,9 bi", br((24.89 / sum(pmin.values()) - 1) * 100, 0) + "%"]]
+    hl = {(r, c): "DCEBF7" for r in (1, 4) for c in range(6)}
+    dk.table(s, rows, 0.53, 1.5, [0.7, 5.6, 1.6, 1.55, 1.35, 1.0], rowh=0.42, size=10.5, styles=["h", "n", "n", "n", "n", "t"],
+             aligns=[C, L, L, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT, PP_ALIGN.RIGHT], hl=hl)
+    for i, (v, l) in enumerate([("R$ 15,4 bi", "Outorga Aegea (Blocos 1 + 4)"), ("9,1 mi", "População atendida (27 municípios)"),
+                                ("R$ 26,7 bi", "Capex de referência B1+B4 (R$ 2018)"), ("2056", "Fim das concessões (35 anos)")]):
+        dk.kpi(s, 0.53 + i * 3.08, 4.25, 2.93, v, l, h=0.95, vsize=20)
+    dk.box(s, 0.53, 5.4, 12.27, 1.2, LIGHT)
+    dk.bullets(s, [
+        [("Ágio alto = premissas agressivas: ", {"bold": True}), ("o Bloco 4 saiu por 2,9x a outorga mínima. O plano do Estado partia do cadastro da CEDAE, "
+                                                                 "com perdas e inadimplência subestimadas (ver Análise financeira).", {})],
+        [("Outorga paga com dívida e capital: ", {"bold": True}), ("65% na assinatura (ago/21) e o restante até 2024; R$ 15,6 bi pagos no total, com correção.", {})],
+    ], 0.68, 5.5, 12.0, 1.05, 10.5, gap=4)
+
+    # ------------------------------------------------------------------ 4. leilão: modelo pós-leilão
+    s = dk.prep(nxt(), "Leilão da CEDAE | Modelo pós-leilão",
+                "A CEDAE continua produzindo e vende água tratada às concessionárias; a Águas do Rio distribui, coleta e trata esgoto e cobra do usuário",
+                "Fontes | Contrato de Concessão (minuta padrão Blocos 1-4); Contrato de Interdependência; Aegea, planilha de fundamentos 3T26 (Visão Geral dos Ativos); DFs 2025 e ITR 3T26 das SPEs.")
+    node(dk, s, 0.6, 1.65, 2.6, 0.95, "CEDAE (estatal)", "Captação e tratamento (Guandu, Imunana-Laranjal)", fill=MID)
+    node(dk, s, 4.3, 1.65, 3.0, 0.95, "Águas do Rio 1 e 4", "Distribuição de água, coleta e tratamento de esgoto", fill=NAVY)
+    node(dk, s, 8.4, 1.65, 2.4, 0.95, "Usuários", "~9,1 mi de pessoas em 27 municípios", fill=OGREEN)
+    node(dk, s, 4.3, 3.35, 3.0, 0.85, "Estado do RJ + municípios", "Poder concedente (Região Metropolitana)", fill=GREY)
+    node(dk, s, 8.4, 3.35, 2.4, 0.85, "Agenersa", "Agência reguladora estadual", fill=GREY)
+    arrow(s, 3.2, 2.0, 4.3, 2.0)
+    dk.text(s, "água tratada", 3.2, 1.72, 1.1, 0.25, 9, GREY, italic=True, align=C)
+    arrow(s, 4.3, 2.35, 3.2, 2.35, color=AMBER)
+    dk.text(s, "R$/m³", 3.2, 2.4, 1.1, 0.25, 9, AMBER, italic=True, align=C)
+    arrow(s, 7.3, 2.0, 8.4, 2.0)
+    dk.text(s, "serviço", 7.3, 1.72, 1.1, 0.25, 9, GREY, italic=True, align=C)
+    arrow(s, 8.4, 2.35, 7.3, 2.35, color=AMBER)
+    dk.text(s, "tarifa", 7.3, 2.4, 1.1, 0.25, 9, AMBER, italic=True, align=C)
+    arrow(s, 5.8, 3.35, 5.8, 2.6, color=GREY, dash=True)
+    dk.text(s, "contrato e metas", 5.85, 2.85, 1.5, 0.25, 9, GREY, italic=True)
+    arrow(s, 8.4, 3.78, 7.3, 3.78, color=GREY, dash=True)
+    dk.text(s, "regula", 7.4, 3.5, 0.9, 0.25, 9, GREY, italic=True, align=C)
+    dk.card(s, 11.0, 1.5, 1.8, 2.85, "Metas", ["Água 99%: 2031", "Esgoto 90%: 2033", "Perdas 25%: ~10 anos"], size=10)
+    rows = [["Termo", "Condição", "Por que importa"],
+            ["Compra de água", "Take-or-pay de ~1,0 bi m³/ano até 2027; R$ 2,26/m³ corrigido pelo IPCA",
+             "Maior custo da SPE; o take-or-pay acaba em 2027"],
+            ["Desconto CEDAE", "24,13% sobre o preço da água, aplicado até abr/26; contestado pela CEDAE no TJRJ",
+             "Sem ele, a margem cai vários pontos (ver cenários)"],
+            ["Tarifa", "Reajuste anual por cesta (IRC: mão de obra, energia, IPCA, água CEDAE e INCC); revisão a cada 5 anos (1ª em nov/26)",
+             "Repasse do custo da água à tarifa com defasagem"],
+            ["Esgoto", "Paridade de 100% com a tarifa de água onde há serviço", "Expansão de esgoto dobra a receita por economia"],
+            ["Caixa mínimo", "R$ 120 mi (Bloco 1) e R$ 180 mi (Bloco 4)", "Recurso preso na SPE"]]
+    dk.table(s, rows, 0.53, 4.5, [1.8, 6.6, 3.87], rowh=0.36, size=9.5, aligns=[L, L, L])
 
     # ------------------------------------------------------------------ 5. Águas do Rio: visão geral
     sp = D["spe"]
