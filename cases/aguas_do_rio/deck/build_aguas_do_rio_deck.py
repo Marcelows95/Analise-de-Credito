@@ -764,27 +764,43 @@ def build(template, out):
     SRC = ("Fontes | Plano de Negócios Referencial dos Blocos 1 e 4 (anexos 4.1-4.4, R$ de dez/2018 levados a preços correntes pelo IPCA; ano 1 = 2022); "
            "Aegea, planilha de fundamentos 3T26 (abas Rio 1 e Rio 4). ")
 
-    def kpi_slide(title, sub, k_pl, k_re, unit, fmt, leitura, note="", real=True, d=0):
+    def kpi_slide(title, sub, k_pl, k_re, unit, fmt, leitura, note="", real=True, d=0, ch=3.5, rh=0.37):
         p1, p4 = pl("Rio 1", k_pl, real), pl("Rio 4", k_pl, real)
         r1, r4 = REAL["Rio 1"][k_re], REAL["Rio 4"][k_re]
         s = dk.prep(nxt(), "Edital × realizado | " + title, sub, SRC + note)
         dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, yrs4, [("Plano (edital)", tot(p1, p4)), ("Realizado", tot(r1, r4))],
-                 0.53, 1.45, 6.3, 3.5, title=f"{title} (Rio 1 + 4) | {unit}", colors=[PALE, NAVY], fmt=fmt, gap=60)
+                 0.53, 1.45, 6.3, ch, title=f"{title} (Rio 1 + 4) | {unit}", colors=[PALE, NAVY], fmt=fmt, gap=60)
         f = lambda v: br(v, d)
         rows = [[unit] + yrs4,
                 ["Bloco 1: plano"] + [f(v) for v in p1], ["Bloco 1: realizado"] + [f(v) for v in r1], ["Bloco 1: realizado ÷ plano"] + pct(r1, p1),
                 ["Bloco 4: plano"] + [f(v) for v in p4], ["Bloco 4: realizado"] + [f(v) for v in r4], ["Bloco 4: realizado ÷ plano"] + pct(r4, p4),
                 ["Total: realizado ÷ plano"] + pct(tot(r1, r4), tot(p1, p4))]
-        dk.table(s, rows, 7.05, 1.5, [2.35, 0.85, 0.85, 0.85, 0.85], rowh=0.37, size=9.5,
+        dk.table(s, rows, 7.05, 1.5, [2.35, 0.85, 0.85, 0.85, 0.85], rowh=rh, size=9.5,
                  styles=["h", "n", "n", "b", "n", "n", "b", "t"], aligns=[L, C, C, C, C])
-        dk.card(s, 0.53, 5.15, 12.27, 1.45, "Leitura", leitura, size=10.5)
+        if leitura:
+            dk.card(s, 0.53, 5.15, 12.27, 1.45, "Leitura", leitura, size=10.5)
         return s
 
-    kpi_slide("Economias de água", "Até 2023 a base batia com o plano; a revisão cadastral de 2025 mostrou que só ~60% das economias previstas pagam",
-              "eco_a", "eco_a", "mil economias", '#,##0', [
-                  "O plano partia do cadastro da CEDAE de 2018 e crescia ~3% a.a.; o realizado de 2022-23 também vinha desse cadastro.",
-                  f"A série reapresentada (2024+) só conta economia com cadastro em dia e sem atraso acima de 6 meses: {br(D['adr_eco_a'][-1] * 1e3, 0)} mil no 3T26, contra 3.445 mil no plano de 2026.",
-              ], note="Realizado de 2024 em diante na série reapresentada (DFP 2025).", real=False)
+    s = kpi_slide("Economias de água",
+                  "O plano contava 3,3 mi de economias pagantes em 2025; só 2,0 mi pagam. O cadastro herdado da CEDAE tinha ~1,3 mi de clientes que não pagavam",
+                  "eco_a", "eco_a", "mil economias", '#,##0', None,
+                  note="Realizado de 2024 em diante na série reapresentada (DFP 2025). PECLD: planilha de fundamentos 3T26.", real=False, ch=2.95, rh=0.33)
+    passos = [
+        ("1. O que o plano supunha", NAVY,
+         ["Partia do cadastro da CEDAE de 2018 e tratava toda economia cadastrada como cliente que paga.",
+          "Base de 3,0 mi em 2022, crescendo ~3% a.a. até 3,3 mi em 2025."]),
+        ("2. O que parecia (2022-23)", SKY,
+         ["A Aegea faturou esse mesmo cadastro: 2,8-3,1 mi de economias, 92-99% do plano.",
+          "Mas boa parte não pagava: a PECLD chegou a 16% da receita direta em 2023."]),
+        ("3. O que se revelou (2024+)", RED,
+         ["A DFP 2025 passou a contar só quem tem cadastro completo e não deve há mais de 6 meses.",
+          "A base caiu para 2,0 mi: −27% no Bloco 1 e −38% no Bloco 4."]),
+        ("4. Por que importa", GREY,
+         ["A rede existe; o cliente não paga. Fechar a diferença é trabalho comercial (regularizar e cobrar), não obra.",
+          f"Desde a revisão, a base cresce menos de 1% a.a. ({br(D['adr_eco_a'][-1] * 1e3, 0)} mil no 3T26)."]),
+    ]
+    for i, (h, col, b) in enumerate(passos):
+        dk.card(s, 0.53 + i * 3.1, 4.6, 2.97, 2.0, h, b, size=9.5, head_fill=col)
     kpi_slide("Economias de esgoto", "No esgoto o Bloco 1 fica perto do plano e o Bloco 4 acima: diferença de critério (economia atendida × coletada e tratada) e da base de 2018",
               "eco_e", "eco_e", "mil economias", '#,##0', [
                   "O plano previa ~1,1 mi de economias de esgoto em 2022-25, crescendo devagar até o fim dos coletores de tempo seco (ano 5) e acelerando depois.",
