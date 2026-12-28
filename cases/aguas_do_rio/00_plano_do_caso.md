@@ -81,3 +81,16 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
 - [ ] Modelar o fim do desconto/take-or-pay com a CEDAE e a revisão tarifária ordinária.
 - [ ] Usar a definição contratual de EBITDA e de dívida líquida do covenant (escritura).
 - [ ] Detalhar o balanço das SPEs se houver mais informação.
+
+## Comparação com a XP e previsões de RJ/RE (dez/2026)
+- **`notas/xp_vs_modelo_vs_edital.md`:** compara o início de cobertura da XP (31/07/2026; cenários base e stress) com o modelo v1 e o Plano Referencial do edital.
+  - A XP usa a curva de economias de água do edital: 3,815 mi em 2031, número idêntico ao do plano.
+  - Margem de 57,6% em 2033, acima da margem média do próprio edital (45% e 37%).
+  - Desconto da CEDAE mantido e capex 2026-33 de R$ 13,5 bi, contra R$ 18,9 bi no edital e R$ 16,2 bi no modelo.
+  - EBITDA de 2033: R$ 9,5 bi na XP contra R$ 4,2 bi no modelo. DL/EBITDA de 2033: 1,1x contra 4,6x.
+  - Aportes: R$ 2,3 bi na XP contra funding de ~R$ 9,5 bi no modelo.
+- **`notas/recuperacao_judicial_extrajudicial.md`:** edital, contrato e planos não regulam RJ/RE da concessionária.
+  - Só a falência decretada extingue a concessão (cl. 39.1.6 e 45; indenização à massa).
+  - Mecanismos contratuais: caducidade por perda das condições econômicas (42.2.1), com indenização do saldo de financiamentos paga direto aos financiadores (42.8); intervenção (38); step-in dos financiadores para reestruturação financeira (15.4, 20.5, 20.10).
+  - Nas dívidas (FRE), pedido de RJ/RE da SPE, da Rio Investimentos ou da Aegea é evento de vencimento antecipado (debêntures e BNDES).
+- [ ] Obter a escritura completa: definição de ICSD (a XP mostra 1,42x em 2025 contra 1,12x no FRE), gatilhos de RJ/RE e prazos de cura.
