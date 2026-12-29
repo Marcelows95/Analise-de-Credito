@@ -121,3 +121,6 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
   Special Situations; cópias em referencias/privado/templates/layout_dez26): divisórias em duas faixas ("Seção N" +
   título), cards brancos com contorno, sombra e badge numerado, KPIs em faixa clara com valor em cima, subtítulo
   escuro e fonte no rodapé à esquerda. Implementado na classe `Deck` do builder (sobrescreve a do deck da Raízen).
+- Slide "Análise de concorrentes" refeito no formato do deck da Oncoclínicas (colunas por empresa; DL/EBITDA, receita e
+  EBITDA com margem, 2022-25 e LTM 3T26): Águas do Rio, Aegea (societário), Sabesp, Copasa e Sanepar. Dados da CVM em
+  `modelos/concorrentes_dados.py`, gerado por `modelos/prep_concorrentes.py` (DFP 2023/2025 e ITR 2026, dados abertos).

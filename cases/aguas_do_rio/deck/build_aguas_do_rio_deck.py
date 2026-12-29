@@ -310,6 +310,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from xp_dados import XP_BASE, XP_STRESS, YEARS as XP_YEARS  # noqa: E402
 from plano_referencial_dados import PLANO  # noqa: E402
 from deck_modelo_dados import M as MM  # noqa: E402
+from concorrentes_dados import CONC  # noqa: E402
 
 # Realizado 2022-25 por SPE (aba Plano x Modelo do modelo v1, a partir das abas Rio 1 e Rio 4 da planilha de fundamentos):
 # economias faturadas (mil), receita de água + esgoto, capex e EBITDA ex-margem de construção (R$ mi), perdas SNIS (%)
@@ -1654,24 +1655,46 @@ def build(template, out):
                  size=7, labels=False)
 
     # ------------------------------------------------------------------ apêndice: concorrentes
-    peers = [("Sabesp", "SBSP3 | maior empresa do setor, privatizada em 2024", 41.6, 16.4, 2.27, 8.2),
-             ("Copasa", "CSMG3 | estatal mineira, em processo de privatização", 9.0, 3.0, 2.66, 10.6),
-             ("Sanepar", "SAPR11 | estatal paranaense, listada", 7.7, 2.9, 0.84, 4.4),
-             ("Aegea (ecossistema)", "Fechada | proforma com Águas do Rio e Corsan", 19.7, 11.8, 4.34, None),
-             ("Águas do Rio", "SPEs 1 e 4 | debêntures RISP e RIS4", Hh["rol"]["LTM"], Hh["ebitda"]["LTM"], Hh["dl"]["LTM"] / Hh["ebitda"]["LTM"], VAL["ev"] / VAL["ebitda_ltm"])]
+    # Formato do slide de concorrentes do deck da Oncoclínicas: uma coluna por empresa, três linhas de gráficos
+    YS = ["2022", "2023", "2024", "2025", "LTM"]
+    hk = lambda y: int(y) if y != "LTM" else y
+    adr = {y: dict(rev=Hh["rol"][hk(y)], ebitda=Hh["ebitda"][hk(y)], dl=Hh["dl"][hk(y)]) for y in YS}
+    cias = [("Águas do Rio", "SPEs Rio 1 + Rio 4 | Concessão em turnaround, debêntures a ~60% do par", adr, NAVY, WHITE),
+            ("Aegea", "Holding (societário) | Maior operadora privada; consolida Corsan e Guariroba", CONC["Aegea"], RGBColor(0x0F, 0x39, 0x64), WHITE),
+            ("Sabesp", "SBSP3 | Maior empresa do setor, privatizada em jul/24", CONC["Sabesp"], RGBColor(0x17, 0x59, 0x9E), WHITE),
+            ("Copasa", "CSMG3 | Estatal mineira, em processo de privatização", CONC["Copasa"], RGBColor(0x59, 0x86, 0xC5), WHITE),
+            ("Sanepar", "SAPR11 | Estatal paranaense, listada; balanço individual", CONC["Sanepar"], RGBColor(0x8F, 0xAA, 0xDC), NAVY)]
+    lev = {n: d["LTM"]["dl"] / d["LTM"]["ebitda"] for n, _, d, _, _ in cias}
     s = dk.prep(nxt(), "Análise de concorrentes",
-                "Margem e escala próximas às das estaduais listadas, mas alavancagem de 6x: 1,4x a da Aegea e 2,6x a da Sabesp",
-                "Fontes | CVM, dados abertos (DFP 2025 e ITR 3T26; LTM set/26) e B3 (14/12/2026), aba Comps do modelo Vision; Aegea, release 3T26 (ecossistema proforma 3T26 UDM); "
-                "planilha de fundamentos 3T26. Águas do Rio: EV/EBITDA pelo DCF Vision.")
-    rows = [["", ""] + [p[0] for p in peers], ["Descrição", ""] + [p[1] for p in peers]]
-    dk.table(s, rows, 0.53, 1.45, [1.1, 0.01] + [2.23] * 5, rowh=0.42, size=8.5, styles=["h", "n"], aligns=[L, L] + [C] * 5)
-    names = [p[0] for p in peers]
-    specs = [("Receita líquida LTM | R$ bi", [p[2] for p in peers], '0.0'), ("Margem EBITDA LTM | %", [p[3] / p[2] * 100 for p in peers], '0"%"'),
-             ("Dívida líquida / EBITDA | x", [p[4] for p in peers], '0.0"x"'), ("EV / EBITDA LTM | x", [p[5] for p in peers], '0.0"x"')]
-    for i, (tt, vals, f_) in enumerate(specs):
-        dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, names, [(tt, vals)], 0.53 + (i % 2) * 6.2, 2.4 + (i // 2) * 2.15, 6.05, 2.1,
-                 title=tt, colors=[NAVY], fmt=f_, gap=60, size=8, legend=False)
-    dk.text(s, "Aegea: capital fechado, sem EV/EBITDA de mercado.", 6.73, 6.85, 6.0, 0.2, 8, GREY, italic=True)
+                f"A Águas do Rio tem a maior alavancagem ({br(lev['Águas do Rio'], 1)}x LTM, contra {br(lev['Aegea'], 1)}x da Aegea e "
+                f"{br(lev['Sabesp'], 1)}x da Sabesp) e ainda a menor receita do grupo",
+                "Fontes | CVM, dados abertos (DFP 2023 e 2025, ITR 3T26); Águas do Rio: planilha de fundamentos 3T26 (sem construção). Demais: receita com construção "
+                "(ICPC 01), EBITDA = EBIT + D&A, como reportado (Sabesp 2024 com efeitos da privatização); Sanepar individual. LTM = 2025 + 9M26 − 9M25.")
+    x0, cw = 1.85, 2.19
+    dk.box(s, x0 - 0.06, 1.38, cw - 0.02, 5.62, LIGHT)
+    rows_y = [(2.42, 1.3, "Dívida líquida / EBITDA"), (3.8, 1.3, "Receita líquida (R$ bi)"), (5.6, 1.33, "EBITDA (R$ bi) e margem EBITDA (%)")]
+    dk.text(s, "Descrição", 0.45, 1.85, 1.3, 0.3, 9.5, NAVY, bold=True, align=C)
+    for yy, hh, lab in rows_y:
+        dk.text(s, lab, 0.45, yy + 0.3, 1.3, hh - 0.4, 9.5, NAVY, bold=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
+    cats = YS
+    for k, (nome, desc, d, col, fg) in enumerate(cias):
+        x = x0 + k * cw
+        dk.text(s, nome, x, 1.42, cw - 0.15, 0.38, 17, col if k else NAVY, bold=True)
+        dk.bullets(s, [desc], x, 1.85, cw - 0.15, 0.55, 8.5, gap=0)
+        vals_lev = [d[y]["dl"] / d[y]["ebitda"] if d.get(y) and d[y]["ebitda"] > 0 else None for y in YS]
+        dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, cats, [("DL/EBITDA", vals_lev)], x - 0.05, rows_y[0][0], cw - 0.1, rows_y[0][1],
+                 colors=[col], fmt='0.0"x"', gap=45, size=7, legend=False)
+        dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, cats, [("Receita", [d[y]["rev"] for y in YS])], x - 0.05, rows_y[1][0], cw - 0.1, rows_y[1][1],
+                 colors=[col], fmt='0.0', gap=45, size=7, legend=False)
+        dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, cats, [("EBITDA", [d[y]["ebitda"] for y in YS])], x - 0.05, rows_y[2][0], cw - 0.1, rows_y[2][1],
+                 colors=[col], fmt='0.0', gap=45, size=7, legend=False)
+        inner = cw - 0.1 - 0.2
+        for j, y in enumerate(YS):
+            cx = x - 0.05 + 0.1 + (j + 0.5) * inner / len(YS)
+            o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - 0.17), Inches(rows_y[2][0] - 0.36), Inches(0.34), Inches(0.3))
+            o.fill.solid(); o.fill.fore_color.rgb = col; o.line.fill.background(); o.shadow.inherit = False
+            dk.text(s, br(d[y]["ebitda"] / d[y]["rev"] * 100, 0) + "%", cx - 0.2, rows_y[2][0] - 0.36, 0.4, 0.3, 7, fg, bold=True, align=C,
+                    anchor=MSO_ANCHOR.MIDDLE)
 
     # ------------------------------------------------------------------ apêndice: portfólio Aegea
     s = dk.prep(nxt(), "Águas do Rio no portfólio Aegea",
