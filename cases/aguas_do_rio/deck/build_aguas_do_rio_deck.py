@@ -1,8 +1,8 @@
 """Deck de comitê da Águas do Rio (debêntures das SPEs Águas do Rio 1 e 4) no padrão Vision Brazil.
 
-Roteiro (formato de slides do deck da Oncoclínicas, sem agenda nem divisórias): 1. setor; 2. Aegea; 3. Águas do Rio;
+Roteiro (formato de slides do deck da Oncoclínicas, sem agenda): 1. setor; 2. Aegea; 3. Águas do Rio;
 4. o que aconteceu; 5. edital × realizado; 6. debêntures e endividamento; 7. oportunidade no secundário e cenários;
-8. projeções financeiras. A ordem é dada por ORDEM.
+8. projeções financeiras, com divisórias numeradas. A ordem é dada por ORDEM.
 
 Uso:
     PPTX_SKILL=<dir do skill pptx> python3 build_aguas_do_rio_deck.py [--out deck.pptx]
@@ -51,42 +51,51 @@ AMBER = RGBColor(0xC9, 0x8A, 0x10)
 L, C = PP_ALIGN.LEFT, PP_ALIGN.CENTER
 
 N_CONTEUDO = 70  # slides de conteúdo criados no template; os não usados são removidos no fim
-# Ordem final: prefixos de título, por seção do roteiro. Slides fora da lista (inclusive o divisor "Apêndice") são removidos.
+# Ordem final: prefixos de título, por seção do roteiro; "DIVn" = divisória da seção n. Slides fora da lista são removidos.
+SECOES = ['Setor de saneamento', 'Aegea', 'Águas do Rio', 'O que aconteceu', 'Edital × realizado', 'Debêntures e endividamento', 'Oportunidade no secundário e cenários', 'Projeções financeiras']
 ORDEM = [
     # 1. Setor
+    "DIV1",
     "Setor de Saneamento | Cobertura", "Setor de Saneamento | Negócio", "Marco Regulatório | Lei", "Marco Regulatório | Linha do tempo",
     "Análise de concorrentes",
     # 2. Aegea
+    "DIV2",
     "Overview | Aegea", "Estrutura acionária", "Águas do Rio no portfólio", "Aegea | Endividamento", "Aegea | O que a holding",
     # 3. Águas do Rio
+    "DIV3",
     "Overview | Águas do Rio", "Leilão da CEDAE | Modelagem", "Leilão da CEDAE | Modelo pós-leilão", "Águas do Rio | Ficha",
     "Metas e obrigações", "Águas do Rio | Metas contratuais",
     # 4. O que aconteceu
+    "DIV4",
     "Trajetória da companhia", "Águas do Rio | Cadastro", "Águas do Rio | Regulação", "Financials | Histórico", "Financials | Resultado trimestral",
     # 5. Edital × realizado
+    "DIV5",
     "Edital × realizado | Economias de água", "Edital × realizado | Economias de esgoto", "Edital × realizado | Receita",
     "Edital × realizado | Capex", "Edital × realizado | Perdas", "Edital × realizado | Inadimplência", "Edital × realizado | Margem",
     # 6. Debêntures e endividamento
+    "DIV6",
     "Debêntures | Emissões em circulação", "Debêntures | 2ª emissão", "Debêntures | 3ª emissão", "Debêntures | 4ª emissão",
     "Debêntures | Estrutura de dívida", "Financials | Dívida e amortização", "Debêntures | Covenants",
     # 7. Oportunidade no secundário e cenários
+    "DIV7",
     "Debêntures | Preço no mercado", "Cenários | Base Vision", "Cenários | De onde vem", "Cenários | Quanto vale",
     "Cenários | Recuperação na extinção", "Cenários | Retorno do debenturista",
     "Sensibilidade de aquisição | Retorno", "Sensibilidade de aquisição | TIR",
     # 8. Projeções financeiras
+    "DIV8",
     "Financials | Premissas Vision", "DRE | Premissas", "Fluxo de caixa | Premissas", "Valuation | Premissas", "Balanço patrimonial",
     "Indicadores financeiros", "Financials | Vision Brazil × XP",
 ]
 
 
-def reorder(prs, reg, div_ap, conteudo):
+def reorder(prs, reg, divs, conteudo):
     """Reordena os slides pela lista ORDEM, remove os slides de conteúdo não usados e renumera as páginas."""
     slides = list(prs.slides)
     cover, disc = slides[0], slides[-1]
     final, usados = [cover], set()
     for pre in ORDEM:
-        if pre == "APÊNDICE":
-            final.append(div_ap)
+        if pre.startswith("DIV"):
+            final.append(divs[int(pre[3:]) - 1])
             continue
         hit = [t for t in reg if t.startswith(pre)]
         if len(hit) != 1:
@@ -368,7 +377,7 @@ def load():
 # ------------------------------------------------------------------------------------------------ conteúdo
 def build(template, out):
     D = load()
-    plano = ["c"] * N_CONTEUDO + [("d", "Apêndice")]  # a ordem final é dada por ORDEM (reordenação no fim)
+    plano = ["c"] * N_CONTEUDO + [("d", t) for t in SECOES]  # a ordem final é dada por ORDEM (reordenação no fim)
     kinds = ["c" if k == "c" else "d" for k in plano]
     work = tempfile.mkdtemp()
     prs = Presentation(structure(template, kinds, work))
@@ -387,7 +396,9 @@ def build(template, out):
                 r.text = "Dez/2026" if i == 0 else ""
     dk.n = 1
     conteudo = [sl for k, sl in zip(plano, body) if k == "c"]
-    div_ap = [sl for k, sl in zip(plano, body) if k != "c"][0]
+    divs = [sl for k, sl in zip(plano, body) if k != "c"]
+    for i, (sl, t) in enumerate(zip(divs, SECOES), 1):
+        divider(sl, t, i)
     seq = iter(conteudo)
     reg = {}
     _prep = dk.prep
@@ -1593,7 +1604,7 @@ def build(template, out):
     dk.table(s, rows, 0.53, 4.35, [2.37, 1.6, 1.6, 1.6, 1.6, 1.9], rowh=0.33, size=9, aligns=[L] + [C] * 5, hl={(i, 5): bas for i in range(1, 5)})
     dk.text(s, "Águas do Rio: perdas SNIS de 2022 e 3T26; margem EBITDA de 2022 e LTM 3T26 (ex-construção); cobertura de esgoto inicial aproximada.", 0.53, 6.15, 12.27, 0.3, 8.5, GREY, italic=True)
 
-    reorder(prs, reg, div_ap, conteudo)
+    reorder(prs, reg, divs, conteudo)
     prs.save(out)
     return out
 
