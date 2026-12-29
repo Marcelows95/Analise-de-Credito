@@ -1,8 +1,8 @@
 """Deck de comitê da Águas do Rio (debêntures das SPEs Águas do Rio 1 e 4) no padrão Vision Brazil.
 
-Roteiro (top-down):
-  1. Setor de saneamento  2. Marco regulatório  3. Leilão da CEDAE  4. Aegea (holding)
-  5. Águas do Rio  6. Análise financeira  7. Debêntures  8. Cenários   (5-8: próximas versões)
+Roteiro no padrão do deck da Oncoclínicas: overview, trajetória, estrutura acionária, metas e edital × realizado, debêntures,
+financials (histórico, DRE, fluxo de caixa, valuation, balanço, indicadores), cenários e sensibilidade de aquisição; no apêndice,
+as emissões, concorrentes, portfólio Aegea, leilão, setor e marco regulatório.
 
 Uso:
     PPTX_SKILL=<dir do skill pptx> python3 build_aguas_do_rio_deck.py [--out deck.pptx]
@@ -50,9 +50,61 @@ SKY = RGBColor(0x5B, 0x9B, 0xD5)
 AMBER = RGBColor(0xC9, 0x8A, 0x10)
 L, C = PP_ALIGN.LEFT, PP_ALIGN.CENTER
 
-SECOES = ["Setor de saneamento", "Marco regulatório", "Aegea (holding)", "Leilão da CEDAE",
-          "Águas do Rio", "Análise financeira", "Debêntures", "Cenários"]
-PRONTAS = 8  # seções já montadas nesta versão
+N_CONTEUDO = 70  # slides de conteúdo criados no template; os não usados são removidos no fim
+# Ordem final (padrão Oncoclínicas): prefixos de título; "APÊNDICE" é o divisor
+ORDEM = [
+    "Overview | Águas do Rio", "Overview | Aegea", "Trajetória da companhia", "Estrutura acionária", "Aegea | Endividamento",
+    "Aegea | O que a holding", "Metas e obrigações",
+    "Edital × realizado | Economias de água", "Edital × realizado | Economias de esgoto", "Edital × realizado | Receita",
+    "Edital × realizado | Capex", "Edital × realizado | Perdas", "Edital × realizado | Inadimplência", "Edital × realizado | Margem",
+    "Edital × realizado | Síntese", "Águas do Rio | Cadastro", "Águas do Rio | Regulação",
+    "Debêntures | Emissões em circulação", "Debêntures | Preço no mercado", "Debêntures | Estrutura de dívida", "Debêntures | Covenants",
+    "Financials | Histórico", "Financials | Resultado trimestral", "Financials | Dívida e amortização", "Financials | Premissas Vision",
+    "DRE | Premissas", "Fluxo de caixa | Premissas", "Valuation | Premissas", "Balanço patrimonial", "Indicadores financeiros",
+    "Financials | Vision Brazil × XP", "Cenários | Base Vision", "Cenários | De onde vem", "Cenários | Quanto vale",
+    "Cenários | Recuperação na extinção", "Cenários | Retorno do debenturista",
+    "Sensibilidade de aquisição | Retorno", "Sensibilidade de aquisição | TIR",
+    "APÊNDICE",
+    "Debêntures | 2ª emissão", "Debêntures | 3ª emissão", "Debêntures | 4ª emissão", "Análise de concorrentes", "Águas do Rio no portfólio",
+    "Águas do Rio | Ficha", "Águas do Rio | Metas contratuais", "Leilão da CEDAE | Modelagem", "Leilão da CEDAE | Modelo pós-leilão",
+    "Setor de Saneamento | Cobertura", "Setor de Saneamento | Negócio", "Marco Regulatório | Lei", "Marco Regulatório | Linha do tempo",
+]
+
+
+def reorder(prs, reg, div_ap, conteudo):
+    """Reordena os slides pela lista ORDEM, remove os slides de conteúdo não usados e renumera as páginas."""
+    slides = list(prs.slides)
+    cover, disc = slides[0], slides[-1]
+    final, usados = [cover], set()
+    for pre in ORDEM:
+        if pre == "APÊNDICE":
+            final.append(div_ap)
+            continue
+        hit = [t for t in reg if t.startswith(pre)]
+        if len(hit) != 1:
+            raise SystemExit(f"ORDEM: prefixo {pre!r} casa com {hit}")
+        final.append(reg[hit[0]])
+        usados.add(hit[0])
+    sobra = set(reg) - usados
+    if sobra:
+        raise SystemExit(f"Slides sem lugar na ORDEM: {sorted(sobra)}")
+    final.append(disc)
+    lst = prs.slides._sldIdLst
+    by_id = {sid.get("id"): sid for sid in lst}
+    sid_of = {id(sl): by_id[str(sl.slide_id)] for sl in slides}
+    keep = {id(x) for x in final}
+    for sl in slides:
+        if id(sl) not in keep:
+            sid = sid_of[id(sl)]
+            lst.remove(sid)
+            prs.part.drop_rel(sid.get(qn("r:id")))
+    for sid in list(lst):
+        lst.remove(sid)
+    for i, sl in enumerate(final):
+        lst.append(sid_of[id(sl)])
+        for sh in sl.shapes:
+            if sh.name == "Slide Number Placeholder 5" and sh.has_text_frame and sh.text_frame.paragraphs[0].runs:
+                sh.text_frame.paragraphs[0].runs[0].text = str(i + 1)
 
 
 # ------------------------------------------------------------------------------------------------ estrutura
@@ -149,6 +201,7 @@ EDITAL_REC = [9995, 10753, 11570, 12202, 12802, 13428, 14397, 15710]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "modelos"))
 from xp_dados import XP_BASE, XP_STRESS, YEARS as XP_YEARS  # noqa: E402
 from plano_referencial_dados import PLANO  # noqa: E402
+from deck_modelo_dados import M as MM  # noqa: E402
 
 # Realizado 2022-25 por SPE (aba Plano x Modelo do modelo v1, a partir das abas Rio 1 e Rio 4 da planilha de fundamentos):
 # economias faturadas (mil), receita de água + esgoto, capex e EBITDA ex-margem de construção (R$ mi), perdas SNIS (%)
@@ -307,17 +360,7 @@ def load():
 # ------------------------------------------------------------------------------------------------ conteúdo
 def build(template, out):
     D = load()
-    plano = []  # ordem dos slides
-    plano += ["c", "c"]                              # sumário executivo
-    plano += ["c"]                                   # agenda
-    plano += [("d", SECOES[0]), "c", "c"]            # setor
-    plano += [("d", SECOES[1]), "c", "c"]            # marco
-    plano += [("d", SECOES[2]), "c", "c", "c", "c"]  # Aegea
-    plano += [("d", SECOES[3]), "c", "c"]            # leilão
-    plano += [("d", SECOES[4]), "c", "c", "c", "c"]  # Águas do Rio
-    plano += [("d", SECOES[5])] + ["c"] * 9 + ["c"] * 5  # Análise financeira: metas, 7 KPIs edital × realizado, síntese; histórico etc.
-    plano += [("d", SECOES[6]), "c", "c", "c", "c"]  # Debêntures
-    plano += [("d", SECOES[7]), "c", "c", "c", "c", "c"]  # Cenários
+    plano = ["c"] * N_CONTEUDO + [("d", "Apêndice")]  # a ordem final é dada por ORDEM (reordenação no fim)
     kinds = ["c" if k == "c" else "d" for k in plano]
     work = tempfile.mkdtemp()
     prs = Presentation(structure(template, kinds, work))
@@ -327,7 +370,7 @@ def build(template, out):
     for sh in cover.shapes:
         if sh.name == "CaixaDeTexto 7":
             runs = [r for p in sh.text_frame.paragraphs for r in p.runs]
-            texts = ["Águas do Rio", "Setor, Aegea e debêntures das SPEs Águas do Rio 1 e 4"]
+            texts = ["Águas do Rio", "Visão geral da companhia e das debêntures"]
             for i, r in enumerate(runs):
                 r.text = texts[i] if i < len(texts) else ""
         if sh.name == "CaixaDeTexto 2":
@@ -335,43 +378,19 @@ def build(template, out):
             for i, r in enumerate(rr):
                 r.text = "Dez/2026" if i == 0 else ""
     dk.n = 1
-    seq = iter(zip(plano, body))
-    secn = [0]
+    conteudo = [sl for k, sl in zip(plano, body) if k == "c"]
+    div_ap = [sl for k, sl in zip(plano, body) if k != "c"][0]
+    seq = iter(conteudo)
+    reg = {}
+    _prep = dk.prep
+
+    def prep(slide, title, *a, **kw):
+        reg[title] = slide
+        return _prep(slide, title, *a, **kw)
+    dk.prep = prep
 
     def nxt():
-        k, s = next(seq)
-        if k != "c":
-            secn[0] += 1
-            dk.n += 1
-            divider(s, k[1], secn[0])
-            k, s = next(seq)
-        return s
-
-    s_sum1, s_sum2 = nxt(), nxt()  # preenchidos no fim, com os números das seções
-    dk.n = 3
-    # ------------------------------------------------------------------ agenda
-    s = dk.prep(nxt(), "Agenda", "Análise top-down: do setor e da regulação ao crédito das SPEs",
-                "Nota | Valores em R$ nominais; dados até o 3T26 e preços de mercado de 24/12/2026.")
-    for i, sec in enumerate(SECOES):
-        col, row = i // 4, i % 4
-        x, y = 0.9 + col * 6.1, 1.75 + row * 1.2
-        pronta = i < PRONTAS
-        c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(y), Inches(0.6), Inches(0.6))
-        c.fill.solid()
-        c.fill.fore_color.rgb = NAVY if pronta else WHITE
-        c.line.color.rgb = NAVY
-        c.shadow.inherit = False
-        dk.text(s, str(i + 1), x, y, 0.6, 0.6, 16, WHITE if pronta else NAVY, bold=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
-        dk.text(s, sec, x + 0.8, y + 0.02, 4.8, 0.3, 15, NAVY, bold=True)
-        desc = ["Cobertura, déficit, modelo de negócio e prestadores",
-                "Lei 14.026/2020: metas de 2033, licitação, regionalização e ANA",
-                "Portfólio, acionistas, alavancagem e capacidade de suporte",
-                "Blocos, outorgas e o modelo CEDAE produtora × concessionárias",
-                "Blocos 1 e 4: área, metas, operação e regulação",
-                "Metas, edital × realizado por KPI, histórico, modelo Vision e XP",
-                "Emissões, garantias, covenants e cross default",
-                "Base, stress e funding; recuperação em extinção ou RJ"][i]
-        dk.text(s, desc, x + 0.8, y + 0.33, 4.9, 0.3, 10.5, GREY)
+        return next(seq)
 
     # ------------------------------------------------------------------ 1. setor: cobertura e déficit
     s = dk.prep(nxt(), "Setor de Saneamento | Cobertura e déficit",
@@ -467,14 +486,14 @@ def build(template, out):
     # ------------------------------------------------------------------ 3. Aegea: visão geral
     at = D["ativos"]
     pop_tot = sum(a["pop"] for a in at)
-    s = dk.prep(nxt(), "Aegea | Visão geral",
-                "Maior operadora privada de saneamento do Brasil: ~28 mi de pessoas atendidas, e a Águas do Rio é o maior ativo do grupo",
-                "Fontes | Aegea, planilha de fundamentos 3T26 (abas Visão Geral dos Ativos, Aegea Eco e Endividamento). Visão Ecossistema = Aegea consolidada + Águas do Rio e Parsan (não consolidadas).")
+    s = dk.prep(nxt(), "Overview | Aegea",
+                "Maior operadora privada de saneamento do Brasil: +39 mi de pessoas em 893 cidades de 15 estados; a Águas do Rio é o maior ativo do grupo",
+                "Fontes | Aegea, planilha de fundamentos 3T26 (abas Visão Geral dos Ativos, Aegea Eco e Endividamento). Aegea, apresentação institucional (nov/26). Visão Ecossistema = Aegea consolidada + Águas do Rio e Parsan (não consolidadas).")
     dk.text(s, "AEGEA SANEAMENTO E PARTICIPAÇÕES S.A.", 0.53, 1.45, 6.5, 0.3, 14, NAVY, bold=True)
     dk.bullets(s, [
-        "Fundada em 2010 pela Equipav; hoje com GIC (Singapura) e Itaúsa como sócios relevantes.",
-        "Concessões e PPPs em 15 estados; os oito principais ativos somam " + br(pop_tot, 1) + " mi de pessoas.",
-        "Cresceu por leilões do novo marco: CEDAE (2021), Corsan (2022), Piauí (2024) e Pará (2025).",
+        "+370 contratos de concessão e PPP com prazo médio de 31 anos; os oito principais ativos somam " + br(pop_tot, 1) + " mi de pessoas.",
+        "Acionistas: Equipav (50% do capital, 65% do votante), GIC (36%) e Itaúsa (14%); R$ 10,4 bi de aportes em 5 anos.",
+        "Fundada em 2010; cresceu nos leilões do novo marco: CEDAE (2021), Corsan (2022), Piauí (2024) e Pará (2025).",
     ], 0.53, 1.85, 6.2, 1.35, 10.5, gap=4)
     dk.text(s, "Ecossistema Aegea | 3T26", 0.53, 3.15, 6.2, 0.25, 11, NAVY, bold=True)
     for i, (v, l) in enumerate([(br(D["eco_econ"] / 1e6, 1) + " mi", "Economias"),
@@ -495,7 +514,7 @@ def build(template, out):
              title="População atendida por ativo | milhões", colors=[NAVY], fmt='0.0', gap=45)
 
     # ------------------------------------------------------------------ 3. Aegea: estrutura societária
-    s = dk.prep(nxt(), "Aegea | Estrutura societária",
+    s = dk.prep(nxt(), "Estrutura acionária | Aegea e Águas do Rio",
                 "A Aegea tem 74,9% da Águas do Rio, mas a registra por equivalência: a dívida das SPEs fica fora do balanço societário da holding",
                 "Fontes | Relatório XP (31/07/2026), tabela 03 e gráficos 10-11; FRE 2026 da Águas do Rio 1 (item 6.1); comunicados do aumento de capital de 2026 (participação pós-aumento a confirmar).")
     for i, (n, p) in enumerate([("Equipav", "50,3%"), ("GIC", "35,7%"), ("Itaúsa", "14,0%")]):
@@ -555,7 +574,7 @@ def build(template, out):
             ["Recebido de subsidiárias e Parsan"] + [br(v, 2) for v in D["div_receb"]]]
     dk.table(s, rows, 0.53, 4.7, [3.2, 0.9, 0.9, 0.9], rowh=0.33, size=9.5)
     dk.card(s, 6.6, 4.35, 6.2, 2.25, "Leitura", [
-        [("Covenant da Aegea: ", {"bold": True}), ("dívida financeira líquida / EBITDA ≤ 4,5x (societário; 3,78x em dez/25).", {})],
+        [("Covenant da Aegea: ", {"bold": True}), ("dívida financeira líquida / EBITDA ≤ 4,0x nas dívidas da holding e ≤ 4,5x nas das SPEs (3,78x em dez/25).", {})],
         [("2026: ", {"bold": True}), ("dividendos praticamente zerados no 9M26 e aumento de capital de até R$ 2,1 bi liderado por GIC e Itaúsa.", {})],
         [("Exposição cambial relevante ", {"bold": True}), ("(~31% da dívida em US$, com hedge parcial por derivativos).", {})],
     ], size=10)
@@ -582,7 +601,7 @@ def build(template, out):
     for i, (h, col, b) in enumerate(cards):
         dk.card(s, 0.53 + i * 4.12, 1.5, 3.97, 4.0, h, b, size=12, head_fill=col)
     dk.box(s, 0.53, 5.7, 12.27, 0.9, LBLUE)
-    dk.text(s, "Próximo passo: ver como a Aegea venceu o leilão da CEDAE (seção 4) e, na Águas do Rio (seção 5), medir, com o histórico e o modelo, quanto do serviço da dívida as SPEs pagam sozinhas "
+    dk.text(s, "Próximo passo: medir, com o histórico e o modelo, quanto do serviço da dívida as SPEs pagam sozinhas "
                "e quanto depende da Aegea.", 0.7, 5.85, 11.9, 0.6, 11, NAVY, bold=True)
 
     # ------------------------------------------------------------------ 4. leilão: resultado
@@ -645,7 +664,7 @@ def build(template, out):
 
     # ------------------------------------------------------------------ 5. Águas do Rio: visão geral
     sp = D["spe"]
-    s = dk.prep(nxt(), "Águas do Rio | Visão geral",
+    s = dk.prep(nxt(), "Águas do Rio | Ficha das concessões",
                 "Duas concessões, uma operação: ~9 mi de pessoas no Rio e em 26 municípios; o Bloco 4 é maior e o Bloco 1 tem margem melhor",
                 "Fontes | Aegea, planilha de fundamentos 3T26 (abas Rio 1, Rio 4, Rio (1+4) e Endividamento); relatório XP (31/07/2026) para a cobertura de água por bloco. "
                 "EBITDA CVM 156 ex-receita de construção.")
@@ -672,6 +691,66 @@ def build(template, out):
     dk.text(s, "Operação desde nov/21 (assunção plena em fev/22). Regulador: Agenersa. Produção de água tratada fica com a CEDAE (Guandu, Imunana-Laranjal, Acari e Lajes); "
                "a Águas do Rio produz só onde esses sistemas não chegam (interior do Bloco 1).", 0.53, 6.3, 12.27, 0.4, 9.5, GREY, italic=True)
 
+    # ------------------------------------------------------------------ overview Águas do Rio
+    Hh = D["H"]
+    ysh = [2022, 2023, 2024, 2025, "LTM"]
+    s = dk.prep(nxt(), "Overview | Águas do Rio",
+                "A maior concessão de saneamento do Brasil, controlada pela Aegea, com R$ 12,7 bi em debêntures incentivadas negociando a ~60% do par",
+                "Fontes | FRE 2026 da Águas do Rio 1 e da Águas do Rio 4 (item 1.1); Aegea, release e apresentação institucional 3T26; planilha de fundamentos 3T26 (aba Rio (1+4)); "
+                "SND e ANBIMA (24/12/2026). EBITDA CVM 156 ex-construção; LTM = 2025 − 9M25 + 9M26.")
+    dk.text(s, "ÁGUAS DO RIO 1 E 4 | RISP e RIS4", 0.53, 1.45, 6.2, 0.3, 14, NAVY, bold=True)
+    dk.bullets(s, [
+        "Concessões dos Blocos 1 e 4 da CEDAE, leiloadas em abr/21: ~9,5 mi de pessoas na capital (Zona Sul, Centro e Zona Norte) e em 27 municípios.",
+        "Operação desde nov/21 e contrato até 2056; a CEDAE vende água tratada no atacado e a SPE distribui, cobra e trata o esgoto.",
+        "Outorga de R$ 15,4 bi, paga em três parcelas (65%, 15% e 20%, a última em out/24); investimento de universalização previsto de R$ 24,4 bi.",
+        "Aegea tem 75% do capital (Equipav, GIC e Itaúsa completam); financiamento de R$ 25,5 bi contratado, R$ 15,8 bi desembolsados.",
+    ], 0.53, 1.85, 6.2, 2.5, 10.5, gap=5)
+    dk.text(s, "Destaques | 3T26", 0.53, 4.45, 6.2, 0.25, 11, NAVY, bold=True)
+    for i, (v, l) in enumerate([("R$ " + br(Hh["db"]["9M26"], 1) + " bi", "Dívida bruta"), ("R$ " + br(Hh["rol"]["LTM"], 1) + " bi", "Receita líquida LTM"),
+                                ("R$ " + br(Hh["ebitda"]["LTM"], 1) + " bi", "EBITDA LTM"), ("R$ " + br(-Hh["cx"]["9M26"], 1) + " bi", "Caixa")]):
+        dk.kpi(s, 0.53 + i * 1.57, 4.75, 1.47, v, l, h=0.85, vsize=15)
+    dk.text(s, "Debêntures: ~60% do par (ANBIMA), taxa implícita de IPCA + 16-25%.", 0.53, 5.75, 6.2, 0.3, 10, RED, bold=True)
+    dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, ["2022", "2023", "2024", "2025", "LTM 3T26"],
+             [("Receita líquida", [Hh["rol"][y] for y in ysh]), ("EBITDA", [Hh["ebitda"][y] for y in ysh])],
+             6.95, 1.45, 5.85, 2.9, title="Receita, EBITDA (R$ bi) e DL / EBITDA", colors=[PALE, NAVY], fmt='0.0', gap=50)
+    dk.table(s, [["DL / EBITDA"] + ["n.d." if not Hh["dl"][y] else br(Hh["dl"][y] / Hh["ebitda"][y], 1) + "x" for y in ysh]],
+             6.95, 4.35, [1.35] + [0.9] * 5, rowh=0.3, size=9.5, styles=["b"], aligns=[L, C, C, C, C, C])
+    dk.text(s, "Escala operacional | 3T26", 6.95, 4.8, 5.85, 0.25, 11, NAVY, bold=True)
+    for i, (v, l) in enumerate([("27 + capital", "Municípios"), ("3,36 mi", "Economias faturadas"),
+                                (br(D["adr_perdas"][-1], 0) + "%", "Perdas na distribuição"), ("538 mil", "Economias cortadas")]):
+        dk.kpi(s, 6.95 + i * 1.47, 5.1, 1.38, v, l, h=0.85, vsize=14)
+
+    # ------------------------------------------------------------------ trajetória
+    s = dk.prep(nxt(), "Trajetória da companhia",
+                "Ágio alto no leilão, outorga paga com dívida e uma base pagante menor que a do edital levaram ao reequilíbrio de 2026 e ao desconto das debêntures",
+                "Fontes | FRE 2026 da Águas do Rio 1 e 4 (item 1.1); Aegea, release 3T26 (04/11/2026) e apresentação institucional (nov/26); DFP 2025 das SPEs; "
+                "Termo de Conciliação (jan/26); ANBIMA. Reajuste de nov/26 sujeito à validação da Agenersa.")
+    ev = [("abr/21", "Leilão da CEDAE", "Aegea vence os Blocos 1 e 4 com R$ 15,4 bi de outorga (ágios de 103% e 188%)."),
+          ("ago-nov/21", "Contrato e início da operação", "65% da outorga na assinatura e 15% no início antecipado da operação, em 01/11/2021."),
+          ("2023-24", "Financiamento de longo prazo", "Três emissões de debêntures incentivadas (R$ 11,0 bi), BNDES (R$ 11,5 bi) e IDB Invest."),
+          ("out/24", "Última parcela da outorga", "R$ 3,6 bi (20%) pagos com dívida: a despesa financeira passa de R$ 2 bi por ano."),
+          ("2025", "Reapresentação contábil", "Receita de inadimplentes passa a ser reconhecida no caixa: economias de água −27% (B1) e −38% (B4)."),
+          ("set/25-abr/26", "Desconto na água da CEDAE", "24,13% de desconto na compra de água como medida de reequilíbrio."),
+          ("dez/25-jan/26", "Reajuste e Termo de Conciliação", "Reajuste de 9,75% (B1) e 8,09% (B4); termo reconhece desvios de cobertura e de tarifa social."),
+          ("ago/26", "Aporte na Aegea", "Acionistas aportam R$ 2,1 bi na holding (R$ 7,3 bi no quinquênio)."),
+          ("nov/26", "Desconto vira tarifa", "Reajuste anual com Tarifa Social e reequilíbrio de cobertura (14,24% B1, 12,97% B4); fianças do BNDES contratadas."),
+          ("dez/26", "Debêntures a ~60% do par", "Séries curtas e longas no mesmo preço: o mercado precifica recuperação.")]
+    xm = 6.665
+    line(s, xm, 1.5, xm, 6.95, color=PALE, w=2)
+    for i, (dt, h, t) in enumerate(ev):
+        y = 1.5 + i * 0.545
+        left = i % 2 == 0
+        bx = 0.53 if left else 7.0
+        col = RED if dt in ("out/24", "2025", "dez/26") else (OGREEN if dt in ("set/25-abr/26", "nov/26", "ago/26") else NAVY)
+        c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(xm - 0.09), Inches(y + 0.16), Inches(0.18), Inches(0.18))
+        c.fill.solid(); c.fill.fore_color.rgb = col; c.line.fill.background()
+        line(s, bx + 5.8 if left else xm + 0.09, y + 0.25, xm - 0.09 if left else bx, y + 0.25, color=PALE)
+        dk.box(s, bx, y, 5.8, 0.5, LIGHT)
+        dk.box(s, bx + 0.08, y + 0.08, 1.15, 0.34, col, rounded=True)
+        dk.text(s, dt, bx + 0.08, y + 0.08, 1.15, 0.34, 9, WHITE, bold=True, align=C, anchor=MSO_ANCHOR.MIDDLE)
+        dk.text(s, h, bx + 1.35, y + 0.04, 4.35, 0.2, 9.5, NAVY, bold=True)
+        dk.text(s, t, bx + 1.35, y + 0.24, 4.35, 0.25, 8.5, TXT)
+
     # ------------------------------------------------------------------ 5. metas e desafio
     s = dk.prep(nxt(), "Águas do Rio | Metas contratuais",
                 "A água está perto da meta; o esgoto precisa quase dobrar a cobertura e as perdas têm de cair de ~42% para 25%",
@@ -683,7 +762,7 @@ def build(template, out):
              [("Perdas", D["adr_perdas"] + [25.0])], 6.8, 1.45, 6.0, 3.6,
              title="Índice de perdas na distribuição (Rio 1 + 4) | %", colors=[NAVY], fmt='0.0"%"', gap=45)
     dk.card(s, 0.53, 5.25, 6.0, 1.4, "Esgoto é a expansão (e a receita nova)", [
-        "Paridade de 100%: cada economia ligada ao esgoto dobra a receita por cliente. Cobertura de 38% (B1) e 50% (B4) para 90%, com prazo por município (ver seção 6).",
+        "Paridade de 100%: cada economia ligada ao esgoto dobra a receita por cliente. Cobertura de 38% (B1) e 50% (B4) para 90%, com prazo por município (ver Metas e obrigações).",
     ], size=10.5)
     dk.card(s, 6.8, 5.25, 6.0, 1.4, "Perdas são a alavanca de margem", [
         "A SPE compra água pelo volume produzido: de 64% (2022) para ~42% (3T26) já cortou o custo por m³ faturado; a meta é 25%.",
@@ -737,7 +816,7 @@ def build(template, out):
     ], size=10.5)
 
     # ------------------------------------------------------------------ 6. metas e obrigações
-    s = dk.prep(nxt(), "Análise financeira | Metas e obrigações da concessão",
+    s = dk.prep(nxt(), "Metas e obrigações da concessão",
                 "Metas físicas (cobertura, perdas, tempo seco, favelas) e garantias; atraso nas metas reduz a tarifa via IDG e, no limite, leva à caducidade",
                 "Fontes | Contrato de Concessão (cl. 11, 12, 13, 16, 17, 26, 29, 36 e 42); Planos de Negócios Referenciais dos Blocos 1 e 4 (tabelas 8, 11 e 12; anos contados do início "
                 "do contrato); Aegea, planilha de fundamentos 3T26; relatório XP (31/07/2026). Metas oficiais no Anexo III, não disponível: confirmar.")
@@ -749,7 +828,7 @@ def build(template, out):
             ["Coletores de tempo seco", "Nos 5 primeiros anos (Baía de Guanabara); teto de R$ 719 mi no B1; adia a rede de esgoto nesses municípios", "Cronograma por ciclo de 4 anos: n.d."],
             ["Áreas irregulares (favelas)", "Plano de Ação por ciclo de 4 anos, priorizando esgoto; verificado pela Agenersa", "Plano de Ação em execução; sem métrica pública"],
             ["Indicadores de desempenho", "IDG multiplica a tarifa a partir do ano 3 (redutor); IDG abaixo do mínimo permite caducidade (42.2.2)", "n.d. (verificador independente)"],
-            ["Outorga fixa e variável", "R$ 15,4 bi (B1 + B4) corrigidos pelo IPCA; variável mensal sobre a receita tarifária a municípios e fundo metropolitano", "Fixa paga (60% na assinatura, 40% no início da operação)"],
+            ["Outorga fixa e variável", "R$ 15,4 bi (B1 + B4) corrigidos pelo IPCA; variável mensal sobre a receita tarifária a municípios e fundo metropolitano", "Fixa paga: 65% na assinatura, 15% no início e 20% em out/24"],
             ["Capital social mínimo", "R$ 1,34 bi (B1) e R$ 1,92 bi (B4), integralizado por cronograma", "A confirmar"],
             ["Garantia de execução", "R$ 267 mi (B1) e R$ 401 mi (B4) nos anos 1-5, decrescente", "Anos 6-10: R$ 169 mi (B1) e R$ 254 mi (B4)"]]
     dk.table(s, rows, 0.53, 1.45, [2.6, 6.9, 2.77], rowh=0.48, size=9.5, styles=["h"] + ["n"] * 9, aligns=[L, L, L])
@@ -899,7 +978,7 @@ def build(template, out):
     H = D["H"]
     ys = [2022, 2023, 2024, 2025, "LTM"]
     yl = ["2022", "2023", "2024", "2025", "LTM 3T26"]
-    s = dk.prep(nxt(), "Análise financeira | Histórico 2022-3T26",
+    s = dk.prep(nxt(), "Financials | Histórico 2022-3T26",
                 "O EBITDA cresceu, mas não paga os juros: desde 2024 o resultado financeiro passa de R$ 1,8 bi por ano e o lucro é negativo",
                 "Fontes | Aegea, planilha de fundamentos 3T26 (aba Rio (1+4), soma das SPEs sem eliminações). ROL e EBITDA (CVM 156) sem receita e custo de construção. "
                 "LTM = 2025 − 9M25 + 9M26.")
@@ -922,32 +1001,32 @@ def build(template, out):
         "Oscila com PECLD (R$ 0,1-1,2 bi por ano) e com o custo da água CEDAE. LTM de 41% inclui o desconto de 24% até abr/26.",
     ], size=10.5)
     dk.card(s, 8.81, 5.15, 4.0, 1.45, "Estrutura de capital", [
-        "Parcela final da outorga (R$ 3,8 bi, out/24) paga com dívida: DL de R$ 8,1 bi para 13,3 bi e despesa financeira de R$ 0,6 bi para 2,3 bi.",
+        "Parcela final da outorga (R$ 3,6 bi, out/24) paga com dívida: DL de R$ 8,1 bi para 13,3 bi e despesa financeira de R$ 0,6 bi para 2,3 bi.",
     ], size=10.5)
 
     # ------------------------------------------------------------------ 6. trimestral
     qm = [e / r * 100 for e, r in zip(H["qebitda"], H["qrol"])]
-    s = dk.prep(nxt(), "Análise financeira | Resultado trimestral",
-                "O desconto na água da CEDAE (ago/25-abr/26) sustentou a margem; no 3T26, sem ele, o EBITDA voltou a R$ 0,42 bi (27%), ritmo de R$ 1,7 bi por ano",
+    s = dk.prep(nxt(), "Financials | Resultado trimestral",
+                "O desconto na água da CEDAE (set/25-abr/26) sustentou a margem; no 3T26, sem ele, o EBITDA voltou a R$ 0,42 bi (27%), ritmo de R$ 1,7 bi por ano",
                 "Fontes | Aegea, planilha de fundamentos 3T26 (abas Rio 1, Rio 4 e Rio (1+4)); ITR 3T26 das SPEs (desconto até abr/26). EBITDA CVM 156 ex-construção.")
     dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, H["q"], [("ROL ex-construção", H["qrol"]), ("EBITDA", H["qebitda"]), ("PECLD", H["qpecld"])],
              0.53, 1.45, 7.6, 3.7, title="Trimestral (Rio 1 + 4) | R$ bi", colors=[PALE, NAVY, RED], fmt='0.00', gap=60)
     dk.table(s, [["Margem EBITDA"] + H["q"], [""] + [br(abs(v) if abs(v) < 0.5 else v, 0) + "%" for v in qm]], 0.53, 5.3, [1.5] + [0.87] * 7, rowh=0.32, size=10)
     dk.card(s, 8.4, 1.45, 4.4, 5.15, "Leitura", [
         [("1T25: ", {"bold": True}), ("PECLD de R$ 0,53 bi na revisão do cadastro; EBITDA praticamente zero.", {})],
-        [("3T25-4T25: ", {"bold": True}), ("desconto de 24,13% na água da CEDAE desde ago/25 e PECLD perto de zero: EBITDA de R$ 0,47 e 0,87 bi.", {})],
+        [("3T25-4T25: ", {"bold": True}), ("desconto de 24,13% na água da CEDAE desde set/25 e PECLD perto de zero: EBITDA de R$ 0,47 e 0,87 bi.", {})],
         [("1T26-2T26: ", {"bold": True}), ("desconto ainda vigente (até abr/26) e reajuste extra de jan/26: margem de 40-43%.", {})],
         [("3T26: ", {"bold": True}), ("primeiro trimestre cheio sem desconto: EBITDA de R$ 0,42 bi e margem de 27%.", {})],
         [("Daqui em diante: ", {"bold": True}), ("o reajuste de 14,24% (B1) e 12,97% (B4) em 01/11/2026 é o que recompõe a margem. Nosso 2026e (R$ 1,97 bi) implica 4T26 de R$ 0,26 bi: conservador frente ao 3T26.", {})],
     ], size=10.5)
 
     # ------------------------------------------------------------------ 6. dívida e cronograma
-    s = dk.prep(nxt(), "Análise financeira | Dívida e amortização",
+    s = dk.prep(nxt(), "Financials | Dívida e amortização",
                 "Pouca amortização até 2027, mas a despesa financeira já supera o EBITDA; o perfil é longo, o problema é o custo",
                 "Fontes | Aegea, planilha de fundamentos 3T26 (abas Rio (1+4) e Amortizações, cronograma pró-forma de principal); FRE 2026 da Águas do Rio 1 (covenants).")
     for i, (v, l) in enumerate([("R$ " + br(H["db"]["9M26"], 1) + " bi", "Dívida bruta (3T26)"), ("R$ " + br(-H["cx"]["9M26"], 1) + " bi", "Caixa e aplicações"),
                                 ("R$ " + br(-H["despfin"]["9M26"], 2) + " bi", "Despesa financeira 9M26"), ("R$ " + br(H["ebitda"]["9M26"], 2) + " bi", "EBITDA 9M26"),
-                                ("1,05x", "ICSD mínimo (1,12x dez/25)"), ("4,5x", "DFL/EBITDA Aegea (3,78x)")]):
+                                ("1,05x", "ICSD mínimo (1,12x dez/25)"), ("4,0x", "DFL/EBITDA Aegea (3,78x)")]):
         dk.kpi(s, 0.53 + i * 2.07, 1.45, 1.92, v, l, h=0.9, vsize=18)
     dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, D["amort_lab"], [("Principal", D["amort"])], 0.53, 2.55, 7.9, 3.0,
              title="Cronograma de principal (Rio 1 + 4, pró-forma 3T26) | R$ bi", colors=[NAVY], fmt='0.0', gap=40)
@@ -960,7 +1039,7 @@ def build(template, out):
     # ------------------------------------------------------------------ 6. projeção Vision
     M = MODELO
     yy = list(range(2026, 2041))
-    s = dk.prep(nxt(), "Análise financeira | Projeção Vision (2026-2040)",
+    s = dk.prep(nxt(), "Financials | Premissas Vision Brazil",
                 "No nosso caso base, o FCFF só cobre os juros em 2034 e o serviço da dívida em 2036: até lá, ~R$ 10,9 bi de funding novo e alavancagem acima de 4,5x até 2033",
                 "Fontes | Modelo Vision Brazil (Vision_Brazil_-_Aguas_do_Rio_1_e_4_modelo_v1.xlsx, aba Rio 1+4). Premissas: base de economias da reapresentação, desconto CEDAE só até abr/26, "
                 "reajuste pelo IRC, perdas para 25% em 2033, capex de universalização. FCFF após arrendamentos.")
@@ -988,7 +1067,7 @@ def build(template, out):
     xy = list(range(2026, 2034))
     xi = [XP_YEARS.index(y) for y in xy]
     mi = [yy.index(y) for y in xy]
-    s = dk.prep(nxt(), "Análise financeira | Vision × XP × edital",
+    s = dk.prep(nxt(), "Financials | Vision Brazil × XP × edital",
                 "A XP projeta o plano do edital: economias de água saltando de 2,0 para 3,8 mi e margem de 56%; nós projetamos a base atual e chegamos à metade do EBITDA",
                 "Fontes | XP Credit Research, início de cobertura de 31/07/2026 (cenário base); modelo Vision Brazil; Plano de Negócios Referencial (receita bruta de água e esgoto, "
                 "R$ correntes). XP e Vision: ROL ex-construção (base comparável).")
@@ -1009,6 +1088,151 @@ def build(template, out):
         "XP: +1,8 mi de economias de água até 2031 (recadastro e regularização) e margem de 45% já em 2026; aporte de R$ 2,3 bi.",
         "Vision: base estável (+0,4% a.a.), margem de 32-38% e R$ 10,9 bi de funding. A receita da XP em 2033 supera a do próprio edital.",
     ], size=10)
+
+    # ------------------------------------------------------------------ demonstrações projetadas (modelo Vision)
+    MC = ["2022", "2023", "2024", "2025", "2026e", "2027e", "2028e", "2029e", "2030e", "2031e"]
+    MCL = ["2022", "2023", "2024", "2025", "2026E", "2027E", "2028E", "2029E", "2030E", "2031E"]
+    SRCM = ("Fontes | Modelo Vision Brazil v1 (abas Rio 1 e Rio 4, soma sem eliminações; histórico das DFs e ITRs das SPEs, via planilha de fundamentos 3T26). "
+            "R$ milhões. ")
+
+    def fm(v, d=0):
+        if v is None:
+            return "-"
+        if abs(v) < 0.5 and d == 0:
+            return "-"
+        return br(v, d) if v >= 0 else "(" + br(-v, d) + ")"
+
+    def mrow(lab, k, sign=1, cols=MC):
+        return [lab] + [fm(None if MM[k].get(c) is None else sign * MM[k][c]) for c in cols]
+
+    def prow(lab, num, den, cols=MC):
+        out = [lab]
+        for c in cols:
+            a, b = MM[num].get(c), MM[den].get(c)
+            out.append("-" if not a or not b else br(a / b * 100, 1) + "%")
+        return out
+
+    def grow(lab, k, cols=MC):
+        out, prev = [lab], None
+        for c in cols:
+            v = MM[k].get(c)
+            out.append("-" if prev in (None, 0) or v is None else br((v / prev - 1) * 100, 1) + "%")
+            prev = v
+        return out
+
+    s = dk.prep(nxt(), "DRE | Premissas Vision Brazil",
+                "O EBITDA dobra até 2031 com tarifa, esgoto e perdas menores, mas o resultado financeiro mantém o lucro negativo até o fim da década",
+                SRCM + "ROL e EBITDA sem receita e custo de construção (ICPC 01).")
+    rows = [["DRE (R$ mi)"] + MCL,
+            mrow("Receita líquida ex-construção", "rol"), grow("% crescimento", "rol"),
+            mrow("(−) Custos e despesas operacionais", "custos"), prow("% da receita", "custos", "rol"),
+            mrow("EBITDA ex-margem de construção", "ebitda"), prow("Margem EBITDA", "ebitda", "rol"),
+            mrow("(−) Depreciação e amortização", "da"), mrow("EBIT", "ebit"),
+            mrow("Receitas financeiras", "recfin"), mrow("Despesas financeiras", "despfin"), mrow("Resultado financeiro", "resfin"),
+            mrow("Resultado antes de IR/CS", "lair"), mrow("IR/CS (corrente + diferido)", "ir"),
+            mrow("Lucro (prejuízo) líquido", "lucro"), prow("Margem líquida", "lucro", "rol")]
+    st = ["h", "b", "g", "n", "g", "t", "g", "n", "b", "n", "n", "b", "n", "n", "t", "g"]
+    dk.table(s, rows, 0.53, 1.5, [3.07] + [0.92] * 10, rowh=0.3, size=9, styles=st, aligns=[L] + [PP_ALIGN.RIGHT] * 10)
+    dk.text(s, "Histórico (2022-25) | Projeção Vision (2026E+): 2026E inclui o 9M26 realizado; desconto CEDAE até abr/26 e reajuste de nov/26.", 0.53, 6.45, 12.27, 0.3, 9, GREY, italic=True)
+
+    s = dk.prep(nxt(), "Fluxo de caixa | Premissas Vision Brazil",
+                "O FCFF fica positivo, mas não cobre os juros: a diferença foi coberta por aportes até 2026 e, na projeção, exige R$ 10,9 bi de funding novo até 2035",
+                SRCM + "FCFF após arrendamentos; 2024 inclui a última parcela da outorga. Funding = aporte ou dívida nova para manter o caixa mínimo contratual.")
+    rows = [["Fluxo de caixa (R$ mi)"] + MCL,
+            mrow("EBITDA ex-margem de construção", "ebitda"), mrow("(−) Variação do capital de giro", "wc"), mrow("(+/−) Itens não caixa e outros", "naocaixa"),
+            mrow("(−) Capex", "capex"), mrow("(−) Outorga", "outorga"), mrow("(−) Arrendamentos", "arrend"),
+            mrow("FCFF", "fcff"),
+            mrow("(+) Receitas financeiras", "jurosrec"), mrow("(−) Juros pagos", "juros"), mrow("(−) Outras despesas financeiras", "outfin"),
+            mrow("(+) Captações", "captacoes"), mrow("(−) Amortizações", "amort"),
+            mrow("Fluxo de caixa antes de aportes", "fc_antes"),
+            mrow("(+) Aportes de capital", "aportes"), mrow("(+) Funding necessário (projeção)", "funding"),
+            mrow("Caixa e aplicações (fim do período)", "caixa")]
+    st = ["h", "b", "n", "n", "n", "n", "n", "t", "n", "n", "n", "n", "n", "t", "n", "b", "t"]
+    dk.table(s, rows, 0.53, 1.5, [3.07] + [0.92] * 10, rowh=0.285, size=9, styles=st, aligns=[L] + [PP_ALIGN.RIGHT] * 10)
+
+    # valuation
+    VC = ["2027e", "2028e", "2029e", "2030e", "2031e", "2032e", "2033e"]
+    late = [c for c in MM["v_pv"] if int(c[:4]) >= 2034]
+    vp = MM["v_ponte"]
+    s = dk.prep(nxt(), "Valuation | Premissas Vision Brazil",
+                f"O FCFF de 2027-56 vale R$ {br(vp['ev'] / 1e3, 1)} bi a WACC de {br(vp['wacc'] * 100, 1)}%, menos da metade da dívida bruta; "
+                f"{br(sum(MM['v_pv'][c] for c in late) / vp['ev'] * 100, 0)}% do valor vem de 2034 em diante",
+                SRCM + "Sem perpetuidade (fim da concessão em 2056) e sem indenização de ativos não amortizados. WACC nominal em R$ (aba WACC). Data-base 31/12/2026.")
+
+    def vrow(lab, k, sign=1):
+        return [lab] + [fm(sign * MM[k][c]) for c in VC] + [fm(sign * sum(MM[k][c] for c in late))]
+    rows = [["Valuation (R$ mi)"] + [c[:4] + "E" for c in VC] + ["2034-56"],
+            vrow("EBIT ex-margem de construção", "v_ebit"), vrow("(−) IR/CS sobre o EBIT", "v_ir"), vrow("NOPAT", "v_nopat"),
+            vrow("(+) Depreciação e amortização", "v_da"), vrow("(−) Variação do capital de giro", "v_wc"), vrow("(−) Capex", "v_capex"),
+            vrow("(−) Arrendamentos", "v_arrend"), vrow("FCFF desalavancado", "v_fcff"),
+            ["Fator de desconto"] + [br(MM["v_fator"][c], 2) for c in VC] + [""],
+            vrow("Valor presente do FCFF", "v_pv")]
+    dk.table(s, rows, 0.53, 1.5, [2.75] + [0.8] * 7 + [0.95], rowh=0.32, size=9, styles=["h", "n", "n", "b", "n", "n", "n", "n", "t", "g", "t"],
+             aligns=[L] + [PP_ALIGN.RIGHT] * 8)
+    rows = [["Ponte (R$ mi)", "Rio 1 + 4"],
+            ["Enterprise value", fm(vp["ev"])], ["(−) Dívida bruta dez/26E", fm(-vp["db"])], ["(+) Caixa dez/26E", fm(vp["cx"])],
+            ["Equity value", fm(vp["eq"])], ["PL contábil dez/26E", fm(vp["pl"])],
+            ["WACC nominal", br(vp["wacc"] * 100, 1) + "%"], ["EV / EBITDA 2027E", br(vp["ev"] / MM["ebitda"]["2027e"], 1) + "x"],
+            ["EV / dívida bruta", br(vp["ev"] / vp["db"] * 100, 0) + "%"]]
+    dk.table(s, rows, 10.25, 1.5, [1.65, 0.9], rowh=0.32, size=9, styles=["h", "b", "n", "n", "t", "g", "n", "n", "b"], aligns=[L, PP_ALIGN.RIGHT])
+    dk.card(s, 0.53, 5.2, 12.27, 1.4, "Leitura", [
+        "O valor depende do longo prazo: o FCFF desalavancado só passa de R$ 1 bi em 2035, quando o capex de universalização acaba e os juros já caíram. A WACC de 16% pesa sobre esses fluxos distantes.",
+        "Equity negativo no nosso caso base: o acionista só tem valor se a base pagante crescer acima da reapresentação (cenário XP) ou se a dívida for reperfilada.",
+    ], size=10.5)
+
+    # balanço
+    BC = ["2024", "2025", "9M26", "2026e", "2027e", "2028e"]
+    BCL = ["2024", "2025", "3T26", "2026E", "2027E", "2028E"]
+    s = dk.prep(nxt(), "Balanço patrimonial",
+                "O ativo é quase todo intangível da concessão (outorga + obras); do outro lado, dívida de R$ 17,8 bi contra PL de R$ 6,4 bi, que encolhe com os prejuízos",
+                SRCM + "Balanço gerencial agregado (Rio 1 + Rio 4, sem eliminações); outros ativos e passivos mantidos constantes na projeção.")
+    ra = [["Ativo (R$ mi)"] + BCL] + [mrow(l, k, cols=BC) for l, k in (
+        ("Caixa e aplicações", "caixa"), ("Contas a receber", "receber"), ("Tributos a recuperar", "tributos"), ("IR/CS diferido líquido", "irdif"),
+        ("Intangível + ativo de contrato", "intang"), ("Imobilizado", "imob"), ("Outros ativos", "outros_at"), ("Ativo total", "ativo"))]
+    rp = [["Passivo e PL (R$ mi)"] + BCL] + [mrow(l, k, cols=BC) for l, k in (
+        ("Fornecedores", "fornec"), ("Empréstimos, financiamentos e debêntures", "divida"), ("Outros passivos", "outros_pas"),
+        ("Patrimônio líquido", "pl"))]
+    tp = [round(sum(MM[k][c] for k in ("fornec", "divida", "outros_pas", "pl")), 1) for c in BC]
+    rp.append(["Passivo total + PL"] + [fm(v) for v in tp])
+    dk.table(s, ra, 0.53, 1.5, [2.4] + [0.6] * 6, rowh=0.36, size=9, styles=["h"] + ["n"] * 7 + ["t"], aligns=[L] + [PP_ALIGN.RIGHT] * 6)
+    dk.table(s, rp, 6.75, 1.5, [2.45] + [0.6] * 6, rowh=0.36, size=9, styles=["h", "n", "b", "n", "n", "t"], aligns=[L] + [PP_ALIGN.RIGHT] * 6)
+    dk.card(s, 6.75, 3.85, 6.05, 1.5, "Leitura", [
+        "Dívida / PL de " + br(MM["divida"]["9M26"] / MM["pl"]["9M26"], 1) + "x no 3T26. O PL só não caiu mais por causa dos aportes (R$ 3,4 bi em 2022-25).",
+        "O IR diferido sobre prejuízo fiscal (R$ " + br(MM["irdif"]["9M26"] / 1e3, 1) + " bi) só vira caixa quando houver lucro tributável.",
+    ], size=10)
+
+    # indicadores
+    IC = ["2022", "2023", "2024", "2025", "2026e", "2027e", "2028e", "2030e", "2033e"]
+    ICL = ["2022", "2023", "2024", "2025", "2026E", "2027E", "2028E", "2030E", "2033E"]
+    s = dk.prep(nxt(), "Indicadores financeiros",
+                "Alavancagem acima de 8x e EBITDA que mal cobre os juros pagos: os indicadores só entram em zona confortável depois de 2033",
+                SRCM + "Dívida líquida = dívida bruta − caixa e aplicações. ICSD (definição Vision) = (FCFF + receitas financeiras) ÷ (juros + amortizações); "
+                "a escritura usa definição própria (1,12x em dez/25).")
+
+    def irow(lab, f):
+        out = [lab]
+        for c in IC:
+            try:
+                out.append(f(c))
+            except (TypeError, ZeroDivisionError, KeyError):
+                out.append("n.d.")
+        return out
+    g_ = lambda k, c: MM[k][c]
+    rows = [["Indicadores"] + ICL,
+            irow("Receita líquida (R$ mi)", lambda c: br(g_("rol", c), 0)),
+            irow("EBITDA (R$ mi)", lambda c: br(g_("ebitda", c), 0)),
+            irow("Margem EBITDA", lambda c: br(g_("ebitda", c) / g_("rol", c) * 100, 1) + "%"),
+            irow("Capex / receita", lambda c: br(-g_("capex", c) / g_("rol", c) * 100, 0) + "%"),
+            irow("Caixa (R$ mi)", lambda c: br(g_("caixa", c), 0)),
+            irow("Dívida bruta (R$ mi)", lambda c: br(g_("divida", c), 0)),
+            irow("Dívida líquida (R$ mi)", lambda c: br(g_("divida", c) - g_("caixa", c), 0)),
+            irow("Dívida líquida / EBITDA", lambda c: br((g_("divida", c) - g_("caixa", c)) / g_("ebitda", c), 1) + "x"),
+            irow("EBITDA / juros pagos", lambda c: br(g_("ebitda", c) / -g_("juros", c), 2) + "x"),
+            irow("ICSD (definição Vision)", lambda c: br((g_("fcff", c) + g_("jurosrec", c)) / (-g_("juros", c) - g_("amort", c)), 2) + "x"),
+            irow("Dívida bruta / PL", lambda c: br(g_("divida", c) / g_("pl", c), 1) + "x")]
+    dk.table(s, rows, 0.53, 1.5, [2.67] + [1.07] * 9, rowh=0.36, size=9.5, styles=["h", "n", "n", "b", "n", "n", "n", "n", "t", "b", "b", "n"],
+             aligns=[L] + [C] * 9)
+    dk.text(s, "2022-23: balanço não disponível na série do modelo (n.d.). 2024: ICSD distorcido pela parcela final da outorga.", 0.53, 6.0, 12.27, 0.3, 9, GREY, italic=True)
 
     # ------------------------------------------------------------------ 7. emissões
     deb = []
@@ -1082,7 +1306,7 @@ def build(template, out):
                 "Fontes | FRE 2026 da Águas do Rio 1 (itens 2.1 e 12.9); relatório XP (31/07/2026, p. 19); Itaú BBA via Seu Dinheiro (2026) sobre a alavancagem da Aegea. "
                 "Definições de ICSD e de Distribuições Permitidas a confirmar nas escrituras.")
     rows = [["Nível", "Indicador", "Limite", "Último", "Consequência do descumprimento"],
-            ["Aegea consolidada", "DFL / EBITDA", "≤ 4,5x", "3,78x (dez/25)", "Vencimento antecipado (FRE); Itaú BBA diz que o gatilho caiu: a confirmar"],
+            ["Aegea consolidada", "DFL / EBITDA", "≤ 4,5x (SPEs); ≤ 4,0x (dívida da Aegea)", "3,78x (dez/25); 3,83x (3T26)", "Vencimento antecipado; folga de 0,2x no limite da própria Aegea"],
             ["Rio Investimentos + Rio 1 + Rio 4", "ICSD (LTM, semestral)", "≥ 1,05x", "1,12x (dez/25)", "Vencimento antecipado, curável com depósito na Conta Complementação ICSD"],
             ["Rio Investimentos", "DL / EBITDA", "4,0x (2025-26) → 3,0x (2030)", "~6x", "Só restringe distribuição aos acionistas"],
             ["Águas do Rio 1", "ICSD", "≥ 1,4x", "n.d.", "Só restringe dividendos"],
@@ -1117,7 +1341,7 @@ def build(template, out):
         "Preço igual entre séries de prazos diferentes é sinal de crédito tratado como distressed.",
     ], size=10)
     dk.card(s, 6.75, 4.95, 6.05, 1.65, "Pergunta de investimento", [
-        "A ~60% do par, a tese depende do valor recuperado: indenização de bens reversíveis, venda da concessão ou reestruturação. É o tema da seção 8.",
+        "A ~60% do par, a tese depende do valor recuperado: indenização de bens reversíveis, venda da concessão ou reestruturação. É o tema dos cenários.",
         "Comprar a 60% e receber o par em fluxo pleno equivale a IPCA + 16-25%; o risco é a perda além disso.",
     ], size=10)
 
@@ -1223,7 +1447,7 @@ def build(template, out):
           ("Caducidade (indenização − 20%)", ind_l / db * 0.8, 4)]
     s = dk.prep(nxt(), "Cenários | Retorno do debenturista a " + br(pmed, 0) + "% do par",
                 "A assimetria depende do aporte da Aegea: com fluxo pleno o retorno é de IPCA + 16-25%; sem ele, só a venda da concessão a 5-6x devolve o preço pago",
-                "Fontes | Cálculos Vision a partir das seções 6-8. Retorno real anual = (recuperação ÷ preço)^(1/prazo) − 1, sem cupons no período de negociação; fluxo pleno: taxas implícitas da seção 7. "
+                "Fontes | Cálculos Vision (financials, debêntures e cenários). Retorno real anual = (recuperação ÷ preço)^(1/prazo) − 1, sem cupons no período de negociação; fluxo pleno: taxas implícitas no preço ANBIMA. "
                 "Prazos de resolução ilustrativos.")
     rows = [["Cenário", "Recuperação (% do par)", "Prazo (anos)", "Retorno real a.a.", "O que precisa acontecer"]]
     need = ["Aegea cura o ICSD até 2034 (R$ 1-2 bi por ano)", "Comprador estratégico; Estado aceita a transferência",
@@ -1245,61 +1469,197 @@ def build(template, out):
         "Valor do pleito de reequilíbrio (cobertura de esgoto e tarifa social) e seu efeito na indenização.",
     ], size=10)
 
-    # ------------------------------------------------------------------ sumário executivo
-    dk.n = 1
-    s = dk.prep(s_sum1, "Sumário executivo",
-                f"A concessão é boa e o contrato protege o equilíbrio; a estrutura de capital não fecha sem a Aegea, e o mercado já precifica as debêntures a {br(pmed, 0)}% do par",
-                "Fontes | Seções 1 a 8 deste material.")
-    msgs = [
-        ("Ativo essencial, contrato longo", "Água e esgoto de ~9 mi de pessoas no Rio até 2056, com reajuste anual pelo IRC, revisão a cada 5 anos e reequilíbrio "
-         "já usado (Termo de Conciliação de jan/26)."),
-        ("A operação ficou abaixo do plano", f"Base pagante de {br(D['adr_eco_a'][-1], 2)} mi de economias de água: um terço abaixo do cadastro herdado e ~40% abaixo do edital. "
-         f"Perdas em {br(D['adr_perdas'][-1], 0)}% e receita a ~70% do Plano Referencial."),
-        ("O EBITDA não paga os juros", f"EBITDA LTM de R$ {br(H['ebitda']['LTM'], 1)} bi, inflado pelo desconto CEDAE; no 3T26, sem ele, ritmo de R$ 1,7 bi. "
-         f"A despesa financeira (R$ {br(-H['despfin']['9M26'], 1)} bi no 9M26) já supera o EBITDA; DL de R$ {br(H['dl']['9M26'], 1)} bi."),
-        ("Projeção depende de aporte", f"Caso base Vision: R$ {br(sum(MODELO['funding']) / 1e3, 1)} bi de dinheiro novo em 2027-35 e ICSD de 0,4-0,7x até 2034; o covenant de 1,05x "
-         f"só se cumpre com aporte da Aegea. A XP vê R$ {br(sum(XP_BASE['aporte']) / 1e3, 1)} bi porque supõe a base quase dobrando."),
-        ("Debêntures precificam recuperação", f"R$ {br(tot_saldo / 1e3, 1)} bi de VNA a {br(min(d['pct'] for d in pr), 0)}-{br(max(d['pct'] for d in pr), 0)}% do par, "
-         "no mesmo preço entre séries curtas e longas: taxa implícita de IPCA + 16-25%."),
-        ("Recuperação entre 34% e 82%", f"DCF Vision {br(VAL['ev'] / 1e3 / db * 100, 0)}%, venda a 6x EBITDA {br(6 * VAL['ebitda27'] / 1e3 / db * 100, 0)}%, "
-         f"caducidade {br(ind_l / db * 0.8 * 100, 0)}-{br(ind_l / db * 100, 0)}% (a outorga não é indenizada)."),
-    ]
-    for i, (h, t) in enumerate(msgs):
-        col, row = i % 2, i // 2
-        x, y = 0.53 + col * 6.2, 1.55 + row * 1.68
-        dk.box(s, x, y, 6.05, 1.5)
-        c = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.18), Inches(y + 0.2), Inches(0.5), Inches(0.5))
-        c.fill.solid(); c.fill.fore_color.rgb = NAVY; c.line.fill.background()
-        tf = c.text_frame; tf.text = str(i + 1)
-        tf.paragraphs[0].alignment = C
-        r_ = tf.paragraphs[0].runs[0]; r_.font.size = Pt(14); r_.font.bold = True; r_.font.color.rgb = WHITE
-        dk.text(s, h, x + 0.85, y + 0.17, 5.0, 0.3, 12.5, NAVY, bold=True)
-        dk.text(s, t, x + 0.85, y + 0.52, 5.05, 0.9, 10.5, TXT)
+    # ------------------------------------------------------------------ sensibilidade de aquisição
+    def fluxos(c, fa, n, lc):
+        ds, y, m = [], lc.year, lc.month
+        while len(ds) < 80:
+            m += 6
+            if m > 12:
+                m, y = m - 12, y + 1
+            ds.append(date(y, m, 15))
+        out, k, cf = 1.0, 0, []
+        for d in ds:
+            a = 0.0
+            if d >= fa and k < n:
+                a, k = 1.0 / n, k + 1
+            cf.append((d, out * ((1 + c) ** 0.5 - 1), a))
+            out -= a
+            if out <= 1e-9:
+                break
+        return cf
 
-    s = dk.prep(s_sum2, "Sumário executivo | Tese e próximos passos",
-                "A " + br(pmed, 0) + "% do par, a debênture é um crédito na Aegea com colateral da concessão: o retorno é alto se ela aportar e negativo se a saída for a extinção",
-                "Fontes | Seções 7 e 8. Retorno real anual = (recuperação ÷ preço)^(1/prazo) − 1; prazos ilustrativos. Fluxo pleno: taxas implícitas no preço ANBIMA de 24/12/2026.")
-    for i, (v, l) in enumerate([(br(pmed, 0) + "% do par", "Preço médio (ANBIMA)"), ("IPCA+16-25%", "Taxa implícita"),
-                                ("R$ " + br(sum(MODELO["funding"]) / 1e3, 1) + " bi", "Funding 2027-35 (Vision)"),
-                                (br(VAL["ev"] / 1e3 / db * 100, 0) + "%", "Recuperação pelo DCF"),
-                                (br(6 * VAL["ebitda27"] / 1e3 / db * 100, 0) + "%", "Recup. a 6x EBITDA"),
-                                (br(ind_l / db * 0.8 * 100, 0) + "-" + br(ind_l / db * 100, 0) + "%", "Recup. na caducidade")]):
-        dk.kpi(s, 0.53 + i * 2.07, 1.45, 1.92, v, l, h=0.9, vsize=17)
-    rows = [["Cenário", "Recuperação", "Retorno real a.a."]]
-    for (n_, rec, t) in sc:
-        rows.append([n_, "100%" if rec is None else br(rec * 100, 0) + "%",
-                     "IPCA + 16-25%" if rec is None else br(((rec / p0) ** (1 / t) - 1) * 100, 1) + "%"])
-    dk.table(s, rows, 0.53, 2.6, [3.3, 1.2, 1.5], rowh=0.42, size=10.5, styles=["h", "b", "n", "n", "n", "n"], aligns=[L, C, C])
-    dk.card(s, 6.75, 2.6, 6.05, 1.85, "Tese", [
-        "O preço remunera bem o cenário de suporte da Aegea e protege razoavelmente numa venda negociada (5-6x EBITDA).",
-        "Perde-se dinheiro só se o desfecho for o valor sem crescimento (DCF) ou a extinção, que também é ruim para o Estado.",
-    ], size=10.5)
-    dk.card(s, 6.75, 4.6, 6.05, 2.0, "Próximos passos", [
-        "Capacidade de aporte da Aegea: caixa, dividendos das outras SPEs, aumento de capital de 2026 e covenants da holding.",
-        "Escrituras: definição de ICSD, Distribuições Permitidas e eventuais AGDs recentes.",
-        "Agenersa e TJRJ: reajuste de nov/26, desconto CEDAE e pleito de reequilíbrio.",
-    ], size=10.5)
+    def tir(flows):
+        f = lambda r: sum(v / (1 + r) ** ((d - D_PRECO).days / 365.25) for d, v in flows)
+        lo, hi = -0.95, 3.0
+        if f(lo) * f(hi) > 0:
+            return None
+        for _ in range(120):
+            mid = (lo + hi) / 2
+            lo, hi = (lo, mid) if f(lo) * f(mid) <= 0 else (mid, hi)
+        return (lo + hi) / 2
 
+    REP = next(x for x in DEBS if x[0] == "RIS414")
+    rc, rfa, rn, rlc = REP[6] / 100, REP[7], REP[8], REP[10]
+    CF = fluxos(rc, rfa, rn, rlc)
+    accr = (1 + rc) ** ((D_PRECO - rlc).days / 365.25)
+
+    def retorno(pct, saida, ysai):
+        fl = [(D_PRECO, -pct * accr)]
+        fl += [(d, j + a) for d, j, a in CF if D_PRECO < d <= saida]
+        px = sum((j + a) / (1 + ysai) ** ((d - saida).days / 365.25) for d, j, a in CF if d > saida)
+        fl.append((saida, px))
+        return tir(fl)
+    precos = [0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]
+    taxas = [0.08, 0.10, 0.12, 0.14, 0.16, 0.18, 0.20]
+    saidas = [date(2027, 12, 31), date(2028, 6, 30), date(2028, 12, 31), date(2029, 12, 31), date(2030, 12, 31), date(2031, 12, 31)]
+    S_BASE, Y_BASE, P_BASE = date(2028, 12, 31), 0.12, 0.65
+    neg, bas = "F8D7DA", "DCEBF7"
+    s = dk.prep(nxt(), "Sensibilidade de aquisição | Retorno",
+                f"Compra a 65% do par e venda em dez/28 a IPCA + 12%: retorno real de ~{br(retorno(P_BASE, S_BASE, Y_BASE) * 100, 0)}% a.a., se a Aegea mantiver o fluxo até a saída",
+                "Fontes | Cálculos Vision Brazil. Série de referência RIS414 (4ª emissão, 1ª série, Águas do Rio 4): IPCA + 7,3591%, juros semestrais, 14 amortizações semestrais "
+                "a partir de mar/28 (linear, premissa), vencimento set/34. Retornos reais (acima do IPCA), sem impostos; preço de saída = fluxo remanescente descontado à taxa de saída.")
+    dk.card(s, 0.53, 1.45, 2.85, 5.2, "Principais premissas", [
+        "Ativo: RIS414, R$ " + br(REP[4] * REP[5], 0) + " mi de VNA",
+        "Remuneração: IPCA + 7,36% a.a.",
+        "Amortização: 14 parcelas semestrais de mar/28 a set/34",
+        "Preço ANBIMA (24/12/26): " + br(REP[11], 1) + "% do par",
+        "Compra: 31/12/2026, preço em % do PU par",
+        "Fluxo pleno até a saída (Aegea mantém o ICSD)",
+        "Saída: venda no secundário à taxa IPCA + X%",
+        "Caso destacado: compra a 65%, saída em dez/28 a IPCA + 12%",
+    ], size=9.5)
+    dk.text(s, "Retorno real a.a. | data de venda dez/28 (linhas: taxa de saída IPCA +; colunas: preço de compra, % do par)", 3.6, 1.45, 9.2, 0.25, 10, NAVY, bold=True)
+    rows = [["Saída \\ Compra"] + [br(p * 100, 0) + "%" for p in precos]]
+    hl = {}
+    for i, ysai in enumerate(taxas):
+        row = [br(ysai * 100, 0) + "%"]
+        for j, p in enumerate(precos):
+            r = retorno(p, S_BASE, ysai)
+            row.append(br(r * 100, 1) + "%")
+            if r < 0:
+                hl[(i + 1, j + 1)] = neg
+            if abs(ysai - Y_BASE) < 1e-9 and abs(p - P_BASE) < 1e-9:
+                hl[(i + 1, j + 1)] = bas
+        rows.append(row)
+    dk.table(s, rows, 3.6, 1.75, [1.2] + [0.88] * 9, rowh=0.29, size=9, aligns=[C] * 10, hl=hl)
+    dk.text(s, "Retorno real a.a. | taxa de saída IPCA + 12% (linhas: data de venda; colunas: preço de compra, % do par)", 3.6, 4.25, 9.2, 0.25, 10, NAVY, bold=True)
+    rows = [["Venda \\ Compra"] + [br(p * 100, 0) + "%" for p in precos]]
+    hl = {}
+    for i, sd in enumerate(saidas):
+        row = [sd.strftime("%m/%Y")]
+        for j, p in enumerate(precos):
+            r = retorno(p, sd, Y_BASE)
+            row.append(br(r * 100, 1) + "%")
+            if r < 0:
+                hl[(i + 1, j + 1)] = neg
+            if sd == S_BASE and abs(p - P_BASE) < 1e-9:
+                hl[(i + 1, j + 1)] = bas
+        rows.append(row)
+    dk.table(s, rows, 3.6, 4.55, [1.2] + [0.88] * 9, rowh=0.29, size=9, aligns=[C] * 10, hl=hl)
+
+    pg = [x / 100 for x in range(30, 101, 5)]
+    tm = [tir([(D_PRECO, -p * accr)] + [(d, j + a) for d, j, a in CF if d > D_PRECO]) for p in pg]
+    s = dk.prep(nxt(), "Sensibilidade de aquisição | TIR até o vencimento",
+                f"Carregando até o vencimento com fluxo pleno, o preço de {br(REP[11], 0)}% do par rende IPCA + "
+                f"{br(tir([(D_PRECO, -REP[11] / 100 * accr)] + [(d, j + a) for d, j, a in CF if d > D_PRECO]) * 100, 0)}%; o risco não é o carrego, é a recuperação se o fluxo parar",
+                "Fontes | Cálculos Vision Brazil. RIS414 com fluxo contratual integral (juros semestrais e 14 amortizações a partir de mar/28, premissa linear). TIR real (acima do IPCA), sem impostos. "
+                "Recuperações por cenário no slide Cenários | Retorno do debenturista.")
+    dk.chart(s, XL_CHART_TYPE.LINE_MARKERS, [br(p * 100, 0) + "%" for p in pg], [("TIR real a.a.", [t * 100 for t in tm])], 0.53, 1.45, 8.3, 4.2,
+             title="TIR real até o vencimento × preço de compra (% do PU par) | RIS414", colors=[NAVY], fmt='0.0"%"')
+    rows = [["Preço (% par)", "TIR real", "Breakeven de recuperação*"]]
+    for p in (0.40, 0.50, 0.60, 0.65, 0.70, 0.80, 1.00):
+        t_ = tir([(D_PRECO, -p * accr)] + [(d, j + a) for d, j, a in CF if d > D_PRECO])
+        rows.append([br(p * 100, 0) + "%", "IPCA + " + br(t_ * 100, 1) + "%", br(p * 100, 0) + "% do par"])
+    dk.table(s, rows, 9.05, 1.5, [1.15, 1.35, 1.25], rowh=0.36, size=9.5, aligns=[C, C, C], hl={(4, 0): bas, (4, 1): bas, (4, 2): bas})
+    dk.text(s, "* Recuperação mínima, em valor presente, para não perder dinheiro.", 9.05, 4.5, 3.75, 0.4, 8.5, GREY, italic=True)
+    dk.card(s, 0.53, 5.8, 12.27, 0.85, "Leitura", [
+        "Abaixo de 60% do par a TIR com fluxo pleno passa de IPCA + 20%. Pelas recuperações estimadas (DCF 48%, venda a 6x 82%, caducidade 34-43%), o preço atual cobre a venda negociada, não a caducidade.",
+    ], size=10)
+
+    # ------------------------------------------------------------------ apêndice: emissões
+    grupos = [("2ª emissão", ["RISP12", "RISP22", "RIS412", "RIS422"], "jul/23", "1ª série IPCA + 6,90% (jan/34), 2ª IPCA + 7,20% (jan/42)"),
+              ("3ª emissão", ["RISP13", "RIS413"], "set/23", "Série única, IPCA + 6,71%, 47 amortizações semestrais até out/51"),
+              ("4ª emissão", ["RISP14", "RISP24", "RIS414", "RIS424"], "mar/24", "1ª série IPCA + 7,36% (set/34), 2ª IPCA + 7,69% (set/42)")]
+    dmap = {d["t"]: d for d in deb}
+    for nome, tks, dt, desc in grupos:
+        ann = {}
+        for t in tks:
+            x = next(z for z in DEBS if z[0] == t)
+            fa_ = x[7] or date(2028, 10, 15)
+            lc_ = x[10] or date(2026, 10, 15)
+            for d, j, a in fluxos(x[6] / 100, fa_, x[8], lc_):
+                if d > D_PRECO:
+                    yv = ann.setdefault(d.year, [0.0, 0.0])
+                    yv[0] += j * x[4] * x[5]
+                    yv[1] += a * x[4] * x[5]
+        yrs_ = sorted(ann)
+        sal = sum(dmap[t]["saldo"] for t in tks)
+        vol = sum(dmap[t]["vol"] for t in tks)
+        px = [dmap[t] for t in tks if dmap[t]["pct"]]
+        s = dk.prep(nxt(), f"Debêntures | {nome}",
+                    f"{', '.join(tks)}. {desc}; R$ {br(sal, 0)} mi de VNA" + (f", negociadas a {br(min(d['pct'] for d in px), 0)}-{br(max(d['pct'] for d in px), 0)}% do par" if px else ", sem preço ANBIMA"),
+                    "Fontes | SND (debentures.com.br): características e VNA em 28/12/2026; ANBIMA, 24/12/2026. Fluxo projetado pela Vision em R$ constantes de dez/26 (sem IPCA futuro), "
+                    "supondo amortização linear nas parcelas previstas; fluxos reais dependem dos percentuais da escritura.")
+        info = [f"Emissoras: Águas do Rio 1 e Águas do Rio 4 (termos idênticos)",
+                f"Data de emissão: {dt}",
+                f"Volume emitido: R$ {br(vol, 0)} mi",
+                f"VNA atualizado: R$ {br(sal, 0)} mi",
+                "Incentivadas (Lei 12.431), garantia real e fiança",
+                "Covenant: ICSD consolidado ≥ 1,05x (curável com aporte)"]
+        dk.card(s, 0.53, 1.45, 4.3, 2.85, nome, info, size=9.5)
+        rows = [["Ticker", "SPE", "VNA (R$ mi)", "Taxa", "% par", "Taxa implícita"]]
+        for t in tks:
+            d = dmap[t]
+            rows.append([t, d["spe"], br(d["saldo"], 0), "IPCA + " + br(d["c"], 2) + "%", br(d["pct"], 1) + "%" if d["pct"] else "n.d.",
+                         "IPCA + " + br(d["y"] * 100, 1) + "%" if d["y"] else "n.d."])
+        dk.table(s, rows, 0.53, 4.45, [0.72, 0.45, 0.72, 1.0, 0.55, 0.9], rowh=0.33, size=8, aligns=[L, C, C, C, C, C])
+        dk.chart(s, XL_CHART_TYPE.COLUMN_STACKED, [str(y) for y in yrs_], [("Juros", [ann[y][0] for y in yrs_]), ("Amortização", [ann[y][1] for y in yrs_])],
+                 5.05, 1.45, 7.75, 5.2, title=f"Fluxo projetado da {nome} (Rio 1 + 4) | R$ mi de dez/26", colors=[PALE, NAVY], fmt='#,##0', gap=40,
+                 size=7, labels=False)
+
+    # ------------------------------------------------------------------ apêndice: concorrentes
+    peers = [("Sabesp", "SBSP3 | maior empresa do setor, privatizada em 2024", 41.6, 16.4, 2.27, 8.2),
+             ("Copasa", "CSMG3 | estatal mineira, em processo de privatização", 9.0, 3.0, 2.66, 10.6),
+             ("Sanepar", "SAPR11 | estatal paranaense, listada", 7.7, 2.9, 0.84, 4.4),
+             ("Aegea (ecossistema)", "Fechada | proforma com Águas do Rio e Corsan", 19.7, 11.8, 4.34, None),
+             ("Águas do Rio", "SPEs 1 e 4 | debêntures RISP e RIS4", Hh["rol"]["LTM"], Hh["ebitda"]["LTM"], Hh["dl"]["LTM"] / Hh["ebitda"]["LTM"], VAL["ev"] / VAL["ebitda_ltm"])]
+    s = dk.prep(nxt(), "Análise de concorrentes",
+                "Margem e escala próximas às das estaduais listadas, mas alavancagem de 6x: 1,4x a da Aegea e 2,6x a da Sabesp",
+                "Fontes | CVM, dados abertos (DFP 2025 e ITR 3T26; LTM set/26) e B3 (14/12/2026), aba Comps do modelo Vision; Aegea, release 3T26 (ecossistema proforma 3T26 UDM); "
+                "planilha de fundamentos 3T26. Águas do Rio: EV/EBITDA pelo DCF Vision.")
+    rows = [["", ""] + [p[0] for p in peers], ["Descrição", ""] + [p[1] for p in peers]]
+    dk.table(s, rows, 0.53, 1.45, [1.1, 0.01] + [2.23] * 5, rowh=0.42, size=8.5, styles=["h", "n"], aligns=[L, L] + [C] * 5)
+    names = [p[0] for p in peers]
+    specs = [("Receita líquida LTM | R$ bi", [p[2] for p in peers], '0.0'), ("Margem EBITDA LTM | %", [p[3] / p[2] * 100 for p in peers], '0"%"'),
+             ("Dívida líquida / EBITDA | x", [p[4] for p in peers], '0.0"x"'), ("EV / EBITDA LTM | x", [p[5] for p in peers], '0.0"x"')]
+    for i, (tt, vals, f_) in enumerate(specs):
+        dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, names, [(tt, vals)], 0.53 + (i % 2) * 6.2, 2.4 + (i // 2) * 2.15, 6.05, 2.1,
+                 title=tt, colors=[NAVY], fmt=f_, gap=60, size=8, legend=False)
+    dk.text(s, "Aegea: capital fechado, sem EV/EBITDA de mercado.", 6.73, 6.85, 6.0, 0.2, 8, GREY, italic=True)
+
+    # ------------------------------------------------------------------ apêndice: portfólio Aegea
+    s = dk.prep(nxt(), "Águas do Rio no portfólio Aegea",
+                "Os ativos maduros mostram o ponto de chegada (margem de 70-78%, perdas de 20-26%); a Águas do Rio é o maior turnaround, com 31% da receita",
+                "Fontes | Aegea, apresentação institucional de nov/26 (portfólio 3T26 UDM e turnarounds); release 3T26. Cobertura conforme a companhia; Piauí e Pará conforme a licitação.")
+    rows = [["3T26 UDM", "Guariroba", "Prolagos", "Teresina", "Manaus", "Águas do Rio", "Corsan", "Piauí", "Pará", "Outros", "Total"],
+            ["Receita líquida (% do total)", "5%", "3%", "3%", "5%", "31%", "26%", "<0%", "<0%", "27%", "100%"],
+            ["População atendida", "898 mil", "425 mil", "866 mil", "2,1 mi", "9,1 mi", "7,3 mi", "1,9 mi", "5,6 mi", "1,8 mil-2,4 mi", "39 mi"],
+            ["Início das operações", "2005", "2006", "2017", "2018", "2021", "2023", "2025/26", "2025/26", "2015-25", "2005-26"],
+            ["Prazo remanescente (anos)", "35", "16", "28", "20", "31", "35", "35", "40", "32", "30"],
+            ["Cobertura de água", "99%", "99%", "99%", "99%", "91%", "99%", "88%", "64%", "97%", "91%"],
+            ["Cobertura de esgoto", "98%", "90%", "59%", "40%", "47%", "28%", "13%", "9%", "67%", "49%"],
+            ["Margem EBITDA", "78%", "70%", "65%", "57%", "41%", "67%", "18%", "n.a.", "56%", "60%"]]
+    hlp = {(i, 5): bas for i in range(1, 8)}
+    dk.table(s, rows, 0.53, 1.5, [2.17] + [1.01] * 10, rowh=0.33, size=9, aligns=[L] + [C] * 10, hl=hlp)
+    rows = [["Turnarounds (início → 3T26)", "Guariroba", "Prolagos", "Teresina", "Manaus", "Águas do Rio"],
+            ["Perdas de água", "57% → 20%", "50% → 26%", "53% → 27%", "75% → 62%", f"65-70% → {br(D['adr_perdas'][-1], 0)}%"],
+            ["Cobertura de esgoto", "27% → 98%", "46% → 90%", "19% → 60%", "19% → 40%", "~40% → 47%"],
+            ["Margem EBITDA", "45% → 78%", "43% → 70%", "17% → 65%", "30% → 57%", "29% → 41%"],
+            ["Anos de operação", "21", "19", "9", "8", "5"]]
+    dk.table(s, rows, 0.53, 4.35, [2.37, 1.6, 1.6, 1.6, 1.6, 1.9], rowh=0.33, size=9, aligns=[L] + [C] * 5, hl={(i, 5): bas for i in range(1, 5)})
+    dk.text(s, "Águas do Rio: perdas SNIS de 2022 e 3T26; margem EBITDA de 2022 e LTM 3T26 (ex-construção); cobertura de esgoto inicial aproximada.", 0.53, 6.15, 12.27, 0.3, 8.5, GREY, italic=True)
+
+    reorder(prs, reg, div_ap, conteudo)
     prs.save(out)
     return out
 

@@ -107,3 +107,13 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
 - Sumário executivo (2 slides) antes da agenda.
 - Seção 8 (cenários) montada: Vision × XP base × XP stress, fontes de funding, valor da concessão (DCF e múltiplos), recuperação na extinção (indenização estimada de bens reversíveis) e retorno por cenário a 60% do par.
 - [ ] Confirmar: reajuste de nov/26 aprovado pela Agenersa (imprensa diz abaixo do pedido); decisão de ago/26 sobre o desconto CEDAE; queda do gatilho de alavancagem da Aegea (Itaú BBA).
+
+- Deck v1 reestruturado no padrão do deck da Oncoclínicas (54 slides; sem agenda, sumário ou divisórias de seção):
+  overview Águas do Rio e Aegea, trajetória, estrutura acionária, edital × realizado, debêntures, financials
+  (DRE, fluxo de caixa, valuation, balanço e indicadores a partir de `modelos/deck_modelo_dados.py`, gerado por
+  `modelos/extrai_modelo_deck.py` de uma cópia recalculada do modelo v1), cenários e sensibilidade de aquisição
+  (RIS414). No apêndice: uma página por emissão, concorrentes, portfólio Aegea, ficha, metas, leilão, setor e marco.
+  A ordem dos slides é dada por `ORDEM` no builder. Fontes adicionais: apresentação institucional Aegea (nov/26),
+  release e webcast 3T26, DFs set/26 (Aegea, Rio 1, Rio 4), FRE 2026 (Rio 1, Rio 4, Aegea).
+  Correções: outorga 65/15/20 (FRE); covenant da Aegea ≤ 4,0x nas dívidas da holding (FRE Aegea, 3,78x em dez/25).
+  Pendente: histórico de preço por série (só um dia de ANBIMA); percentuais de amortização das escrituras.
