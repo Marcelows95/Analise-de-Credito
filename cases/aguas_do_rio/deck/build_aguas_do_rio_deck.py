@@ -1,8 +1,8 @@
 """Deck de comitê da Águas do Rio (debêntures das SPEs Águas do Rio 1 e 4) no padrão Vision Brazil.
 
-Roteiro no padrão do deck da Oncoclínicas: overview, trajetória, estrutura acionária, metas e edital × realizado, debêntures,
-financials (histórico, DRE, fluxo de caixa, valuation, balanço, indicadores), cenários e sensibilidade de aquisição; no apêndice,
-as emissões, concorrentes, portfólio Aegea, leilão, setor e marco regulatório.
+Roteiro (formato de slides do deck da Oncoclínicas, sem agenda nem divisórias): 1. setor; 2. Aegea; 3. Águas do Rio;
+4. o que aconteceu; 5. edital × realizado; 6. debêntures e endividamento; 7. oportunidade no secundário e cenários;
+8. projeções financeiras. A ordem é dada por ORDEM.
 
 Uso:
     PPTX_SKILL=<dir do skill pptx> python3 build_aguas_do_rio_deck.py [--out deck.pptx]
@@ -51,23 +51,31 @@ AMBER = RGBColor(0xC9, 0x8A, 0x10)
 L, C = PP_ALIGN.LEFT, PP_ALIGN.CENTER
 
 N_CONTEUDO = 70  # slides de conteúdo criados no template; os não usados são removidos no fim
-# Ordem final (padrão Oncoclínicas): prefixos de título; "APÊNDICE" é o divisor
+# Ordem final: prefixos de título, por seção do roteiro. Slides fora da lista (inclusive o divisor "Apêndice") são removidos.
 ORDEM = [
-    "Overview | Águas do Rio", "Overview | Aegea", "Trajetória da companhia", "Estrutura acionária", "Aegea | Endividamento",
-    "Aegea | O que a holding", "Metas e obrigações",
+    # 1. Setor
+    "Setor de Saneamento | Cobertura", "Setor de Saneamento | Negócio", "Marco Regulatório | Lei", "Marco Regulatório | Linha do tempo",
+    "Análise de concorrentes",
+    # 2. Aegea
+    "Overview | Aegea", "Estrutura acionária", "Águas do Rio no portfólio", "Aegea | Endividamento", "Aegea | O que a holding",
+    # 3. Águas do Rio
+    "Overview | Águas do Rio", "Leilão da CEDAE | Modelagem", "Leilão da CEDAE | Modelo pós-leilão", "Águas do Rio | Ficha",
+    "Metas e obrigações", "Águas do Rio | Metas contratuais",
+    # 4. O que aconteceu
+    "Trajetória da companhia", "Águas do Rio | Cadastro", "Águas do Rio | Regulação", "Financials | Histórico", "Financials | Resultado trimestral",
+    # 5. Edital × realizado
     "Edital × realizado | Economias de água", "Edital × realizado | Economias de esgoto", "Edital × realizado | Receita",
     "Edital × realizado | Capex", "Edital × realizado | Perdas", "Edital × realizado | Inadimplência", "Edital × realizado | Margem",
-    "Águas do Rio | Cadastro", "Águas do Rio | Regulação",
-    "Debêntures | Emissões em circulação", "Debêntures | Preço no mercado", "Debêntures | Estrutura de dívida", "Debêntures | Covenants",
-    "Financials | Histórico", "Financials | Resultado trimestral", "Financials | Dívida e amortização", "Financials | Premissas Vision",
-    "DRE | Premissas", "Fluxo de caixa | Premissas", "Valuation | Premissas", "Balanço patrimonial", "Indicadores financeiros",
-    "Financials | Vision Brazil × XP", "Cenários | Base Vision", "Cenários | De onde vem", "Cenários | Quanto vale",
+    # 6. Debêntures e endividamento
+    "Debêntures | Emissões em circulação", "Debêntures | 2ª emissão", "Debêntures | 3ª emissão", "Debêntures | 4ª emissão",
+    "Debêntures | Estrutura de dívida", "Financials | Dívida e amortização", "Debêntures | Covenants",
+    # 7. Oportunidade no secundário e cenários
+    "Debêntures | Preço no mercado", "Cenários | Base Vision", "Cenários | De onde vem", "Cenários | Quanto vale",
     "Cenários | Recuperação na extinção", "Cenários | Retorno do debenturista",
     "Sensibilidade de aquisição | Retorno", "Sensibilidade de aquisição | TIR",
-    "APÊNDICE",
-    "Debêntures | 2ª emissão", "Debêntures | 3ª emissão", "Debêntures | 4ª emissão", "Análise de concorrentes", "Águas do Rio no portfólio",
-    "Águas do Rio | Ficha", "Águas do Rio | Metas contratuais", "Leilão da CEDAE | Modelagem", "Leilão da CEDAE | Modelo pós-leilão",
-    "Setor de Saneamento | Cobertura", "Setor de Saneamento | Negócio", "Marco Regulatório | Lei", "Marco Regulatório | Linha do tempo",
+    # 8. Projeções financeiras
+    "Financials | Premissas Vision", "DRE | Premissas", "Fluxo de caixa | Premissas", "Valuation | Premissas", "Balanço patrimonial",
+    "Indicadores financeiros", "Financials | Vision Brazil × XP",
 ]
 
 
@@ -625,7 +633,7 @@ def build(template, out):
     dk.box(s, 0.53, 5.4, 12.27, 1.2, LIGHT)
     dk.bullets(s, [
         [("Ágio alto = premissas agressivas: ", {"bold": True}), ("o Bloco 4 saiu por 2,9x a outorga mínima. O plano do Estado partia do cadastro da CEDAE, "
-                                                                 "com perdas e inadimplência subestimadas (ver Análise financeira).", {})],
+                                                                 "com perdas e inadimplência subestimadas (ver Edital × realizado).", {})],
         [("Outorga paga com dívida e capital: ", {"bold": True}), ("65% na assinatura (ago/21) e o restante até 2024; R$ 15,6 bi pagos no total, com correção.", {})],
     ], 0.68, 5.5, 12.0, 1.05, 10.5, gap=4)
 
