@@ -117,3 +117,7 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
   release e webcast 3T26, DFs set/26 (Aegea, Rio 1, Rio 4), FRE 2026 (Rio 1, Rio 4, Aegea).
   Correções: outorga 65/15/20 (FRE); covenant da Aegea ≤ 4,0x nas dívidas da holding (FRE Aegea, 3,78x em dez/25).
   Pendente: histórico de preço por série (só um dia de ANBIMA); percentuais de amortização das escrituras.
+- Layout atualizado para o padrão das apresentações Vision de dez/26 (FIDC Distressed, Multi-Strategy Pipeline e
+  Special Situations; cópias em referencias/privado/templates/layout_dez26): divisórias em duas faixas ("Seção N" +
+  título), cards brancos com contorno, sombra e badge numerado, KPIs em faixa clara com valor em cima, subtítulo
+  escuro e fonte no rodapé à esquerda. Implementado na classe `Deck` do builder (sobrescreve a do deck da Raízen).

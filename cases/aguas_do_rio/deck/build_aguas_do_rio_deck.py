@@ -42,8 +42,86 @@ SKILL = os.environ.get("PPTX_SKILL", "")
 _spec = importlib.util.spec_from_file_location("rz", os.path.join(ROOT, "cases", "raizen", "deck", "build_raizen_deck.py"))
 rz = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(rz)
-Deck, br = rz.Deck, rz.br
-NAVY, GREY, TXT, LIGHT, LBLUE, MID, GREEN, RED, WHITE = rz.NAVY, rz.GREY, rz.TXT, rz.LIGHT, rz.LBLUE, rz.MID, rz.GREEN, rz.RED, rz.WHITE
+br = rz.br
+NAVY, GREY, TXT, LBLUE, MID, GREEN, RED, WHITE = rz.NAVY, rz.GREY, rz.TXT, rz.LBLUE, rz.MID, rz.GREEN, rz.RED, rz.WHITE
+# Layout das apresentações Vision de dez/26 (FIDC Distressed, Multi-Strategy Pipeline e Special Situations)
+LIGHT = RGBColor(0xEE, 0xF3, 0xF8)    # faixa de KPIs / painéis
+BORDER = RGBColor(0xD9, 0xD9, 0xD9)   # contorno dos cards
+DOT = RGBColor(0x0F, 0x39, 0x64)      # marcador dos bullets
+SUB = RGBColor(0x1A, 0x1A, 0x1A)      # subtítulo
+SRCC = RGBColor(0x59, 0x59, 0x59)     # fonte
+DIV2 = RGBColor(0x17, 0x59, 0x9E)     # segunda faixa da divisória
+_SHADOW = ('<a:effectLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:outerShdw blurRad="50800" dist="19050" '
+           'dir="5400000" algn="t" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="20000"/></a:srgbClr></a:outerShdw></a:effectLst>')
+
+
+class Deck(rz.Deck):
+    """Componentes no padrão novo: cards brancos com contorno, sombra e badge numerado; KPIs em faixa clara (valor em cima)."""
+
+    def prep(self, slide, title, subtitle=None, source=None):
+        self.ncard = 0
+        super().prep(slide, title, None, None)
+        if subtitle:
+            self.text(slide, subtitle, 0.53, 1.01, 12.1, 0.33, 12, SUB)
+        if source:
+            self.text(slide, source, 0.32, 7.03, 9.5, 0.3, 8, SRCC)
+        return slide
+
+    def shadow(self, shp):
+        sp = shp._element.spPr
+        for e in sp.findall(qn("a:effectLst")):
+            sp.remove(e)
+        anchor = sp.find(qn("a:ln"))
+        if anchor is None:
+            anchor = sp.find(qn("a:solidFill"))
+        anchor.addnext(etree.fromstring(_SHADOW))
+        return shp
+
+    def panel(self, slide, x, y, w, h, fill=WHITE):
+        b = self.box(slide, x, y, w, h, fill, line=BORDER)
+        b.adjustments[0] = 0.04
+        b.line.width = Pt(1)
+        return self.shadow(b)
+
+    def badge(self, slide, x, y, txt, fill=NAVY, w=0.42, h=0.34, size=13):
+        b = self.box(slide, x, y, w, h, fill)
+        b.adjustments[0] = 0.12
+        self.text(slide, txt, x, y, w, h, size, WHITE, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        return b
+
+    def kpi(self, slide, x, y, w, value, label, h=0.95, vsize=20, fill=None, vcolor=NAVY):
+        b = self.box(slide, x, y, w, h, LIGHT if fill is None or fill == rz.LIGHT else fill, line=BORDER)
+        b.line.width = Pt(1)
+        self.text(slide, value, x + 0.12, y + 0.1, w - 0.24, 0.42, vsize, vcolor, bold=True, align=PP_ALIGN.CENTER)
+        self.text(slide, label, x + 0.1, y + h - 0.36, w - 0.2, 0.3, 9, GREY, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+
+    def card(self, slide, x, y, w, h, head, body, fill=None, size=10.5, head_fill=None):
+        self.ncard = getattr(self, "ncard", 0) + 1
+        if fill is None or fill in (rz.LIGHT, LIGHT):
+            self.panel(slide, x, y, w, h)
+        else:
+            self.panel(slide, x, y, w, h, fill)
+        self.badge(slide, x + 0.15, y + 0.12, str(self.ncard), head_fill or NAVY)
+        self.text(slide, head, x + 0.68, y + 0.12, w - 0.83, 0.34, 12, NAVY, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+        if isinstance(body, list):
+            self.bullets(slide, body, x + 0.15, y + 0.56, w - 0.3, h - 0.62, size)
+        else:
+            self.text(slide, body, x + 0.15, y + 0.56, w - 0.3, h - 0.62, size)
+
+    def bullets(self, slide, items, x, y, w, h, size=11, color=TXT, gap=6):
+        tb = super().bullets(slide, items, x, y, w, h, size, color, gap)
+        for p_ in tb.text_frame.paragraphs:
+            pPr = p_._p.get_or_add_pPr()
+            bu = pPr.find(qn("a:buChar"))
+            if bu is not None and pPr.find(qn("a:buClr")) is None:
+                clr = etree.SubElement(pPr, qn("a:buClr"))
+                etree.SubElement(clr, qn("a:srgbClr")).set("val", "0F3964")
+                bu.addprevious(clr)
+                sz = etree.Element(qn("a:buSzPct")); sz.set("val", "120000")
+                bu.addprevious(sz)
+        return tb
+
+
 PALE = RGBColor(0xA9, 0xC4, 0xE0)
 OGREEN = RGBColor(0x1E, 0x8E, 0x4E)
 SKY = RGBColor(0x5B, 0x9B, 0xD5)
@@ -189,12 +267,25 @@ def node(dk, s, x, y, w, h, head, sub=None, fill=NAVY, fg=WHITE, size=10.5, subs
 
 
 def divider(slide, title, num):
-    for sh in slide.shapes:
-        if sh.has_text_frame and sh.text_frame.text.strip() == "Apêndice":
-            rr = [r for p in sh.text_frame.paragraphs for r in p.runs]
-            rr[0].text = f"{num}. {title}"
-            for r in rr[1:]:
-                r.text = ""
+    """Divisória no padrão novo: duas faixas sobrepostas (seção e título), sangrando à esquerda."""
+    for sh in list(slide.shapes):
+        if sh.name in ("Rectangle: Rounded Corners 2", "TextBox 3"):
+            sh._element.getparent().remove(sh._element)
+    for k, (x, y, fill, txt) in enumerate([(-0.32, 3.28, NAVY, f"Seção {num}"), (-0.14, 4.03, DIV2, title)]):
+        b = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(9.14), Inches(0.95))
+        b.fill.solid()
+        b.fill.fore_color.rgb = fill
+        b.line.fill.background()
+        b.shadow.inherit = False
+        tb = slide.shapes.add_textbox(Inches(x + 0.56), Inches(y + 0.16), Inches(8.4), Inches(0.62))
+        tf = tb.text_frame
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.word_wrap = True
+        tf.paragraphs[0].alignment = PP_ALIGN.LEFT
+        r = tf.paragraphs[0].add_run()
+        r.text = txt
+        r.font.size, r.font.bold, r.font.name = Pt(28), True, "Arial"
+        r.font.color.rgb = WHITE
 
 
 # ------------------------------------------------------------------------------------------------ dados (planilha de fundamentos Aegea 3T26)
