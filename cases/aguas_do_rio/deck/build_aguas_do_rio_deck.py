@@ -57,7 +57,7 @@ ORDEM = [
     "Aegea | O que a holding", "Metas e obrigações",
     "Edital × realizado | Economias de água", "Edital × realizado | Economias de esgoto", "Edital × realizado | Receita",
     "Edital × realizado | Capex", "Edital × realizado | Perdas", "Edital × realizado | Inadimplência", "Edital × realizado | Margem",
-    "Edital × realizado | Síntese", "Águas do Rio | Cadastro", "Águas do Rio | Regulação",
+    "Águas do Rio | Cadastro", "Águas do Rio | Regulação",
     "Debêntures | Emissões em circulação", "Debêntures | Preço no mercado", "Debêntures | Estrutura de dívida", "Debêntures | Covenants",
     "Financials | Histórico", "Financials | Resultado trimestral", "Financials | Dívida e amortização", "Financials | Premissas Vision",
     "DRE | Premissas", "Fluxo de caixa | Premissas", "Valuation | Premissas", "Balanço patrimonial", "Indicadores financeiros",
@@ -900,28 +900,6 @@ def build(template, out):
     dk.chart(s, XL_CHART_TYPE.COLUMN_CLUSTERED, yrs4,
              [("Bloco 1: plano (média 35 anos)", [mp1] * 4), ("Bloco 1: realizado", m1), ("Bloco 4: plano (média 35 anos)", [mp4] * 4), ("Bloco 4: realizado", m4)],
              0.53, 1.45, 12.27, 5.5, title="Margem EBITDA plano × realizado | % da receita de água + esgoto", colors=[PALE, NAVY, SKY, RED], fmt='0"%"', gap=50, size=11)
-    # ------------------------------------------------------------------ 5. edital × realizado
-    s = dk.prep(nxt(), "Edital × realizado | Síntese (2022-25)",
-                "O plano do Estado partia de perdas de ~35% e da base cadastral da CEDAE; a realidade foi perda de ~65% e um terço menos clientes pagantes",
-                "Fontes | Plano de Negócios Referencial dos Blocos 1 e 4 (R$ de dez/2018, levados a preços correntes pelo IPCA); Aegea, planilha de fundamentos 3T26; notas/plano_referencial_vs_realizado.md. Ano 1 do plano = 2022.")
-    rows = [["R$ mi (nominal)", "2022", "2023", "2024", "2025"],
-            ["Bloco 1 | receita água + esgoto: realizado ÷ plano", "81%", "87%", "65%", "67%"],
-            ["Bloco 1 | capex: realizado ÷ plano", "99%", "59%", "40%", "36%"],
-            ["Bloco 1 | economias de água: realizado / plano (mil)", "841 / 1.089", "906 / 1.136", "665 / 1.184", "675 / 1.233"],
-            ["Bloco 4 | receita água + esgoto: realizado ÷ plano", "101%", "102%", "70%", "71%"],
-            ["Bloco 4 | capex: realizado ÷ plano", "137%", "86%", "58%", "42%"],
-            ["Bloco 4 | economias de água: realizado / plano (mil)", "1.941 / 1.949", "2.190 / 2.001", "1.356 / 2.054", "1.362 / 2.108"]]
-    dk.table(s, rows, 0.53, 1.5, [4.6, 1.05, 1.05, 1.05, 1.05], rowh=0.36, size=10, styles=["h", "n", "n", "n", "s", "s", "s"],
-             aligns=[L, C, C, C, C])
-    dk.table(s, [["Perdas na distribuição", "Plano", "Medido"],
-                 ["Bloco 1 (2022)", "~35%", "65%"], ["Bloco 4 (2022)", "~35%", "70%"], ["Margem EBITDA", "37-45%", "27-34%"]],
-             9.6, 1.5, [1.7, 0.75, 0.75], rowh=0.36, size=9.5)
-    dk.card(s, 0.53, 4.3, 12.27, 2.0, "Diagnóstico", [
-        [("Perdas e base subestimadas: ", {"bold": True}), ("comprando água pelo volume produzido, perda quase dobrada derrubou a margem; e o cadastro da CEDAE incluía quem não pagava.", {})],
-        [("Capex abaixo do plano: ", {"bold": True}), ("R$ 5,5 bi em 2022-25 contra R$ 9,2 bi previstos (59%): o caixa foi para juros e capital de giro. Universalização exige acelerar, não desacelerar.", {})],
-        [("O ágio foi pago sobre esse plano: ", {"bold": True}), ("R$ 15,4 bi de outorga contra uma receita que roda 30-35% abaixo do previsto. O reequilíbrio de 2026 corrige parte, não tudo.", {})],
-    ], size=11)
-
     # ------------------------------------------------------------------ 6. histórico
     H = D["H"]
     ys = [2022, 2023, 2024, 2025, "LTM"]

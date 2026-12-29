@@ -108,7 +108,7 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
 - Seção 8 (cenários) montada: Vision × XP base × XP stress, fontes de funding, valor da concessão (DCF e múltiplos), recuperação na extinção (indenização estimada de bens reversíveis) e retorno por cenário a 60% do par.
 - [ ] Confirmar: reajuste de nov/26 aprovado pela Agenersa (imprensa diz abaixo do pedido); decisão de ago/26 sobre o desconto CEDAE; queda do gatilho de alavancagem da Aegea (Itaú BBA).
 
-- Deck v1 reestruturado no padrão do deck da Oncoclínicas (54 slides; sem agenda, sumário ou divisórias de seção):
+- Deck v1 reestruturado no padrão do deck da Oncoclínicas (53 slides; edital × realizado só com gráficos, sem síntese; sem agenda, sumário ou divisórias de seção):
   overview Águas do Rio e Aegea, trajetória, estrutura acionária, edital × realizado, debêntures, financials
   (DRE, fluxo de caixa, valuation, balanço e indicadores a partir de `modelos/deck_modelo_dados.py`, gerado por
   `modelos/extrai_modelo_deck.py` de uma cópia recalculada do modelo v1), cenários e sensibilidade de aquisição
