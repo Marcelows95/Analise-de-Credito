@@ -124,3 +124,4 @@ Funding acumulado (aportes ou dívida nova para manter o caixa mínimo): Rio 1 R
 - Slide "Análise de concorrentes" refeito no formato do deck da Oncoclínicas (colunas por empresa; DL/EBITDA, receita e
   EBITDA com margem, 2022-25 e LTM 3T26): Águas do Rio, Aegea (societário), Sabesp, Copasa e Sanepar. Dados da CVM em
   `modelos/concorrentes_dados.py`, gerado por `modelos/prep_concorrentes.py` (DFP 2023/2025 e ITR 2026, dados abertos).
+- 30/12/26: Excel de suporte (VisionBrazil_AguasDoRio_v1_suporte.xlsx) gerado por deck/build_excel_suporte.py a partir do pptx: 45 abas, 46 gráficos nativos com dados e 39 tabelas, mais índice.
